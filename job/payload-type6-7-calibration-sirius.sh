@@ -144,6 +144,9 @@ mkdir -p "$measurement_root/raw/spmv" "$measurement_root/raw/spmm" \
 
 reuse_measurement_root="${REUSE_MEASUREMENT_ROOT:-}"
 if [[ -n "$reuse_measurement_root" ]]; then
+    if [[ "$reuse_measurement_root" != /* ]]; then
+        reuse_measurement_root="$SHARED_BASE/$reuse_measurement_root"
+    fi
     echo "=== Reuse complete measurements from an earlier failed job ==="
     for required in "$reuse_measurement_root/sparse_measurements.log" \
                     "$reuse_measurement_root/lulesh_measurements.log"; do
