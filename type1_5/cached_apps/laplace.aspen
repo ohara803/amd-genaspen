@@ -1,0 +1,17 @@
+model laplace {
+    param sizeof_double = 8
+    param n = 32000
+    param cuda_logical_threads = n*n
+    data u as Array(n*n, sizeof_double)
+    data u_new as Array(n*n, sizeof_double)
+    kernel main {
+        execute [(n-2)*(n-2)] {
+            flops [9] as dp
+            loads [5*sizeof_double] from u as stencil(2), matrix
+            stores [sizeof_double] to u_new as stride(0), matrix
+        }
+        execute [n*n-(n-2)*(n-2)] {
+            stores [sizeof_double] to u_new as stride(0), matrix
+        }
+    }
+}

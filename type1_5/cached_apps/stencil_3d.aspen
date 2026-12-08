@@ -1,0 +1,17 @@
+model stencil_3d {
+    param sizeof_double = 8
+    param n = 700
+    param cuda_logical_threads = n*n*n
+    data u as Array(n*n*n, sizeof_double)
+    data u_new as Array(n*n*n, sizeof_double)
+    kernel main {
+        execute [(n-2)*(n-2)*(n-2)] {
+            flops [10] as dp
+            loads [7*sizeof_double] from u as stencil(3), matrix
+            stores [sizeof_double] to u_new as stride(0), matrix
+        }
+        execute [n*n*n-(n-2)*(n-2)*(n-2)] {
+            stores [sizeof_double] to u_new as stride(0), matrix
+        }
+    }
+}

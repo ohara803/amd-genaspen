@@ -1,0 +1,14 @@
+--- a/aspen/tools/prediction/gpu_runtime_prediction.cpp
++++ b/aspen/tools/prediction/gpu_runtime_prediction.cpp
+@@ -625,7 +625,10 @@
+     else if (access_type == 3)
+     { // stencil 1D
+         std::cout << "Stencil 1d" << std::endl;
+-        execution_time = (non_sparse_load + non_sparse_store) * element_size / bandwidth;
++        double stencil_1d_multiplier =
++            get_any_machine_property(mach, socket, "memory", "stencil_1d_multiplier");
++        execution_time = stencil_1d_multiplier
++            * (non_sparse_load + non_sparse_store) * element_size / bandwidth;
+     }
+     else if (access_type == 4)
+     { // stencil 2D

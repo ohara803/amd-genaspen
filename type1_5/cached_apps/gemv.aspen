@@ -1,0 +1,16 @@
+model gemv {
+    param sizeof_double = 8
+    param n = 32000
+    param cuda_logical_threads = n
+    data a as Array(n*n, sizeof_double)
+    data b as Array(n, sizeof_double)
+    data c as Array(n, sizeof_double)
+    kernel main {
+        execute [n*n] {
+            flops [2] as dp
+            loads [sizeof_double] from a as stride(1), matrix
+            loads [sizeof_double] from b as stride(0), vector
+        }
+        execute [n] { stores [sizeof_double] to c as stride(0), vector }
+    }
+}

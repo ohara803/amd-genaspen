@@ -420,7 +420,10 @@ struct Stencil3dWorkload {
     static std::vector<size_t> array_counts(size_t n) { const size_t s = cube_elements(n); return {s, s}; }
     void configure(size_t n) { grid = dim3((n+7)/8, (n+7)/8, (n+3)/4); }
     void launch(size_t n) { hipLaunchKernelGGL(stencil_3d, grid, block, 0, 0, buffers.device[0], buffers.device[1], n); }
-    double flops_per_iteration(size_t n) const { const double d = n; return 9.0 * d * d * d; }
+    double flops_per_iteration(size_t n) const {
+        const double d = n > 2 ? static_cast<double>(n - 2) : 0.0;
+        return 10.0 * d * d * d;
+    }
 };
 
 int main(int argc, char** argv) { return run_hip_benchmark<Stencil3dWorkload>(argc, argv); }

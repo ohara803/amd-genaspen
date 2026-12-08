@@ -1,0 +1,59 @@
+param kXCD = 6
+param kCU_perXCD = 38
+param kCUS = 228
+param kSIMD = 128
+param channel = 16
+param clockspeed = 2100 * mega
+
+param memclock = 2525 * mega
+param cap = 24 * giga
+param l2 = 24
+param late = 1.5 * nano / kCUS
+param bw = 3833.328781108055 * giga
+param stream_bw_double = 3600 * giga
+param stream_bw_float = 3485239 * mega
+
+// Sirius MI300A Type0 balanced minimax calibration: six kernels
+param power_warp_size = 64
+param power_intercept_0 = 755.02542123655849
+param power_warp_0 = 0
+param power_flop_0 = 8.6257073019740848e-13
+param power_load_0 = 0
+param power_store_0 = 8.6952038742673366e-13
+
+socket amd_mi300a {
+  core [kXCD] CU
+  memory mem
+}
+
+core CU {
+  resource flops(number) [(number / (clockspeed * kCU_perXCD))]
+    with dp [base],
+          simd [base / kSIMD],
+          fmad [base],
+          sin [base]
+}
+
+memory mem {
+  property capacity [cap]
+  property bandwidth [bw]
+
+  property mv_xl1 [3.91]
+  property mv_xs [0.0003]
+  property mv_xs1 [17.13]
+
+  property mm_xl1 [.98]
+  property mm_xln [0.5]
+  property mm_xs [0.026]
+
+  property stencil_constant_1 [0.33030111]
+  property stencil_constant_2 [0.19369404]
+  property stencil_constant_3 [1.36617197]
+  property stencil_constant_4 [-2.78273262]
+  property stencil_constant_5 [0]
+
+  resource loads(numBytes) [(late + (numBytes / bw))]
+    with stride [base]
+  resource stores(numBytes) [(late + (numBytes / bw))]
+  conflict loads, stores
+}
