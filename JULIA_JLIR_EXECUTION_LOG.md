@@ -66,3 +66,44 @@ GenASPEN tree.
   as `amd_mi300a.aspen` only in the per-job isolated GenASPEN tree. Prediction
   now requests `-mach amd_mi300a`. The shared Sirius GenASPEN tree remains
   unchanged.
+
+## Job 53508.pbs (successful axpy validation)
+
+- GitHub commit: `b8359992faf9df5db10856f6def3cdc8f52aff71`
+- Queue/walltime: `debug`, `00:30:00`
+- Result: `SUCCESS`; all two generated models, eight native prediction files,
+  and the final MAPE table were checked.
+- Runtime calibration: `bw = 3554.852360338777 GB/s`, fitted from the four
+  training sizes.
+- Power pilot calibration: constant `power_intercept_0 = 726.069412879 W`.
+  All rate terms remain zero because axpy alone cannot identify independent
+  warp/FLOP/load/store coefficients. These must be refitted with the full
+  multi-kernel training set.
+- Julia model generation: 63.524 s. JSON-IR call used 10,646 prompt and 910
+  output tokens; ASPEN call used 2,318 prompt and 458 output tokens.
+- JLIR+LLM model generation: 120.840 s. Memory-classification/JSON-IR stage
+  took 18.146 s and used 1,199 input plus 201 output tokens. The reported full
+  workflow took 106.684 s and used 5,711 input plus 1,023 output tokens over
+  six LLM calls.
+- Both paths generated the same axpy model (2 DP FLOPs, two 8-byte loads, one
+  8-byte store per element), so their predictions and errors are identical.
+
+| method | runtime MAPE | power MAPE | energy MAPE |
+|---|---:|---:|---:|
+| Julia | 6.947460% | 3.338264% | 3.858252% |
+| JLIR+LLM | 6.947460% | 3.338264% | 3.858252% |
+
+| n | actual runtime ms | predicted runtime ms | actual power W | predicted power W |
+|---:|---:|---:|---:|---:|
+| 23,726,566 | 0.182210007 | 0.160186 | 705.458333 | 726.069 |
+| 94,906,266 | 0.623694938 | 0.640744 | 750.419355 | 726.069 |
+| 379,625,062 | 2.418294848 | 2.562980 | 751.333333 | 726.069 |
+| 759,250,125 | 4.791226022 | 5.125950 | 754.937500 | 726.069 |
+
+- Sirius archive SHA-256:
+  `38a36965f9d8b13babf89b6c628e66438b54571acf9fdc2677770d5a1c1d5804`
+- The archive and extracted results were copied to
+  `results/julia_jlir_axpy_53508.tar.gz` and
+  `results/julia_jlir_axpy_53508/` locally.
+- No further job was submitted after this first successful axpy job, as
+  required by `AGENTS.md`.
