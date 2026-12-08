@@ -78,6 +78,17 @@ echo "=== prepare Julia AMDGPU environment ==="
 export JULIA_DEPOT_PATH="$PBSWRAP_WORK/julia_depot"
 export ROCM_PATH="$(hipconfig --rocmpath)"
 export JULIA_NUM_THREADS=1
+reused_experiment="$PBSWRAP_DATA/runs/53501.pbs/work/julia_jlir_axpy_53501"
+measurements="$experiment/measurement/measurements.csv"
+if [[ -s "$reused_experiment/measurement/measurements.csv" ]]; then
+    echo "Reusing validated measurements from 53501.pbs"
+    rm -rf "$experiment/measurement"
+    cp -a "$reused_experiment/measurement" "$experiment/"
+    printf '%s\n' "$reused_experiment" \
+        > "$experiment/input_snapshot/measurement_reuse_source.txt"
+    cp "$reused_experiment/input_snapshot/amdgpu_versioninfo.txt" \
+        "$experiment/input_snapshot/amdgpu_versioninfo.txt"
+else
 mkdir -p "$PBSWRAP_WORK/julia_project"
 cp "$repo_root/julia_amd/Project.toml" "$repo_root/julia_amd/LocalPreferences.toml" \
     "$PBSWRAP_WORK/julia_project/"
@@ -95,7 +106,6 @@ hipcc -std=c++17 -O2 -pthread "$repo_root/julia_amd/amdsmi_power_sampler.cpp" \
     -Wl,-rpath,"$ROCM_PATH/lib" -lamd_smi \
     -o "$PBSWRAP_WORK/amdsmi_power_sampler"
 
-measurements="$experiment/measurement/measurements.csv"
 echo "kernel,phase,n,iterations,actual_runtime_ms,actual_power_W,actual_energy_J,power_samples" > "$measurements"
 run_measurement() {
     local phase="$1" n="$2" stem="axpy_${phase}_${2}"
@@ -135,10 +145,27 @@ PY
 echo "=== Julia axpy measurements ==="
 for n in 16777216 67108864 268435456 1073741824; do run_measurement train "$n"; done
 for n in 23726566 94906266 379625062 759250125; do run_measurement target "$n"; done
+fi
+[[ "$(wc -l < "$measurements")" -eq 9 ]] || {
+    echo "measurement table must contain header plus eight rows" >&2
+    exit 1
+}
 
 echo "=== create isolated GenASPEN copy ==="
-cp -a "$genaspen_source" "$genaspen_work"
-rm -rf "$genaspen_work/.venv"
+mkdir -p "$genaspen_work/kernels"
+cp -a "$genaspen_source/aspen" "$genaspen_work/"
+cp -a "$genaspen_source/src" "$genaspen_work/"
+cp -a "$genaspen_source/llm_assistants" "$genaspen_work/"
+cp -a "$genaspen_source/examples" "$genaspen_work/"
+cp -a "$genaspen_source/cache" "$genaspen_work/"
+cp -a "$genaspen_source/paper" "$genaspen_work/"
+cp "$genaspen_source/config.py" "$genaspen_source/pyproject.toml" \
+    "$genaspen_source/uv.lock" "$genaspen_work/"
+cp -a "$genaspen_source/kernels/axpy" "$genaspen_work/kernels/"
+cp "$genaspen_source/kernels/kernel_pairs.yaml" \
+    "$genaspen_source/kernels/run_kernel_size_energy_julia.py" \
+    "$genaspen_source/kernels/run_kernel_size_energy_jlir.py" \
+    "$genaspen_work/kernels/"
 mkdir -p "$genaspen_work/.venv/bin"
 ln -s "$python_dist/bin/python3.13" "$genaspen_work/.venv/bin/python"
 ln -s python "$genaspen_work/.venv/bin/python3"
@@ -180,7 +207,7 @@ PY
 export PATH="$stage_root/bin:$ollama_source/bin:$PATH"
 export PYTHONPATH="$genaspen_work:$genaspen_work/src"
 export PYTHONDONTWRITEBYTECODE=1 UV_PYTHON_DOWNLOADS=never
-export OLLAMA_MODELS="$ollama_models" OLLAMA_HOST=127.0.0.1:11435
+export OLLAMA_MODELS="$ollama_models" OLLAMA_HOST=127.0.0.1:11434
 export OLLAMA_IGPU_ENABLE=1 OLLAMA_CONTEXT_LENGTH=4096 OLLAMA_KEEP_ALIVE=-1
 export NO_PROXY=localhost,127.0.0.1,::1 no_proxy=localhost,127.0.0.1,::1
 export GENASPEN_JLIR_DIR="$original_root/JLIR"
@@ -189,7 +216,7 @@ echo "=== start Ollama and generate two axpy models ==="
 ollama serve > "$experiment/logs/ollama.log" 2>&1 & ollama_pid=$!
 ready=0
 for _ in $(seq 1 90); do
-    if curl --noproxy '*' -fsS http://127.0.0.1:11435/api/version \
+    if curl --noproxy '*' -fsS http://127.0.0.1:11434/api/version \
         > "$experiment/input_snapshot/ollama_version.json" 2>/dev/null; then ready=1; break; fi
     kill -0 "$ollama_pid" 2>/dev/null || exit 1
     sleep 2
@@ -202,12 +229,22 @@ done
     --stderr "$experiment/logs/generate_julia.stderr.txt" --cwd "$genaspen_work" -- \
     "$uv_bin" run --no-sync src/agenticGenASPEN/agenticGenASPEN_cot_julia.py \
     --ollama --kernel axpy --config examples/inputs_axpy_julia_sirius.json
+if [[ ! -s "$genaspen_work/julia_aspen/axpy_kernel.aspen" ]]; then
+    echo "Julia model generation did not produce axpy_kernel.aspen" >&2
+    cat "$experiment/logs/generate_julia.stderr.txt" >&2
+    exit 1
+fi
 "$python_bin" "$repo_root/type0/run_logged_command.py" \
     --stage generate_jlir_llm_axpy --timing-jsonl "$experiment/timings/commands.jsonl" \
     --stdout "$experiment/logs/generate_jlir_llm.stdout.txt" \
     --stderr "$experiment/logs/generate_jlir_llm.stderr.txt" --cwd "$genaspen_work" -- \
     "$uv_bin" run --no-sync 'src/agenticGenASPEN/agenticGenASPEN_cot_jlir+llm.py' \
     --ollama --kernel axpy --config examples/inputs_axpy_jlir_sirius.json
+if [[ ! -s "$genaspen_work/jlir_aspen/axpy.aspen" ]]; then
+    echo "JLIR+LLM model generation did not produce axpy.aspen" >&2
+    cat "$experiment/logs/generate_jlir_llm.stderr.txt" >&2
+    exit 1
+fi
 kill "$ollama_pid" 2>/dev/null || true; wait "$ollama_pid" 2>/dev/null || true; ollama_pid=""
 
 test -s "$genaspen_work/julia_aspen/axpy_kernel.aspen"
@@ -237,12 +274,21 @@ for method in julia jlir_llm; do
             --cwd "$genaspen_work" -- \
             "$uv_bin" run --no-sync "$script" --aspen --reuse -f -l -s -r -p \
             --kernel axpy -n "$n" -mach amd_mi300a_julia_axpy
+        if ! grep -q '^energy_J ' "$experiment/predictions/$method/axpy_n_${n}.txt"; then
+            echo "native prediction failed for $method n=$n" >&2
+            cat "$experiment/predictions/$method/axpy_n_${n}.stderr.txt" >&2
+            exit 1
+        fi
     done
 done
 
-"$python_bin" "$repo_root/julia_amd/analyze_axpy_pilot.py" evaluate \
-    --measurements "$measurements" --prediction-root "$experiment/predictions" \
-    --output "$experiment/evaluation"
+if ! "$python_bin" "$repo_root/julia_amd/analyze_axpy_pilot.py" evaluate \
+        --measurements "$measurements" --prediction-root "$experiment/predictions" \
+        --output "$experiment/evaluation"; then
+    echo "MAPE evaluation failed" >&2
+    exit 1
+fi
+[[ -s "$experiment/evaluation/mape_summary.csv" ]] || exit 1
 cat "$experiment/evaluation/mape_summary.csv"
 
 find "$experiment" -type f -exec sha256sum {} + > "$experiment/SHA256SUMS.txt"
