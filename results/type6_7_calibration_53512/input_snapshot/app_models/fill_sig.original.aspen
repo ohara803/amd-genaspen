@@ -1,0 +1,20 @@
+model fill_sig {
+   param sizeof_double = 8
+   param n = 400
+   param cuda_logical_threads = n*n*n
+   data sigxx as Array(n*n*n, sizeof_double)
+   data sigyy as Array(n*n*n, sizeof_double)
+   data sigzz as Array(n*n*n, sizeof_double)
+   data p as Array(n*n*n, sizeof_double)
+   data q as Array(n*n*n, sizeof_double)
+   kernel main {
+       execute [n*n*n] {
+           flops [2] as dp
+           loads [(1*sizeof_double)] from p as stride(0), vector
+           loads [(1*sizeof_double)] from q as stride(0), vector
+           stores [(1*sizeof_double)] to sigxx as stride(0), vector
+           stores [(1*sizeof_double)] to sigyy as stride(0), vector
+           stores [(1*sizeof_double)] to sigzz as stride(0), vector
+       }
+   }
+}

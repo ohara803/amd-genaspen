@@ -1,0 +1,7 @@
+train 96 255367
+target 112 160814
+train 128 107733
+target 144 75665
+train 160 55160
+target 176 41442
+train 192 31921

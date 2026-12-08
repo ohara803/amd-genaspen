@@ -1,0 +1,6 @@
+{"stage": "parse_and_validate_measurements", "started_at_utc": "2026-12-08T22:34:28.902191+00:00", "ended_at_utc": "2026-12-08T22:34:29.454815+00:00", "elapsed_seconds": 0.5526354039902799}
+{"stage": "fit_runtime_models", "started_at_utc": "2026-12-08T22:34:29.455711+00:00", "ended_at_utc": "2026-12-08T22:34:29.593048+00:00", "elapsed_seconds": 0.13733869601855986}
+{"stage": "fit_power_models", "started_at_utc": "2026-12-08T22:34:29.593242+00:00", "ended_at_utc": "2026-12-08T22:34:29.626256+00:00", "elapsed_seconds": 0.033016915986081585}
+{"stage": "build_job_local_machine", "started_at_utc": "2026-12-08T22:34:29.626432+00:00", "ended_at_utc": "2026-12-08T22:34:29.630910+00:00", "elapsed_seconds": 0.004480114002944902}
+{"stage": "native_held_out_predictions", "started_at_utc": "2026-12-08T22:34:29.631087+00:00", "ended_at_utc": "2026-12-08T22:34:29.953694+00:00", "elapsed_seconds": 0.32261145699885674}
+{"stage": "evaluate_held_out_targets", "started_at_utc": "2026-12-08T22:34:29.953894+00:00", "ended_at_utc": "2026-12-08T22:34:29.957817+00:00", "elapsed_seconds": 0.003925147000700235}

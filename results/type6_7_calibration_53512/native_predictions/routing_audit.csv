@@ -1,0 +1,16 @@
+kernel,runtime_route,power_access_type
+spmv,Type6 Ridge,6
+spmm,Type6 Ridge,6
+fill_sig,LULESH regular Type0 multiplier,7
+integrateStress,Type7 Ridge,7
+acc_final_force,Type7 Ridge,7
+hgc,Type7 Ridge,7
+fb,Type7 Ridge,7
+collect_final_force,Type7 Ridge,7
+accelerationForNode,LULESH regular Type0 multiplier,7
+applyAccelerationBoundaryConditionsForNodes,Type7 Ridge,7
+calcVelocityForNodes,LULESH regular Type0 multiplier,7
+calcPositionForNodes,LULESH regular Type0 multiplier,7
+calcKinematicsForElems,Type7 Ridge,7
+calcStrainRates,LULESH regular Type0 multiplier,7
+calcMonotonicQGradientsForElems,Type7 Ridge,7

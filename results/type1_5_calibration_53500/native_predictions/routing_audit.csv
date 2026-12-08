@@ -1,0 +1,11 @@
+kernel,runtime_route,power_access_type,n
+gemm,Blas 3,2,768
+gemv,Blas 2,1,6144
+laplace,Stencil 2D,4,6144
+stencil_1d,Stencil 1d,3,94906266
+stencil_2d,Stencil 2D,4,6144
+stencil_3d,Stencil 3d,5,350
+symm,Blas 3,2,768
+syr,Blas 2,1,6144
+trmm,Blas 3,2,768
+trmv,Blas 2,1,6144

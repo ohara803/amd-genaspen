@@ -840,3 +840,173 @@ canonical MI300A machine modelは変更せず、ジョブ内コピーと成果�
 - 実行ログ: `results/type0_balanced_calibration_53491/EXECUTION_LOG.md`
 - machine model: `results/type0_balanced_calibration_53491/machine_model/`
 - baseline比較: `results/type0_balanced_calibration_53491/evaluation/baseline_vs_balanced.csv`
+
+## 2026-12-09 MI300A Type1--5 10カーネル較正
+
+### 実行とデータ分離
+
+- 成功ジョブID: `53500.pbs`
+- ジョブがcloneしたcommit: `c98b4c3b9deb48e13f860bd50352fdfe78fea9b4`
+- 学習: 33点、保持検証: 33点（kernel・problem sizeの重複なし）
+- GPU: AMD MI300A、ROCm 7.2.0、power polling 50 ms
+- 全新規測定点のplateau品質: `CHECK_ACTIVE_ONLY`
+- LLM prompt/completion tokens: `0 / 0`
+
+`53498.pbs`はPBSWRAP名前空間外のGenASPEN pathを参照して初期検査で終了し、
+コンパイル・GPU実行は行っていない。`53499.pbs`は38点の実測を完了したが、
+手計算側がstencil_2dのboundary store項を余分に加えたためnative/direct監査で停止した。
+実測は有効なため保存し、`53500.pbs`では検証点を学習に流用せず、別サイズ24点を
+Type1/2/4の補助学習データとして追加した。
+
+過大サイズによるMI300Aの急減速を避け、Type1は5,120--14,336、Type2は
+640--2,560、Type4は4,096--16,384を学習範囲とした。stencil_3dは2冪leading
+dimensionのpartition/stride効果を避けるため、学習300/400/500/600/700、検証
+350/450/550/650を使用した。ただし非2冪でも周期的な帯域変動が残った。
+
+### 33点native end-to-end MAPE
+
+| group | points | runtime MAPE | power MAPE | energy MAPE |
+|---|---:|---:|---:|---:|
+| all | 33 | 6.576370% | 2.765788% | 6.982821% |
+| gemv | 3 | 10.726640% | 1.831506% | 8.936585% |
+| syr | 3 | 7.351668% | 1.504460% | 6.504343% |
+| trmv | 3 | 11.355857% | 4.253768% | 13.847689% |
+| gemm | 3 | 2.269979% | 5.651251% | 3.638803% |
+| symm | 3 | 2.521664% | 3.391297% | 3.214062% |
+| trmm | 3 | 1.249594% | 5.171186% | 3.921397% |
+| stencil_1d | 5 | 2.737975% | 0.252855% | 2.983976% |
+| stencil_2d | 3 | 5.742366% | 1.498475% | 5.930109% |
+| stencil_3d | 4 | 15.518355% | 2.962025% | 13.252813% |
+| laplace | 3 | 5.867872% | 2.750936% | 8.174331% |
+
+Type1--5のnative routingを全10カーネルで確認し、static flop/load/storeと
+runtime/power/energyのnative/direct一致も全33点で確認した。Type3 runtimeには
+job-local `stencil_1d_multiplier`を追加したが、canonical GenASPEN sourceとcanonical
+MI300A machine modelは変更していない。
+
+### 時間・保存先
+
+- runtime係数学習: `11.610 s`
+- power係数学習: `0.029 s`
+- 33点native予測: `4.323 s`
+- Sirius archive SHA256: `3fe586efa57032d57476969f77eff7f44b5861e44d454f0ad48f46bd074f6b78`
+- ローカルarchive: `results/type1_5_calibration_53500.tar.gz`
+- ローカル展開先: `results/type1_5_calibration_53500/`
+- 最終表: `results/type1_5_calibration_53500/evaluation/mape_summary.csv`
+- 全点比較: `results/type1_5_calibration_53500/evaluation/end_to_end_comparison.csv`
+- machine model: `results/type1_5_calibration_53500/machine_model/`
+- 実行ログ: `results/type1_5_calibration_53500/EXECUTION_LOG.md`
+
+## 2026-12-09 MI300A SpMV/SpMM/LULESH Type6/Type7較正
+
+### 実行構成と再試行
+
+- 成功ジョブID: `53512.pbs`
+- ジョブがcloneしたcommit: `da1306dc88f539e769aa98a269cfa2eb7501bd20`
+- GPU: AMD MI300A、ROCm 7.2.0、power polling 50 ms
+- 測定: 15カーネル x 7サイズ = 105点
+- 学習 / 保持検証: 60 / 45点
+- 全105点のplateau品質: `CHECK_ACTIVE_ONLY`
+- power CV最大値: `2.25%`（SpMV、n=16,000,000）
+- LLM prompt/completion tokens: `0 / 0`
+
+SpMV/SpMMは学習サイズ1M/4M/8M/16M、保持検証サイズ2M/6M/12Mを使用した。
+LULESH 13カーネルは学習メッシュ96/128/160/192、保持検証112/144/176を
+使用した。問題サイズとphaseは全カーネルで固定し、保持検証点は係数学習へ使用していない。
+
+失敗ジョブの原因と扱いは次の通り。
+
+- `53504.pbs`: HIP replay launch macroの式/文の扱いを修正。GPU測定前に終了。
+- `53505.pbs`: full/replay/kernel-only compileとsmokeは成功したが、native power CSVが
+  未生成だったため測定開始時に終了。AMD SMI samplerを追加した。
+- `53506.pbs`: 105点の実測を完了後、存在しない
+  `kernels/run_lulesh_size_energy.py` のコピーで終了。実測は完全なため保存した。
+- `53510.pbs`: 全compile/smoke後、PBSWRAP出力名前空間の53506測定を直接参照できず終了。
+- `53511.pbs`: 測定再利用と予測器build後、古いPBSWRAP stageにSpMV/SpMM/LULESHの
+  app modelがないことを検出して終了。
+- `53512.pbs`: 53506の105点をPBSWRAP入力領域へstageして件数を検査し、app modelも
+  `/work/CSPP/ohara_803/genaspen` から入力snapshotへstageして完走した。
+
+AGENTS.mdの「最初のジョブが成功したら追加投入しない」に従い、53512成功後の追加PBS投入は
+行っていない。
+
+### HIPコードと実行確認
+
+- full application: `hip_kernels/spmv.hip`、`hip_kernels/spmm.hip`、
+  `hip_kernels/lulesh*.hip`
+- kernel-only: `hip_kernels_only/spmv_kernel.hip`、
+  `hip_kernels_only/spmm_kernel.hip`、`hip_kernels_only/lulesh/*.hip`
+- full SpMV/SpMM/LULESH、LULESH 13 replay、kernel-only 18 translation unitsを
+  MI300A上でHIP compileした。
+- full 3本とLULESH 13 replayのsmokeは
+  `FULL_AND_KERNEL_ONLY_HIP_SMOKE_SUCCESS`。kernel-onlyは18 object生成を確認した。
+- `calcMonotonicQForElems` と `applyMaterialPropertiesForElems` はkernel-only compile対象には
+  含めたが、参照workflowに従い性能測定・学習・保持検証から除外した。
+
+### runtime/power model
+
+- SpMV/SpMM runtime/power: Type6 Ridge
+- LULESH irregular 8カーネル runtime: Type7 Ridge
+- LULESH regular 5カーネル runtime: Type0 + shared
+  `lulesh_regular_multiplier=1.074931036669176`
+- LULESH 13カーネル power: Type7 Ridge
+- Ridgeのalphaはproblem-size leave-one-outで、kernel別最大MAPE + 0.25 x 平均MAPEを
+  最小化して選択した。
+
+Type6 runtimeのalphaは`1e-11`、Type7 runtimeは`3.1622776601683795`、
+Type6 powerは`0`である。canonical GenASPEN sourceとcanonical MI300A machine modelは
+変更せず、予測器patchと係数はジョブ内コピーおよび成果物machine modelだけへ反映した。
+
+### 45点native end-to-end MAPE
+
+| group | points | runtime MAPE | power MAPE | energy MAPE |
+|---|---:|---:|---:|---:|
+| all | 45 | 20.813521% | 4.808174% | 19.168710% |
+| spmv_spmm | 6 | 1.338966% | 1.452221% | 2.739150% |
+| lulesh_all | 39 | 23.809606% | 5.324474% | 21.696334% |
+| spmv | 3 | 1.930689% | 2.668642% | 4.614437% |
+| spmm | 3 | 0.747244% | 0.235801% | 0.863864% |
+| fill_sig | 3 | 9.955019% | 2.769345% | 10.351495% |
+| integrateStress | 3 | 17.922537% | 4.877039% | 12.299239% |
+| acc_final_force | 3 | 82.270091% | 10.850115% | 80.343319% |
+| hgc | 3 | 34.863341% | 4.938146% | 31.664482% |
+| fb | 3 | 14.848517% | 3.916694% | 11.686324% |
+| collect_final_force | 3 | 83.359948% | 10.575216% | 81.590294% |
+| accelerationForNode | 3 | 12.748481% | 5.749041% | 8.334208% |
+| applyAccelerationBoundaryConditionsForNodes | 3 | 9.223961% | 1.868807% | 7.947039% |
+| calcVelocityForNodes | 3 | 7.531493% | 6.164580% | 8.144918% |
+| calcPositionForNodes | 3 | 8.646096% | 6.766644% | 8.270899% |
+| calcKinematicsForElems | 3 | 7.122077% | 0.289861% | 7.379810% |
+| calcStrainRates | 3 | 7.256496% | 7.109454% | 4.071582% |
+| calcMonotonicQGradientsForElems | 3 | 13.776822% | 3.343225% | 9.968738% |
+
+SpMV/SpMMはruntime/powerとも低誤差である。一方、共有Type7 runtime式は
+`acc_final_force`と`collect_final_force`を約82--83%過小予測し、`hgc`も約35%過小予測した。
+前二者はnode-to-element corner listを用いる可変長・間接gather/reductionであり、静的な
+flop/load/store/warpと派生比だけでは、不規則access、coalescing、cache miss、依存的な
+loop長とstallを区別できない。学習点でも前二者のMAPEが81.68%/82.94%、leave-one-size-out
+でも78.51%/79.97%だったため、保持検証だけの異常ではなく共有Type7式の構造不足である。
+powerも前二者は実測565--588 Wに対して予測628--648 Wとなり、memory stallによる低い
+active powerを静的カウンタだけで表せず約10--11%の誤差が残った。
+
+次の改善候補は、同じ測定を用いてType7にkernel別の単一scaleを追加するか、
+gather/reduction subtypeを分離することである。今回は追加ジョブ禁止制約のため、この45点表を
+実際にnative predictorで検証済みの最終値として保存した。
+
+### 時間・保存先
+
+- 測定時刻: 2026-12-09 07:14--07:26 JST
+- 係数学習: runtime `0.137 s`、power `0.033 s`
+- 45点native予測: `0.323 s`
+- manifest: 316件すべてSHA-256一致
+- archive SHA-256:
+  `0268998dbf6f45db1f89d155b51620ffdad48d8cb830d666157d8a192085055f`
+- Sirius: `runs/53512.pbs/work/summary/type6_7_calibration_53512.tar.gz`
+- ローカルarchive: `results/type6_7_calibration_53512.tar.gz`
+- ローカル展開先: `results/type6_7_calibration_53512/`
+- 最終表: `results/type6_7_calibration_53512/evaluation/mape_summary.csv`
+- 全点比較: `results/type6_7_calibration_53512/evaluation/end_to_end_comparison.csv`
+- measurement summary: `results/type6_7_calibration_53512/input_snapshot/measurement_summary.csv`
+- calibrated machine: `results/type6_7_calibration_53512/machine_model/`
+- route audit: `results/type6_7_calibration_53512/native_predictions/routing_audit.csv`
+- 実行ログ: `results/type6_7_calibration_53512/EXECUTION_LOG.md`

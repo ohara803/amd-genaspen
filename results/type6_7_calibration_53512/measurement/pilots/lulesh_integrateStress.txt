@@ -1,0 +1,7 @@
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 1 power/temperature samples to power_lulesh_integrateStress_20261209_071622_N192_iter3.csv
+Warning: measurement too short for reliable 50 ms polling; increase iterations.
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+integrateStress,192,3,0.002603031,0.867676973,0,0
+LULESH_REPLAY_SUCCESS kernel=integrateStress n=192 iterations=3 avg_ms=0.867676973

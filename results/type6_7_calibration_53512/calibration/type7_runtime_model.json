@@ -1,0 +1,403 @@
+{
+  "intercept": -0.2847253695024863,
+  "coefficients": [
+    2.585113798135852e-06,
+    -3.4170495716686025e-11,
+    2.184316918756676e-11,
+    6.394850827497181e-10,
+    -7.712246369861328e-07,
+    5.2961352847335285e-06,
+    -0.1501391147377177,
+    0.41273063644001984,
+    0.02779005079703134
+  ],
+  "coefficient_names": [
+    "warp",
+    "flop",
+    "load",
+    "store",
+    "bytes_per_warp",
+    "flops_per_warp",
+    "arith_intensity",
+    "store_fraction",
+    "load_store_ratio"
+  ],
+  "alpha": 3.1622776601683795,
+  "selection": "leave-one-size-out; minimize max kernel MAPE + 0.25 mean kernel MAPE",
+  "cv_balanced_score": 90.4145723480279,
+  "cv_kernel_mape_percent": {
+    "integrateStress": 37.958321654572906,
+    "acc_final_force": 78.51460643944088,
+    "hgc": 37.57635160071191,
+    "fb": 32.948257340815644,
+    "collect_final_force": 79.96993999454838,
+    "applyAccelerationBoundaryConditionsForNodes": 17.20567795385902,
+    "calcKinematicsForElems": 18.057280059692744,
+    "calcMonotonicQGradientsForElems": 31.997800267703134
+  },
+  "training_balanced_score": 91.51415726344374,
+  "training_kernel_mape_percent": {
+    "integrateStress": 24.51537460579087,
+    "acc_final_force": 81.67677933111528,
+    "hgc": 32.8868484068735,
+    "fb": 16.91870783418652,
+    "collect_final_force": 82.93961728802623,
+    "applyAccelerationBoundaryConditionsForNodes": 11.778243171071834,
+    "calcKinematicsForElems": 9.364046552664554,
+    "calcMonotonicQGradientsForElems": 14.30566202363126
+  },
+  "training_prediction": [
+    0.06332063921441655,
+    0.26185814337367386,
+    0.5891754845766272,
+    1.077468849071501,
+    0.08409066561690587,
+    0.16082272216118942,
+    0.28485549104558305,
+    0.4685030311062658,
+    0.30589848459530444,
+    0.6204872962077751,
+    1.1391361820918484,
+    1.9128477131559847,
+    0.27015694221378095,
+    0.4840410719553563,
+    0.8366599966776116,
+    1.3626986918562987,
+    0.07602999339539168,
+    0.15218847749341563,
+    0.2755295556991493,
+    0.45826398714870087,
+    0.0030734363118151142,
+    0.0034784439554419455,
+    0.003998144029122408,
+    0.004632536532856446,
+    0.05260551201633207,
+    0.13391142130384037,
+    0.26795488968340087,
+    0.4679230811377447,
+    0.0533053848365323,
+    0.141737052705788,
+    0.28752834979053377,
+    0.5050221790849638
+  ],
+  "alpha_records": [
+    {
+      "alpha": 0.0,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 1e-14,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 3.1622776601683796e-14,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 1e-13,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 3.162277660168379e-13,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 1e-12,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 3.1622776601683794e-12,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 1e-11,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 3.1622776601683794e-11,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 1e-10,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 3.1622776601683795e-10,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 1e-09,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 3.1622776601683795e-09,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 1e-08,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 3.162277660168379e-08,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 1e-07,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 3.162277660168379e-07,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 1e-06,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 3.162277660168379e-06,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 9.999999999999999e-06,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 3.1622776601683795e-05,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 0.0001,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 0.00031622776601683794,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 0.001,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 0.0031622776601683794,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 0.01,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 0.03162277660168379,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 0.1,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 0.31622776601683794,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 1.0,
+      "balanced_cv_score": 1000000000000.0,
+      "cv_kernel_mape_percent": {}
+    },
+    {
+      "alpha": 3.1622776601683795,
+      "balanced_cv_score": 90.4145723480279,
+      "cv_kernel_mape_percent": {
+        "integrateStress": 37.958321654572906,
+        "acc_final_force": 78.51460643944088,
+        "hgc": 37.57635160071191,
+        "fb": 32.948257340815644,
+        "collect_final_force": 79.96993999454838,
+        "applyAccelerationBoundaryConditionsForNodes": 17.20567795385902,
+        "calcKinematicsForElems": 18.057280059692744,
+        "calcMonotonicQGradientsForElems": 31.997800267703134
+      }
+    },
+    {
+      "alpha": 10.0,
+      "balanced_cv_score": 96.38529329368534,
+      "cv_kernel_mape_percent": {
+        "integrateStress": 13.507137223488073,
+        "acc_final_force": 85.34968052426031,
+        "hgc": 44.63308874922664,
+        "fb": 33.81226796759581,
+        "collect_final_force": 86.04087219406424,
+        "applyAccelerationBoundaryConditionsForNodes": 14.878983027626756,
+        "calcKinematicsForElems": 27.38217528805032,
+        "calcMonotonicQGradientsForElems": 25.417270213563107
+      }
+    },
+    {
+      "alpha": 31.622776601683793,
+      "balanced_cv_score": 99.99658045487313,
+      "cv_kernel_mape_percent": {
+        "integrateStress": 16.59294356882681,
+        "acc_final_force": 88.34280750857502,
+        "hgc": 51.317994485071225,
+        "fb": 33.76271658705652,
+        "collect_final_force": 88.65153707004657,
+        "applyAccelerationBoundaryConditionsForNodes": 13.212972536739269,
+        "calcKinematicsForElems": 41.525628298521916,
+        "calcMonotonicQGradientsForElems": 29.634788259612424
+      }
+    },
+    {
+      "alpha": 100.0,
+      "balanced_cv_score": 101.6519783071259,
+      "cv_kernel_mape_percent": {
+        "integrateStress": 28.982306316359733,
+        "acc_final_force": 88.17128813603227,
+        "hgc": 59.166656726032606,
+        "fb": 37.63103695273023,
+        "collect_final_force": 88.37482607162057,
+        "applyAccelerationBoundaryConditionsForNodes": 10.271329428372466,
+        "calcKinematicsForElems": 63.105620975671854,
+        "calcMonotonicQGradientsForElems": 49.16580692935064
+      }
+    },
+    {
+      "alpha": 316.2277660168379,
+      "balanced_cv_score": 102.86098659534039,
+      "cv_kernel_mape_percent": {
+        "integrateStress": 41.52911032612703,
+        "acc_final_force": 87.33154805195394,
+        "hgc": 69.85468902370789,
+        "fb": 46.348426463196674,
+        "collect_final_force": 87.56199566856644,
+        "applyAccelerationBoundaryConditionsForNodes": 5.838820139744574,
+        "calcKinematicsForElems": 80.1397626146179,
+        "calcMonotonicQGradientsForElems": 70.96335736885187
+      }
+    },
+    {
+      "alpha": 1000.0,
+      "balanced_cv_score": 106.22320796442906,
+      "cv_kernel_mape_percent": {
+        "integrateStress": 54.22630435486933,
+        "acc_final_force": 88.29961362282059,
+        "hgc": 80.91425390324275,
+        "fb": 61.03373712137535,
+        "collect_final_force": 88.5460768209006,
+        "applyAccelerationBoundaryConditionsForNodes": 3.2058186215577322,
+        "calcKinematicsForElems": 89.11403513900399,
+        "calcMonotonicQGradientsForElems": 82.1536908298323
+      }
+    },
+    {
+      "alpha": 3162.2776601683795,
+      "balanced_cv_score": 109.43296348266146,
+      "cv_kernel_mape_percent": {
+        "integrateStress": 73.19383878924236,
+        "acc_final_force": 91.50745075662347,
+        "hgc": 89.4213449161364,
+        "fb": 76.27471046748805,
+        "collect_final_force": 91.7007271010803,
+        "applyAccelerationBoundaryConditionsForNodes": 3.101692945471463,
+        "calcKinematicsForElems": 73.06805687949232,
+        "calcMonotonicQGradientsForElems": 69.16374235506274
+      }
+    },
+    {
+      "alpha": 10000.0,
+      "balanced_cv_score": 113.32513508128191,
+      "cv_kernel_mape_percent": {
+        "integrateStress": 86.02680934612707,
+        "acc_final_force": 95.11448188139187,
+        "hgc": 94.76024548891417,
+        "fb": 87.57749045588851,
+        "collect_final_force": 95.22774887319662,
+        "applyAccelerationBoundaryConditionsForNodes": 5.071278940695318,
+        "calcKinematicsForElems": 55.692679259629955,
+        "calcMonotonicQGradientsForElems": 59.64562441288594
+      }
+    },
+    {
+      "alpha": 31622.776601683792,
+      "balanced_cv_score": 117.84398946975091,
+      "cv_kernel_mape_percent": {
+        "integrateStress": 93.18059729745215,
+        "acc_final_force": 97.58025972586152,
+        "hgc": 97.58416612419414,
+        "fb": 94.2767803839531,
+        "collect_final_force": 97.63472670031503,
+        "applyAccelerationBoundaryConditionsForNodes": 7.325947419808387,
+        "calcKinematicsForElems": 78.46889872035209,
+        "calcMonotonicQGradientsForElems": 80.64503225001155
+      }
+    },
+    {
+      "alpha": 100000.0,
+      "balanced_cv_score": 120.07642524868001,
+      "cv_kernel_mape_percent": {
+        "integrateStress": 96.45090719602344,
+        "acc_final_force": 98.79988973447607,
+        "hgc": 98.83886108898571,
+        "fb": 97.43215924546124,
+        "collect_final_force": 98.82459837767892,
+        "applyAccelerationBoundaryConditionsForNodes": 8.783668489182473,
+        "calcKinematicsForElems": 89.82543031630252,
+        "calcMonotonicQGradientsForElems": 90.64653866210757
+      }
+    },
+    {
+      "alpha": 316227.7660168379,
+      "balanced_cv_score": 120.94099947322303,
+      "cv_kernel_mape_percent": {
+        "integrateStress": 97.68896443735511,
+        "acc_final_force": 99.27446836494812,
+        "hgc": 99.308275028191,
+        "fb": 98.64047553548852,
+        "collect_final_force": 99.28751307597196,
+        "applyAccelerationBoundaryConditionsForNodes": 9.41362137784531,
+        "calcKinematicsForElems": 94.15579841324356,
+        "calcMonotonicQGradientsForElems": 94.47806600798123
+      }
+    },
+    {
+      "alpha": 1000000.0,
+      "balanced_cv_score": 121.23385321113177,
+      "cv_kernel_mape_percent": {
+        "integrateStress": 98.1083370066996,
+        "acc_final_force": 99.43667010752301,
+        "hgc": 99.46662357044428,
+        "fb": 99.05135859094281,
+        "collect_final_force": 99.4457192446751,
+        "applyAccelerationBoundaryConditionsForNodes": 9.636786687753945,
+        "calcKinematicsForElems": 95.62535315562718,
+        "calcMonotonicQGradientsForElems": 95.78050013833361
+      }
+    }
+  ]
+}

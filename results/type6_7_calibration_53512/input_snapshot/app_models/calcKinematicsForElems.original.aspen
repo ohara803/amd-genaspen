@@ -1,0 +1,105 @@
+model calcKinematicsForElems {
+   param sizeof_double = 8
+   param sizeof_int = 4
+   param n = 400
+   param cuda_logical_threads = n*n*n
+
+   data xd as Array((n+1)*(n+1)*(n+1), sizeof_double)
+   data yd as Array((n+1)*(n+1)*(n+1), sizeof_double)
+   data zd as Array((n+1)*(n+1)*(n+1), sizeof_double)
+   data x as Array((n+1)*(n+1)*(n+1), sizeof_double)
+   data y as Array((n+1)*(n+1)*(n+1), sizeof_double)
+   data z as Array((n+1)*(n+1)*(n+1), sizeof_double)
+   data nodeList as Array(8*n*n*n, sizeof_int)
+   data volo as Array(n*n*n, sizeof_double)
+   data v as Array(n*n*n, sizeof_double)
+   data delv as Array(n*n*n, sizeof_double)
+   data arealg as Array(n*n*n, sizeof_double)
+   data dxx as Array(n*n*n, sizeof_double)
+   data dyy as Array(n*n*n, sizeof_double)
+   data dzz as Array(n*n*n, sizeof_double)
+   data vnew as Array(n*n*n, sizeof_double)
+
+   kernel CalcElemVolume {
+      iterate [1] { call calcElemVolume }
+   }
+
+   kernel calcElemVolume {
+      execute [1] {
+         flops [79] as dp
+      }
+   }
+
+   kernel AreaFace {
+      execute [1] {
+         flops [18] as dp
+      }
+   }
+
+   kernel CalcElemCharacteristicLength {
+      execute [1] {
+         flops [3] as dp
+      }
+      iterate [1] { call AreaFace }
+   }
+
+   kernel CalcElemShapeFunctionDerivatives {
+      execute [1] {
+         flops [129] as dp
+      }
+   }
+
+   kernel CalcElemVelocityGradient {
+      execute [1] {
+         flops [115] as dp
+      }
+   }
+
+   kernel main {
+      execute [n*n*n] {
+         loads [(8*sizeof_int)] from nodeList as stride(0), vector
+      }
+
+      execute [n*n*n] {
+         loads [(8*sizeof_double)] from x as stride(sparse), vector
+         loads [(8*sizeof_double)] from y as stride(sparse), vector
+         loads [(8*sizeof_double)] from z as stride(sparse), vector
+      }
+
+      map [n*n*n] { call CalcElemVolume }
+
+      execute [n*n*n] {
+         flops [2] as dp
+         loads [(1*sizeof_double)] from volo as stride(0), vector
+         loads [(1*sizeof_double)] from v as stride(0), vector
+         stores [(1*sizeof_double)] to vnew as stride(0), vector
+         stores [(1*sizeof_double)] to delv as stride(0), vector
+      }
+
+      map [n*n*n] { call CalcElemCharacteristicLength }
+
+      execute [n*n*n] {
+         stores [(1*sizeof_double)] to arealg as stride(0), vector
+      }
+
+      execute [n*n*n] {
+         loads [(8*sizeof_double)] from xd as stride(sparse), vector
+         loads [(8*sizeof_double)] from yd as stride(sparse), vector
+         loads [(8*sizeof_double)] from zd as stride(sparse), vector
+      }
+
+      execute [n*n*n] {
+         flops [48] as dp
+      }
+
+      map [n*n*n] { call CalcElemShapeFunctionDerivatives }
+
+      map [n*n*n] { call CalcElemVelocityGradient }
+
+      execute [n*n*n] {
+         stores [(1*sizeof_double)] to dxx as stride(0), vector
+         stores [(1*sizeof_double)] to dyy as stride(0), vector
+         stores [(1*sizeof_double)] to dzz as stride(0), vector
+      }
+   }
+}

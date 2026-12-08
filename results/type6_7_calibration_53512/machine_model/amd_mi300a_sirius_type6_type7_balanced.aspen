@@ -1,0 +1,139 @@
+param kXCD = 6
+param kCU_perXCD = 38
+param kCUS = 228
+param kSIMD = 128
+param channel = 16
+param clockspeed = 2100 * mega
+
+param memclock = 2525 * mega
+param cap = 24 * giga
+param l2 = 24
+param late = 1.5 * nano / kCUS
+param bw = 3833.328781108055 * giga
+param stream_bw_double = 3600 * giga
+param stream_bw_float = 3485239 * mega
+
+// Sirius MI300A Type0 balanced minimax calibration: six kernels
+param power_warp_size = 64
+param power_intercept_0 = 755.02542123655849
+param power_warp_0 = 0
+param power_flop_0 = 8.6257073019740848e-13
+param power_load_0 = 0
+param power_store_0 = 8.6952038742673366e-13
+
+// Sirius MI300A Type1--5 balanced calibration
+param power_intercept_1 = 214.0723146395826
+param power_warp_1 = 0
+param power_flop_1 = 0
+param power_load_1 = 3.1247663298838794e-10
+param power_store_1 = 5.0097630360954314e-10
+param power_intercept_2 = 0
+param power_warp_2 = 0
+param power_flop_2 = 0
+param power_load_2 = 7.188462418883561e-11
+param power_store_2 = 4.2410135297308266e-09
+param power_intercept_3 = 0
+param power_warp_3 = 0
+param power_flop_3 = 0
+param power_load_3 = 0
+param power_store_3 = 4.2016860630470159e-10
+param power_intercept_4 = 0
+param power_warp_4 = 0
+param power_flop_4 = 6.4696183345685384e-10
+param power_load_4 = 0
+param power_store_4 = 4.3234280989863758e-10
+param power_intercept_5 = 739.78300000000002
+param power_warp_5 = 0
+param power_flop_5 = 0
+param power_load_5 = 0
+param power_store_5 = 0
+
+// Sirius MI300A Type6/Type7 power calibration
+param power_intercept_6 = 10.018665070171778
+param power_warp_6 = -9.1420271937355623e-07
+param power_flop_6 = 3.2252681416273198e-09
+param power_load_6 = 1.6126340710816387e-10
+param power_store_6 = 8.0631703539939546e-10
+param power_bytes_per_warp_6 = 7.1840084937157788e-06
+param power_flops_per_warp_6 = 0.00017241620384917869
+param power_arith_intensity_6 = 0
+param power_store_fraction_6 = 0
+param power_load_store_ratio_6 = 0
+param power_intercept_7 = 591.59433152198051
+param power_warp_7 = 2.4112797378608607e-08
+param power_flop_7 = -1.8107199717751023e-11
+param power_load_7 = 1.0933037337099432e-11
+param power_store_7 = 1.4719110514220974e-10
+param power_bytes_per_warp_7 = -0.00034481250665867525
+param power_flops_per_warp_7 = 0.0017881331082135741
+param power_arith_intensity_7 = 136.58229954307151
+param power_store_fraction_7 = -501.29987058869909
+param power_load_store_ratio_7 = -0.56915109707410794
+
+socket amd_mi300a {
+  core [kXCD] CU
+  memory mem
+}
+
+core CU {
+  resource flops(number) [(number / (clockspeed * kCU_perXCD))]
+    with dp [base],
+          simd [base / kSIMD],
+          fmad [base],
+          sin [base]
+}
+
+memory mem {
+  property capacity [cap]
+  property bandwidth [bw]
+
+  // Sirius MI300A Type1--5 runtime calibration
+  property mv_xl1 [7.797408423715515]
+  property mv_xs [0]
+  property mv_xs1 [13.393675365833198]
+  property mv_xthread [99034.653817573388]
+  property mv_xtri [2.106189396099782]
+  property mv_xtri_exp [-0.0026952243455163893]
+
+  property mm_xl1 [0.62215545178692722]
+  property mm_xln [0.62215545178692722]
+  property mm_xs [94.88191974057554]
+  property mem_xstream [0]
+
+  property stencil_1d_multiplier [1.0634826132876567]
+  property stencil_constant_1 [0.92747035602816585]
+  property stencil_constant_2 [0.46213520569110028]
+  property stencil_constant_3 [0.30464301968037028]
+  property stencil_constant_4 [0]
+  property stencil_constant_5 [0]
+
+  // Sirius MI300A Type6 sparse Ridge runtime
+  property sparse_ridge_intercept_ms [0.0049908808890961609]
+  property sparse_ridge_warp [-1.6211726553501175e-06]
+  property sparse_ridge_flop [5.4441567438584695e-09]
+  property sparse_ridge_load [2.7220783727881451e-10]
+  property sparse_ridge_store [1.3610391859649476e-09]
+  property sparse_ridge_bytes_per_warp [9.6391139378342149e-08]
+  property sparse_ridge_flops_per_warp [2.3133873450802118e-06]
+  property sparse_ridge_arith_intensity [0]
+  property sparse_ridge_store_fraction [0]
+  property sparse_ridge_load_store_ratio [0]
+
+  // Sirius MI300A Type7 LULESH Ridge runtime
+  property lulesh_ridge_intercept_ms [-0.28472536950248628]
+  property lulesh_ridge_warp [2.5851137981358521e-06]
+  property lulesh_ridge_flop [-3.4170495716686025e-11]
+  property lulesh_ridge_load [2.1843169187566761e-11]
+  property lulesh_ridge_store [6.3948508274971807e-10]
+  property lulesh_ridge_bytes_per_warp [-7.7122463698613283e-07]
+  property lulesh_ridge_flops_per_warp [5.2961352847335285e-06]
+  property lulesh_ridge_arith_intensity [-0.15013911473771771]
+  property lulesh_ridge_store_fraction [0.41273063644001984]
+  property lulesh_ridge_load_store_ratio [0.02779005079703134]
+  property lulesh_regular_multiplier [1.074931036669176]
+
+  resource loads(numBytes) [(late + (numBytes / bw))]
+    with stride [base]
+  resource stores(numBytes) [(late + (numBytes / bw))]
+  conflict loads, stores
+}

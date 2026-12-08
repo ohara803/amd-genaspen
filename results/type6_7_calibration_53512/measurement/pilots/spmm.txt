@@ -1,0 +1,6 @@
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 11 power/temperature samples to power_spmm_20261209_071412_N16000000_iter1.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+spmm,16000000,1,0.541464905,541.464904785,60.517310929,0.060517311
+SPMM_SUCCESS nnz=16000000 width=1024 iterations=1 avg_ms=541.464905 GFLOP/s=60.517311 checksum=32768000000

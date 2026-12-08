@@ -1,0 +1,360 @@
+App model stencil_1d:
+   Globals:
+      Identifier sizeof_double = 
+         Int: 8
+      Identifier n = 
+         Int: 94906266
+      Identifier cuda_logical_threads = 
+         Ident: n
+      Data u:
+         As:
+            Call Array with 2 args:
+               Ident: n
+               Ident: sizeof_double
+      Data u_new:
+         As:
+            Call Array with 2 args:
+               Ident: n
+               Ident: sizeof_double
+   Kernels:
+      Kernel main:
+         Control node '102': sequential:
+            Execution Block (control node '100')
+               Parallelism:
+                  Binary Op -
+                     LHS
+                        Ident: n
+                     RHS
+                        Int: 2
+               Requires flops of quantity: 
+                  Int: 5
+                  As dp
+               Requires loads of quantity: 
+                  Binary Op *
+                     LHS
+                        Int: 3
+                     RHS
+                        Ident: sizeof_double
+                  To/From: u
+                  As stencil with value:
+                     Int: 1
+                  As vector
+               Requires stores of quantity: 
+                  Ident: sizeof_double
+                  To/From: u_new
+                  As stride with value:
+                     Int: 0
+                  As vector
+            Execution Block (control node '101')
+               Parallelism:
+                  Int: 2
+               Requires stores of quantity: 
+                  Ident: sizeof_double
+                  To/From: u_new
+                  As stride with value:
+                     Int: 0
+                  As vector
+Machine model:
+   Globals:
+      Identifier kXCD = 
+         Int: 6
+      Identifier kCU_perXCD = 
+         Int: 38
+      Identifier kCUS = 
+         Int: 228
+      Identifier kSIMD = 
+         Int: 128
+      Identifier channel = 
+         Int: 16
+      Identifier clockspeed = 
+         Binary Op *
+            LHS
+               Int: 2100
+            RHS
+               Real: 1e+06
+      Identifier memclock = 
+         Binary Op *
+            LHS
+               Int: 2525
+            RHS
+               Real: 1e+06
+      Identifier cap = 
+         Binary Op *
+            LHS
+               Int: 24
+            RHS
+               Real: 1e+09
+      Identifier l2 = 
+         Int: 24
+      Identifier late = 
+         Binary Op /
+            LHS
+               Binary Op *
+                  LHS
+                     Real: 1.5
+                  RHS
+                     Real: 1e-09
+            RHS
+               Ident: kCUS
+      Identifier bw = 
+         Binary Op *
+            LHS
+               Real: 3833.33
+            RHS
+               Real: 1e+09
+      Identifier stream_bw_double = 
+         Binary Op *
+            LHS
+               Int: 3600
+            RHS
+               Real: 1e+09
+      Identifier stream_bw_float = 
+         Binary Op *
+            LHS
+               Int: 3485239
+            RHS
+               Real: 1e+06
+      Identifier power_warp_size = 
+         Int: 64
+      Identifier power_intercept_0 = 
+         Real: 755.025
+      Identifier power_warp_0 = 
+         Int: 0
+      Identifier power_flop_0 = 
+         Real: 8.62571e-13
+      Identifier power_load_0 = 
+         Int: 0
+      Identifier power_store_0 = 
+         Real: 8.6952e-13
+      Identifier power_intercept_1 = 
+         Real: 214.072
+      Identifier power_warp_1 = 
+         Int: 0
+      Identifier power_flop_1 = 
+         Int: 0
+      Identifier power_load_1 = 
+         Real: 3.12477e-10
+      Identifier power_store_1 = 
+         Real: 5.00976e-10
+      Identifier power_intercept_2 = 
+         Int: 0
+      Identifier power_warp_2 = 
+         Int: 0
+      Identifier power_flop_2 = 
+         Int: 0
+      Identifier power_load_2 = 
+         Real: 7.18846e-11
+      Identifier power_store_2 = 
+         Real: 4.24101e-09
+      Identifier power_intercept_3 = 
+         Int: 0
+      Identifier power_warp_3 = 
+         Int: 0
+      Identifier power_flop_3 = 
+         Int: 0
+      Identifier power_load_3 = 
+         Int: 0
+      Identifier power_store_3 = 
+         Real: 4.20169e-10
+      Identifier power_intercept_4 = 
+         Int: 0
+      Identifier power_warp_4 = 
+         Int: 0
+      Identifier power_flop_4 = 
+         Real: 6.46962e-10
+      Identifier power_load_4 = 
+         Int: 0
+      Identifier power_store_4 = 
+         Real: 4.32343e-10
+      Identifier power_intercept_5 = 
+         Real: 739.783
+      Identifier power_warp_5 = 
+         Int: 0
+      Identifier power_flop_5 = 
+         Int: 0
+      Identifier power_load_5 = 
+         Int: 0
+      Identifier power_store_5 = 
+         Int: 0
+   Components:
+      socket: 'amd_mi300a'
+         Contains: core: CU
+            Of quantity: 
+               Ident: kXCD
+         Contains: memory: mem
+      core: 'CU'
+         Resource 'flops' (arg=number) quantity=
+            Binary Op /
+               LHS
+                  Ident: number
+               RHS
+                  Binary Op *
+                     LHS
+                        Ident: clockspeed
+                     RHS
+                        Ident: kCU_perXCD
+            Trait 'dp': quantity=
+                  Ident: base
+            Trait 'simd': quantity=
+                  Binary Op /
+                     LHS
+                        Ident: base
+                     RHS
+                        Ident: kSIMD
+            Trait 'fmad': quantity=
+                  Ident: base
+            Trait 'sin': quantity=
+                  Ident: base
+      memory: 'mem'
+         Property 'capacity'=
+            Ident: cap
+         Property 'bandwidth'=
+            Ident: bw
+         Property 'mv_xl1'=
+            Real: 7.79741
+         Property 'mv_xs'=
+            Int: 0
+         Property 'mv_xs1'=
+            Real: 13.3937
+         Property 'mv_xthread'=
+            Real: 99034.7
+         Property 'mv_xtri'=
+            Real: 2.10619
+         Property 'mv_xtri_exp'=
+            Unary Op -
+               Real: 0.00269522
+         Property 'mm_xl1'=
+            Real: 0.622155
+         Property 'mm_xln'=
+            Real: 0.622155
+         Property 'mm_xs'=
+            Real: 94.8819
+         Property 'mem_xstream'=
+            Int: 0
+         Property 'stencil_1d_multiplier'=
+            Real: 1.06348
+         Property 'stencil_constant_1'=
+            Real: 0.92747
+         Property 'stencil_constant_2'=
+            Real: 0.462135
+         Property 'stencil_constant_3'=
+            Real: 0.304643
+         Property 'stencil_constant_4'=
+            Int: 0
+         Property 'stencil_constant_5'=
+            Int: 0
+         Resource 'loads' (arg=numBytes) quantity=
+            Binary Op +
+               LHS
+                  Ident: late
+               RHS
+                  Binary Op /
+                     LHS
+                        Ident: numBytes
+                     RHS
+                        Ident: bw
+            Trait 'stride': quantity=
+                  Ident: base
+         Resource 'stores' (arg=numBytes) quantity=
+            Binary Op +
+               LHS
+                  Ident: late
+               RHS
+                  Binary Op /
+                     LHS
+                        Ident: numBytes
+                     RHS
+                        Ident: bw
+            Traits: none
+         Conflict: loads,stores
+      machine: 'Machine'
+         Contains: node: Node
+            Of quantity: 
+               Int: 1
+      node: 'Node'
+         Contains: socket: amd_mi300a
+            Of quantity: 
+               Int: 1
+
+-----------------------------------------------------
+
+
+ ------  Execution time prediction ------
+
+
+>> for socket type 'amd_mi300a' <<
+
+traits Name stencil
+stencil 1 here!
+access type 3
+traits Name vector
+access type 3
+ Load or store : 0
+ Total loads so far : 9.49063e+07
+ Total stores so far : 0
+ Access type : 3
+ Stride : 0
+ Stencil points : 3
+ Parallism factor : 9.49063e+07
+ Element size : 8
+ Load/Store bytes : 24
+ Load regular : 9.49063e+07
+ Load stride 1 : 0
+ Load stride n : 0
+ Store regular : 0
+ Store stride 1 : 0
+ Store stride n : 0
+
+traits Name stride
+access type 3
+traits Name vector
+access type 3
+ Load or store : 1
+ Total loads so far : 9.49063e+07
+ Total stores so far : 9.49063e+07
+ Access type : 3
+ Stride : 0
+ Stencil points : 3
+ Parallism factor : 9.49063e+07
+ Element size : 8
+ Load/Store bytes : 8
+ Load regular : 9.49063e+07
+ Load stride 1 : 0
+ Load stride n : 0
+ Store regular : 9.49063e+07
+ Store stride 1 : 0
+ Store stride n : 0
+
+
+ Property: stream_double_bandwidth not found
+
+ Property: stream_float_bandwidth not found
+Stencil 1d
+traits Name stride
+access type 0
+traits Name vector
+access type 0
+ Load or store : 1
+ Total loads so far : 0
+ Total stores so far : 2
+ Access type : 0
+ Stride : 0
+ Stencil points : 0
+ Parallism factor : 2
+ Element size : 8
+ Load/Store bytes : 8
+ Load regular : 0
+ Load stride 1 : 0
+ Load stride n : 0
+ Store regular : 2
+ Store stride 1 : 0
+ Store stride n : 0
+
+
+ Property: stream_double_bandwidth not found
+
+ Property: stream_float_bandwidth not found
+Base
+ Total execution time : 0.421278
+
+

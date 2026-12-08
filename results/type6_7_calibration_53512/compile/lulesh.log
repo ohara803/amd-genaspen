@@ -1,0 +1,1280 @@
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2241:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2241 |   hipMalloc((void**)&d_x, sizeof(Real_t)*numNode);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2242:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2242 |   hipMemcpy(d_x, x, sizeof(Real_t)*numNode, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2244:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2244 |   hipMalloc((void**)&d_y, sizeof(Real_t)*numNode);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2245:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2245 |   hipMemcpy(d_y, y, sizeof(Real_t)*numNode, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2247:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2247 |   hipMalloc((void**)&d_z, sizeof(Real_t)*numNode);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2248:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2248 |   hipMemcpy(d_z, z, sizeof(Real_t)*numNode, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2250:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2250 |   hipMalloc((void**)&d_fx, sizeof(Real_t)*numNode);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2251:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2251 |   hipMemcpy(d_fx, fx, sizeof(Real_t)*numNode, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2253:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2253 |   hipMalloc((void**)&d_fy, sizeof(Real_t)*numNode);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2254:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2254 |   hipMemcpy(d_fy, fy, sizeof(Real_t)*numNode, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2256:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2256 |   hipMalloc((void**)&d_fz, sizeof(Real_t)*numNode);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2257:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2257 |   hipMemcpy(d_fz, fz, sizeof(Real_t)*numNode, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2259:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2259 |   hipMalloc((void**)&d_xd, sizeof(Real_t)*numNode);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2260:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2260 |   hipMemcpy(d_xd, xd, sizeof(Real_t)*numNode, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2262:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2262 |   hipMalloc((void**)&d_yd, sizeof(Real_t)*numNode);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2263:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2263 |   hipMemcpy(d_yd, yd, sizeof(Real_t)*numNode, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2265:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2265 |   hipMalloc((void**)&d_zd, sizeof(Real_t)*numNode);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2266:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2266 |   hipMemcpy(d_zd, zd, sizeof(Real_t)*numNode, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2268:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2268 |   hipMalloc((void**)&d_xdd, sizeof(Real_t)*numNode);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2269:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2269 |   hipMemcpy(d_xdd, xdd, sizeof(Real_t)*numNode, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2271:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2271 |   hipMalloc((void**)&d_ydd, sizeof(Real_t)*numNode);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2272:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2272 |   hipMemcpy(d_ydd, ydd, sizeof(Real_t)*numNode, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2274:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2274 |   hipMalloc((void**)&d_zdd, sizeof(Real_t)*numNode);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2275:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2275 |   hipMemcpy(d_zdd, zdd, sizeof(Real_t)*numNode, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2277:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2277 |   hipMalloc((void**)&d_nodelist, sizeof(Index_t)*numElem8);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2278:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2278 |   hipMemcpy(d_nodelist, nodelist, sizeof(Index_t)*numElem8, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2282:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2282 |   hipMalloc((void**)&d_determ, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2284:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2284 |   hipMalloc((void**)&d_fx_elem, sizeof(Real_t)*numElem8);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2286:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2286 |   hipMalloc((void**)&d_fy_elem, sizeof(Real_t)*numElem8);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2288:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2288 |   hipMalloc((void**)&d_fz_elem, sizeof(Real_t)*numElem8);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2290:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2290 |   hipMalloc((void**)&d_dvdx, sizeof(Real_t)*numElem8);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2292:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2292 |   hipMalloc((void**)&d_dvdy, sizeof(Real_t)*numElem8);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2294:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2294 |   hipMalloc((void**)&d_dvdz, sizeof(Real_t)*numElem8);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2296:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2296 |   hipMalloc((void**)&d_x8n, sizeof(Real_t)*numElem8);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2298:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2298 |   hipMalloc((void**)&d_y8n, sizeof(Real_t)*numElem8);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2300:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2300 |   hipMalloc((void**)&d_z8n, sizeof(Real_t)*numElem8);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2303:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2303 |   hipMalloc((void**)&d_sigxx, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2305:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2305 |   hipMalloc((void**)&d_sigyy, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2307:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2307 |   hipMalloc((void**)&d_sigzz, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2309:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2309 |   hipMalloc((void**)&d_delv_xi, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2311:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2311 |   hipMalloc((void**)&d_delx_xi, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2313:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2313 |   hipMalloc((void**)&d_delv_eta, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2315:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2315 |   hipMalloc((void**)&d_delx_eta, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2317:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2317 |   hipMalloc((void**)&d_delv_zeta, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2319:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2319 |   hipMalloc((void**)&d_delx_zeta, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2321:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2321 |   hipMalloc((void**)&d_p, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2323:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2323 |   hipMalloc((void**)&d_q, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2325:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2325 |   hipMalloc((void**)&d_volo, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2327:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2327 |   hipMalloc((void**)&d_v, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2329:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2329 |   hipMalloc((void**)&d_vol_error, sizeof(int));
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2337:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2337 |   hipMalloc((void**)&d_nodeElemStart, sizeof(Index_t)*len1);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2338:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2338 |   hipMemcpy(d_nodeElemStart, nodeElemStart, sizeof(Index_t)*len1, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2341:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2341 |   hipMalloc((void**)&d_nodeElemCornerList, sizeof(Index_t)*len2);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2342:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2342 |   hipMemcpy(d_nodeElemCornerList, nodeElemCornerList, sizeof(Index_t)*len2, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2378:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2378 |   hipMalloc((void**)&d_gamma, sizeof(Real_t)*32);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2379:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2379 |   hipMemcpy(d_gamma, gamma, 32*sizeof(Real_t), hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2382:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2382 |   hipMalloc((void**)&d_ss, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2384:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2384 |   hipMalloc((void**)&d_elemMass, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2386:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2386 |   hipMalloc((void**)&d_nodalMass, sizeof(Real_t)*numNode);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2392:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2392 |   hipMalloc((void**)&d_symmX, sizeof(Index_t)*numNodeBC);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2394:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2394 |   hipMalloc((void**)&d_symmY, sizeof(Index_t)*numNodeBC);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2396:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2396 |   hipMalloc((void**)&d_symmZ, sizeof(Index_t)*numNodeBC);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2399:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2399 |   hipMalloc((void**)&d_vdov, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2401:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2401 |   hipMalloc((void**)&d_delv, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2403:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2403 |   hipMalloc((void**)&d_arealg, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2405:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2405 |   hipMalloc((void**)&d_dxx, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2407:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2407 |   hipMalloc((void**)&d_dyy, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2409:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2409 |   hipMalloc((void**)&d_dzz, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2411:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2411 |   hipMalloc((void**)&d_vnew, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2414:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2414 |   hipMalloc((void**)&d_lzetam, sizeof(Index_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2416:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2416 |   hipMalloc((void**)&d_lzetap, sizeof(Index_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2418:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2418 |   hipMalloc((void**)&d_letap, sizeof(Index_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2420:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2420 |   hipMalloc((void**)&d_letam, sizeof(Index_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2422:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2422 |   hipMalloc((void**)&d_lxip, sizeof(Index_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2424:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2424 |   hipMalloc((void**)&d_lxim, sizeof(Index_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2426:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2426 |   hipMalloc((void**)&d_elemBC, sizeof(Index_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2428:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2428 |   hipMalloc((void**)&d_ql, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2430:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2430 |   hipMalloc((void**)&d_qq, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2432:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2432 |   hipMalloc((void**)&d_e, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2434:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2434 |   hipMalloc((void**)&d_elemRep, sizeof(Index_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2436:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2436 |   hipMalloc((void**)&d_elemElem, sizeof(Index_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2442:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2442 |   hipMemcpy(d_p, p, sizeof(Real_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2443:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2443 |   hipMemcpy(d_q, q, sizeof(Real_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2446:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2446 |   hipMemcpy(d_volo, volo, sizeof(Real_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2449:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2449 |   hipMemcpy(d_nodalMass, nodalMass, sizeof(Real_t)*numNode, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2455:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2455 |   hipMemcpy(d_symmX, symmX,  sizeof(Index_t)*numNodeBC, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2456:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2456 |   hipMemcpy(d_symmY, symmY,  sizeof(Index_t)*numNodeBC, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2457:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2457 |   hipMemcpy(d_symmZ, symmZ,  sizeof(Index_t)*numNodeBC, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2460:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2460 |   hipMemcpy(d_delv, delv, sizeof(Real_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2463:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2463 |   hipMemcpy(d_arealg, arealg, sizeof(Real_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2476:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2476 |   hipMemcpy(d_lzetam, lzetam, sizeof(Index_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2477:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2477 |   hipMemcpy(d_lzetap, lzetap, sizeof(Index_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2478:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2478 |   hipMemcpy(d_letam, letam, sizeof(Index_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2479:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2479 |   hipMemcpy(d_letap, letap, sizeof(Index_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2480:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2480 |   hipMemcpy(d_lxip, lxip, sizeof(Index_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2481:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2481 |   hipMemcpy(d_lxim, lxim, sizeof(Index_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2482:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2482 |   hipMemcpy(d_elemBC, elemBC, sizeof(Index_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2483:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2483 |   hipMemcpy(d_elemMass, elemMass, sizeof(Real_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2488:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2488 |   hipMemcpy(d_elemRep, elemRep, sizeof(Index_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2489:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2489 |   hipMemcpy(d_elemElem, elemElem, sizeof(Index_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2492:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2492 |   hipMemcpy(d_v, v, sizeof(Real_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2495:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2495 |   hipMemcpy(d_vdov, vdov, sizeof(Real_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2500:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2500 |   hipMemcpy(d_e, e, sizeof(Real_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2501:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2501 |   hipMemcpy(d_ss, ss, sizeof(Real_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2513:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2513 |   hipMemcpy(d_dxx, dxx, sizeof(Real_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2514:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2514 |   hipMemcpy(d_dyy, dyy, sizeof(Real_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2515:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2515 |   hipMemcpy(d_dzz, dzz, sizeof(Real_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2574:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2574 |     hipEventCreate(&kernelStart[i]);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2575:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2575 |     hipEventCreate(&kernelStop[i]);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2614:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2614 |     hipEventRecord(kernelStart[T_FILL_SIG], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2618:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2618 |     hipEventRecord(kernelStop[T_FILL_SIG], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2624:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2624 |     hipEventRecord(kernelStart[T_INTEGRATE_STRESS], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2640:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2640 |     hipEventRecord(kernelStop[T_INTEGRATE_STRESS], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2642:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2642 |     hipEventRecord(kernelStart[T_ACC_FINAL_FORCE], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2655:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2655 |     hipEventRecord(kernelStop[T_ACC_FINAL_FORCE], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2678:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2678 |     hipMemcpy(d_vol_error, &vol_error, sizeof(int), hipMemcpyHostToDevice);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2680:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2680 |     hipEventRecord(kernelStart[T_HGC], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2699:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2699 |     hipEventRecord(kernelStop[T_HGC], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2748:7: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2748 |       hipEventRecord(kernelStart[T_FB], 0);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2771:7: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2771 |       hipEventRecord(kernelStop[T_FB], 0);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2773:7: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2773 |       hipEventRecord(kernelStart[T_COLLECT_FINAL_FORCE], 0);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2786:7: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2786 |       hipEventRecord(kernelStop[T_COLLECT_FINAL_FORCE], 0);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2810:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2810 |     hipEventRecord(kernelStart[T_ACCELERATION_FOR_NODE], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2822:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2822 |     hipEventRecord(kernelStop[T_ACCELERATION_FOR_NODE], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2834:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2834 |     hipEventRecord(kernelStart[T_APPLY_ACCEL_BC], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2848:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2848 |     hipEventRecord(kernelStop[T_APPLY_ACCEL_BC], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2853:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2853 |     hipEventRecord(kernelStart[T_CALC_VELOCITY], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2866:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2866 |     hipEventRecord(kernelStop[T_CALC_VELOCITY], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2871:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2871 |     hipEventRecord(kernelStart[T_CALC_POSITION], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2883:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2883 |     hipEventRecord(kernelStop[T_CALC_POSITION], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2922:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2922 |     hipEventRecord(kernelStart[T_CALC_KINEMATICS], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2943:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2943 |     hipEventRecord(kernelStop[T_CALC_KINEMATICS], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2947:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2947 |     hipMemcpy(d_vol_error, &vol_error, sizeof(int), hipMemcpyHostToDevice);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2949:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2949 |     hipEventRecord(kernelStart[T_CALC_STRAIN_RATES], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2960:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2960 |     hipEventRecord(kernelStop[T_CALC_STRAIN_RATES], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2970:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2970 |     hipMemcpy(vdov, d_vdov, sizeof(Real_t)*numElem, hipMemcpyDeviceToHost);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2987:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2987 |     hipEventRecord(kernelStart[T_CALC_MONO_Q_GRAD], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3007:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3007 |     hipEventRecord(kernelStop[T_CALC_MONO_Q_GRAD], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3017:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3017 |     hipEventRecord(kernelStart[T_CALC_MONO_Q], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3045:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3045 |     hipEventRecord(kernelStop[T_CALC_MONO_Q], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3092:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3092 |     hipEventRecord(kernelStart[T_APPLY_MATERIAL], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3119:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3119 |     hipEventRecord(kernelStop[T_APPLY_MATERIAL], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3121:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3121 |     hipMemcpy(arealg, d_arealg, sizeof(Real_t)*numElem, hipMemcpyDeviceToHost);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3122:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3122 |     hipMemcpy(ss, d_ss, sizeof(Real_t)*numElem, hipMemcpyDeviceToHost);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3132:9: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3132 |         hipEventElapsedTime(&ms, kernelStart[i], kernelStop[i]);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3161:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3161 |   hipMemcpy(e, d_e, sizeof(Real_t)*numElem, hipMemcpyDeviceToHost);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3199:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3199 |     hipEventDestroy(kernelStart[i]);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3200:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3200 |     hipEventDestroy(kernelStop[i]);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3204:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3204 |   hipFree(d_x);
+      |   ^~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3205:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3205 |   hipFree(d_y);
+      |   ^~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3206:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3206 |   hipFree(d_z);
+      |   ^~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3207:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3207 |   hipFree(d_fx);
+      |   ^~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3208:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3208 |   hipFree(d_fy);
+      |   ^~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3209:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3209 |   hipFree(d_fz);
+      |   ^~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3210:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3210 |   hipFree(d_xd);
+      |   ^~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3211:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3211 |   hipFree(d_yd);
+      |   ^~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3212:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3212 |   hipFree(d_zd);
+      |   ^~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3213:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3213 |   hipFree(d_xdd);
+      |   ^~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3214:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3214 |   hipFree(d_ydd);
+      |   ^~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3215:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3215 |   hipFree(d_zdd);
+      |   ^~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3216:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3216 |   hipFree(d_nodelist);
+      |   ^~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3217:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3217 |   hipFree(d_determ);
+      |   ^~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3218:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3218 |   hipFree(d_fx_elem);
+      |   ^~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3219:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3219 |   hipFree(d_fy_elem);
+      |   ^~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3220:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3220 |   hipFree(d_fz_elem);
+      |   ^~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3221:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3221 |   hipFree(d_dvdx);
+      |   ^~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3222:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3222 |   hipFree(d_dvdy);
+      |   ^~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3223:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3223 |   hipFree(d_dvdz);
+      |   ^~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3224:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3224 |   hipFree(d_x8n);
+      |   ^~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3225:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3225 |   hipFree(d_y8n);
+      |   ^~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3226:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3226 |   hipFree(d_z8n);
+      |   ^~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3227:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3227 |   hipFree(d_sigxx);
+      |   ^~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3228:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3228 |   hipFree(d_sigyy);
+      |   ^~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3229:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3229 |   hipFree(d_sigzz);
+      |   ^~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3230:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3230 |   hipFree(d_delv_xi);
+      |   ^~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3231:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3231 |   hipFree(d_delx_xi);
+      |   ^~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3232:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3232 |   hipFree(d_delv_eta);
+      |   ^~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3233:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3233 |   hipFree(d_delx_eta);
+      |   ^~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3234:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3234 |   hipFree(d_delv_zeta);
+      |   ^~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3235:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3235 |   hipFree(d_delx_zeta);
+      |   ^~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3236:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3236 |   hipFree(d_p);
+      |   ^~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3237:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3237 |   hipFree(d_q);
+      |   ^~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3238:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3238 |   hipFree(d_volo);
+      |   ^~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3239:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3239 |   hipFree(d_v);
+      |   ^~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3240:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3240 |   hipFree(d_vol_error);
+      |   ^~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3241:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3241 |   hipFree(d_nodeElemStart);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3242:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3242 |   hipFree(d_nodeElemCornerList);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3243:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3243 |   hipFree(d_gamma);
+      |   ^~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3244:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3244 |   hipFree(d_ss);
+      |   ^~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3245:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3245 |   hipFree(d_elemMass);
+      |   ^~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3246:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3246 |   hipFree(d_nodalMass);
+      |   ^~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3247:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3247 |   hipFree(d_symmX);
+      |   ^~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3248:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3248 |   hipFree(d_symmY);
+      |   ^~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3249:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3249 |   hipFree(d_symmZ);
+      |   ^~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3250:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3250 |   hipFree(d_vdov);
+      |   ^~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3251:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3251 |   hipFree(d_delv);
+      |   ^~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3252:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3252 |   hipFree(d_arealg);
+      |   ^~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3253:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3253 |   hipFree(d_dxx);
+      |   ^~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3254:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3254 |   hipFree(d_dyy);
+      |   ^~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3255:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3255 |   hipFree(d_dzz);
+      |   ^~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3256:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3256 |   hipFree(d_vnew);
+      |   ^~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3257:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3257 |   hipFree(d_lzetam);
+      |   ^~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3258:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3258 |   hipFree(d_lzetap);
+      |   ^~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3259:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3259 |   hipFree(d_letap);
+      |   ^~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3260:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3260 |   hipFree(d_letam);
+      |   ^~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3261:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3261 |   hipFree(d_lxip);
+      |   ^~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3262:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3262 |   hipFree(d_lxim);
+      |   ^~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3263:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3263 |   hipFree(d_elemBC);
+      |   ^~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3264:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3264 |   hipFree(d_ql);
+      |   ^~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3265:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3265 |   hipFree(d_qq);
+      |   ^~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3266:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3266 |   hipFree(d_e);
+      |   ^~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3267:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3267 |   hipFree(d_elemRep);
+      |   ^~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3268:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3268 |   hipFree(d_elemElem);
+      |   ^~~~~~~~~~~~~~~~~~~
+213 warnings generated when compiling for gfx942.
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2241:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2241 |   hipMalloc((void**)&d_x, sizeof(Real_t)*numNode);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2242:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2242 |   hipMemcpy(d_x, x, sizeof(Real_t)*numNode, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2244:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2244 |   hipMalloc((void**)&d_y, sizeof(Real_t)*numNode);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2245:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2245 |   hipMemcpy(d_y, y, sizeof(Real_t)*numNode, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2247:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2247 |   hipMalloc((void**)&d_z, sizeof(Real_t)*numNode);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2248:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2248 |   hipMemcpy(d_z, z, sizeof(Real_t)*numNode, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2250:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2250 |   hipMalloc((void**)&d_fx, sizeof(Real_t)*numNode);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2251:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2251 |   hipMemcpy(d_fx, fx, sizeof(Real_t)*numNode, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2253:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2253 |   hipMalloc((void**)&d_fy, sizeof(Real_t)*numNode);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2254:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2254 |   hipMemcpy(d_fy, fy, sizeof(Real_t)*numNode, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2256:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2256 |   hipMalloc((void**)&d_fz, sizeof(Real_t)*numNode);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2257:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2257 |   hipMemcpy(d_fz, fz, sizeof(Real_t)*numNode, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2259:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2259 |   hipMalloc((void**)&d_xd, sizeof(Real_t)*numNode);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2260:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2260 |   hipMemcpy(d_xd, xd, sizeof(Real_t)*numNode, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2262:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2262 |   hipMalloc((void**)&d_yd, sizeof(Real_t)*numNode);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2263:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2263 |   hipMemcpy(d_yd, yd, sizeof(Real_t)*numNode, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2265:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2265 |   hipMalloc((void**)&d_zd, sizeof(Real_t)*numNode);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2266:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2266 |   hipMemcpy(d_zd, zd, sizeof(Real_t)*numNode, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2268:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2268 |   hipMalloc((void**)&d_xdd, sizeof(Real_t)*numNode);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2269:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2269 |   hipMemcpy(d_xdd, xdd, sizeof(Real_t)*numNode, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2271:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2271 |   hipMalloc((void**)&d_ydd, sizeof(Real_t)*numNode);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2272:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2272 |   hipMemcpy(d_ydd, ydd, sizeof(Real_t)*numNode, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2274:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2274 |   hipMalloc((void**)&d_zdd, sizeof(Real_t)*numNode);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2275:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2275 |   hipMemcpy(d_zdd, zdd, sizeof(Real_t)*numNode, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2277:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2277 |   hipMalloc((void**)&d_nodelist, sizeof(Index_t)*numElem8);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2278:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2278 |   hipMemcpy(d_nodelist, nodelist, sizeof(Index_t)*numElem8, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2282:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2282 |   hipMalloc((void**)&d_determ, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2284:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2284 |   hipMalloc((void**)&d_fx_elem, sizeof(Real_t)*numElem8);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2286:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2286 |   hipMalloc((void**)&d_fy_elem, sizeof(Real_t)*numElem8);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2288:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2288 |   hipMalloc((void**)&d_fz_elem, sizeof(Real_t)*numElem8);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2290:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2290 |   hipMalloc((void**)&d_dvdx, sizeof(Real_t)*numElem8);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2292:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2292 |   hipMalloc((void**)&d_dvdy, sizeof(Real_t)*numElem8);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2294:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2294 |   hipMalloc((void**)&d_dvdz, sizeof(Real_t)*numElem8);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2296:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2296 |   hipMalloc((void**)&d_x8n, sizeof(Real_t)*numElem8);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2298:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2298 |   hipMalloc((void**)&d_y8n, sizeof(Real_t)*numElem8);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2300:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2300 |   hipMalloc((void**)&d_z8n, sizeof(Real_t)*numElem8);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2303:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2303 |   hipMalloc((void**)&d_sigxx, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2305:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2305 |   hipMalloc((void**)&d_sigyy, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2307:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2307 |   hipMalloc((void**)&d_sigzz, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2309:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2309 |   hipMalloc((void**)&d_delv_xi, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2311:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2311 |   hipMalloc((void**)&d_delx_xi, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2313:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2313 |   hipMalloc((void**)&d_delv_eta, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2315:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2315 |   hipMalloc((void**)&d_delx_eta, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2317:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2317 |   hipMalloc((void**)&d_delv_zeta, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2319:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2319 |   hipMalloc((void**)&d_delx_zeta, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2321:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2321 |   hipMalloc((void**)&d_p, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2323:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2323 |   hipMalloc((void**)&d_q, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2325:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2325 |   hipMalloc((void**)&d_volo, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2327:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2327 |   hipMalloc((void**)&d_v, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2329:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2329 |   hipMalloc((void**)&d_vol_error, sizeof(int));
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2337:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2337 |   hipMalloc((void**)&d_nodeElemStart, sizeof(Index_t)*len1);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2338:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2338 |   hipMemcpy(d_nodeElemStart, nodeElemStart, sizeof(Index_t)*len1, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2341:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2341 |   hipMalloc((void**)&d_nodeElemCornerList, sizeof(Index_t)*len2);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2342:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2342 |   hipMemcpy(d_nodeElemCornerList, nodeElemCornerList, sizeof(Index_t)*len2, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2378:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2378 |   hipMalloc((void**)&d_gamma, sizeof(Real_t)*32);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2379:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2379 |   hipMemcpy(d_gamma, gamma, 32*sizeof(Real_t), hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2382:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2382 |   hipMalloc((void**)&d_ss, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2384:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2384 |   hipMalloc((void**)&d_elemMass, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2386:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2386 |   hipMalloc((void**)&d_nodalMass, sizeof(Real_t)*numNode);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2392:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2392 |   hipMalloc((void**)&d_symmX, sizeof(Index_t)*numNodeBC);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2394:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2394 |   hipMalloc((void**)&d_symmY, sizeof(Index_t)*numNodeBC);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2396:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2396 |   hipMalloc((void**)&d_symmZ, sizeof(Index_t)*numNodeBC);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2399:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2399 |   hipMalloc((void**)&d_vdov, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2401:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2401 |   hipMalloc((void**)&d_delv, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2403:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2403 |   hipMalloc((void**)&d_arealg, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2405:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2405 |   hipMalloc((void**)&d_dxx, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2407:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2407 |   hipMalloc((void**)&d_dyy, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2409:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2409 |   hipMalloc((void**)&d_dzz, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2411:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2411 |   hipMalloc((void**)&d_vnew, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2414:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2414 |   hipMalloc((void**)&d_lzetam, sizeof(Index_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2416:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2416 |   hipMalloc((void**)&d_lzetap, sizeof(Index_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2418:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2418 |   hipMalloc((void**)&d_letap, sizeof(Index_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2420:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2420 |   hipMalloc((void**)&d_letam, sizeof(Index_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2422:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2422 |   hipMalloc((void**)&d_lxip, sizeof(Index_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2424:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2424 |   hipMalloc((void**)&d_lxim, sizeof(Index_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2426:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2426 |   hipMalloc((void**)&d_elemBC, sizeof(Index_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2428:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2428 |   hipMalloc((void**)&d_ql, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2430:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2430 |   hipMalloc((void**)&d_qq, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2432:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2432 |   hipMalloc((void**)&d_e, sizeof(Real_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2434:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2434 |   hipMalloc((void**)&d_elemRep, sizeof(Index_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2436:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2436 |   hipMalloc((void**)&d_elemElem, sizeof(Index_t)*numElem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2442:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2442 |   hipMemcpy(d_p, p, sizeof(Real_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2443:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2443 |   hipMemcpy(d_q, q, sizeof(Real_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2446:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2446 |   hipMemcpy(d_volo, volo, sizeof(Real_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2449:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2449 |   hipMemcpy(d_nodalMass, nodalMass, sizeof(Real_t)*numNode, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2455:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2455 |   hipMemcpy(d_symmX, symmX,  sizeof(Index_t)*numNodeBC, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2456:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2456 |   hipMemcpy(d_symmY, symmY,  sizeof(Index_t)*numNodeBC, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2457:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2457 |   hipMemcpy(d_symmZ, symmZ,  sizeof(Index_t)*numNodeBC, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2460:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2460 |   hipMemcpy(d_delv, delv, sizeof(Real_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2463:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2463 |   hipMemcpy(d_arealg, arealg, sizeof(Real_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2476:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2476 |   hipMemcpy(d_lzetam, lzetam, sizeof(Index_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2477:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2477 |   hipMemcpy(d_lzetap, lzetap, sizeof(Index_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2478:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2478 |   hipMemcpy(d_letam, letam, sizeof(Index_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2479:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2479 |   hipMemcpy(d_letap, letap, sizeof(Index_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2480:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2480 |   hipMemcpy(d_lxip, lxip, sizeof(Index_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2481:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2481 |   hipMemcpy(d_lxim, lxim, sizeof(Index_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2482:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2482 |   hipMemcpy(d_elemBC, elemBC, sizeof(Index_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2483:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2483 |   hipMemcpy(d_elemMass, elemMass, sizeof(Real_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2488:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2488 |   hipMemcpy(d_elemRep, elemRep, sizeof(Index_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2489:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2489 |   hipMemcpy(d_elemElem, elemElem, sizeof(Index_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2492:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2492 |   hipMemcpy(d_v, v, sizeof(Real_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2495:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2495 |   hipMemcpy(d_vdov, vdov, sizeof(Real_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2500:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2500 |   hipMemcpy(d_e, e, sizeof(Real_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2501:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2501 |   hipMemcpy(d_ss, ss, sizeof(Real_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2513:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2513 |   hipMemcpy(d_dxx, dxx, sizeof(Real_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2514:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2514 |   hipMemcpy(d_dyy, dyy, sizeof(Real_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2515:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2515 |   hipMemcpy(d_dzz, dzz, sizeof(Real_t)*numElem, hipMemcpyHostToDevice);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2574:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2574 |     hipEventCreate(&kernelStart[i]);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2575:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2575 |     hipEventCreate(&kernelStop[i]);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2614:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2614 |     hipEventRecord(kernelStart[T_FILL_SIG], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2618:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2618 |     hipEventRecord(kernelStop[T_FILL_SIG], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2624:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2624 |     hipEventRecord(kernelStart[T_INTEGRATE_STRESS], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2640:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2640 |     hipEventRecord(kernelStop[T_INTEGRATE_STRESS], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2642:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2642 |     hipEventRecord(kernelStart[T_ACC_FINAL_FORCE], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2655:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2655 |     hipEventRecord(kernelStop[T_ACC_FINAL_FORCE], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2678:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2678 |     hipMemcpy(d_vol_error, &vol_error, sizeof(int), hipMemcpyHostToDevice);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2680:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2680 |     hipEventRecord(kernelStart[T_HGC], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2699:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2699 |     hipEventRecord(kernelStop[T_HGC], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2748:7: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2748 |       hipEventRecord(kernelStart[T_FB], 0);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2771:7: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2771 |       hipEventRecord(kernelStop[T_FB], 0);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2773:7: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2773 |       hipEventRecord(kernelStart[T_COLLECT_FINAL_FORCE], 0);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2786:7: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2786 |       hipEventRecord(kernelStop[T_COLLECT_FINAL_FORCE], 0);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2810:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2810 |     hipEventRecord(kernelStart[T_ACCELERATION_FOR_NODE], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2822:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2822 |     hipEventRecord(kernelStop[T_ACCELERATION_FOR_NODE], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2834:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2834 |     hipEventRecord(kernelStart[T_APPLY_ACCEL_BC], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2848:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2848 |     hipEventRecord(kernelStop[T_APPLY_ACCEL_BC], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2853:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2853 |     hipEventRecord(kernelStart[T_CALC_VELOCITY], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2866:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2866 |     hipEventRecord(kernelStop[T_CALC_VELOCITY], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2871:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2871 |     hipEventRecord(kernelStart[T_CALC_POSITION], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2883:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2883 |     hipEventRecord(kernelStop[T_CALC_POSITION], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2922:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2922 |     hipEventRecord(kernelStart[T_CALC_KINEMATICS], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2943:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2943 |     hipEventRecord(kernelStop[T_CALC_KINEMATICS], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2947:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2947 |     hipMemcpy(d_vol_error, &vol_error, sizeof(int), hipMemcpyHostToDevice);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2949:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2949 |     hipEventRecord(kernelStart[T_CALC_STRAIN_RATES], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2960:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2960 |     hipEventRecord(kernelStop[T_CALC_STRAIN_RATES], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2970:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2970 |     hipMemcpy(vdov, d_vdov, sizeof(Real_t)*numElem, hipMemcpyDeviceToHost);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:2987:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2987 |     hipEventRecord(kernelStart[T_CALC_MONO_Q_GRAD], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3007:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3007 |     hipEventRecord(kernelStop[T_CALC_MONO_Q_GRAD], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3017:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3017 |     hipEventRecord(kernelStart[T_CALC_MONO_Q], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3045:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3045 |     hipEventRecord(kernelStop[T_CALC_MONO_Q], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3092:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3092 |     hipEventRecord(kernelStart[T_APPLY_MATERIAL], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3119:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3119 |     hipEventRecord(kernelStop[T_APPLY_MATERIAL], 0);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3121:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3121 |     hipMemcpy(arealg, d_arealg, sizeof(Real_t)*numElem, hipMemcpyDeviceToHost);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3122:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3122 |     hipMemcpy(ss, d_ss, sizeof(Real_t)*numElem, hipMemcpyDeviceToHost);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3132:9: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3132 |         hipEventElapsedTime(&ms, kernelStart[i], kernelStop[i]);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3161:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3161 |   hipMemcpy(e, d_e, sizeof(Real_t)*numElem, hipMemcpyDeviceToHost);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3199:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3199 |     hipEventDestroy(kernelStart[i]);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3200:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3200 |     hipEventDestroy(kernelStop[i]);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3204:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3204 |   hipFree(d_x);
+      |   ^~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3205:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3205 |   hipFree(d_y);
+      |   ^~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3206:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3206 |   hipFree(d_z);
+      |   ^~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3207:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3207 |   hipFree(d_fx);
+      |   ^~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3208:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3208 |   hipFree(d_fy);
+      |   ^~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3209:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3209 |   hipFree(d_fz);
+      |   ^~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3210:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3210 |   hipFree(d_xd);
+      |   ^~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3211:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3211 |   hipFree(d_yd);
+      |   ^~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3212:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3212 |   hipFree(d_zd);
+      |   ^~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3213:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3213 |   hipFree(d_xdd);
+      |   ^~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3214:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3214 |   hipFree(d_ydd);
+      |   ^~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3215:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3215 |   hipFree(d_zdd);
+      |   ^~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3216:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3216 |   hipFree(d_nodelist);
+      |   ^~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3217:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3217 |   hipFree(d_determ);
+      |   ^~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3218:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3218 |   hipFree(d_fx_elem);
+      |   ^~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3219:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3219 |   hipFree(d_fy_elem);
+      |   ^~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3220:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3220 |   hipFree(d_fz_elem);
+      |   ^~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3221:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3221 |   hipFree(d_dvdx);
+      |   ^~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3222:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3222 |   hipFree(d_dvdy);
+      |   ^~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3223:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3223 |   hipFree(d_dvdz);
+      |   ^~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3224:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3224 |   hipFree(d_x8n);
+      |   ^~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3225:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3225 |   hipFree(d_y8n);
+      |   ^~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3226:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3226 |   hipFree(d_z8n);
+      |   ^~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3227:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3227 |   hipFree(d_sigxx);
+      |   ^~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3228:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3228 |   hipFree(d_sigyy);
+      |   ^~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3229:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3229 |   hipFree(d_sigzz);
+      |   ^~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3230:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3230 |   hipFree(d_delv_xi);
+      |   ^~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3231:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3231 |   hipFree(d_delx_xi);
+      |   ^~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3232:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3232 |   hipFree(d_delv_eta);
+      |   ^~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3233:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3233 |   hipFree(d_delx_eta);
+      |   ^~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3234:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3234 |   hipFree(d_delv_zeta);
+      |   ^~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3235:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3235 |   hipFree(d_delx_zeta);
+      |   ^~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3236:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3236 |   hipFree(d_p);
+      |   ^~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3237:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3237 |   hipFree(d_q);
+      |   ^~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3238:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3238 |   hipFree(d_volo);
+      |   ^~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3239:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3239 |   hipFree(d_v);
+      |   ^~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3240:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3240 |   hipFree(d_vol_error);
+      |   ^~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3241:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3241 |   hipFree(d_nodeElemStart);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3242:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3242 |   hipFree(d_nodeElemCornerList);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3243:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3243 |   hipFree(d_gamma);
+      |   ^~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3244:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3244 |   hipFree(d_ss);
+      |   ^~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3245:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3245 |   hipFree(d_elemMass);
+      |   ^~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3246:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3246 |   hipFree(d_nodalMass);
+      |   ^~~~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3247:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3247 |   hipFree(d_symmX);
+      |   ^~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3248:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3248 |   hipFree(d_symmY);
+      |   ^~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3249:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3249 |   hipFree(d_symmZ);
+      |   ^~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3250:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3250 |   hipFree(d_vdov);
+      |   ^~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3251:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3251 |   hipFree(d_delv);
+      |   ^~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3252:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3252 |   hipFree(d_arealg);
+      |   ^~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3253:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3253 |   hipFree(d_dxx);
+      |   ^~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3254:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3254 |   hipFree(d_dyy);
+      |   ^~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3255:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3255 |   hipFree(d_dzz);
+      |   ^~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3256:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3256 |   hipFree(d_vnew);
+      |   ^~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3257:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3257 |   hipFree(d_lzetam);
+      |   ^~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3258:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3258 |   hipFree(d_lzetap);
+      |   ^~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3259:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3259 |   hipFree(d_letap);
+      |   ^~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3260:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3260 |   hipFree(d_letam);
+      |   ^~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3261:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3261 |   hipFree(d_lxip);
+      |   ^~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3262:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3262 |   hipFree(d_lxim);
+      |   ^~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3263:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3263 |   hipFree(d_elemBC);
+      |   ^~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3264:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3264 |   hipFree(d_ql);
+      |   ^~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3265:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3265 |   hipFree(d_qq);
+      |   ^~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3266:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3266 |   hipFree(d_e);
+      |   ^~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3267:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3267 |   hipFree(d_elemRep);
+      |   ^~~~~~~~~~~~~~~~~~
+/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo/hip_kernels/lulesh.hip:3268:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 3268 |   hipFree(d_elemElem);
+      |   ^~~~~~~~~~~~~~~~~~~
+213 warnings generated when compiling for host.

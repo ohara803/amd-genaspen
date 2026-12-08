@@ -1,0 +1,26 @@
+model applyAccelerationBoundaryConditionsForNodes {
+   param sizeof_double = 8
+   param n = 400
+   param cuda_logical_threads = (n+1)*(n+1)
+   param sizeof_int = 4
+   data symmX as Array((n+1)*(n+1), sizeof_int)
+   data symmY as Array((n+1)*(n+1), sizeof_int)
+   data symmZ as Array((n+1)*(n+1), sizeof_int)
+   data xdd as Array((n+1)*(n+1)*(n+1), sizeof_double)
+   data ydd as Array((n+1)*(n+1)*(n+1), sizeof_double)
+   data zdd as Array((n+1)*(n+1)*(n+1), sizeof_double)
+   kernel main {
+       execute [(n+1)*(n+1)] {
+           loads [(1*sizeof_int)] from symmX as stride(0), vector
+           stores [(1*sizeof_double)] to xdd as stride(sparse), vector
+       }
+       execute [(n+1)*(n+1)] {
+           loads [(1*sizeof_int)] from symmY as stride(0), vector
+           stores [(1*sizeof_double)] to ydd as stride(sparse), vector
+       }
+       execute [(n+1)*(n+1)] {
+           loads [(1*sizeof_int)] from symmZ as stride(0), vector
+           stores [(1*sizeof_double)] to zdd as stride(sparse), vector
+       }
+   }
+}

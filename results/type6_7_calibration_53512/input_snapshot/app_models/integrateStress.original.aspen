@@ -1,0 +1,72 @@
+model integrateStress {
+    param sizeof_double = 8
+    param sizeof_int = 4
+    param n = 400
+    param cuda_logical_threads = n*n*n
+
+    data fx_elem as Array(8*n*n*n, sizeof_double)
+    data fy_elem as Array(8*n*n*n, sizeof_double)
+    data fz_elem as Array(8*n*n*n, sizeof_double)
+    data x as Array((n+1)*(n+1)*(n+1), sizeof_double)
+    data y as Array((n+1)*(n+1)*(n+1), sizeof_double)
+    data z as Array((n+1)*(n+1)*(n+1), sizeof_double)
+    data nodelist as Array(8*n*n*n, sizeof_int)
+    data sigxx as Array(n*n*n, sizeof_double)
+    data sigyy as Array(n*n*n, sizeof_double)
+    data sigzz as Array(n*n*n, sizeof_double)
+    data determ as Array(n*n*n, sizeof_double)
+
+    kernel CalcElemShapeFunctionDerivatives {
+        execute [1] {
+            flops [129] as dp
+            stores [(1*sizeof_double)] to determ as stride(0), vector
+        }
+    }
+
+    kernel CalcElemNodeNormals {
+        iterate [6] {
+            call SumElemFaceNormal
+        }
+    }
+
+    kernel SumElemFaceNormal {
+        execute [1] {
+            flops [48] as dp
+        }
+    }
+
+    kernel SumElemStressesToNodeForces {
+        execute [1] {
+            flops [24] as dp
+            stores [(8*sizeof_double)] to fx_elem as stride(0), vector
+            stores [(8*sizeof_double)] to fy_elem as stride(0), vector
+            stores [(8*sizeof_double)] to fz_elem as stride(0), vector
+        }
+    }
+
+    kernel main {
+        execute [n*n*n] {
+            stores [(1*sizeof_double)] to determ as stride(0), vector
+        }
+        execute [n*n*n] {
+            loads [(8*sizeof_int)] from nodelist as stride(0), vector
+            loads [(8*sizeof_double)] from x as stride(sparse), vector
+            loads [(8*sizeof_double)] from y as stride(sparse), vector
+            loads [(8*sizeof_double)] from z as stride(sparse), vector
+        }
+        execute [n*n*n] {
+            loads [(1*sizeof_double)] from sigxx as stride(0), vector
+            loads [(1*sizeof_double)] from sigyy as stride(0), vector
+            loads [(1*sizeof_double)] from sigzz as stride(0), vector
+        }
+        map [n*n*n] {
+            call CalcElemShapeFunctionDerivatives
+        }
+        map [n*n*n] {
+            call CalcElemNodeNormals
+        }
+        map [n*n*n] {
+            call SumElemStressesToNodeForces
+        }
+    }
+}

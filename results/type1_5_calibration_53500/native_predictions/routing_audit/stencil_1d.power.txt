@@ -1,0 +1,9 @@
+
+ ------  GPU power prediction ------
+ Access type : 3
+ Runtime [ms] : 0.421278
+ Warp/s : 3.52003e+09
+ FLOP/s : 1.12641e+12
+ Load/s : 5.40676e+12
+ Store/s : 1.80225e+12
+ Predicted GPU power [W] : 757.251

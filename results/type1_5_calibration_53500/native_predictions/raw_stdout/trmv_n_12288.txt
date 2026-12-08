@@ -1,0 +1,10 @@
+[reuse] Updated problem size to 12288: /var/tmp/pbs.53500.pbs/amd_genaspen_type1_5_supplement_53500/genaspen_work/kernels/trmv/app.aspen
+flops 1.51007e+08
+
+loads 1.20806e+09
+
+stores 98304
+
+runtime 5.3979
+power_W 284.014
+energy_J 1.53308

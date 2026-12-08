@@ -1,0 +1,865 @@
+[COMPILE] softmax
+[MEASURE] softmax
+[BASELINE] HOTSPOT=52.0 C next-run threshold=55.0 C
+
+[RUN] softmax train n=1048576 iterations=101078
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 44 power/temperature samples to power_softmax_20261124_013843_N1048576_iter101078.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+softmax,1048576,101078,1.478155,0.014624,215.108624,0.215109
+[POWER] mean=294.027 W std=2.192 W CV=0.75% selected=37/44 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-44 time_ms=350.498-2150.539 median=294.000 W MAD=1.000 W tolerance=8.820 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/softmax/power_softmax_20261124_013843_N1048576_iter101078.csv
+[COOL] HOTSPOT=52.0 C baseline=52.0 C
+
+[RUN] softmax train n=4194304 iterations=39890
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 27 power/temperature samples to power_softmax_20261124_013848_N4194304_iter39890.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+softmax,4194304,39890,1.081075,0.027101,464.290170,0.464290
+[POWER] mean=522.727 W std=9.701 W CV=1.86% selected=22/27 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=6-27 time_ms=250.725-1300.471 median=523.000 W MAD=6.000 W tolerance=36.000 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/softmax/power_softmax_20261124_013848_N4194304_iter39890.csv
+[COOL] HOTSPOT=53.0 C baseline=52.0 C
+
+[RUN] softmax train n=16777216 iterations=13135
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 23 power/temperature samples to power_softmax_20261124_013852_N16777216_iter13135.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+softmax,16777216,13135,1.031901,0.078561,640.668163,0.640668
+[POWER] mean=757.125 W std=5.328 W CV=0.70% selected=16/23 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-23 time_ms=350.537-1100.566 median=759.000 W MAD=1.000 W tolerance=22.770 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/softmax/power_softmax_20261124_013852_N16777216_iter13135.csv
+[COOL] HOTSPOT=54.0 C baseline=52.0 C
+
+[RUN] softmax train n=67108864 iterations=3546
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 22 power/temperature samples to power_softmax_20261124_013857_N67108864_iter3546.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+softmax,67108864,3546,1.062163,0.299538,672.123018,0.672123
+[POWER] mean=757.000 W std=5.224 W CV=0.69% selected=15/22 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-22 time_ms=350.667-1050.689 median=759.000 W MAD=1.000 W tolerance=22.770 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/softmax/power_softmax_20261124_013857_N67108864_iter3546.csv
+[COOL] HOTSPOT=54.0 C baseline=52.0 C
+
+[RUN] softmax train n=268435456 iterations=913
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 22 power/temperature samples to power_softmax_20261124_013902_N268435456_iter913.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+softmax,268435456,913,1.071480,1.173581,686.195709,0.686196
+[POWER] mean=757.133 W std=5.208 W CV=0.69% selected=15/22 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-22 time_ms=350.498-1050.513 median=759.000 W MAD=1.000 W tolerance=22.770 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/softmax/power_softmax_20261124_013902_N268435456_iter913.csv
+[COOL] HOTSPOT=55.0 C baseline=52.0 C
+
+[RUN] softmax train n=1073741824 iterations=230
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 22 power/temperature samples to power_softmax_20261124_013911_N1073741824_iter230.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+softmax,1073741824,230,1.072633,4.663621,690.713402,0.690713
+[POWER] mean=757.267 W std=4.891 W CV=0.65% selected=15/22 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-22 time_ms=350.493-1050.791 median=759.000 W MAD=1.000 W tolerance=22.770 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/softmax/power_softmax_20261124_013911_N1073741824_iter230.csv
+[COOL] HOTSPOT=55.0 C baseline=52.0 C
+
+[RUN] softmax train n=2147483648 iterations=111
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 21 power/temperature samples to power_softmax_20261124_013926_N2147483648_iter111.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+softmax,2147483648,111,1.035058,9.324851,690.890490,0.690890
+[POWER] mean=757.143 W std=4.753 W CV=0.63% selected=14/21 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-21 time_ms=350.691-1000.715 median=758.500 W MAD=1.500 W tolerance=22.755 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/softmax/power_softmax_20261124_013926_N2147483648_iter111.csv
+[COOL] HOTSPOT=55.0 C baseline=52.0 C
+
+[RUN] softmax train n=4100000000 iterations=55
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 37 power/temperature samples to power_softmax_20261124_013953_N4100000000_iter55.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+softmax,4100000000,55,1.807181,32.857844,374.339843,0.374340
+[POWER] mean=719.667 W std=4.634 W CV=0.64% selected=30/37 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-37 time_ms=350.643-1800.498 median=722.000 W MAD=0.250 W tolerance=21.660 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/softmax/power_softmax_20261124_013953_N4100000000_iter55.csv
+[COOL] HOTSPOT=55.0 C baseline=52.0 C
+
+[RUN] softmax target n=270000000 iterations=908
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 22 power/temperature samples to power_softmax_20261124_014002_N270000000_iter908.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+softmax,270000000,908,1.069192,1.177524,687.884081,0.687884
+[POWER] mean=757.133 W std=5.208 W CV=0.69% selected=15/22 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-22 time_ms=350.515-1050.536 median=759.000 W MAD=1.000 W tolerance=22.770 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/softmax/power_softmax_20261124_014002_N270000000_iter908.csv
+[COOL] HOTSPOT=55.0 C baseline=52.0 C
+
+[RUN] softmax target n=1000000000 iterations=247
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 22 power/temperature samples to power_softmax_20261124_014015_N1000000000_iter247.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+softmax,1000000000,247,1.072968,4.344002,690.607488,0.690607
+[POWER] mean=757.267 W std=4.891 W CV=0.65% selected=15/22 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-22 time_ms=350.612-1050.629 median=759.000 W MAD=1.000 W tolerance=22.770 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/softmax/power_softmax_20261124_014015_N1000000000_iter247.csv
+[COOL] HOTSPOT=55.0 C baseline=52.0 C
+
+[RUN] softmax target n=4000000000 iterations=56
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 36 power/temperature samples to power_softmax_20261124_014044_N4000000000_iter56.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+softmax,4000000000,56,1.797152,32.091995,373.925021,0.373925
+[POWER] mean=719.655 W std=4.761 W CV=0.66% selected=29/36 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-36 time_ms=350.469-1750.508 median=721.000 W MAD=1.000 W tolerance=21.630 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/softmax/power_softmax_20261124_014044_N4000000000_iter56.csv
+
+[DONE] 11 measurements
+[COMPILE] gelu
+[MEASURE] gelu
+[BASELINE] HOTSPOT=55.0 C next-run threshold=58.0 C
+
+[RUN] gelu train n=1048576 iterations=91799
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 46 power/temperature samples to power_gelu_20261124_014106_N1048576_iter91799.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+gelu,1048576,91799,1.650074,0.017975,466.685742,0.466686
+[POWER] mean=410.641 W std=3.116 W CV=0.76% selected=39/46 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-46 time_ms=350.584-2250.607 median=410.000 W MAD=2.000 W tolerance=12.300 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/gelu/power_gelu_20261124_014106_N1048576_iter91799.csv
+[COOL] HOTSPOT=55.0 C baseline=55.0 C
+
+[RUN] gelu train n=4194304 iterations=38426
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 32 power/temperature samples to power_gelu_20261124_014111_N4194304_iter38426.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+gelu,4194304,38426,1.353402,0.035221,952.682580,0.952683
+[POWER] mean=735.160 W std=6.355 W CV=0.86% selected=25/32 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-32 time_ms=350.633-1550.670 median=737.000 W MAD=3.000 W tolerance=22.110 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/gelu/power_gelu_20261124_014111_N4194304_iter38426.csv
+[COOL] HOTSPOT=57.0 C baseline=55.0 C
+
+[RUN] gelu train n=16777216 iterations=12738
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 35 power/temperature samples to power_gelu_20261124_014116_N16777216_iter12738.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+gelu,16777216,12738,1.638077,0.128598,1043.702702,1.043703
+[POWER] mean=758.321 W std=4.028 W CV=0.53% selected=28/35 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-35 time_ms=350.788-1700.536 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/gelu/power_gelu_20261124_014116_N16777216_iter12738.csv
+[COOL] HOTSPOT=57.0 C baseline=55.0 C
+
+[RUN] gelu train n=67108864 iterations=3413
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 36 power/temperature samples to power_gelu_20261124_014123_N67108864_iter3413.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+gelu,67108864,3413,1.732395,0.507587,1057.692115,1.057692
+[POWER] mean=758.483 W std=4.006 W CV=0.53% selected=29/36 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-36 time_ms=350.514-1750.545 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/gelu/power_gelu_20261124_014123_N67108864_iter3413.csv
+[COOL] HOTSPOT=57.0 C baseline=55.0 C
+
+[RUN] gelu train n=268435456 iterations=880
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 36 power/temperature samples to power_gelu_20261124_014130_N268435456_iter880.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+gelu,268435456,880,1.792850,2.037330,1054.067686,1.054068
+[POWER] mean=758.483 W std=3.952 W CV=0.52% selected=29/36 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-36 time_ms=350.565-1750.608 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/gelu/power_gelu_20261124_014130_N268435456_iter880.csv
+[COOL] HOTSPOT=57.0 C baseline=55.0 C
+
+[RUN] gelu train n=1073741824 iterations=222
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 36 power/temperature samples to power_gelu_20261124_014141_N1073741824_iter222.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+gelu,1073741824,222,1.791837,8.071340,1064.251409,1.064251
+[POWER] mean=758.586 W std=3.591 W CV=0.47% selected=29/36 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-36 time_ms=350.505-1750.537 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/gelu/power_gelu_20261124_014141_N1073741824_iter222.csv
+[COOL] HOTSPOT=58.0 C baseline=55.0 C
+
+[RUN] gelu train n=2147483648 iterations=107
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 35 power/temperature samples to power_gelu_20261124_014156_N2147483648_iter107.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+gelu,2147483648,107,1.731441,16.181694,1061.685441,1.061685
+[POWER] mean=758.643 W std=3.325 W CV=0.44% selected=28/35 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-35 time_ms=350.601-1700.611 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/gelu/power_gelu_20261124_014156_N2147483648_iter107.csv
+[COOL] HOTSPOT=57.0 C baseline=55.0 C
+
+[RUN] gelu train n=4100000000 iterations=53
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 39 power/temperature samples to power_gelu_20261124_014223_N4100000000_iter53.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+gelu,4100000000,53,1.904238,35.929024,912.910961,0.912911
+[POWER] mean=758.485 W std=4.139 W CV=0.55% selected=33/39 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=7-39 time_ms=300.609-1900.667 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/gelu/power_gelu_20261124_014223_N4100000000_iter53.csv
+[COOL] HOTSPOT=57.0 C baseline=55.0 C
+
+[RUN] gelu target n=270000000 iterations=875
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 36 power/temperature samples to power_gelu_20261124_014232_N270000000_iter875.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+gelu,270000000,875,1.774039,2.027473,1065.365713,1.065366
+[POWER] mean=758.517 W std=3.961 W CV=0.52% selected=29/36 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-36 time_ms=350.616-1750.465 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/gelu/power_gelu_20261124_014232_N270000000_iter875.csv
+[COOL] HOTSPOT=57.0 C baseline=55.0 C
+
+[RUN] gelu target n=1000000000 iterations=239
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 37 power/temperature samples to power_gelu_20261124_014242_N1000000000_iter239.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+gelu,1000000000,239,1.803000,7.543934,1060.454654,1.060455
+[POWER] mean=758.667 W std=3.527 W CV=0.46% selected=30/37 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-37 time_ms=350.509-1800.552 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/gelu/power_gelu_20261124_014242_N1000000000_iter239.csv
+[COOL] HOTSPOT=58.0 C baseline=55.0 C
+
+[RUN] gelu target n=4000000000 iterations=54
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 39 power/temperature samples to power_gelu_20261124_014307_N4000000000_iter54.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+gelu,4000000000,54,1.917300,35.505561,901.267270,0.901267
+[POWER] mean=758.485 W std=4.169 W CV=0.55% selected=33/39 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=7-39 time_ms=300.730-1900.508 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/gelu/power_gelu_20261124_014307_N4000000000_iter54.csv
+
+[DONE] 11 measurements
+[COMPILE] relu
+[MEASURE] relu
+[BASELINE] HOTSPOT=56.0 C next-run threshold=59.0 C
+
+[RUN] relu train n=1048576 iterations=105282
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 44 power/temperature samples to power_relu_20261124_014329_N1048576_iter105282.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+relu,1048576,105282,1.500651,0.014254,73.565507,0.073566
+[POWER] mean=258.081 W std=1.722 W CV=0.67% selected=37/44 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-44 time_ms=350.567-2150.624 median=258.000 W MAD=1.000 W tolerance=7.740 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/relu/power_relu_20261124_014329_N1048576_iter105282.csv
+[COOL] HOTSPOT=56.0 C baseline=56.0 C
+
+[RUN] relu train n=4194304 iterations=40431
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 28 power/temperature samples to power_relu_20261124_014334_N4194304_iter40431.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+relu,4194304,40431,1.087307,0.026893,155.963205,0.155963
+[POWER] mean=420.682 W std=5.592 W CV=1.33% selected=22/28 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=7-28 time_ms=300.689-1350.707 median=422.000 W MAD=3.000 W tolerance=18.000 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/relu/power_relu_20261124_014334_N4194304_iter40431.csv
+[COOL] HOTSPOT=56.0 C baseline=56.0 C
+
+[RUN] relu train n=16777216 iterations=13373
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 23 power/temperature samples to power_relu_20261124_014339_N16777216_iter13373.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+relu,16777216,13373,1.025309,0.076670,218.823540,0.218824
+[POWER] mean=626.125 W std=5.005 W CV=0.80% selected=16/23 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-23 time_ms=350.636-1100.470 median=627.000 W MAD=2.250 W tolerance=18.810 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/relu/power_relu_20261124_014339_N16777216_iter13373.csv
+[COOL] HOTSPOT=57.0 C baseline=56.0 C
+
+[RUN] relu train n=67108864 iterations=3630
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 21 power/temperature samples to power_relu_20261124_014343_N67108864_iter3630.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+relu,67108864,3630,0.998081,0.274953,244.073555,0.244074
+[POWER] mean=756.857 W std=5.304 W CV=0.70% selected=14/21 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-21 time_ms=350.478-1000.496 median=758.500 W MAD=1.500 W tolerance=22.755 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/relu/power_relu_20261124_014343_N67108864_iter3630.csv
+[COOL] HOTSPOT=57.0 C baseline=56.0 C
+
+[RUN] relu train n=268435456 iterations=937
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 20 power/temperature samples to power_relu_20261124_014349_N268435456_iter937.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+relu,268435456,937,0.985256,1.051500,255.288104,0.255288
+[POWER] mean=756.692 W std=5.544 W CV=0.73% selected=13/20 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-20 time_ms=350.568-950.587 median=757.000 W MAD=3.000 W tolerance=22.710 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/relu/power_relu_20261124_014349_N268435456_iter937.csv
+[COOL] HOTSPOT=57.0 C baseline=56.0 C
+
+[RUN] relu train n=1073741824 iterations=236
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 20 power/temperature samples to power_relu_20261124_014357_N1073741824_iter236.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+relu,1073741824,236,0.982874,4.164721,257.818399,0.257818
+[POWER] mean=756.846 W std=5.145 W CV=0.68% selected=13/20 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-20 time_ms=350.506-950.523 median=758.000 W MAD=2.000 W tolerance=22.740 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/relu/power_relu_20261124_014357_N1073741824_iter236.csv
+[COOL] HOTSPOT=57.0 C baseline=56.0 C
+
+[RUN] relu train n=2147483648 iterations=114
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 20 power/temperature samples to power_relu_20261124_014411_N2147483648_iter114.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+relu,2147483648,114,0.957711,8.400976,255.623120,0.255623
+[POWER] mean=756.692 W std=4.785 W CV=0.63% selected=13/20 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-20 time_ms=350.687-950.704 median=758.000 W MAD=2.000 W tolerance=22.740 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/relu/power_relu_20261124_014411_N2147483648_iter114.csv
+[COOL] HOTSPOT=57.0 C baseline=56.0 C
+
+[RUN] relu train n=4100000000 iterations=56
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 36 power/temperature samples to power_relu_20261124_014436_N4100000000_iter56.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+relu,4100000000,56,1.795727,32.066561,127.859049,0.127859
+[POWER] mean=611.393 W std=3.938 W CV=0.64% selected=28/36 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=9-36 time_ms=400.551-1750.587 median=612.000 W MAD=1.000 W tolerance=18.360 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/relu/power_relu_20261124_014436_N4100000000_iter56.csv
+[COOL] HOTSPOT=57.0 C baseline=56.0 C
+
+[RUN] relu target n=270000000 iterations=932
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 20 power/temperature samples to power_relu_20261124_014445_N270000000_iter932.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+relu,270000000,932,0.986561,1.058542,255.067737,0.255068
+[POWER] mean=756.615 W std=5.531 W CV=0.73% selected=13/20 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-20 time_ms=350.540-950.549 median=758.000 W MAD=2.000 W tolerance=22.740 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/relu/power_relu_20261124_014445_N270000000_iter932.csv
+[COOL] HOTSPOT=57.0 C baseline=56.0 C
+
+[RUN] relu target n=1000000000 iterations=254
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 20 power/temperature samples to power_relu_20261124_014453_N1000000000_iter254.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+relu,1000000000,254,0.989989,3.897596,256.568409,0.256568
+[POWER] mean=756.769 W std=5.102 W CV=0.67% selected=13/20 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-20 time_ms=350.635-950.659 median=758.000 W MAD=2.000 W tolerance=22.740 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/relu/power_relu_20261124_014453_N1000000000_iter254.csv
+[COOL] HOTSPOT=57.0 C baseline=56.0 C
+
+[RUN] relu target n=4000000000 iterations=58
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 36 power/temperature samples to power_relu_20261124_014517_N4000000000_iter58.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+relu,4000000000,58,1.795916,30.964073,129.181970,0.129182
+[POWER] mean=611.655 W std=3.754 W CV=0.61% selected=29/36 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-36 time_ms=350.600-1750.641 median=612.000 W MAD=2.000 W tolerance=18.360 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/relu/power_relu_20261124_014517_N4000000000_iter58.csv
+
+[DONE] 11 measurements
+[COMPILE] stencil_1d
+[MEASURE] stencil_1d
+[BASELINE] HOTSPOT=56.0 C next-run threshold=59.0 C
+
+[RUN] stencil_1d train n=1048576 iterations=97482
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 42 power/temperature samples to power_stencil_1d_20261124_014539_N1048576_iter97482.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_1d,1048576,97482,1.428019,0.014649,357.898919,0.357899
+[POWER] mean=273.139 W std=2.072 W CV=0.76% selected=36/42 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=7-42 time_ms=300.484-2050.515 median=273.000 W MAD=1.000 W tolerance=8.190 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_1d/power_stencil_1d_20261124_014539_N1048576_iter97482.csv
+[COOL] HOTSPOT=56.0 C baseline=56.0 C
+
+[RUN] stencil_1d train n=4194304 iterations=39391
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 28 power/temperature samples to power_stencil_1d_20261124_014544_N4194304_iter39391.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_1d,4194304,39391,1.117313,0.028365,739.353631,0.739354
+[POWER] mean=469.333 W std=3.838 W CV=0.82% selected=21/28 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-28 time_ms=350.610-1350.642 median=470.000 W MAD=2.000 W tolerance=14.100 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_1d/power_stencil_1d_20261124_014544_N4194304_iter39391.csv
+[COOL] HOTSPOT=56.0 C baseline=56.0 C
+
+[RUN] stencil_1d train n=16777216 iterations=13050
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 23 power/temperature samples to power_stencil_1d_20261124_014549_N16777216_iter13050.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_1d,16777216,13050,1.062746,0.081437,1030.079502,1.030080
+[POWER] mean=671.562 W std=6.928 W CV=1.03% selected=16/23 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-23 time_ms=350.638-1100.652 median=672.000 W MAD=4.500 W tolerance=27.000 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_1d/power_stencil_1d_20261124_014549_N16777216_iter13050.csv
+[COOL] HOTSPOT=57.0 C baseline=56.0 C
+
+[RUN] stencil_1d train n=67108864 iterations=3520
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 22 power/temperature samples to power_stencil_1d_20261124_014553_N67108864_iter3520.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_1d,67108864,3520,1.073581,0.304994,1100.165226,1.100165
+[POWER] mean=756.933 W std=5.189 W CV=0.69% selected=15/22 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-22 time_ms=350.540-1050.559 median=759.000 W MAD=1.000 W tolerance=22.770 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_1d/power_stencil_1d_20261124_014553_N67108864_iter3520.csv
+[COOL] HOTSPOT=57.0 C baseline=56.0 C
+
+[RUN] stencil_1d train n=268435456 iterations=910
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 23 power/temperature samples to power_stencil_1d_20261124_014559_N268435456_iter910.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_1d,268435456,910,1.096841,1.205320,1113.544739,1.113545
+[POWER] mean=757.250 W std=5.132 W CV=0.68% selected=16/23 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-23 time_ms=350.664-1100.680 median=759.000 W MAD=1.000 W tolerance=22.770 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_1d/power_stencil_1d_20261124_014559_N268435456_iter910.csv
+[COOL] HOTSPOT=57.0 C baseline=56.0 C
+
+[RUN] stencil_1d train n=1073741824 iterations=229
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 22 power/temperature samples to power_stencil_1d_20261124_014608_N1073741824_iter229.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_1d,1073741824,229,1.083798,4.732743,1134.375852,1.134376
+[POWER] mean=757.333 W std=4.880 W CV=0.64% selected=15/22 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-22 time_ms=350.626-1050.467 median=759.000 W MAD=1.000 W tolerance=22.770 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_1d/power_stencil_1d_20261124_014608_N1073741824_iter229.csv
+[COOL] HOTSPOT=58.0 C baseline=56.0 C
+
+[RUN] stencil_1d train n=2147483648 iterations=111
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 22 power/temperature samples to power_stencil_1d_20261124_014621_N2147483648_iter111.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_1d,2147483648,111,1.058101,9.532442,1126.407915,1.126408
+[POWER] mean=757.400 W std=4.672 W CV=0.62% selected=15/22 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-22 time_ms=350.518-1050.539 median=759.000 W MAD=1.000 W tolerance=22.770 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_1d/power_stencil_1d_20261124_014621_N2147483648_iter111.csv
+[COOL] HOTSPOT=58.0 C baseline=56.0 C
+
+[RUN] stencil_1d train n=4100000000 iterations=55
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 36 power/temperature samples to power_stencil_1d_20261124_014647_N4100000000_iter55.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_1d,4100000000,55,1.792703,32.594598,628.938578,0.628939
+[POWER] mean=662.517 W std=3.906 W CV=0.59% selected=29/36 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-36 time_ms=350.534-1750.564 median=664.000 W MAD=1.000 W tolerance=19.920 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_1d/power_stencil_1d_20261124_014647_N4100000000_iter55.csv
+[COOL] HOTSPOT=57.0 C baseline=56.0 C
+
+[RUN] stencil_1d target n=270000000 iterations=905
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 22 power/temperature samples to power_stencil_1d_20261124_014655_N270000000_iter905.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_1d,270000000,905,1.089634,1.204015,1121.248144,1.121248
+[POWER] mean=757.133 W std=5.208 W CV=0.69% selected=15/22 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-22 time_ms=350.704-1050.719 median=759.000 W MAD=1.000 W tolerance=22.770 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_1d/power_stencil_1d_20261124_014655_N270000000_iter905.csv
+[COOL] HOTSPOT=58.0 C baseline=56.0 C
+
+[RUN] stencil_1d target n=1000000000 iterations=247
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 23 power/temperature samples to power_stencil_1d_20261124_014704_N1000000000_iter247.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_1d,1000000000,247,1.099401,4.451017,1123.338731,1.123339
+[POWER] mean=757.438 W std=4.774 W CV=0.63% selected=16/23 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-23 time_ms=350.753-1100.496 median=759.000 W MAD=1.000 W tolerance=22.770 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_1d/power_stencil_1d_20261124_014704_N1000000000_iter247.csv
+[COOL] HOTSPOT=58.0 C baseline=56.0 C
+
+[RUN] stencil_1d target n=4000000000 iterations=56
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 36 power/temperature samples to power_stencil_1d_20261124_014728_N4000000000_iter56.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_1d,4000000000,56,1.790022,31.964680,625.690601,0.625691
+[POWER] mean=661.552 W std=3.978 W CV=0.60% selected=29/36 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-36 time_ms=350.478-1750.509 median=663.000 W MAD=1.000 W tolerance=19.890 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_1d/power_stencil_1d_20261124_014728_N4000000000_iter56.csv
+
+[DONE] 11 measurements
+[COMPILE] stencil_2d
+[MEASURE] stencil_2d
+[BASELINE] HOTSPOT=56.0 C next-run threshold=59.0 C
+
+[RUN] stencil_2d train n=512 iterations=116133
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 52 power/temperature samples to power_stencil_2d_20261124_014750_N512_iter116133.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_2d,512,116133,1.822871,0.015696,200.410717,0.200411
+[POWER] mean=229.689 W std=1.311 W CV=0.57% selected=45/52 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-52 time_ms=350.484-2550.535 median=230.000 W MAD=1.000 W tolerance=6.900 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_2d/power_stencil_2d_20261124_014750_N512_iter116133.csv
+[COOL] HOTSPOT=56.0 C baseline=56.0 C
+
+[RUN] stencil_2d train n=1024 iterations=77978
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 58 power/temperature samples to power_stencil_2d_20261124_014757_N1024_iter77978.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_2d,1024,77978,2.358918,0.030251,415.949357,0.415949
+[POWER] mean=348.196 W std=2.245 W CV=0.64% selected=51/58 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-58 time_ms=350.474-2850.533 median=348.000 W MAD=1.000 W tolerance=10.440 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_2d/power_stencil_2d_20261124_014757_N1024_iter77978.csv
+[COOL] HOTSPOT=56.0 C baseline=56.0 C
+
+[RUN] stencil_2d train n=2048 iterations=34936
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 60 power/temperature samples to power_stencil_2d_20261124_014804_N2048_iter34936.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_2d,2048,34936,2.736353,0.078325,642.602250,0.642602
+[POWER] mean=473.327 W std=2.431 W CV=0.51% selected=52/60 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=9-60 time_ms=400.601-2950.634 median=474.000 W MAD=1.000 W tolerance=14.220 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_2d/power_stencil_2d_20261124_014804_N2048_iter34936.csv
+[COOL] HOTSPOT=57.0 C baseline=56.0 C
+
+[RUN] stencil_2d train n=4096 iterations=10896
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 71 power/temperature samples to power_stencil_2d_20261124_014811_N4096_iter10896.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_2d,4096,10896,3.444099,0.316088,636.931395,0.636931
+[POWER] mean=541.365 W std=2.714 W CV=0.50% selected=63/71 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=9-71 time_ms=400.511-3500.588 median=542.000 W MAD=1.000 W tolerance=16.260 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_2d/power_stencil_2d_20261124_014811_N4096_iter10896.csv
+[COOL] HOTSPOT=57.0 C baseline=56.0 C
+
+[RUN] stencil_2d train n=8192 iterations=2872
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 77 power/temperature samples to power_stencil_2d_20261124_014821_N8192_iter2872.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_2d,8192,2872,3.804756,1.324776,607.881209,0.607881
+[POWER] mean=566.449 W std=2.862 W CV=0.51% selected=69/77 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=9-77 time_ms=400.736-3800.546 median=567.000 W MAD=1.000 W tolerance=17.010 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_2d/power_stencil_2d_20261124_014821_N8192_iter2872.csv
+[COOL] HOTSPOT=57.0 C baseline=56.0 C
+
+[RUN] stencil_2d train n=16384 iterations=738
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 80 power/temperature samples to power_stencil_2d_20261124_014832_N16384_iter738.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_2d,16384,738,3.959799,5.365582,600.349717,0.600350
+[POWER] mean=568.861 W std=2.613 W CV=0.46% selected=72/80 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=9-80 time_ms=400.717-3950.527 median=570.000 W MAD=0.000 W tolerance=17.100 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_2d/power_stencil_2d_20261124_014832_N16384_iter738.csv
+[COOL] HOTSPOT=58.0 C baseline=56.0 C
+
+[RUN] stencil_2d train n=32768 iterations=183
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 84 power/temperature samples to power_stencil_2d_20261124_014848_N32768_iter183.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_2d,32768,183,4.183696,22.861726,563.601456,0.563601
+[POWER] mean=554.987 W std=2.840 W CV=0.51% selected=77/84 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-84 time_ms=350.488-4150.583 median=556.000 W MAD=1.000 W tolerance=16.680 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_2d/power_stencil_2d_20261124_014848_N32768_iter183.csv
+[COOL] HOTSPOT=58.0 C baseline=56.0 C
+
+[RUN] stencil_2d train n=65536 iterations=46
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 362 power/temperature samples to power_stencil_2d_20261124_014937_N65536_iter46.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_2d,65536,46,18.054861,392.496985,131.312111,0.131312
+[POWER] mean=366.629 W std=5.792 W CV=1.58% selected=361/362 quality=CHECK_NO_IDLE_LEVEL
+[PLATEAU] CSV_data_rows=2-362 time_ms=50.713-18050.671 median=368.000 W MAD=3.000 W tolerance=18.000 W method=whole_trace_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_2d/power_stencil_2d_20261124_014937_N65536_iter46.csv
+[COOL] HOTSPOT=57.0 C baseline=56.0 C
+
+[RUN] stencil_2d target n=8000 iterations=3006
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 79 power/temperature samples to power_stencil_2d_20261124_015004_N8000_iter3006.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_2d,8000,3006,3.903074,1.298428,591.484599,0.591485
+[POWER] mean=557.873 W std=2.432 W CV=0.44% selected=71/79 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=9-79 time_ms=400.489-3900.569 median=558.000 W MAD=1.000 W tolerance=16.740 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_2d/power_stencil_2d_20261124_015004_N8000_iter3006.csv
+[COOL] HOTSPOT=58.0 C baseline=56.0 C
+
+[RUN] stencil_2d target n=32000 iterations=190
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 86 power/temperature samples to power_stencil_2d_20261124_015019_N32000_iter190.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_2d,32000,190,4.251309,22.375311,549.176725,0.549177
+[POWER] mean=549.823 W std=2.735 W CV=0.50% selected=79/86 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-86 time_ms=350.475-4250.572 median=551.000 W MAD=1.000 W tolerance=16.530 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_2d/power_stencil_2d_20261124_015019_N32000_iter190.csv
+[COOL] HOTSPOT=58.0 C baseline=56.0 C
+
+[RUN] stencil_2d target n=64000 iterations=48
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 369 power/temperature samples to power_stencil_2d_20261124_015104_N64000_iter48.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_2d,64000,48,18.440539,384.177897,127.940728,0.127941
+[POWER] mean=366.704 W std=6.323 W CV=1.72% selected=368/369 quality=CHECK_NO_IDLE_LEVEL
+[PLATEAU] CSV_data_rows=2-369 time_ms=50.632-18400.605 median=368.000 W MAD=3.000 W tolerance=18.000 W method=whole_trace_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_2d/power_stencil_2d_20261124_015104_N64000_iter48.csv
+
+[DONE] 11 measurements
+[COMPILE] stencil_3d
+[MEASURE] stencil_3d
+[BASELINE] HOTSPOT=58.0 C next-run threshold=61.0 C
+
+[RUN] stencil_3d train n=16 iterations=157356
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 58 power/temperature samples to power_stencil_3d_20261124_015127_N16_iter157356.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_3d,16,157356,1.826014,0.011604,3.176739,0.003177
+[POWER] mean=187.660 W std=0.999 W CV=0.53% selected=53/58 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=6-58 time_ms=250.551-2850.610 median=188.000 W MAD=0.000 W tolerance=5.640 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_3d/power_stencil_3d_20261124_015127_N16_iter157356.csv
+[COOL] HOTSPOT=58.0 C baseline=58.0 C
+
+[RUN] stencil_3d train n=32 iterations=157563
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 59 power/temperature samples to power_stencil_3d_20261124_015134_N32_iter157563.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_3d,32,157563,1.872275,0.011883,24.818586,0.024819
+[POWER] mean=197.833 W std=1.285 W CV=0.65% selected=54/59 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=6-59 time_ms=250.570-2900.612 median=198.000 W MAD=0.000 W tolerance=5.940 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_3d/power_stencil_3d_20261124_015134_N32_iter157563.csv
+[COOL] HOTSPOT=57.0 C baseline=58.0 C
+
+[RUN] stencil_3d train n=64 iterations=110978
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 59 power/temperature samples to power_stencil_3d_20261124_015140_N64_iter110978.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_3d,64,110978,2.192477,0.019756,119.422007,0.119422
+[POWER] mean=271.404 W std=1.796 W CV=0.66% selected=52/59 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-59 time_ms=350.508-2900.582 median=271.000 W MAD=1.000 W tolerance=8.130 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_3d/power_stencil_3d_20261124_015140_N64_iter110978.csv
+[COOL] HOTSPOT=57.0 C baseline=58.0 C
+
+[RUN] stencil_3d train n=128 iterations=56433
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 147 power/temperature samples to power_stencil_3d_20261124_015151_N128_iter56433.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_3d,128,56433,6.990352,0.123870,152.372470,0.152372
+[POWER] mean=519.504 W std=2.185 W CV=0.42% selected=139/147 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=9-147 time_ms=400.492-7300.669 median=520.000 W MAD=1.000 W tolerance=15.600 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_3d/power_stencil_3d_20261124_015151_N128_iter56433.csv
+[COOL] HOTSPOT=58.0 C baseline=58.0 C
+
+[RUN] stencil_3d train n=256 iterations=9329
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 332 power/temperature samples to power_stencil_3d_20261124_015216_N256_iter9329.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_3d,256,9329,16.509926,1.769742,85.320301,0.085320
+[POWER] mean=507.451 W std=2.067 W CV=0.41% selected=324/332 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=9-332 time_ms=400.501-16550.607 median=508.000 W MAD=1.000 W tolerance=15.240 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_3d/power_stencil_3d_20261124_015216_N256_iter9329.csv
+[COOL] HOTSPOT=59.0 C baseline=58.0 C
+
+[RUN] stencil_3d train n=512 iterations=1259
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 436 power/temperature samples to power_stencil_3d_20261124_015257_N512_iter1259.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_3d,512,1259,21.742420,17.269595,69.947185,0.069947
+[POWER] mean=523.077 W std=2.523 W CV=0.48% selected=428/436 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=9-436 time_ms=400.618-21750.657 median=523.000 W MAD=2.000 W tolerance=15.690 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_3d/power_stencil_3d_20261124_015257_N512_iter1259.csv
+[COOL] HOTSPOT=58.0 C baseline=58.0 C
+
+[RUN] stencil_3d train n=1800 iterations=27
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 1687 power/temperature samples to power_stencil_3d_20261124_015524_N1800_iter27.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_3d,1800,27,84.334453,3123.498264,16.804235,0.016804
+[POWER] mean=278.203 W std=2.948 W CV=1.06% selected=118/1687 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=504-621 time_ms=25150.511-31000.627 median=277.000 W MAD=2.000 W tolerance=12.000 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_3d/power_stencil_3d_20261124_015524_N1800_iter27.csv
+[COOL] HOTSPOT=55.0 C baseline=58.0 C
+
+[RUN] stencil_3d target n=500 iterations=1348
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 84 power/temperature samples to power_stencil_3d_20261124_015659_N500_iter1348.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_3d,500,1348,4.164007,3.089026,364.192443,0.364192
+[POWER] mean=729.513 W std=3.272 W CV=0.45% selected=76/84 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=9-84 time_ms=400.566-4150.636 median=730.000 W MAD=1.000 W tolerance=21.900 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_3d/power_stencil_3d_20261124_015659_N500_iter1348.csv
+[COOL] HOTSPOT=57.0 C baseline=58.0 C
+
+[RUN] stencil_3d target n=1024 iterations=143
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 368 power/temperature samples to power_stencil_3d_20261124_015729_N1024_iter143.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_3d,1024,143,18.395393,128.639109,75.122383,0.075122
+[POWER] mean=566.560 W std=6.198 W CV=1.09% selected=359/368 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=10-368 time_ms=450.480-18350.630 median=567.000 W MAD=2.000 W tolerance=17.010 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_3d/power_stencil_3d_20261124_015729_N1024_iter143.csv
+[COOL] HOTSPOT=58.0 C baseline=58.0 C
+
+[RUN] stencil_3d target n=1760 iterations=29
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 1548 power/temperature samples to power_stencil_3d_20261124_015941_N1760_iter29.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+stencil_3d,1760,29,77.357031,2667.483836,18.394107,0.018394
+[POWER] mean=283.535 W std=6.445 W CV=2.27% selected=99/1548 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=546-644 time_ms=27250.524-32150.621 median=282.000 W MAD=4.000 W tolerance=24.000 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/stencil_3d/power_stencil_3d_20261124_015941_N1760_iter29.csv
+
+[DONE] 10 measurements
+[COMPILE] laplace
+[MEASURE] laplace
+[BASELINE] HOTSPOT=58.0 C next-run threshold=61.0 C
+
+[RUN] laplace train n=512 iterations=114537
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 49 power/temperature samples to power_laplace_20261124_020005_N512_iter114537.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+laplace,512,114537,1.649726,0.014403,163.800906,0.163801
+[POWER] mean=229.581 W std=1.516 W CV=0.66% selected=43/49 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=7-49 time_ms=300.607-2400.650 median=230.000 W MAD=0.000 W tolerance=6.900 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/laplace/power_laplace_20261124_020005_N512_iter114537.csv
+[COOL] HOTSPOT=58.0 C baseline=58.0 C
+
+[RUN] laplace train n=1024 iterations=90144
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 57 power/temperature samples to power_laplace_20261124_020012_N1024_iter90144.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+laplace,1024,90144,2.238603,0.024834,380.016244,0.380016
+[POWER] mean=344.020 W std=2.437 W CV=0.71% selected=50/57 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-57 time_ms=350.562-2800.626 median=345.000 W MAD=1.000 W tolerance=10.350 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/laplace/power_laplace_20261124_020012_N1024_iter90144.csv
+[COOL] HOTSPOT=58.0 C baseline=58.0 C
+
+[RUN] laplace train n=2048 iterations=35968
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 51 power/temperature samples to power_laplace_20261124_020018_N2048_iter35968.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+laplace,2048,35968,2.301326,0.063983,589.984336,0.589984
+[POWER] mean=491.488 W std=2.720 W CV=0.55% selected=43/51 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=9-51 time_ms=400.571-2500.606 median=492.000 W MAD=1.000 W tolerance=14.760 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/laplace/power_laplace_20261124_020018_N2048_iter35968.csv
+[COOL] HOTSPOT=58.0 C baseline=58.0 C
+
+[RUN] laplace train n=4096 iterations=11914
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 57 power/temperature samples to power_laplace_20261124_020025_N4096_iter11914.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+laplace,4096,11914,2.727472,0.228930,659.568265,0.659568
+[POWER] mean=580.857 W std=3.253 W CV=0.56% selected=49/57 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=9-57 time_ms=400.550-2800.616 median=582.000 W MAD=1.000 W tolerance=17.460 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/laplace/power_laplace_20261124_020025_N4096_iter11914.csv
+[COOL] HOTSPOT=59.0 C baseline=58.0 C
+
+[RUN] laplace train n=8192 iterations=3168
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 65 power/temperature samples to power_laplace_20261124_020033_N8192_iter3168.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+laplace,8192,3168,3.203468,1.011196,597.292705,0.597293
+[POWER] mean=623.895 W std=3.390 W CV=0.54% selected=57/65 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=9-65 time_ms=400.661-3200.734 median=625.000 W MAD=1.000 W tolerance=18.750 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/laplace/power_laplace_20261124_020033_N8192_iter3168.csv
+[COOL] HOTSPOT=59.0 C baseline=58.0 C
+
+[RUN] laplace train n=16384 iterations=810
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 69 power/temperature samples to power_laplace_20261124_020043_N16384_iter810.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+laplace,16384,810,3.441058,4.248219,568.689831,0.568690
+[POWER] mean=617.705 W std=3.252 W CV=0.53% selected=61/69 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=9-69 time_ms=400.462-3400.528 median=619.000 W MAD=1.000 W tolerance=18.570 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/laplace/power_laplace_20261124_020043_N16384_iter810.csv
+[COOL] HOTSPOT=59.0 C baseline=58.0 C
+
+[RUN] laplace train n=32768 iterations=200
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 73 power/temperature samples to power_laplace_20261124_020057_N32768_iter200.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+laplace,32768,200,3.611996,18.059980,535.087866,0.535088
+[POWER] mean=602.712 W std=3.219 W CV=0.53% selected=66/73 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-73 time_ms=350.745-3600.546 median=604.000 W MAD=1.000 W tolerance=18.120 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/laplace/power_laplace_20261124_020057_N32768_iter200.csv
+[COOL] HOTSPOT=59.0 C baseline=58.0 C
+
+[RUN] laplace train n=65536 iterations=50
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 523 power/temperature samples to power_laplace_20261124_020154_N65536_iter50.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+laplace,65536,50,26.117721,522.354414,74.000917,0.074001
+[POWER] mean=327.402 W std=15.471 W CV=4.73% selected=522/523 quality=CHECK_NO_IDLE_LEVEL
+[PLATEAU] CSV_data_rows=2-523 time_ms=50.571-26100.522 median=332.000 W MAD=7.000 W tolerance=42.000 W method=whole_trace_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/laplace/power_laplace_20261124_020154_N65536_iter50.csv
+[COOL] HOTSPOT=57.0 C baseline=58.0 C
+
+[RUN] laplace target n=8000 iterations=3315
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 66 power/temperature samples to power_laplace_20261124_020228_N8000_iter3315.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+laplace,8000,3315,3.234380,0.975680,590.357370,0.590357
+[POWER] mean=608.931 W std=2.943 W CV=0.48% selected=58/66 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=9-66 time_ms=400.652-3250.727 median=610.000 W MAD=1.000 W tolerance=18.300 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/laplace/power_laplace_20261124_020228_N8000_iter3315.csv
+[COOL] HOTSPOT=57.0 C baseline=58.0 C
+
+[RUN] laplace target n=32000 iterations=208
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 72 power/temperature samples to power_laplace_20261124_020241_N32000_iter208.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+laplace,32000,208,3.582271,17.222456,535.115331,0.535115
+[POWER] mean=596.538 W std=2.927 W CV=0.49% selected=65/72 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-72 time_ms=350.551-3550.616 median=597.000 W MAD=1.000 W tolerance=17.910 W method=two_level_longest_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/laplace/power_laplace_20261124_020241_N32000_iter208.csv
+[COOL] HOTSPOT=58.0 C baseline=58.0 C
+
+[RUN] laplace target n=64000 iterations=52
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 429 power/temperature samples to power_laplace_20261124_020328_N64000_iter52.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+laplace,64000,52,21.439016,412.288762,89.413060,0.089413
+[POWER] mean=349.523 W std=8.948 W CV=2.56% selected=428/429 quality=CHECK_NO_IDLE_LEVEL
+[PLATEAU] CSV_data_rows=2-429 time_ms=50.511-21400.552 median=352.000 W MAD=4.000 W tolerance=24.000 W method=whole_trace_stable
+[RAW] /work/CSPP/ohara_803/20261120_amd_genaspen/measurement/power_data/laplace/power_laplace_20261124_020328_N64000_iter52.csv
+
+[DONE] 11 measurements
+[DONE] All 16 kernels / 169 measurements

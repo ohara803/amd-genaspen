@@ -1,0 +1,7 @@
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 1 power/temperature samples to power_spmm_20261209_073421_N1000_iter1.csv
+Warning: measurement too short for reliable 50 ms polling; increase iterations.
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+spmm,1000,1,0.002569538,2.569538116,0.797030403,0.000797030
+SPMM_SUCCESS nnz=1000 width=1024 iterations=1 avg_ms=2.569538 GFLOP/s=0.797030 checksum=2048000

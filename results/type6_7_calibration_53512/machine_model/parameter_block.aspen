@@ -1,0 +1,46 @@
+// Sirius MI300A Type6/Type7 power calibration
+param power_intercept_6 = 10.018665070171778
+param power_warp_6 = -9.1420271937355623e-07
+param power_flop_6 = 3.2252681416273198e-09
+param power_load_6 = 1.6126340710816387e-10
+param power_store_6 = 8.0631703539939546e-10
+param power_bytes_per_warp_6 = 7.1840084937157788e-06
+param power_flops_per_warp_6 = 0.00017241620384917869
+param power_arith_intensity_6 = 0
+param power_store_fraction_6 = 0
+param power_load_store_ratio_6 = 0
+param power_intercept_7 = 591.59433152198051
+param power_warp_7 = 2.4112797378608607e-08
+param power_flop_7 = -1.8107199717751023e-11
+param power_load_7 = 1.0933037337099432e-11
+param power_store_7 = 1.4719110514220974e-10
+param power_bytes_per_warp_7 = -0.00034481250665867525
+param power_flops_per_warp_7 = 0.0017881331082135741
+param power_arith_intensity_7 = 136.58229954307151
+param power_store_fraction_7 = -501.29987058869909
+param power_load_store_ratio_7 = -0.56915109707410794
+
+  // Sirius MI300A Type6 sparse Ridge runtime
+  property sparse_ridge_intercept_ms [0.0049908808890961609]
+  property sparse_ridge_warp [-1.6211726553501175e-06]
+  property sparse_ridge_flop [5.4441567438584695e-09]
+  property sparse_ridge_load [2.7220783727881451e-10]
+  property sparse_ridge_store [1.3610391859649476e-09]
+  property sparse_ridge_bytes_per_warp [9.6391139378342149e-08]
+  property sparse_ridge_flops_per_warp [2.3133873450802118e-06]
+  property sparse_ridge_arith_intensity [0]
+  property sparse_ridge_store_fraction [0]
+  property sparse_ridge_load_store_ratio [0]
+
+  // Sirius MI300A Type7 LULESH Ridge runtime
+  property lulesh_ridge_intercept_ms [-0.28472536950248628]
+  property lulesh_ridge_warp [2.5851137981358521e-06]
+  property lulesh_ridge_flop [-3.4170495716686025e-11]
+  property lulesh_ridge_load [2.1843169187566761e-11]
+  property lulesh_ridge_store [6.3948508274971807e-10]
+  property lulesh_ridge_bytes_per_warp [-7.7122463698613283e-07]
+  property lulesh_ridge_flops_per_warp [5.2961352847335285e-06]
+  property lulesh_ridge_arith_intensity [-0.15013911473771771]
+  property lulesh_ridge_store_fraction [0.41273063644001984]
+  property lulesh_ridge_load_store_ratio [0.02779005079703134]
+  property lulesh_regular_multiplier [1.074931036669176]

@@ -1,0 +1,1118 @@
+[BASELINE] HOTSPOT=50.0 C next-run threshold=53.0 C
+
+[RUN] lulesh_fill_sig train n=96 iterations=255367
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 50 power/temperature samples to power_lulesh_fill_sig_20261209_071540_N96_iter255367.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+fill_sig,96,255367,2.497942383,0.009781774,0,0
+LULESH_REPLAY_SUCCESS kernel=fill_sig n=96 iterations=255367 avg_ms=0.009781774
+[POWER] mean=592.930 W std=8.689 W CV=1.47% selected=43/50 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-50 time_ms=350.510-2450.559 median=596.000 W MAD=2.000 W tolerance=17.880 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_fill_sig/power_lulesh_fill_sig_20261209_071540_N96_iter255367.csv
+[COOL] HOTSPOT=50.0 C baseline=50.0 C
+
+[RUN] lulesh_fill_sig target n=112 iterations=160814
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 49 power/temperature samples to power_lulesh_fill_sig_20261209_071547_N112_iter160814.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+fill_sig,112,160814,2.429001221,0.015104414,0,0
+LULESH_REPLAY_SUCCESS kernel=fill_sig n=112 iterations=160814 avg_ms=0.015104414
+[POWER] mean=626.905 W std=4.422 W CV=0.71% selected=42/49 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-49 time_ms=350.740-2400.515 median=628.000 W MAD=2.000 W tolerance=18.840 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_fill_sig/power_lulesh_fill_sig_20261209_071547_N112_iter160814.csv
+[COOL] HOTSPOT=50.0 C baseline=50.0 C
+
+[RUN] lulesh_fill_sig train n=128 iterations=107733
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 48 power/temperature samples to power_lulesh_fill_sig_20261209_071554_N128_iter107733.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+fill_sig,128,107733,2.357939941,0.021886887,0,0
+LULESH_REPLAY_SUCCESS kernel=fill_sig n=128 iterations=107733 avg_ms=0.021886887
+[POWER] mean=647.512 W std=4.490 W CV=0.69% selected=41/48 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-48 time_ms=350.608-2350.629 median=649.000 W MAD=2.000 W tolerance=19.470 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_fill_sig/power_lulesh_fill_sig_20261209_071554_N128_iter107733.csv
+[COOL] HOTSPOT=50.0 C baseline=50.0 C
+
+[RUN] lulesh_fill_sig target n=144 iterations=75665
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 46 power/temperature samples to power_lulesh_fill_sig_20261209_071601_N144_iter75665.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+fill_sig,144,75665,2.280888916,0.030144570,0,0
+LULESH_REPLAY_SUCCESS kernel=fill_sig n=144 iterations=75665 avg_ms=0.030144570
+[POWER] mean=660.923 W std=4.403 W CV=0.67% selected=39/46 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-46 time_ms=350.497-2250.562 median=661.000 W MAD=2.000 W tolerance=19.830 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_fill_sig/power_lulesh_fill_sig_20261209_071601_N144_iter75665.csv
+[COOL] HOTSPOT=51.0 C baseline=50.0 C
+
+[RUN] lulesh_fill_sig train n=160 iterations=55160
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 45 power/temperature samples to power_lulesh_fill_sig_20261209_071607_N160_iter55160.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+fill_sig,160,55160,2.242797852,0.040659860,0,0
+LULESH_REPLAY_SUCCESS kernel=fill_sig n=160 iterations=55160 avg_ms=0.040659860
+[POWER] mean=669.684 W std=3.370 W CV=0.50% selected=38/45 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-45 time_ms=350.605-2200.665 median=671.000 W MAD=1.000 W tolerance=20.130 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_fill_sig/power_lulesh_fill_sig_20261209_071607_N160_iter55160.csv
+[COOL] HOTSPOT=51.0 C baseline=50.0 C
+
+[RUN] lulesh_fill_sig target n=176 iterations=41442
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 45 power/temperature samples to power_lulesh_fill_sig_20261209_071614_N176_iter41442.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+fill_sig,176,41442,2.214706055,0.053441100,0,0
+LULESH_REPLAY_SUCCESS kernel=fill_sig n=176 iterations=41442 avg_ms=0.053441100
+[POWER] mean=677.211 W std=3.814 W CV=0.56% selected=38/45 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-45 time_ms=350.713-2200.762 median=678.000 W MAD=1.000 W tolerance=20.340 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_fill_sig/power_lulesh_fill_sig_20261209_071614_N176_iter41442.csv
+[COOL] HOTSPOT=51.0 C baseline=50.0 C
+
+[RUN] lulesh_fill_sig train n=192 iterations=31921
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 45 power/temperature samples to power_lulesh_fill_sig_20261209_071621_N192_iter31921.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+fill_sig,192,31921,2.242211670,0.070242524,0,0
+LULESH_REPLAY_SUCCESS kernel=fill_sig n=192 iterations=31921 avg_ms=0.070242524
+[POWER] mean=731.632 W std=4.395 W CV=0.60% selected=38/45 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-45 time_ms=350.608-2200.658 median=733.000 W MAD=1.000 W tolerance=21.990 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_fill_sig/power_lulesh_fill_sig_20261209_071621_N192_iter31921.csv
+
+[DONE] 7 measurements
+[BASELINE] HOTSPOT=51.0 C next-run threshold=54.0 C
+
+[RUN] lulesh_integrateStress train n=96 iterations=20285
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 44 power/temperature samples to power_lulesh_integrateStress_20261209_071630_N96_iter20285.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+integrateStress,96,20285,2.172775391,0.107112415,0,0
+LULESH_REPLAY_SUCCESS kernel=integrateStress n=96 iterations=20285 avg_ms=0.107112415
+[POWER] mean=711.541 W std=3.587 W CV=0.50% selected=37/44 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-44 time_ms=350.497-2150.538 median=712.000 W MAD=1.000 W tolerance=21.360 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_integrateStress/power_lulesh_integrateStress_20261209_071630_N96_iter20285.csv
+[COOL] HOTSPOT=51.0 C baseline=51.0 C
+
+[RUN] lulesh_integrateStress target n=112 iterations=12774
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 43 power/temperature samples to power_lulesh_integrateStress_20261209_071636_N112_iter12774.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+integrateStress,112,12774,2.127382080,0.166540012,0,0
+LULESH_REPLAY_SUCCESS kernel=integrateStress n=112 iterations=12774 avg_ms=0.166540012
+[POWER] mean=754.111 W std=3.454 W CV=0.46% selected=36/43 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-43 time_ms=350.587-2100.442 median=755.000 W MAD=1.000 W tolerance=22.650 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_integrateStress/power_lulesh_integrateStress_20261209_071636_N112_iter12774.csv
+[COOL] HOTSPOT=51.0 C baseline=51.0 C
+
+[RUN] lulesh_integrateStress train n=128 iterations=8558
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 43 power/temperature samples to power_lulesh_integrateStress_20261209_071643_N128_iter8558.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+integrateStress,128,8558,2.144698975,0.250607491,0,0
+LULESH_REPLAY_SUCCESS kernel=integrateStress n=128 iterations=8558 avg_ms=0.250607491
+[POWER] mean=758.861 W std=3.244 W CV=0.43% selected=36/43 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-43 time_ms=350.705-2100.491 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_integrateStress/power_lulesh_integrateStress_20261209_071643_N128_iter8558.csv
+[COOL] HOTSPOT=52.0 C baseline=51.0 C
+
+[RUN] lulesh_integrateStress target n=144 iterations=6011
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 43 power/temperature samples to power_lulesh_integrateStress_20261209_071650_N144_iter6011.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+integrateStress,144,6011,2.120509033,0.352771431,0,0
+LULESH_REPLAY_SUCCESS kernel=integrateStress n=144 iterations=6011 avg_ms=0.352771431
+[POWER] mean=758.889 W std=3.249 W CV=0.43% selected=36/43 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-43 time_ms=350.782-2100.532 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_integrateStress/power_lulesh_integrateStress_20261209_071650_N144_iter6011.csv
+[COOL] HOTSPOT=52.0 C baseline=51.0 C
+
+[RUN] lulesh_integrateStress train n=160 iterations=4382
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 43 power/temperature samples to power_lulesh_integrateStress_20261209_071656_N160_iter4382.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+integrateStress,160,4382,2.119336914,0.483646035,0,0
+LULESH_REPLAY_SUCCESS kernel=integrateStress n=160 iterations=4382 avg_ms=0.483646035
+[POWER] mean=758.889 W std=3.249 W CV=0.43% selected=36/43 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-43 time_ms=350.507-2100.555 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_integrateStress/power_lulesh_integrateStress_20261209_071656_N160_iter4382.csv
+[COOL] HOTSPOT=52.0 C baseline=51.0 C
+
+[RUN] lulesh_integrateStress target n=176 iterations=3292
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 42 power/temperature samples to power_lulesh_integrateStress_20261209_071703_N176_iter3292.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+integrateStress,176,3292,2.095273193,0.636474252,0,0
+LULESH_REPLAY_SUCCESS kernel=integrateStress n=176 iterations=3292 avg_ms=0.636474252
+[POWER] mean=758.886 W std=3.270 W CV=0.43% selected=35/42 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-42 time_ms=350.575-2050.623 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_integrateStress/power_lulesh_integrateStress_20261209_071703_N176_iter3292.csv
+[COOL] HOTSPOT=52.0 C baseline=51.0 C
+
+[RUN] lulesh_integrateStress train n=192 iterations=2536
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 42 power/temperature samples to power_lulesh_integrateStress_20261209_071709_N192_iter2536.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+integrateStress,192,2536,2.087941650,0.823320866,0,0
+LULESH_REPLAY_SUCCESS kernel=integrateStress n=192 iterations=2536 avg_ms=0.823320866
+[POWER] mean=758.914 W std=3.193 W CV=0.42% selected=35/42 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-42 time_ms=350.520-2050.566 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_integrateStress/power_lulesh_integrateStress_20261209_071709_N192_iter2536.csv
+
+[DONE] 7 measurements
+[BASELINE] HOTSPOT=52.0 C next-run threshold=55.0 C
+
+[RUN] lulesh_acc_final_force train n=96 iterations=5886
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 44 power/temperature samples to power_lulesh_acc_final_force_20261209_071718_N96_iter5886.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+acc_final_force,96,5886,2.161683105,0.367258430,0,0
+LULESH_REPLAY_SUCCESS kernel=acc_final_force n=96 iterations=5886 avg_ms=0.367258430
+[POWER] mean=522.865 W std=2.417 W CV=0.46% selected=37/44 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-44 time_ms=350.477-2150.561 median=523.000 W MAD=2.000 W tolerance=15.690 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_acc_final_force/power_lulesh_acc_final_force_20261209_071718_N96_iter5886.csv
+[COOL] HOTSPOT=52.0 C baseline=52.0 C
+
+[RUN] lulesh_acc_final_force target n=112 iterations=3707
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 44 power/temperature samples to power_lulesh_acc_final_force_20261209_071725_N112_iter3707.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+acc_final_force,112,3707,2.174982422,0.586723089,0,0
+LULESH_REPLAY_SUCCESS kernel=acc_final_force n=112 iterations=3707 avg_ms=0.586723089
+[POWER] mean=564.541 W std=3.114 W CV=0.55% selected=37/44 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-44 time_ms=350.562-2150.626 median=565.000 W MAD=1.000 W tolerance=16.950 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_acc_final_force/power_lulesh_acc_final_force_20261209_071725_N112_iter3707.csv
+[COOL] HOTSPOT=51.0 C baseline=52.0 C
+
+[RUN] lulesh_acc_final_force train n=128 iterations=2484
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 44 power/temperature samples to power_lulesh_acc_final_force_20261209_071731_N128_iter2484.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+acc_final_force,128,2484,2.184115723,0.879273653,0,0
+LULESH_REPLAY_SUCCESS kernel=acc_final_force n=128 iterations=2484 avg_ms=0.879273653
+[POWER] mean=577.486 W std=3.088 W CV=0.53% selected=37/44 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-44 time_ms=350.514-2150.563 median=578.000 W MAD=1.000 W tolerance=17.340 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_acc_final_force/power_lulesh_acc_final_force_20261209_071731_N128_iter2484.csv
+[COOL] HOTSPOT=51.0 C baseline=52.0 C
+
+[RUN] lulesh_acc_final_force target n=144 iterations=1744
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 44 power/temperature samples to power_lulesh_acc_final_force_20261209_071738_N144_iter1744.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+acc_final_force,144,1744,2.192899658,1.257396579,0,0
+LULESH_REPLAY_SUCCESS kernel=acc_final_force n=144 iterations=1744 avg_ms=1.257396579
+[POWER] mean=579.946 W std=3.511 W CV=0.61% selected=37/44 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-44 time_ms=350.524-2150.860 median=581.000 W MAD=1.000 W tolerance=17.430 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_acc_final_force/power_lulesh_acc_final_force_20261209_071738_N144_iter1744.csv
+[COOL] HOTSPOT=51.0 C baseline=52.0 C
+
+[RUN] lulesh_acc_final_force train n=160 iterations=1272
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 45 power/temperature samples to power_lulesh_acc_final_force_20261209_071745_N160_iter1272.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+acc_final_force,160,1272,2.204283691,1.732927442,0,0
+LULESH_REPLAY_SUCCESS kernel=acc_final_force n=160 iterations=1272 avg_ms=1.732927442
+[POWER] mean=579.947 W std=3.162 W CV=0.55% selected=38/45 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-45 time_ms=350.480-2200.538 median=581.000 W MAD=0.500 W tolerance=17.430 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_acc_final_force/power_lulesh_acc_final_force_20261209_071745_N160_iter1272.csv
+[COOL] HOTSPOT=51.0 C baseline=52.0 C
+
+[RUN] lulesh_acc_final_force target n=176 iterations=956
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 45 power/temperature samples to power_lulesh_acc_final_force_20261209_071752_N176_iter956.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+acc_final_force,176,956,2.201335693,2.302652359,0,0
+LULESH_REPLAY_SUCCESS kernel=acc_final_force n=176 iterations=956 avg_ms=2.302652359
+[POWER] mean=581.947 W std=3.229 W CV=0.55% selected=38/45 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-45 time_ms=350.526-2200.584 median=583.000 W MAD=1.000 W tolerance=17.490 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_acc_final_force/power_lulesh_acc_final_force_20261209_071752_N176_iter956.csv
+[COOL] HOTSPOT=51.0 C baseline=52.0 C
+
+[RUN] lulesh_acc_final_force train n=192 iterations=736
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 45 power/temperature samples to power_lulesh_acc_final_force_20261209_071758_N192_iter736.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+acc_final_force,192,736,2.200809326,2.990230083,0,0
+LULESH_REPLAY_SUCCESS kernel=acc_final_force n=192 iterations=736 avg_ms=2.990230083
+[POWER] mean=582.184 W std=2.930 W CV=0.50% selected=38/45 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-45 time_ms=350.654-2200.711 median=583.000 W MAD=0.500 W tolerance=17.490 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_acc_final_force/power_lulesh_acc_final_force_20261209_071758_N192_iter736.csv
+
+[DONE] 7 measurements
+[BASELINE] HOTSPOT=51.0 C next-run threshold=54.0 C
+
+[RUN] lulesh_hgc train n=96 iterations=5626
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 44 power/temperature samples to power_lulesh_hgc_20261209_071807_N96_iter5626.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+hgc,96,5626,2.198120361,0.390707493,0,0
+LULESH_REPLAY_SUCCESS kernel=hgc n=96 iterations=5626 avg_ms=0.390707493
+[POWER] mean=743.351 W std=4.165 W CV=0.56% selected=37/44 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-44 time_ms=350.701-2150.745 median=744.000 W MAD=2.000 W tolerance=22.320 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_hgc/power_lulesh_hgc_20261209_071807_N96_iter5626.csv
+[COOL] HOTSPOT=52.0 C baseline=51.0 C
+
+[RUN] lulesh_hgc target n=112 iterations=3543
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 45 power/temperature samples to power_lulesh_hgc_20261209_071814_N112_iter3543.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+hgc,112,3543,2.240242676,0.632301092,0,0
+LULESH_REPLAY_SUCCESS kernel=hgc n=112 iterations=3543 avg_ms=0.632301092
+[POWER] mean=741.868 W std=4.250 W CV=0.57% selected=38/45 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-45 time_ms=350.568-2200.622 median=743.000 W MAD=1.000 W tolerance=22.290 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_hgc/power_lulesh_hgc_20261209_071814_N112_iter3543.csv
+[COOL] HOTSPOT=52.0 C baseline=51.0 C
+
+[RUN] lulesh_hgc train n=128 iterations=2374
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 45 power/temperature samples to power_lulesh_hgc_20261209_071821_N128_iter2374.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+hgc,128,2374,2.219659668,0.934987247,0,0
+LULESH_REPLAY_SUCCESS kernel=hgc n=128 iterations=2374 avg_ms=0.934987247
+[POWER] mean=747.737 W std=4.488 W CV=0.60% selected=38/45 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-45 time_ms=350.562-2200.613 median=749.000 W MAD=1.000 W tolerance=22.470 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_hgc/power_lulesh_hgc_20261209_071821_N128_iter2374.csv
+[COOL] HOTSPOT=52.0 C baseline=51.0 C
+
+[RUN] lulesh_hgc target n=144 iterations=1667
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 45 power/temperature samples to power_lulesh_hgc_20261209_071827_N144_iter1667.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+hgc,144,1667,2.218762207,1.330991149,0,0
+LULESH_REPLAY_SUCCESS kernel=hgc n=144 iterations=1667 avg_ms=1.330991149
+[POWER] mean=748.868 W std=4.461 W CV=0.60% selected=38/45 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-45 time_ms=350.588-2200.635 median=750.000 W MAD=1.000 W tolerance=22.500 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_hgc/power_lulesh_hgc_20261209_071827_N144_iter1667.csv
+[COOL] HOTSPOT=52.0 C baseline=51.0 C
+
+[RUN] lulesh_hgc train n=160 iterations=1216
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 45 power/temperature samples to power_lulesh_hgc_20261209_071834_N160_iter1216.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+hgc,160,1216,2.209796631,1.817266941,0,0
+LULESH_REPLAY_SUCCESS kernel=hgc n=160 iterations=1216 avg_ms=1.817266941
+[POWER] mean=751.211 W std=4.794 W CV=0.64% selected=38/45 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-45 time_ms=350.764-2200.527 median=752.000 W MAD=2.000 W tolerance=22.560 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_hgc/power_lulesh_hgc_20261209_071834_N160_iter1216.csv
+[COOL] HOTSPOT=52.0 C baseline=51.0 C
+
+[RUN] lulesh_hgc target n=176 iterations=913
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 45 power/temperature samples to power_lulesh_hgc_20261209_071841_N176_iter913.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+hgc,176,913,2.204797852,2.414893627,0,0
+LULESH_REPLAY_SUCCESS kernel=hgc n=176 iterations=913 avg_ms=2.414893627
+[POWER] mean=750.763 W std=4.010 W CV=0.53% selected=38/45 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-45 time_ms=350.552-2200.610 median=752.000 W MAD=1.000 W tolerance=22.560 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_hgc/power_lulesh_hgc_20261209_071841_N176_iter913.csv
+[COOL] HOTSPOT=52.0 C baseline=51.0 C
+
+[RUN] lulesh_hgc train n=192 iterations=704
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 45 power/temperature samples to power_lulesh_hgc_20261209_071847_N192_iter704.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+hgc,192,704,2.203571533,3.130073309,0,0
+LULESH_REPLAY_SUCCESS kernel=hgc n=192 iterations=704 avg_ms=3.130073309
+[POWER] mean=749.605 W std=4.233 W CV=0.56% selected=38/45 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-45 time_ms=350.506-2200.834 median=751.000 W MAD=1.000 W tolerance=22.530 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_hgc/power_lulesh_hgc_20261209_071847_N192_iter704.csv
+
+[DONE] 7 measurements
+[BASELINE] HOTSPOT=52.0 C next-run threshold=55.0 C
+
+[RUN] lulesh_fb train n=96 iterations=9711
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 48 power/temperature samples to power_lulesh_fb_20261209_071857_N96_iter9711.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+fb,96,9711,2.381018555,0.245187789,0,0
+LULESH_REPLAY_SUCCESS kernel=fb n=96 iterations=9711 avg_ms=0.245187789
+[POWER] mean=759.049 W std=3.041 W CV=0.40% selected=41/48 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-48 time_ms=350.652-2350.517 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_fb/power_lulesh_fb_20261209_071857_N96_iter9711.csv
+[COOL] HOTSPOT=52.0 C baseline=52.0 C
+
+[RUN] lulesh_fb target n=112 iterations=6116
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 47 power/temperature samples to power_lulesh_fb_20261209_071903_N112_iter6116.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+fb,112,6116,2.313477051,0.378266364,0,0
+LULESH_REPLAY_SUCCESS kernel=fb n=112 iterations=6116 avg_ms=0.378266364
+[POWER] mean=759.000 W std=3.097 W CV=0.41% selected=40/47 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-47 time_ms=350.677-2300.737 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_fb/power_lulesh_fb_20261209_071903_N112_iter6116.csv
+[COOL] HOTSPOT=53.0 C baseline=52.0 C
+
+[RUN] lulesh_fb train n=128 iterations=4097
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 46 power/temperature samples to power_lulesh_fb_20261209_071910_N128_iter4097.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+fb,128,4097,2.267397949,0.553428829,0,0
+LULESH_REPLAY_SUCCESS kernel=fb n=128 iterations=4097 avg_ms=0.553428829
+[POWER] mean=758.974 W std=3.056 W CV=0.40% selected=39/46 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-46 time_ms=350.666-2250.522 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_fb/power_lulesh_fb_20261209_071910_N128_iter4097.csv
+[COOL] HOTSPOT=53.0 C baseline=52.0 C
+
+[RUN] lulesh_fb target n=144 iterations=2878
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 45 power/temperature samples to power_lulesh_fb_20261209_071917_N144_iter2878.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+fb,144,2878,2.234344482,0.776353180,0,0
+LULESH_REPLAY_SUCCESS kernel=fb n=144 iterations=2878 avg_ms=0.776353180
+[POWER] mean=759.026 W std=2.945 W CV=0.39% selected=38/45 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-45 time_ms=350.685-2200.747 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_fb/power_lulesh_fb_20261209_071917_N144_iter2878.csv
+[COOL] HOTSPOT=53.0 C baseline=52.0 C
+
+[RUN] lulesh_fb train n=160 iterations=2098
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 45 power/temperature samples to power_lulesh_fb_20261209_071924_N160_iter2098.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+fb,160,2098,2.215988281,1.056238413,0,0
+LULESH_REPLAY_SUCCESS kernel=fb n=160 iterations=2098 avg_ms=1.056238413
+[POWER] mean=759.053 W std=2.903 W CV=0.38% selected=38/45 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-45 time_ms=350.666-2200.732 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_fb/power_lulesh_fb_20261209_071924_N160_iter2098.csv
+[COOL] HOTSPOT=53.0 C baseline=52.0 C
+
+[RUN] lulesh_fb target n=176 iterations=1576
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 44 power/temperature samples to power_lulesh_fb_20261209_071930_N176_iter1576.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+fb,176,1576,2.195407959,1.393025398,0,0
+LULESH_REPLAY_SUCCESS kernel=fb n=176 iterations=1576 avg_ms=1.393025398
+[POWER] mean=759.027 W std=2.939 W CV=0.39% selected=37/44 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-44 time_ms=350.859-2150.630 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_fb/power_lulesh_fb_20261209_071930_N176_iter1576.csv
+[COOL] HOTSPOT=53.0 C baseline=52.0 C
+
+[RUN] lulesh_fb train n=192 iterations=1214
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 44 power/temperature samples to power_lulesh_fb_20261209_071937_N192_iter1214.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+fb,192,1214,2.181457520,1.796917200,0,0
+LULESH_REPLAY_SUCCESS kernel=fb n=192 iterations=1214 avg_ms=1.796917200
+[POWER] mean=759.027 W std=2.986 W CV=0.39% selected=37/44 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-44 time_ms=350.510-2150.585 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_fb/power_lulesh_fb_20261209_071937_N192_iter1214.csv
+
+[DONE] 7 measurements
+[BASELINE] HOTSPOT=52.0 C next-run threshold=55.0 C
+
+[RUN] lulesh_collect_final_force train n=96 iterations=5810
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 44 power/temperature samples to power_lulesh_collect_final_force_20261209_071946_N96_iter5810.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+collect_final_force,96,5810,2.166402832,0.372874856,0,0
+LULESH_REPLAY_SUCCESS kernel=collect_final_force n=96 iterations=5810 avg_ms=0.372874856
+[POWER] mean=530.459 W std=2.785 W CV=0.52% selected=37/44 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-44 time_ms=350.497-2150.534 median=531.000 W MAD=1.000 W tolerance=15.930 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_collect_final_force/power_lulesh_collect_final_force_20261209_071946_N96_iter5810.csv
+[COOL] HOTSPOT=52.0 C baseline=52.0 C
+
+[RUN] lulesh_collect_final_force target n=112 iterations=3659
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 44 power/temperature samples to power_lulesh_collect_final_force_20261209_071952_N112_iter3659.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+collect_final_force,112,3659,2.178686768,0.595432281,0,0
+LULESH_REPLAY_SUCCESS kernel=collect_final_force n=112 iterations=3659 avg_ms=0.595432281
+[POWER] mean=566.514 W std=3.339 W CV=0.59% selected=37/44 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-44 time_ms=350.504-2150.555 median=568.000 W MAD=1.000 W tolerance=17.040 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_collect_final_force/power_lulesh_collect_final_force_20261209_071952_N112_iter3659.csv
+[COOL] HOTSPOT=52.0 C baseline=52.0 C
+
+[RUN] lulesh_collect_final_force train n=128 iterations=2451
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 44 power/temperature samples to power_lulesh_collect_final_force_20261209_071959_N128_iter2451.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+collect_final_force,128,2451,2.186601318,0.892126203,0,0
+LULESH_REPLAY_SUCCESS kernel=collect_final_force n=128 iterations=2451 avg_ms=0.892126203
+[POWER] mean=582.054 W std=3.223 W CV=0.55% selected=37/44 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-44 time_ms=350.603-2150.652 median=583.000 W MAD=1.000 W tolerance=17.490 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_collect_final_force/power_lulesh_collect_final_force_20261209_071959_N128_iter2451.csv
+[COOL] HOTSPOT=52.0 C baseline=52.0 C
+
+[RUN] lulesh_collect_final_force target n=144 iterations=1722
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 44 power/temperature samples to power_lulesh_collect_final_force_20261209_072006_N144_iter1722.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+collect_final_force,144,1722,2.196411621,1.275500417,0,0
+LULESH_REPLAY_SUCCESS kernel=collect_final_force n=144 iterations=1722 avg_ms=1.275500417
+[POWER] mean=585.649 W std=3.310 W CV=0.57% selected=37/44 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-44 time_ms=350.688-2150.733 median=587.000 W MAD=0.000 W tolerance=17.610 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_collect_final_force/power_lulesh_collect_final_force_20261209_072006_N144_iter1722.csv
+[COOL] HOTSPOT=52.0 C baseline=52.0 C
+
+[RUN] lulesh_collect_final_force train n=160 iterations=1255
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 45 power/temperature samples to power_lulesh_collect_final_force_20261209_072012_N160_iter1255.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+collect_final_force,160,1255,2.206881836,1.758471608,0,0
+LULESH_REPLAY_SUCCESS kernel=collect_final_force n=160 iterations=1255 avg_ms=1.758471608
+[POWER] mean=586.421 W std=4.098 W CV=0.70% selected=38/45 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-45 time_ms=350.781-2200.552 median=587.000 W MAD=2.000 W tolerance=17.610 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_collect_final_force/power_lulesh_collect_final_force_20261209_072012_N160_iter1255.csv
+[COOL] HOTSPOT=52.0 C baseline=52.0 C
+
+[RUN] lulesh_collect_final_force target n=176 iterations=943
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 44 power/temperature samples to power_lulesh_collect_final_force_20261209_072019_N176_iter943.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+collect_final_force,176,943,2.200561768,2.333575487,0,0
+LULESH_REPLAY_SUCCESS kernel=collect_final_force n=176 iterations=943 avg_ms=2.333575487
+[POWER] mean=588.270 W std=3.097 W CV=0.53% selected=37/44 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-44 time_ms=350.561-2150.609 median=589.000 W MAD=1.000 W tolerance=17.670 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_collect_final_force/power_lulesh_collect_final_force_20261209_072019_N176_iter943.csv
+[COOL] HOTSPOT=52.0 C baseline=52.0 C
+
+[RUN] lulesh_collect_final_force train n=192 iterations=727
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 45 power/temperature samples to power_lulesh_collect_final_force_20261209_072026_N192_iter727.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+collect_final_force,192,727,2.202909180,3.030136347,0,0
+LULESH_REPLAY_SUCCESS kernel=collect_final_force n=192 iterations=727 avg_ms=3.030136347
+[POWER] mean=589.132 W std=3.189 W CV=0.54% selected=38/45 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-45 time_ms=350.596-2200.473 median=590.000 W MAD=1.000 W tolerance=17.700 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_collect_final_force/power_lulesh_collect_final_force_20261209_072026_N192_iter727.csv
+
+[DONE] 7 measurements
+[BASELINE] HOTSPOT=51.0 C next-run threshold=54.0 C
+
+[RUN] lulesh_accelerationForNode train n=96 iterations=178545
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 49 power/temperature samples to power_lulesh_accelerationForNode_20261209_072035_N96_iter178545.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+accelerationForNode,96,178545,2.409095215,0.013492930,0,0
+LULESH_REPLAY_SUCCESS kernel=accelerationForNode n=96 iterations=178545 avg_ms=0.013492930
+[POWER] mean=615.262 W std=4.097 W CV=0.67% selected=42/49 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-49 time_ms=350.514-2400.584 median=616.500 W MAD=1.500 W tolerance=18.495 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_accelerationForNode/power_lulesh_accelerationForNode_20261209_072035_N96_iter178545.csv
+[COOL] HOTSPOT=51.0 C baseline=51.0 C
+
+[RUN] lulesh_accelerationForNode target n=112 iterations=112437
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 47 power/temperature samples to power_lulesh_accelerationForNode_20261209_072041_N112_iter112437.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+accelerationForNode,112,112437,2.332305908,0.020743225,0,0
+LULESH_REPLAY_SUCCESS kernel=accelerationForNode n=112 iterations=112437 avg_ms=0.020743225
+[POWER] mean=637.400 W std=4.494 W CV=0.71% selected=40/47 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-47 time_ms=350.520-2300.859 median=638.500 W MAD=1.500 W tolerance=19.155 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_accelerationForNode/power_lulesh_accelerationForNode_20261209_072041_N112_iter112437.csv
+[COOL] HOTSPOT=52.0 C baseline=51.0 C
+
+[RUN] lulesh_accelerationForNode train n=128 iterations=75324
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 46 power/temperature samples to power_lulesh_accelerationForNode_20261209_072048_N128_iter75324.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+accelerationForNode,128,75324,2.264050781,0.030057495,0,0
+LULESH_REPLAY_SUCCESS kernel=accelerationForNode n=128 iterations=75324 avg_ms=0.030057495
+[POWER] mean=650.256 W std=4.546 W CV=0.70% selected=39/46 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-46 time_ms=350.467-2250.510 median=651.000 W MAD=2.000 W tolerance=19.530 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_accelerationForNode/power_lulesh_accelerationForNode_20261209_072048_N128_iter75324.csv
+[COOL] HOTSPOT=52.0 C baseline=51.0 C
+
+[RUN] lulesh_accelerationForNode target n=144 iterations=52903
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 45 power/temperature samples to power_lulesh_accelerationForNode_20261209_072055_N144_iter52903.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+accelerationForNode,144,52903,2.228085693,0.042116433,0,0
+LULESH_REPLAY_SUCCESS kernel=accelerationForNode n=144 iterations=52903 avg_ms=0.042116433
+[POWER] mean=658.237 W std=3.766 W CV=0.57% selected=38/45 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-45 time_ms=350.474-2200.519 median=659.000 W MAD=1.000 W tolerance=19.770 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_accelerationForNode/power_lulesh_accelerationForNode_20261209_072055_N144_iter52903.csv
+[COOL] HOTSPOT=52.0 C baseline=51.0 C
+
+[RUN] lulesh_accelerationForNode train n=160 iterations=38566
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 45 power/temperature samples to power_lulesh_accelerationForNode_20261209_072101_N160_iter38566.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+accelerationForNode,160,38566,2.206083740,0.057202816,0,0
+LULESH_REPLAY_SUCCESS kernel=accelerationForNode n=160 iterations=38566 avg_ms=0.057202816
+[POWER] mean=712.711 W std=4.106 W CV=0.58% selected=38/45 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-45 time_ms=350.516-2200.591 median=714.000 W MAD=1.000 W tolerance=21.420 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_accelerationForNode/power_lulesh_accelerationForNode_20261209_072101_N160_iter38566.csv
+[COOL] HOTSPOT=52.0 C baseline=51.0 C
+
+[RUN] lulesh_accelerationForNode target n=176 iterations=28975
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 44 power/temperature samples to power_lulesh_accelerationForNode_20261209_072108_N176_iter28975.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+accelerationForNode,176,28975,2.187477783,0.075495347,0,0
+LULESH_REPLAY_SUCCESS kernel=accelerationForNode n=176 iterations=28975 avg_ms=0.075495347
+[POWER] mean=757.757 W std=3.451 W CV=0.46% selected=37/44 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-44 time_ms=350.499-2150.543 median=759.000 W MAD=0.000 W tolerance=22.770 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_accelerationForNode/power_lulesh_accelerationForNode_20261209_072108_N176_iter28975.csv
+[COOL] HOTSPOT=52.0 C baseline=51.0 C
+
+[RUN] lulesh_accelerationForNode train n=192 iterations=22319
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 46 power/temperature samples to power_lulesh_accelerationForNode_20261209_072115_N192_iter22319.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+accelerationForNode,192,22319,2.296181396,0.102880120,0,0
+LULESH_REPLAY_SUCCESS kernel=accelerationForNode n=192 iterations=22319 avg_ms=0.102880120
+[POWER] mean=758.949 W std=3.260 W CV=0.43% selected=39/46 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-46 time_ms=350.702-2250.760 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_accelerationForNode/power_lulesh_accelerationForNode_20261209_072115_N192_iter22319.csv
+
+[DONE] 7 measurements
+[BASELINE] HOTSPOT=52.0 C next-run threshold=55.0 C
+
+[RUN] lulesh_applyAccelerationBoundaryConditionsForNodes train n=96 iterations=733334
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 55 power/temperature samples to power_lulesh_applyAccelerationBoundaryConditionsForNodes_20261209_072124_N96_iter733334.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+applyAccelerationBoundaryConditionsForNodes,96,733334,2.723682373,0.003714109,0,0
+LULESH_REPLAY_SUCCESS kernel=applyAccelerationBoundaryConditionsForNodes n=96 iterations=733334 avg_ms=0.003714109
+[POWER] mean=262.080 W std=1.192 W CV=0.46% selected=50/55 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=6-55 time_ms=250.497-2700.545 median=262.000 W MAD=0.000 W tolerance=7.860 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_applyAccelerationBoundaryConditionsForNodes/power_lulesh_applyAccelerationBoundaryConditionsForNodes_20261209_072124_N96_iter733334.csv
+[COOL] HOTSPOT=51.0 C baseline=52.0 C
+
+[RUN] lulesh_applyAccelerationBoundaryConditionsForNodes target n=112 iterations=733334
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 55 power/temperature samples to power_lulesh_applyAccelerationBoundaryConditionsForNodes_20261209_072131_N112_iter733334.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+applyAccelerationBoundaryConditionsForNodes,112,733334,2.721214600,0.003710744,0,0
+LULESH_REPLAY_SUCCESS kernel=applyAccelerationBoundaryConditionsForNodes n=112 iterations=733334 avg_ms=0.003710744
+[POWER] mean=265.040 W std=1.309 W CV=0.49% selected=50/55 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=6-55 time_ms=250.458-2700.528 median=265.000 W MAD=1.000 W tolerance=7.950 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_applyAccelerationBoundaryConditionsForNodes/power_lulesh_applyAccelerationBoundaryConditionsForNodes_20261209_072131_N112_iter733334.csv
+[COOL] HOTSPOT=51.0 C baseline=52.0 C
+
+[RUN] lulesh_applyAccelerationBoundaryConditionsForNodes train n=128 iterations=733334
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 54 power/temperature samples to power_lulesh_applyAccelerationBoundaryConditionsForNodes_20261209_072138_N128_iter733334.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+applyAccelerationBoundaryConditionsForNodes,128,733334,2.695868164,0.003676180,0,0
+LULESH_REPLAY_SUCCESS kernel=applyAccelerationBoundaryConditionsForNodes n=128 iterations=733334 avg_ms=0.003676180
+[POWER] mean=269.000 W std=1.137 W CV=0.42% selected=49/54 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=6-54 time_ms=250.490-2650.550 median=269.000 W MAD=0.000 W tolerance=8.070 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_applyAccelerationBoundaryConditionsForNodes/power_lulesh_applyAccelerationBoundaryConditionsForNodes_20261209_072138_N128_iter733334.csv
+[COOL] HOTSPOT=50.0 C baseline=52.0 C
+
+[RUN] lulesh_applyAccelerationBoundaryConditionsForNodes target n=144 iterations=733334
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 58 power/temperature samples to power_lulesh_applyAccelerationBoundaryConditionsForNodes_20261209_072146_N144_iter733334.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+applyAccelerationBoundaryConditionsForNodes,144,733334,2.871739502,0.003916005,0,0
+LULESH_REPLAY_SUCCESS kernel=applyAccelerationBoundaryConditionsForNodes n=144 iterations=733334 avg_ms=0.003916005
+[POWER] mean=272.868 W std=1.428 W CV=0.52% selected=53/58 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=6-58 time_ms=250.517-2850.593 median=273.000 W MAD=0.000 W tolerance=8.190 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_applyAccelerationBoundaryConditionsForNodes/power_lulesh_applyAccelerationBoundaryConditionsForNodes_20261209_072146_N144_iter733334.csv
+[COOL] HOTSPOT=50.0 C baseline=52.0 C
+
+[RUN] lulesh_applyAccelerationBoundaryConditionsForNodes train n=160 iterations=733334
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 57 power/temperature samples to power_lulesh_applyAccelerationBoundaryConditionsForNodes_20261209_072153_N160_iter733334.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+applyAccelerationBoundaryConditionsForNodes,160,733334,2.818454102,0.003843343,0,0
+LULESH_REPLAY_SUCCESS kernel=applyAccelerationBoundaryConditionsForNodes n=160 iterations=733334 avg_ms=0.003843343
+[POWER] mean=278.731 W std=1.300 W CV=0.47% selected=52/57 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=6-57 time_ms=250.506-2800.579 median=278.750 W MAD=0.750 W tolerance=8.362 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_applyAccelerationBoundaryConditionsForNodes/power_lulesh_applyAccelerationBoundaryConditionsForNodes_20261209_072153_N160_iter733334.csv
+[COOL] HOTSPOT=49.0 C baseline=52.0 C
+
+[RUN] lulesh_applyAccelerationBoundaryConditionsForNodes target n=176 iterations=733334
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 57 power/temperature samples to power_lulesh_applyAccelerationBoundaryConditionsForNodes_20261209_072200_N176_iter733334.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+applyAccelerationBoundaryConditionsForNodes,176,733334,2.850134277,0.003886543,0,0
+LULESH_REPLAY_SUCCESS kernel=applyAccelerationBoundaryConditionsForNodes n=176 iterations=733334 avg_ms=0.003886543
+[POWER] mean=283.942 W std=1.378 W CV=0.49% selected=52/57 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=6-57 time_ms=250.736-2800.506 median=284.000 W MAD=0.000 W tolerance=8.520 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_applyAccelerationBoundaryConditionsForNodes/power_lulesh_applyAccelerationBoundaryConditionsForNodes_20261209_072200_N176_iter733334.csv
+[COOL] HOTSPOT=49.0 C baseline=52.0 C
+
+[RUN] lulesh_applyAccelerationBoundaryConditionsForNodes train n=192 iterations=639535
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 50 power/temperature samples to power_lulesh_applyAccelerationBoundaryConditionsForNodes_20261209_072207_N192_iter639535.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+applyAccelerationBoundaryConditionsForNodes,192,639535,2.459531250,0.003845812,0,0
+LULESH_REPLAY_SUCCESS kernel=applyAccelerationBoundaryConditionsForNodes n=192 iterations=639535 avg_ms=0.003845812
+[POWER] mean=289.956 W std=1.846 W CV=0.64% selected=45/50 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=6-50 time_ms=250.580-2450.627 median=290.000 W MAD=1.000 W tolerance=8.700 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_applyAccelerationBoundaryConditionsForNodes/power_lulesh_applyAccelerationBoundaryConditionsForNodes_20261209_072207_N192_iter639535.csv
+
+[DONE] 7 measurements
+[BASELINE] HOTSPOT=49.0 C next-run threshold=52.0 C
+
+[RUN] lulesh_calcVelocityForNodes train n=96 iterations=125319
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 57 power/temperature samples to power_lulesh_calcVelocityForNodes_20261209_072216_N96_iter125319.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcVelocityForNodes,96,125319,2.840948730,0.022669736,0,0
+LULESH_REPLAY_SUCCESS kernel=calcVelocityForNodes n=96 iterations=125319 avg_ms=0.022669736
+[POWER] mean=587.860 W std=4.145 W CV=0.71% selected=50/57 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-57 time_ms=350.673-2800.737 median=589.000 W MAD=2.000 W tolerance=17.670 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcVelocityForNodes/power_lulesh_calcVelocityForNodes_20261209_072216_N96_iter125319.csv
+[COOL] HOTSPOT=49.0 C baseline=49.0 C
+
+[RUN] lulesh_calcVelocityForNodes target n=112 iterations=78919
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 53 power/temperature samples to power_lulesh_calcVelocityForNodes_20261209_072223_N112_iter78919.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcVelocityForNodes,112,78919,2.610277588,0.033075400,0,0
+LULESH_REPLAY_SUCCESS kernel=calcVelocityForNodes n=112 iterations=78919 avg_ms=0.033075400
+[POWER] mean=615.674 W std=4.174 W CV=0.68% selected=46/53 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-53 time_ms=350.716-2600.505 median=615.000 W MAD=2.000 W tolerance=18.450 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcVelocityForNodes/power_lulesh_calcVelocityForNodes_20261209_072223_N112_iter78919.csv
+[COOL] HOTSPOT=50.0 C baseline=49.0 C
+
+[RUN] lulesh_calcVelocityForNodes train n=128 iterations=52869
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 53 power/temperature samples to power_lulesh_calcVelocityForNodes_20261209_072230_N128_iter52869.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcVelocityForNodes,128,52869,2.615180176,0.049465284,0,0
+LULESH_REPLAY_SUCCESS kernel=calcVelocityForNodes n=128 iterations=52869 avg_ms=0.049465284
+[POWER] mean=616.674 W std=3.978 W CV=0.65% selected=46/53 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-53 time_ms=350.605-2600.673 median=615.000 W MAD=2.000 W tolerance=18.450 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcVelocityForNodes/power_lulesh_calcVelocityForNodes_20261209_072230_N128_iter52869.csv
+[COOL] HOTSPOT=50.0 C baseline=49.0 C
+
+[RUN] lulesh_calcVelocityForNodes target n=144 iterations=37132
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 51 power/temperature samples to power_lulesh_calcVelocityForNodes_20261209_072237_N144_iter37132.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcVelocityForNodes,144,37132,2.507212891,0.067521624,0,0
+LULESH_REPLAY_SUCCESS kernel=calcVelocityForNodes n=144 iterations=37132 avg_ms=0.067521624
+[POWER] mean=633.023 W std=2.492 W CV=0.39% selected=44/51 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-51 time_ms=350.632-2500.500 median=633.500 W MAD=0.500 W tolerance=19.005 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcVelocityForNodes/power_lulesh_calcVelocityForNodes_20261209_072237_N144_iter37132.csv
+[COOL] HOTSPOT=50.0 C baseline=49.0 C
+
+[RUN] lulesh_calcVelocityForNodes train n=160 iterations=27069
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 49 power/temperature samples to power_lulesh_calcVelocityForNodes_20261209_072244_N160_iter27069.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcVelocityForNodes,160,27069,2.406038818,0.088885397,0,0
+LULESH_REPLAY_SUCCESS kernel=calcVelocityForNodes n=160 iterations=27069 avg_ms=0.088885397
+[POWER] mean=673.786 W std=3.302 W CV=0.49% selected=42/49 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-49 time_ms=350.669-2400.725 median=674.000 W MAD=1.000 W tolerance=20.220 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcVelocityForNodes/power_lulesh_calcVelocityForNodes_20261209_072244_N160_iter27069.csv
+[COOL] HOTSPOT=51.0 C baseline=49.0 C
+
+[RUN] lulesh_calcVelocityForNodes target n=176 iterations=20338
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 47 power/temperature samples to power_lulesh_calcVelocityForNodes_20261209_072251_N176_iter20338.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcVelocityForNodes,176,20338,2.319470703,0.114046156,0,0
+LULESH_REPLAY_SUCCESS kernel=calcVelocityForNodes n=176 iterations=20338 avg_ms=0.114046156
+[POWER] mean=722.050 W std=3.289 W CV=0.46% selected=40/47 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-47 time_ms=350.800-2300.578 median=723.000 W MAD=1.000 W tolerance=21.690 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcVelocityForNodes/power_lulesh_calcVelocityForNodes_20261209_072251_N176_iter20338.csv
+[COOL] HOTSPOT=51.0 C baseline=49.0 C
+
+[RUN] lulesh_calcVelocityForNodes train n=192 iterations=15665
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 46 power/temperature samples to power_lulesh_calcVelocityForNodes_20261209_072258_N192_iter15665.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcVelocityForNodes,192,15665,2.272473633,0.145066947,0,0
+LULESH_REPLAY_SUCCESS kernel=calcVelocityForNodes n=192 iterations=15665 avg_ms=0.145066947
+[POWER] mean=757.923 W std=3.437 W CV=0.45% selected=39/46 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-46 time_ms=350.604-2250.654 median=759.000 W MAD=0.000 W tolerance=22.770 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcVelocityForNodes/power_lulesh_calcVelocityForNodes_20261209_072258_N192_iter15665.csv
+
+[DONE] 7 measurements
+[BASELINE] HOTSPOT=51.0 C next-run threshold=54.0 C
+
+[RUN] lulesh_calcPositionForNodes train n=96 iterations=122539
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 60 power/temperature samples to power_lulesh_calcPositionForNodes_20261209_072307_N96_iter122539.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcPositionForNodes,96,122539,2.991990967,0.024416642,0,0
+LULESH_REPLAY_SUCCESS kernel=calcPositionForNodes n=96 iterations=122539 avg_ms=0.024416642
+[POWER] mean=564.283 W std=3.929 W CV=0.70% selected=53/60 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-60 time_ms=350.489-2950.562 median=565.000 W MAD=2.000 W tolerance=16.950 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcPositionForNodes/power_lulesh_calcPositionForNodes_20261209_072307_N96_iter122539.csv
+[COOL] HOTSPOT=51.0 C baseline=51.0 C
+
+[RUN] lulesh_calcPositionForNodes target n=112 iterations=77167
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 55 power/temperature samples to power_lulesh_calcPositionForNodes_20261209_072314_N112_iter77167.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcPositionForNodes,112,77167,2.706437988,0.035072479,0,0
+LULESH_REPLAY_SUCCESS kernel=calcPositionForNodes n=112 iterations=77167 avg_ms=0.035072479
+[POWER] mean=594.604 W std=3.511 W CV=0.59% selected=48/55 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-55 time_ms=350.473-2700.529 median=594.000 W MAD=2.000 W tolerance=17.820 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcPositionForNodes/power_lulesh_calcPositionForNodes_20261209_072314_N112_iter77167.csv
+[COOL] HOTSPOT=51.0 C baseline=51.0 C
+
+[RUN] lulesh_calcPositionForNodes train n=128 iterations=51696
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 51 power/temperature samples to power_lulesh_calcPositionForNodes_20261209_072321_N128_iter51696.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcPositionForNodes,128,51696,2.525653564,0.048855878,0,0
+LULESH_REPLAY_SUCCESS kernel=calcPositionForNodes n=128 iterations=51696 avg_ms=0.048855878
+[POWER] mean=613.977 W std=3.763 W CV=0.61% selected=44/51 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-51 time_ms=350.518-2500.568 median=615.000 W MAD=1.000 W tolerance=18.450 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcPositionForNodes/power_lulesh_calcPositionForNodes_20261209_072321_N128_iter51696.csv
+[COOL] HOTSPOT=51.0 C baseline=51.0 C
+
+[RUN] lulesh_calcPositionForNodes target n=144 iterations=36308
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 48 power/temperature samples to power_lulesh_calcPositionForNodes_20261209_072328_N144_iter36308.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcPositionForNodes,144,36308,2.385973877,0.065714829,0,0
+LULESH_REPLAY_SUCCESS kernel=calcPositionForNodes n=144 iterations=36308 avg_ms=0.065714829
+[POWER] mean=632.634 W std=3.923 W CV=0.62% selected=41/48 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-48 time_ms=350.644-2350.520 median=633.000 W MAD=2.000 W tolerance=18.990 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcPositionForNodes/power_lulesh_calcPositionForNodes_20261209_072328_N144_iter36308.csv
+[COOL] HOTSPOT=51.0 C baseline=51.0 C
+
+[RUN] lulesh_calcPositionForNodes train n=160 iterations=26469
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 48 power/temperature samples to power_lulesh_calcPositionForNodes_20261209_072335_N160_iter26469.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcPositionForNodes,160,26469,2.381015137,0.089954861,0,0
+LULESH_REPLAY_SUCCESS kernel=calcPositionForNodes n=160 iterations=26469 avg_ms=0.089954861
+[POWER] mean=656.220 W std=3.388 W CV=0.52% selected=41/48 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-48 time_ms=350.640-2350.509 median=657.000 W MAD=1.000 W tolerance=19.710 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcPositionForNodes/power_lulesh_calcPositionForNodes_20261209_072335_N160_iter26469.csv
+[COOL] HOTSPOT=51.0 C baseline=51.0 C
+
+[RUN] lulesh_calcPositionForNodes target n=176 iterations=19886
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 46 power/temperature samples to power_lulesh_calcPositionForNodes_20261209_072342_N176_iter19886.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcPositionForNodes,176,19886,2.287375000,0.115024388,0,0
+LULESH_REPLAY_SUCCESS kernel=calcPositionForNodes n=176 iterations=19886 avg_ms=0.115024388
+[POWER] mean=711.128 W std=3.901 W CV=0.55% selected=39/46 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-46 time_ms=350.636-2250.509 median=712.000 W MAD=2.000 W tolerance=21.360 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcPositionForNodes/power_lulesh_calcPositionForNodes_20261209_072342_N176_iter19886.csv
+[COOL] HOTSPOT=52.0 C baseline=51.0 C
+
+[RUN] lulesh_calcPositionForNodes train n=192 iterations=15318
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 45 power/temperature samples to power_lulesh_calcPositionForNodes_20261209_072349_N192_iter15318.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcPositionForNodes,192,15318,2.234954590,0.145903811,0,0
+LULESH_REPLAY_SUCCESS kernel=calcPositionForNodes n=192 iterations=15318 avg_ms=0.145903811
+[POWER] mean=757.579 W std=3.446 W CV=0.45% selected=38/45 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-45 time_ms=350.565-2200.616 median=759.000 W MAD=0.000 W tolerance=22.770 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcPositionForNodes/power_lulesh_calcPositionForNodes_20261209_072349_N192_iter15318.csv
+
+[DONE] 7 measurements
+[BASELINE] HOTSPOT=51.0 C next-run threshold=54.0 C
+
+[RUN] lulesh_calcKinematicsForElems train n=96 iterations=46051
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 42 power/temperature samples to power_lulesh_calcKinematicsForElems_20261209_072357_N96_iter46051.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcKinematicsForElems,96,46051,2.062153076,0.044779766,0,0
+LULESH_REPLAY_SUCCESS kernel=calcKinematicsForElems n=96 iterations=46051 avg_ms=0.044779766
+[POWER] mean=758.800 W std=3.488 W CV=0.46% selected=35/42 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-42 time_ms=350.636-2050.484 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcKinematicsForElems/power_lulesh_calcKinematicsForElems_20261209_072357_N96_iter46051.csv
+[COOL] HOTSPOT=52.0 C baseline=51.0 C
+
+[RUN] lulesh_calcKinematicsForElems target n=112 iterations=29000
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 46 power/temperature samples to power_lulesh_calcKinematicsForElems_20261209_072404_N112_iter29000.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcKinematicsForElems,112,29000,2.286427002,0.078842312,0,0
+LULESH_REPLAY_SUCCESS kernel=calcKinematicsForElems n=112 iterations=29000 avg_ms=0.078842312
+[POWER] mean=758.949 W std=3.260 W CV=0.43% selected=39/46 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-46 time_ms=350.729-2250.504 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcKinematicsForElems/power_lulesh_calcKinematicsForElems_20261209_072404_N112_iter29000.csv
+[COOL] HOTSPOT=52.0 C baseline=51.0 C
+
+[RUN] lulesh_calcKinematicsForElems train n=128 iterations=19428
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 52 power/temperature samples to power_lulesh_calcKinematicsForElems_20261209_072411_N128_iter19428.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcKinematicsForElems,128,19428,2.556089600,0.131567299,0,0
+LULESH_REPLAY_SUCCESS kernel=calcKinematicsForElems n=128 iterations=19428 avg_ms=0.131567299
+[POWER] mean=759.133 W std=2.912 W CV=0.38% selected=45/52 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-52 time_ms=350.674-2550.744 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcKinematicsForElems/power_lulesh_calcKinematicsForElems_20261209_072411_N128_iter19428.csv
+[COOL] HOTSPOT=52.0 C baseline=51.0 C
+
+[RUN] lulesh_calcKinematicsForElems target n=144 iterations=13645
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 53 power/temperature samples to power_lulesh_calcKinematicsForElems_20261209_072418_N144_iter13645.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcKinematicsForElems,144,13645,2.642783447,0.193681449,0,0
+LULESH_REPLAY_SUCCESS kernel=calcKinematicsForElems n=144 iterations=13645 avg_ms=0.193681449
+[POWER] mean=759.087 W std=3.025 W CV=0.40% selected=46/53 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-53 time_ms=350.568-2600.659 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcKinematicsForElems/power_lulesh_calcKinematicsForElems_20261209_072418_N144_iter13645.csv
+[COOL] HOTSPOT=52.0 C baseline=51.0 C
+
+[RUN] lulesh_calcKinematicsForElems train n=160 iterations=9947
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 54 power/temperature samples to power_lulesh_calcKinematicsForElems_20261209_072425_N160_iter9947.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcKinematicsForElems,160,9947,2.674626953,0.268887788,0,0
+LULESH_REPLAY_SUCCESS kernel=calcKinematicsForElems n=160 iterations=9947 avg_ms=0.268887788
+[POWER] mean=759.149 W std=2.874 W CV=0.38% selected=47/54 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-54 time_ms=350.484-2650.607 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcKinematicsForElems/power_lulesh_calcKinematicsForElems_20261209_072425_N160_iter9947.csv
+[COOL] HOTSPOT=53.0 C baseline=51.0 C
+
+[RUN] lulesh_calcKinematicsForElems target n=176 iterations=7474
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 49 power/temperature samples to power_lulesh_calcKinematicsForElems_20261209_072432_N176_iter7474.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcKinematicsForElems,176,7474,2.431468506,0.325323582,0,0
+LULESH_REPLAY_SUCCESS kernel=calcKinematicsForElems n=176 iterations=7474 avg_ms=0.325323582
+[POWER] mean=759.048 W std=3.028 W CV=0.40% selected=42/49 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-49 time_ms=350.718-2400.575 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcKinematicsForElems/power_lulesh_calcKinematicsForElems_20261209_072432_N176_iter7474.csv
+[COOL] HOTSPOT=53.0 C baseline=51.0 C
+
+[RUN] lulesh_calcKinematicsForElems train n=192 iterations=5757
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 46 power/temperature samples to power_lulesh_calcKinematicsForElems_20261209_072439_N192_iter5757.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcKinematicsForElems,192,5757,2.285786621,0.397044748,0,0
+LULESH_REPLAY_SUCCESS kernel=calcKinematicsForElems n=192 iterations=5757 avg_ms=0.397044748
+[POWER] mean=758.974 W std=3.133 W CV=0.41% selected=39/46 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-46 time_ms=350.739-2250.587 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcKinematicsForElems/power_lulesh_calcKinematicsForElems_20261209_072439_N192_iter5757.csv
+
+[DONE] 7 measurements
+[BASELINE] HOTSPOT=52.0 C next-run threshold=55.0 C
+
+[RUN] lulesh_calcStrainRates train n=96 iterations=146226
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 56 power/temperature samples to power_lulesh_calcStrainRates_20261209_072448_N96_iter146226.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcStrainRates,96,146226,2.790024658,0.019080224,0,0
+LULESH_REPLAY_SUCCESS kernel=calcStrainRates n=96 iterations=146226 avg_ms=0.019080224
+[POWER] mean=627.735 W std=3.823 W CV=0.61% selected=49/56 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-56 time_ms=350.675-2750.742 median=629.000 W MAD=2.000 W tolerance=18.870 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcStrainRates/power_lulesh_calcStrainRates_20261209_072448_N96_iter146226.csv
+[COOL] HOTSPOT=53.0 C baseline=52.0 C
+
+[RUN] lulesh_calcStrainRates target n=112 iterations=92084
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 53 power/temperature samples to power_lulesh_calcStrainRates_20261209_072455_N112_iter92084.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcStrainRates,112,92084,2.612589355,0.028371805,0,0
+LULESH_REPLAY_SUCCESS kernel=calcStrainRates n=112 iterations=92084 avg_ms=0.028371805
+[POWER] mean=659.391 W std=3.733 W CV=0.57% selected=46/53 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-53 time_ms=350.544-2600.616 median=660.000 W MAD=2.000 W tolerance=19.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcStrainRates/power_lulesh_calcStrainRates_20261209_072455_N112_iter92084.csv
+[COOL] HOTSPOT=53.0 C baseline=52.0 C
+
+[RUN] lulesh_calcStrainRates train n=128 iterations=61690
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 49 power/temperature samples to power_lulesh_calcStrainRates_20261209_072502_N128_iter61690.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcStrainRates,128,61690,2.448340820,0.039687809,0,0
+LULESH_REPLAY_SUCCESS kernel=calcStrainRates n=128 iterations=61690 avg_ms=0.039687809
+[POWER] mean=689.049 W std=4.701 W CV=0.68% selected=41/49 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=9-49 time_ms=400.524-2400.576 median=690.250 W MAD=1.750 W tolerance=20.707 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcStrainRates/power_lulesh_calcStrainRates_20261209_072502_N128_iter61690.csv
+[COOL] HOTSPOT=53.0 C baseline=52.0 C
+
+[RUN] lulesh_calcStrainRates target n=144 iterations=43327
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 47 power/temperature samples to power_lulesh_calcStrainRates_20261209_072509_N144_iter43327.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcStrainRates,144,43327,2.315144287,0.053434215,0,0
+LULESH_REPLAY_SUCCESS kernel=calcStrainRates n=144 iterations=43327 avg_ms=0.053434215
+[POWER] mean=709.800 W std=4.183 W CV=0.59% selected=40/47 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-47 time_ms=350.530-2300.615 median=711.000 W MAD=1.000 W tolerance=21.330 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcStrainRates/power_lulesh_calcStrainRates_20261209_072509_N144_iter43327.csv
+[COOL] HOTSPOT=53.0 C baseline=52.0 C
+
+[RUN] lulesh_calcStrainRates train n=160 iterations=31585
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 47 power/temperature samples to power_lulesh_calcStrainRates_20261209_072516_N160_iter31585.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcStrainRates,160,31585,2.312676758,0.073220730,0,0
+LULESH_REPLAY_SUCCESS kernel=calcStrainRates n=160 iterations=31585 avg_ms=0.073220730
+[POWER] mean=713.375 W std=4.348 W CV=0.61% selected=40/47 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-47 time_ms=350.579-2300.609 median=714.750 W MAD=1.750 W tolerance=21.442 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcStrainRates/power_lulesh_calcStrainRates_20261209_072516_N160_iter31585.csv
+[COOL] HOTSPOT=53.0 C baseline=52.0 C
+
+[RUN] lulesh_calcStrainRates target n=176 iterations=23731
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 45 power/temperature samples to power_lulesh_calcStrainRates_20261209_072522_N176_iter23731.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcStrainRates,176,23731,2.250147949,0.094818927,0,0
+LULESH_REPLAY_SUCCESS kernel=calcStrainRates n=176 iterations=23731 avg_ms=0.094818927
+[POWER] mean=724.526 W std=3.909 W CV=0.54% selected=38/45 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-45 time_ms=350.720-2200.502 median=726.000 W MAD=1.000 W tolerance=21.780 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcStrainRates/power_lulesh_calcStrainRates_20261209_072522_N176_iter23731.csv
+[COOL] HOTSPOT=53.0 C baseline=52.0 C
+
+[RUN] lulesh_calcStrainRates train n=192 iterations=18279
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 45 power/temperature samples to power_lulesh_calcStrainRates_20261209_072529_N192_iter18279.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcStrainRates,192,18279,2.207650391,0.120775230,0,0
+LULESH_REPLAY_SUCCESS kernel=calcStrainRates n=192 iterations=18279 avg_ms=0.120775230
+[POWER] mean=758.816 W std=3.303 W CV=0.44% selected=38/45 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-45 time_ms=350.474-2200.802 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcStrainRates/power_lulesh_calcStrainRates_20261209_072529_N192_iter18279.csv
+
+[DONE] 7 measurements
+[BASELINE] HOTSPOT=52.0 C next-run threshold=55.0 C
+
+[RUN] lulesh_calcMonotonicQGradientsForElems train n=96 iterations=46755
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 44 power/temperature samples to power_lulesh_calcMonotonicQGradientsForElems_20261209_072538_N96_iter46755.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcMonotonicQGradientsForElems,96,46755,2.172445557,0.046464454,0,0
+LULESH_REPLAY_SUCCESS kernel=calcMonotonicQGradientsForElems n=96 iterations=46755 avg_ms=0.046464454
+[POWER] mean=758.217 W std=3.942 W CV=0.52% selected=23/44 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=9-31 time_ms=400.604-1500.645 median=759.000 W MAD=1.000 W tolerance=22.770 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcMonotonicQGradientsForElems/power_lulesh_calcMonotonicQGradientsForElems_20261209_072538_N96_iter46755.csv
+[COOL] HOTSPOT=53.0 C baseline=52.0 C
+
+[RUN] lulesh_calcMonotonicQGradientsForElems target n=112 iterations=29444
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 48 power/temperature samples to power_lulesh_calcMonotonicQGradientsForElems_20261209_072545_N112_iter29444.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcMonotonicQGradientsForElems,112,29444,2.353793457,0.079941362,0,0
+LULESH_REPLAY_SUCCESS kernel=calcMonotonicQGradientsForElems n=112 iterations=29444 avg_ms=0.079941362
+[POWER] mean=758.976 W std=3.182 W CV=0.42% selected=41/48 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-48 time_ms=350.545-2350.599 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcMonotonicQGradientsForElems/power_lulesh_calcMonotonicQGradientsForElems_20261209_072545_N112_iter29444.csv
+[COOL] HOTSPOT=53.0 C baseline=52.0 C
+
+[RUN] lulesh_calcMonotonicQGradientsForElems train n=128 iterations=19725
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 52 power/temperature samples to power_lulesh_calcMonotonicQGradientsForElems_20261209_072552_N128_iter19725.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcMonotonicQGradientsForElems,128,19725,2.587266113,0.131166846,0,0
+LULESH_REPLAY_SUCCESS kernel=calcMonotonicQGradientsForElems n=128 iterations=19725 avg_ms=0.131166846
+[POWER] mean=759.044 W std=3.045 W CV=0.40% selected=45/52 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-52 time_ms=350.715-2550.502 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcMonotonicQGradientsForElems/power_lulesh_calcMonotonicQGradientsForElems_20261209_072552_N128_iter19725.csv
+[COOL] HOTSPOT=53.0 C baseline=52.0 C
+
+[RUN] lulesh_calcMonotonicQGradientsForElems target n=144 iterations=13854
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 53 power/temperature samples to power_lulesh_calcMonotonicQGradientsForElems_20261209_072559_N144_iter13854.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcMonotonicQGradientsForElems,144,13854,2.628772949,0.189748302,0,0
+LULESH_REPLAY_SUCCESS kernel=calcMonotonicQGradientsForElems n=144 iterations=13854 avg_ms=0.189748302
+[POWER] mean=759.130 W std=2.903 W CV=0.38% selected=46/53 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-53 time_ms=350.475-2600.548 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcMonotonicQGradientsForElems/power_lulesh_calcMonotonicQGradientsForElems_20261209_072559_N144_iter13854.csv
+[COOL] HOTSPOT=53.0 C baseline=52.0 C
+
+[RUN] lulesh_calcMonotonicQGradientsForElems train n=160 iterations=10100
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 54 power/temperature samples to power_lulesh_calcMonotonicQGradientsForElems_20261209_072606_N160_iter10100.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcMonotonicQGradientsForElems,160,10100,2.689967773,0.266333431,0,0
+LULESH_REPLAY_SUCCESS kernel=calcMonotonicQGradientsForElems n=160 iterations=10100 avg_ms=0.266333431
+[POWER] mean=759.149 W std=2.874 W CV=0.38% selected=47/54 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-54 time_ms=350.557-2650.615 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcMonotonicQGradientsForElems/power_lulesh_calcMonotonicQGradientsForElems_20261209_072606_N160_iter10100.csv
+[COOL] HOTSPOT=53.0 C baseline=52.0 C
+
+[RUN] lulesh_calcMonotonicQGradientsForElems target n=176 iterations=7588
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 50 power/temperature samples to power_lulesh_calcMonotonicQGradientsForElems_20261209_072613_N176_iter7588.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcMonotonicQGradientsForElems,176,7588,2.478028564,0.326572031,0,0
+LULESH_REPLAY_SUCCESS kernel=calcMonotonicQGradientsForElems n=176 iterations=7588 avg_ms=0.326572031
+[POWER] mean=759.070 W std=2.995 W CV=0.39% selected=43/50 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-50 time_ms=350.576-2450.625 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcMonotonicQGradientsForElems/power_lulesh_calcMonotonicQGradientsForElems_20261209_072613_N176_iter7588.csv
+[COOL] HOTSPOT=53.0 C baseline=52.0 C
+
+[RUN] lulesh_calcMonotonicQGradientsForElems train n=192 iterations=5845
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 47 power/temperature samples to power_lulesh_calcMonotonicQGradientsForElems_20261209_072620_N192_iter5845.csv
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcMonotonicQGradientsForElems,192,5845,2.333794189,0.399280429,0,0
+LULESH_REPLAY_SUCCESS kernel=calcMonotonicQGradientsForElems n=192 iterations=5845 avg_ms=0.399280429
+[POWER] mean=759.000 W std=3.097 W CV=0.41% selected=40/47 quality=CHECK_ACTIVE_ONLY
+[PLATEAU] CSV_data_rows=8-47 time_ms=350.758-2300.568 median=760.000 W MAD=0.000 W tolerance=22.800 W method=two_level_longest_stable
+[RAW] /tmp/pbswrap-53506.pbs/out/work/type6_7_calibration_53506/measurement/raw/lulesh_calcMonotonicQGradientsForElems/power_lulesh_calcMonotonicQGradientsForElems_20261209_072620_N192_iter5845.csv
+
+[DONE] 7 measurements

@@ -1,0 +1,11 @@
+{
+  "multiplier": 1.074931036669176,
+  "training_balanced_score": 13.009715633791675,
+  "training_kernel_mape_percent": {
+    "fill_sig": 8.736521064946668,
+    "accelerationForNode": 10.6672421661826,
+    "calcVelocityForNodes": 9.088914689320982,
+    "calcPositionForNodes": 10.66724147142358,
+    "calcStrainRates": 7.689549960307666
+  }
+}

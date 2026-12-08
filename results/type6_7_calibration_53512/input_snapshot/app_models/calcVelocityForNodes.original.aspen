@@ -1,0 +1,25 @@
+model calcVelocityForNodes {
+   param sizeof_double = 8
+   param n = 400
+   param cuda_logical_threads = (n+1)*(n+1)*(n+1)
+   data xd as Array((n+1)*(n+1)*(n+1), sizeof_double)
+   data yd as Array((n+1)*(n+1)*(n+1), sizeof_double)
+   data zd as Array((n+1)*(n+1)*(n+1), sizeof_double)
+   data xdd as Array((n+1)*(n+1)*(n+1), sizeof_double)
+   data ydd as Array((n+1)*(n+1)*(n+1), sizeof_double)
+   data zdd as Array((n+1)*(n+1)*(n+1), sizeof_double)
+   kernel main {
+       execute [(n+1)*(n+1)*(n+1)] {
+           flops [9] as dp
+           loads [(1*sizeof_double)] from xd as stride(0), vector
+           loads [(1*sizeof_double)] from yd as stride(0), vector
+           loads [(1*sizeof_double)] from zd as stride(0), vector
+           loads [(1*sizeof_double)] from xdd as stride(0), vector
+           loads [(1*sizeof_double)] from ydd as stride(0), vector
+           loads [(1*sizeof_double)] from zdd as stride(0), vector
+           stores [(1*sizeof_double)] to xd as stride(0), vector
+           stores [(1*sizeof_double)] to yd as stride(0), vector
+           stores [(1*sizeof_double)] to zd as stride(0), vector
+       }
+   }
+}

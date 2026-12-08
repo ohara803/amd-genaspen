@@ -1,0 +1,15 @@
+
+ ------  GPU power prediction ------
+ Type-7 9-feature power model
+ bytes/warp       : 30720
+ FLOPs/warp       : 25216
+ arithmetic int.  : 0.820833
+ store fraction   : 0.0999998
+ load/store ratio : 9.00002
+ Access type : 7
+ Runtime [ms] : 0.358875
+ Warp/s : 2.37364e+08
+ FLOP/s : 5.98537e+12
+ Load/s : 6.56265e+12
+ Store/s : 7.29181e+11
+ Predicted GPU power [W] : 759.374

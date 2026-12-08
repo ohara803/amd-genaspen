@@ -1,0 +1,22 @@
+numNode=4913 numElem=4096
+
+=== HIP Kernel Timing (HIP events; kernel execution only) ===
+kernel                                           calls         total_ms    avg_ms/launch
+-----------------------------------------------------------------------------------------
+fill_sig                                             1      2.004821062      2.004821062
+integrateStress                                      1      0.008361000      0.008361000
+acc_final_force                                      1      0.011520000      0.011520000
+hgc                                                  1      2.057061911      2.057061911
+fb                                                   1      3.703720093      3.703720093
+collect_final_force                                  1      0.009040000      0.009040000
+accelerationForNode                                  1      0.004640000      0.004640000
+applyAccelerationBoundaryConditionsForNodes          1      0.004680000      0.004680000
+calcVelocityForNodes                                 1      0.004840000      0.004840000
+calcPositionForNodes                                 1      0.004880000      0.004880000
+calcKinematicsForElems                               1      0.010480000      0.010480000
+calcStrainRates                                      1      0.006720000      0.006720000
+calcMonotonicQGradientsForElems                      1      0.009080000      0.009080000
+calcMonotonicQForElems                               1      0.007720000      0.007720000
+applyMaterialPropertiesForElems                      1      0.006920000      0.006920000
+-----------------------------------------------------------------------------------------
+Total GPU kernel time: 7.854484065 ms (0.007854484 s)

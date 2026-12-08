@@ -1,0 +1,157 @@
+{
+  "1": {
+    "coefficient_names": [
+      "warp",
+      "flop",
+      "load",
+      "store"
+    ],
+    "coefficients": [
+      0.0,
+      0.0,
+      3.1247663298838794e-10,
+      5.009763036095431e-10
+    ],
+    "feature_scale": [
+      53878.83861501992,
+      65167587218.25984,
+      521340697746.07874,
+      63121597627.496346
+    ],
+    "intercept": 214.0723146395826,
+    "objective": {
+      "max_kernel_mape_percent": 11.011547943247907,
+      "mean_row_ape_percent": 11.01154784319307,
+      "solver": "scipy.optimize.linprog(method=highs)"
+    },
+    "training_kernel_mape_percent": {
+      "gemv": 11.011547443083385,
+      "syr": 11.01154804324791,
+      "trmv": 11.011548043247906
+    },
+    "training_rows": 9
+  },
+  "2": {
+    "coefficient_names": [
+      "warp",
+      "flop",
+      "load",
+      "store"
+    ],
+    "coefficients": [
+      0.0,
+      0.0,
+      7.188462418883561e-11,
+      4.2410135297308266e-09
+    ],
+    "feature_scale": [
+      15165524.673019327,
+      747894120292.6084,
+      5983152962340.867,
+      7764748632.585896
+    ],
+    "intercept": 0.0,
+    "objective": {
+      "max_kernel_mape_percent": 4.702980857819316,
+      "mean_row_ape_percent": 4.61466049416038,
+      "solver": "scipy.optimize.linprog(method=highs)"
+    },
+    "training_kernel_mape_percent": {
+      "gemm": 4.7029806653484965,
+      "symm": 4.702980957819295,
+      "trmm": 4.438019859313344
+    },
+    "training_rows": 9
+  },
+  "3": {
+    "coefficient_names": [
+      "warp",
+      "flop",
+      "load",
+      "store"
+    ],
+    "coefficients": [
+      0.0,
+      0.0,
+      0.0,
+      4.201686063047016e-10
+    ],
+    "feature_scale": [
+      3520024822.35257,
+      1126407924872.8855,
+      5406758039389.85,
+      1802252709044.5159
+    ],
+    "intercept": 0.0,
+    "objective": {
+      "max_kernel_mape_percent": 0.01816136624807896,
+      "mean_row_ape_percent": 0.01816136624807896,
+      "solver": "scipy.optimize.linprog(method=highs)"
+    },
+    "training_kernel_mape_percent": {
+      "stencil_1d": 0.01816136624808451
+    },
+    "training_rows": 4
+  },
+  "4": {
+    "coefficient_names": [
+      "warp",
+      "flop",
+      "load",
+      "store"
+    ],
+    "coefficients": [
+      0.0,
+      6.469618334568538e-10,
+      0.0,
+      4.323428098986376e-10
+    ],
+    "feature_scale": [
+      1040050000.5661111,
+      610574514211.4235,
+      3663447085268.541,
+      532505600289.8489
+    ],
+    "intercept": 0.0,
+    "objective": {
+      "max_kernel_mape_percent": 2.2186248895499174,
+      "mean_row_ape_percent": 2.218545259779956,
+      "solver": "scipy.optimize.linprog(method=highs)"
+    },
+    "training_kernel_mape_percent": {
+      "laplace": 2.218624989549922,
+      "stencil_2d": 2.2184655300099942
+    },
+    "training_rows": 6
+  },
+  "5": {
+    "coefficient_names": [
+      "warp",
+      "flop",
+      "load",
+      "store"
+    ],
+    "coefficients": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "feature_scale": [
+      619544230.6515789,
+      393119366139.8196,
+      2201468450382.9897,
+      317206646093.6084
+    ],
+    "intercept": 739.783,
+    "objective": {
+      "max_kernel_mape_percent": 2.251411710486182,
+      "mean_row_ape_percent": 2.251411710486182,
+      "solver": "scipy.optimize.linprog(method=highs)"
+    },
+    "training_kernel_mape_percent": {
+      "stencil_3d": 2.251411710486182
+    },
+    "training_rows": 5
+  }
+}

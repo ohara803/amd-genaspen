@@ -1,0 +1,25 @@
+model accelerationForNode {
+   param sizeof_double = 8
+   param n = 400
+   param cuda_logical_threads = (n+1)*(n+1)*(n+1)
+   data fx as Array((n+1)*(n+1)*(n+1), sizeof_double)
+   data fy as Array((n+1)*(n+1)*(n+1), sizeof_double)
+   data fz as Array((n+1)*(n+1)*(n+1), sizeof_double)
+   data nodalMass as Array((n+1)*(n+1)*(n+1), sizeof_double)
+   data xdd as Array((n+1)*(n+1)*(n+1), sizeof_double)
+   data ydd as Array((n+1)*(n+1)*(n+1), sizeof_double)
+   data zdd as Array((n+1)*(n+1)*(n+1), sizeof_double)
+
+   kernel main {
+       execute [(n+1)*(n+1)*(n+1)] {
+           flops [4] as dp
+           loads [(1*sizeof_double)] from fx as stride(0), vector
+           loads [(1*sizeof_double)] from fy as stride(0), vector
+           loads [(1*sizeof_double)] from fz as stride(0), vector
+           loads [(1*sizeof_double)] from nodalMass as stride(0), vector
+           stores [(1*sizeof_double)] to xdd as stride(0), vector
+           stores [(1*sizeof_double)] to ydd as stride(0), vector
+           stores [(1*sizeof_double)] to zdd as stride(0), vector
+       }
+   }
+}

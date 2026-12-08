@@ -1,0 +1,7 @@
+{
+  "application_models": "cached source-audited models from staged GenASPEN",
+  "llm_used": false,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "elapsed_seconds": 0.0
+}

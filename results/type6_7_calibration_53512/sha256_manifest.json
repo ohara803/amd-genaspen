@@ -1,0 +1,1582 @@
+[
+  {
+    "path": "EXECUTION_LOG.md",
+    "bytes": 854,
+    "sha256": "8df5faedc51ba4e338abacdfad8cb92ad2e26fea7e93c59323f014a9a076e8fb"
+  },
+  {
+    "path": "calibration/lulesh_regular_runtime_fitted.csv",
+    "bytes": 1730,
+    "sha256": "792d437103ff58d4817929c3b12036ed913d4a4b630713fbb1d0a3bc3af6ad28"
+  },
+  {
+    "path": "calibration/lulesh_regular_runtime_model.json",
+    "bytes": 343,
+    "sha256": "07320f8c523952309e7663cb31d2fee8e18200189d182abd99f0934633017a2f"
+  },
+  {
+    "path": "calibration/type6_power_model.json",
+    "bytes": 9549,
+    "sha256": "a8107716ade567fe416f0d02663fc7a55e29b663452a0d3d0c0e4156b4dbc294"
+  },
+  {
+    "path": "calibration/type6_runtime_model.json",
+    "bytes": 9539,
+    "sha256": "ccb0752da3ef1b54f288779cdb3bf376a4e85852893ff06f8093de075605394b"
+  },
+  {
+    "path": "calibration/type7_power_model.json",
+    "bytes": 35534,
+    "sha256": "b354ecf21a91a0e49cad70a3650609e24c318728760ab35d996be9fef61744d1"
+  },
+  {
+    "path": "calibration/type7_runtime_model.json",
+    "bytes": 12354,
+    "sha256": "ef387c0dc875b3b763beca829a8d90953ca1b073f6a8d7261640376299a72b9a"
+  },
+  {
+    "path": "compile/kernel_only_acc_final_force.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/kernel_only_accelerationForNode.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/kernel_only_applyAccelerationBoundaryConditionsForNodes.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/kernel_only_applyMaterialPropertiesForElems.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/kernel_only_calcKinematicsForElems.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/kernel_only_calcMonotonicQForElems.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/kernel_only_calcMonotonicQGradientsForElems.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/kernel_only_calcPositionForNodes.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/kernel_only_calcStrainRates.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/kernel_only_calcVelocityForNodes.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/kernel_only_collect_final_force.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/kernel_only_fb.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/kernel_only_fill_sig.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/kernel_only_hgc.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/kernel_only_integrateStress.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/kernel_only_lulesh_types.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/kernel_only_objects.txt",
+    "bytes": 373,
+    "sha256": "b7db499c99d1260e6356f40b27a97625b298c675bbd9ef20a7fa6628482b9a6e"
+  },
+  {
+    "path": "compile/kernel_only_spmm_kernel.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/kernel_only_spmv_kernel.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/lulesh.log",
+    "bytes": 128886,
+    "sha256": "5a9e227245d6ef6ed0d115d932be888a8172515667d2f23defaaf1d1901db6f3"
+  },
+  {
+    "path": "compile/replay_acc_final_force.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/replay_accelerationForNode.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/replay_applyAccelerationBoundaryConditionsForNodes.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/replay_calcKinematicsForElems.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/replay_calcMonotonicQGradientsForElems.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/replay_calcPositionForNodes.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/replay_calcStrainRates.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/replay_calcVelocityForNodes.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/replay_collect_final_force.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/replay_fb.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/replay_fill_sig.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/replay_hgc.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/replay_integrateStress.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/spmm.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "compile/spmv.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "evaluation/end_to_end_comparison.csv",
+    "bytes": 7686,
+    "sha256": "170a4dd4a0afdaf7c5246d53de993cc5dc390e76ee242ae33fa11c71c19693ec"
+  },
+  {
+    "path": "evaluation/mape_summary.csv",
+    "bytes": 1402,
+    "sha256": "9c5cfa10313184d2431bc7aeab0de593de948cd508848d95e7a94af82f9d2886"
+  },
+  {
+    "path": "generation/generation_token_time_summary.json",
+    "bytes": 175,
+    "sha256": "9da6b415e5993ebd949a47e291395b64b8eb5ac628978fa72c36877a3d33f943"
+  },
+  {
+    "path": "input_snapshot/app_models/acc_final_force.original.aspen",
+    "bytes": 1331,
+    "sha256": "8b1283204938f386b6c78aa4ce3248903da59f70ef7c1a91bbb8c67c0c120f8a"
+  },
+  {
+    "path": "input_snapshot/app_models/accelerationForNode.original.aspen",
+    "bytes": 1076,
+    "sha256": "d863364ee2e95811214ecb1c10d017d616423362423566f242c1fb1e4513985a"
+  },
+  {
+    "path": "input_snapshot/app_models/applyAccelerationBoundaryConditionsForNodes.original.aspen",
+    "bytes": 1027,
+    "sha256": "7c02137ef6564b8bbd650baad44407c628b2353ecde3f0e02d55a7cdeb33b64c"
+  },
+  {
+    "path": "input_snapshot/app_models/calcKinematicsForElems.original.aspen",
+    "bytes": 2952,
+    "sha256": "23a14461c7108c04d62ef514b1088e5f0e30ead53cb886ef8056101f3654e72f"
+  },
+  {
+    "path": "input_snapshot/app_models/calcMonotonicQGradientsForElems.original.aspen",
+    "bytes": 2032,
+    "sha256": "b4d9e9a4e063546964b0a3b933529100db121178781cbc300e891f0e136cf859"
+  },
+  {
+    "path": "input_snapshot/app_models/calcPositionForNodes.original.aspen",
+    "bytes": 1126,
+    "sha256": "cb9f5e5664a333eddaff47641d5f304209a9a68e7d630f37ce39a0b59bdc309e"
+  },
+  {
+    "path": "input_snapshot/app_models/calcStrainRates.original.aspen",
+    "bytes": 1076,
+    "sha256": "5d1badb5cfc85ef12bf22cf0247cecfca8ba4bea04272c85371d3443c08c5673"
+  },
+  {
+    "path": "input_snapshot/app_models/calcVelocityForNodes.original.aspen",
+    "bytes": 1140,
+    "sha256": "a108a8c23e45d3023a1d70eb32bd7937caf45d8350365ea9181e81960d3ecee0"
+  },
+  {
+    "path": "input_snapshot/app_models/collect_final_force.original.aspen",
+    "bytes": 1339,
+    "sha256": "181728fd163a887c67b8ad474e10bbc83f43d1d04825d158dfd9bf72a5562dcf"
+  },
+  {
+    "path": "input_snapshot/app_models/fb.original.aspen",
+    "bytes": 2354,
+    "sha256": "2569a1e60419d0258712b312a2a1e06e48b01d3967d65c0ada686e87b8f865d8"
+  },
+  {
+    "path": "input_snapshot/app_models/fill_sig.original.aspen",
+    "bytes": 734,
+    "sha256": "455744f8190a330baf07b81e117ec228b259b4961304f76695a2ad9ca0fa3734"
+  },
+  {
+    "path": "input_snapshot/app_models/hgc.original.aspen",
+    "bytes": 2243,
+    "sha256": "a11f1ef4659446cd3ae38150c58b90c87147359c38f777e6562850e5a95889a2"
+  },
+  {
+    "path": "input_snapshot/app_models/integrateStress.original.aspen",
+    "bytes": 2318,
+    "sha256": "b1e61bd789b3012e8203436673290aba3ae011a1ba66c220aae0f7b650934921"
+  },
+  {
+    "path": "input_snapshot/app_models/spmm.original.aspen",
+    "bytes": 794,
+    "sha256": "8614648bfa59d9f7b3757dc2f93fba892ea64fc057f7245e966800ffd40f9cf9"
+  },
+  {
+    "path": "input_snapshot/app_models/spmv.original.aspen",
+    "bytes": 789,
+    "sha256": "25e5a3844056d2c3fd8005990c97f6c9c0c9463f9c773dc5f39143c6da7ca317"
+  },
+  {
+    "path": "input_snapshot/hipcc_version.txt",
+    "bytes": 328,
+    "sha256": "51f4dd1b1f761de7471a55931314efafc08c665cb9f84bb9640aa88cc65e9dcc"
+  },
+  {
+    "path": "input_snapshot/measurement_summary.csv",
+    "bytes": 36594,
+    "sha256": "96085c7f4eecca0cee52e12c93e887802432d9a8cfb532898d8678ea9837f885"
+  },
+  {
+    "path": "input_snapshot/mi300a_measure.py",
+    "bytes": 5343,
+    "sha256": "4056885a2bbdad6d2b535677338210c43c7e6ac9fd9d4cfadf1f7dbd2a266f54"
+  },
+  {
+    "path": "input_snapshot/power_plateau.py",
+    "bytes": 3953,
+    "sha256": "40b02d53164a31deb021b70fc6caab2b6fad8a609a0fcec6ac5f311633578a95"
+  },
+  {
+    "path": "input_snapshot/repo_commit.txt",
+    "bytes": 41,
+    "sha256": "62a7ab747de1891b35c85fef15a8558f5bf7c080997dc49bec5d2eebc5577b02"
+  },
+  {
+    "path": "input_snapshot/reused_measurement_root.txt",
+    "bytes": 54,
+    "sha256": "1eecc75b0de3a0ead9cb7bf24bc0100cd7b6268f404f5f995ac3a0b5dc9932e0"
+  },
+  {
+    "path": "input_snapshot/uname.txt",
+    "bytes": 122,
+    "sha256": "3966f872f46f7aa783fd38c8fbe6a2ff3ab7141ebb55f1d81ae11b185ad9eb22"
+  },
+  {
+    "path": "machine_model/amd_mi300a_sirius_type6_type7_balanced.aspen",
+    "bytes": 4840,
+    "sha256": "81983fe4482c7c44838191fe2256195b23940f6afc800f78805470c9d30ea837"
+  },
+  {
+    "path": "machine_model/parameter_block.aspen",
+    "bytes": 2251,
+    "sha256": "479701caf29ddfa9ba1e8d510ac6d817c56eb94229750252c7dce248260f098a"
+  },
+  {
+    "path": "measurement/lulesh_acc_final_force_plan.txt",
+    "bytes": 105,
+    "sha256": "1f2554123968a2cbc44d9bfc14d1e9215031c53f26763b7098002d8ee31d118a"
+  },
+  {
+    "path": "measurement/lulesh_accelerationForNode_plan.txt",
+    "bytes": 116,
+    "sha256": "039db00d01f10296ea728f40087f038004b66b6ccabc02da49f35ff8e0810273"
+  },
+  {
+    "path": "measurement/lulesh_applyAccelerationBoundaryConditionsForNodes_plan.txt",
+    "bytes": 121,
+    "sha256": "7067ab3af23a3279b2035c1225220c06ee316186f4061d51f3bae6ad1d02d62c"
+  },
+  {
+    "path": "measurement/lulesh_calcKinematicsForElems_plan.txt",
+    "bytes": 111,
+    "sha256": "41c0478164ee100fed0419345f6f302b905f514abfd2a281578ac8c698ce928a"
+  },
+  {
+    "path": "measurement/lulesh_calcMonotonicQGradientsForElems_plan.txt",
+    "bytes": 112,
+    "sha256": "9ef735b9b77a614a56832539430c2c87d4e21961d6b9e85d61bd38a7aa7b04a7"
+  },
+  {
+    "path": "measurement/lulesh_calcPositionForNodes_plan.txt",
+    "bytes": 115,
+    "sha256": "13be72505aafa69767e3e1be197882fdac0c5d018e4b780e5622bf8cdd571555"
+  },
+  {
+    "path": "measurement/lulesh_calcStrainRates_plan.txt",
+    "bytes": 115,
+    "sha256": "081c881903176c99140bbb09230383e5741350ba8b391167549603060c0630da"
+  },
+  {
+    "path": "measurement/lulesh_calcVelocityForNodes_plan.txt",
+    "bytes": 115,
+    "sha256": "5c04dd95816ee41c1238d73e2a12457e78789653accae8260c1e57e26aa31edc"
+  },
+  {
+    "path": "measurement/lulesh_collect_final_force_plan.txt",
+    "bytes": 105,
+    "sha256": "541ab25198c686da664122505ea95c57d4510eba9c31a235dfdf8907e0445dfc"
+  },
+  {
+    "path": "measurement/lulesh_fb_plan.txt",
+    "bytes": 107,
+    "sha256": "a8eb3ec4aec7d1462c216c75f1a73d499f581859e7d969ae9f73a11ec6b2bb7b"
+  },
+  {
+    "path": "measurement/lulesh_fill_sig_plan.txt",
+    "bytes": 117,
+    "sha256": "65ccfaf2b78c4187eb3366c3b5c109f883a1f96ab7e1b8624bd7e3ed5b145629"
+  },
+  {
+    "path": "measurement/lulesh_hgc_plan.txt",
+    "bytes": 105,
+    "sha256": "0b6bf3c8fdf5d158a11c53aec8044d818eb5be0a8836a92f94752e10cd94ee41"
+  },
+  {
+    "path": "measurement/lulesh_integrateStress_plan.txt",
+    "bytes": 109,
+    "sha256": "2b4340d1f0ba9fed3af98f35b1af0d7bafd50f4ce30118161497418d2ffd8c01"
+  },
+  {
+    "path": "measurement/lulesh_measurements.log",
+    "bytes": 84303,
+    "sha256": "499bd2ef8c7666c2850be2938b95d6812d722f003db885bc09e0d8c7239d8288"
+  },
+  {
+    "path": "measurement/pilots/lulesh_acc_final_force.txt",
+    "bytes": 490,
+    "sha256": "e55809622c06eb4ff04de529be6cb00187b7a430157409d38d923b94d7cc6ac7"
+  },
+  {
+    "path": "measurement/pilots/lulesh_accelerationForNode.txt",
+    "bytes": 502,
+    "sha256": "3d2f50e1e74b9c27b05a72d49da53864f34b3b8f56754fd59cc4268e6949cda2"
+  },
+  {
+    "path": "measurement/pilots/lulesh_applyAccelerationBoundaryConditionsForNodes.txt",
+    "bytes": 574,
+    "sha256": "2e535766c05337f73aece65153ec9e27071dea5417ff21e5a735d7742cb2504f"
+  },
+  {
+    "path": "measurement/pilots/lulesh_calcKinematicsForElems.txt",
+    "bytes": 511,
+    "sha256": "f7f89691f1ab1173b4ba3f8e67fc931bbdcad0e173e89f8160c5e37d97e1500d"
+  },
+  {
+    "path": "measurement/pilots/lulesh_calcMonotonicQGradientsForElems.txt",
+    "bytes": 538,
+    "sha256": "49ed39403d25e32d9f5fcf4741a94f87ddefb992a5a344bcd5dac7c87f5f38b4"
+  },
+  {
+    "path": "measurement/pilots/lulesh_calcPositionForNodes.txt",
+    "bytes": 505,
+    "sha256": "c99d3e3f8e48a4147335818109e72ec326299e2b725c5aa7eae64c4466e3b1d1"
+  },
+  {
+    "path": "measurement/pilots/lulesh_calcStrainRates.txt",
+    "bytes": 490,
+    "sha256": "282a0bb2b1c91a4e72bd2726c2b17b18f4ced70a809b154c0f43c2c7f6a7ea85"
+  },
+  {
+    "path": "measurement/pilots/lulesh_calcVelocityForNodes.txt",
+    "bytes": 505,
+    "sha256": "7392e222a9c587fb6ef120d2d264247745a484c8dbd107e9c789b93715332771"
+  },
+  {
+    "path": "measurement/pilots/lulesh_collect_final_force.txt",
+    "bytes": 502,
+    "sha256": "6caf2bb6057ec890ead17967b0e3cb881314b6f82722afb9fddf129c0e619f54"
+  },
+  {
+    "path": "measurement/pilots/lulesh_fb.txt",
+    "bytes": 451,
+    "sha256": "ca9d0645ca46add401ae27ccea7d9b2e2aef3473cc355f3b44376793f588e3ce"
+  },
+  {
+    "path": "measurement/pilots/lulesh_fill_sig.txt",
+    "bytes": 469,
+    "sha256": "a3890e5896bfd08e59bb77c67bdf0850d8e153ff5e0bfc173ab54de557b0ba51"
+  },
+  {
+    "path": "measurement/pilots/lulesh_hgc.txt",
+    "bytes": 454,
+    "sha256": "68f588262db27f8a5e2204c30fe81be4cc58f492a07e7df60d98f83da900988d"
+  },
+  {
+    "path": "measurement/pilots/lulesh_integrateStress.txt",
+    "bytes": 490,
+    "sha256": "ca3806a617d782f846922bf65125a03624c43bdcc84d6778d0f83914666ee81b"
+  },
+  {
+    "path": "measurement/pilots/spmm.txt",
+    "bytes": 439,
+    "sha256": "d9af362654f6cdae8387861808b1b85fbf0673bfa3598d3af7ceaaabd5928ae5"
+  },
+  {
+    "path": "measurement/pilots/spmv.txt",
+    "bytes": 500,
+    "sha256": "a3b6c2cb777f5f1a89673124b51fabc7619a8e54efd3c579d474e79ba33073f3"
+  },
+  {
+    "path": "measurement/raw/lulesh_acc_final_force/power_lulesh_acc_final_force_20261209_071718_N96_iter5886.csv",
+    "bytes": 1060,
+    "sha256": "83b97d1372af6e7070618bdbb2ec5af9c864d56ec6ab3a31bf959ad64d06b740"
+  },
+  {
+    "path": "measurement/raw/lulesh_acc_final_force/power_lulesh_acc_final_force_20261209_071725_N112_iter3707.csv",
+    "bytes": 1060,
+    "sha256": "16a6e859bbefe9c26414583851cf2595e96c5db69ec2f594c70a9dcd733aabb5"
+  },
+  {
+    "path": "measurement/raw/lulesh_acc_final_force/power_lulesh_acc_final_force_20261209_071731_N128_iter2484.csv",
+    "bytes": 1060,
+    "sha256": "dff7c72cea12522a283115b4206cb96f22ab3f95bd450ea48d0681e2e71c0262"
+  },
+  {
+    "path": "measurement/raw/lulesh_acc_final_force/power_lulesh_acc_final_force_20261209_071738_N144_iter1744.csv",
+    "bytes": 1060,
+    "sha256": "df289c4727be3e76c6e36ad0ba31fbc7393060452615ec1911f2df20ea7b7a95"
+  },
+  {
+    "path": "measurement/raw/lulesh_acc_final_force/power_lulesh_acc_final_force_20261209_071745_N160_iter1272.csv",
+    "bytes": 1084,
+    "sha256": "7379588960e955c6371364861aaca2878d1b614d03a3c1d121bc7a93bee29ebf"
+  },
+  {
+    "path": "measurement/raw/lulesh_acc_final_force/power_lulesh_acc_final_force_20261209_071752_N176_iter956.csv",
+    "bytes": 1084,
+    "sha256": "db33d69f5141639552798efcae746feaef4179340f160eaf629de9ee19f82868"
+  },
+  {
+    "path": "measurement/raw/lulesh_acc_final_force/power_lulesh_acc_final_force_20261209_071758_N192_iter736.csv",
+    "bytes": 1084,
+    "sha256": "7d88e7895ec2a30c251c86278e645d5c2989217355719dd67433773ed384fe3a"
+  },
+  {
+    "path": "measurement/raw/lulesh_accelerationForNode/power_lulesh_accelerationForNode_20261209_072035_N96_iter178545.csv",
+    "bytes": 1180,
+    "sha256": "7e56431765feb1a4cc0ff28f3fb2e40879b29a2d5f582d1fe2942a3d2d6ffdd0"
+  },
+  {
+    "path": "measurement/raw/lulesh_accelerationForNode/power_lulesh_accelerationForNode_20261209_072041_N112_iter112437.csv",
+    "bytes": 1132,
+    "sha256": "aba7176f3d07619185fdd5e2e21189c64c5e2693aae09007d0db86e14d8dad01"
+  },
+  {
+    "path": "measurement/raw/lulesh_accelerationForNode/power_lulesh_accelerationForNode_20261209_072048_N128_iter75324.csv",
+    "bytes": 1108,
+    "sha256": "977e9b37c54fd5b6518e382df22397957f68360c740445209d054f82be22ef5c"
+  },
+  {
+    "path": "measurement/raw/lulesh_accelerationForNode/power_lulesh_accelerationForNode_20261209_072055_N144_iter52903.csv",
+    "bytes": 1084,
+    "sha256": "806813c09eb8a3e9d3c6718056fa5d546c8187b13ce881ff410da2c271f76b2c"
+  },
+  {
+    "path": "measurement/raw/lulesh_accelerationForNode/power_lulesh_accelerationForNode_20261209_072101_N160_iter38566.csv",
+    "bytes": 1084,
+    "sha256": "8fc06f954ecfcaa1cf5394aa3e59e48f6ff83dee5c4a4b3d0966dd71c65f4cce"
+  },
+  {
+    "path": "measurement/raw/lulesh_accelerationForNode/power_lulesh_accelerationForNode_20261209_072108_N176_iter28975.csv",
+    "bytes": 1060,
+    "sha256": "643030cb7fb929ac2097c1d667a68f4d82d14e05c645aa6e5dbfd52e536d2034"
+  },
+  {
+    "path": "measurement/raw/lulesh_accelerationForNode/power_lulesh_accelerationForNode_20261209_072115_N192_iter22319.csv",
+    "bytes": 1108,
+    "sha256": "835c9b7e4fddda22e3d504d59a5423d037fb7bb633229f22068b89fca706cfed"
+  },
+  {
+    "path": "measurement/raw/lulesh_applyAccelerationBoundaryConditionsForNodes/power_lulesh_applyAccelerationBoundaryConditionsForNodes_20261209_072124_N96_iter733334.csv",
+    "bytes": 1324,
+    "sha256": "f32fcc5871bbd9566e9eae8e8e1627723dabfa59961b238f35e49dfc6773b6ad"
+  },
+  {
+    "path": "measurement/raw/lulesh_applyAccelerationBoundaryConditionsForNodes/power_lulesh_applyAccelerationBoundaryConditionsForNodes_20261209_072131_N112_iter733334.csv",
+    "bytes": 1324,
+    "sha256": "e3ad3bbd473480d1dff2e9730673c0e09f31db3e045f59490fc7b95b7084d2dd"
+  },
+  {
+    "path": "measurement/raw/lulesh_applyAccelerationBoundaryConditionsForNodes/power_lulesh_applyAccelerationBoundaryConditionsForNodes_20261209_072138_N128_iter733334.csv",
+    "bytes": 1300,
+    "sha256": "a6f00fc0afb5b6a304c356ce030fe556579bb5e12d90495e1c5a94d6dbe432e7"
+  },
+  {
+    "path": "measurement/raw/lulesh_applyAccelerationBoundaryConditionsForNodes/power_lulesh_applyAccelerationBoundaryConditionsForNodes_20261209_072146_N144_iter733334.csv",
+    "bytes": 1396,
+    "sha256": "74d79ac1ff04bb7118c1fff53ccaf755f7b7fcccff806751ee64ace9725e50ee"
+  },
+  {
+    "path": "measurement/raw/lulesh_applyAccelerationBoundaryConditionsForNodes/power_lulesh_applyAccelerationBoundaryConditionsForNodes_20261209_072153_N160_iter733334.csv",
+    "bytes": 1372,
+    "sha256": "c59eede0d6f6364ab917f166fadc4f295775b809a033e6b9d9f05202d33acdd7"
+  },
+  {
+    "path": "measurement/raw/lulesh_applyAccelerationBoundaryConditionsForNodes/power_lulesh_applyAccelerationBoundaryConditionsForNodes_20261209_072200_N176_iter733334.csv",
+    "bytes": 1372,
+    "sha256": "f23ff2f9420bb2c8a0fd4c1116afe62f4f78420375ac3cfbd099bf8a6aba7286"
+  },
+  {
+    "path": "measurement/raw/lulesh_applyAccelerationBoundaryConditionsForNodes/power_lulesh_applyAccelerationBoundaryConditionsForNodes_20261209_072207_N192_iter639535.csv",
+    "bytes": 1204,
+    "sha256": "ac4db0c454c95bec15dd5d327d4f0f502316811caa09083faab2ebac8da91e16"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcKinematicsForElems/power_lulesh_calcKinematicsForElems_20261209_072357_N96_iter46051.csv",
+    "bytes": 1012,
+    "sha256": "086ba34e5eed4d2e397ffccc2d5a5db5744f00dcfc64dcb67a0947f5887ab7ce"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcKinematicsForElems/power_lulesh_calcKinematicsForElems_20261209_072404_N112_iter29000.csv",
+    "bytes": 1108,
+    "sha256": "08327bd496e528dcde5abadf92bb4fb8eceef0039cce6a66f966eac5ca4eb264"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcKinematicsForElems/power_lulesh_calcKinematicsForElems_20261209_072411_N128_iter19428.csv",
+    "bytes": 1252,
+    "sha256": "b52be28ea5c657c6124100ae4ed5d1cfa75f7838ef8fca90d006bb0c80f89223"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcKinematicsForElems/power_lulesh_calcKinematicsForElems_20261209_072418_N144_iter13645.csv",
+    "bytes": 1276,
+    "sha256": "e978ca3f4bd7a454fdc14461c455a47b6a0f6736ad7d75e74daa659eef004f86"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcKinematicsForElems/power_lulesh_calcKinematicsForElems_20261209_072425_N160_iter9947.csv",
+    "bytes": 1300,
+    "sha256": "9ccfc616ea8af07cda259006ecf909f97ac180f5a8a3d21089da1dee1089f302"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcKinematicsForElems/power_lulesh_calcKinematicsForElems_20261209_072432_N176_iter7474.csv",
+    "bytes": 1180,
+    "sha256": "c85620bb9e3726989a3015f7184216fcd4076d080e993d1bfd9558150f2c1941"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcKinematicsForElems/power_lulesh_calcKinematicsForElems_20261209_072439_N192_iter5757.csv",
+    "bytes": 1108,
+    "sha256": "f974852b58d1dec76b9e96a228fddf4309e5375ffa8e770988ff11b9076d4e4b"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcMonotonicQGradientsForElems/power_lulesh_calcMonotonicQGradientsForElems_20261209_072538_N96_iter46755.csv",
+    "bytes": 1060,
+    "sha256": "c194b50562bafdc8c6e43c08d0a21ebf4b0554edc5ef7ca548c259c39fad506b"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcMonotonicQGradientsForElems/power_lulesh_calcMonotonicQGradientsForElems_20261209_072545_N112_iter29444.csv",
+    "bytes": 1156,
+    "sha256": "3b13b4b11f747516be49f3b0a322afe8b8dc06cd20f8eaa0a4678b8f23b3289d"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcMonotonicQGradientsForElems/power_lulesh_calcMonotonicQGradientsForElems_20261209_072552_N128_iter19725.csv",
+    "bytes": 1252,
+    "sha256": "f00490bac9462decb861b67900a254d375c4c64fde27f768c93d62fb2cdb8202"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcMonotonicQGradientsForElems/power_lulesh_calcMonotonicQGradientsForElems_20261209_072559_N144_iter13854.csv",
+    "bytes": 1276,
+    "sha256": "38fe1a8a38ba60617f2a476791fe89e46d513cbf918bc261c5651e39e847e98d"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcMonotonicQGradientsForElems/power_lulesh_calcMonotonicQGradientsForElems_20261209_072606_N160_iter10100.csv",
+    "bytes": 1300,
+    "sha256": "933087e7863dc1937e92126caa7ff9318aebe779b5ca2ba61ab59d8cc208762c"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcMonotonicQGradientsForElems/power_lulesh_calcMonotonicQGradientsForElems_20261209_072613_N176_iter7588.csv",
+    "bytes": 1204,
+    "sha256": "7839824554081a20e9c855585c4126f27c200b908872cf6abd99290ce46b865a"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcMonotonicQGradientsForElems/power_lulesh_calcMonotonicQGradientsForElems_20261209_072620_N192_iter5845.csv",
+    "bytes": 1132,
+    "sha256": "14196076eb9425554dc0d9ae62b94ed487c6a88eb6998c126e3a64e9377e4bb2"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcPositionForNodes/power_lulesh_calcPositionForNodes_20261209_072307_N96_iter122539.csv",
+    "bytes": 1444,
+    "sha256": "7538c94519373d518f7aa52512d2bfc2d9f8eacc6e5215846065a142a7e8322a"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcPositionForNodes/power_lulesh_calcPositionForNodes_20261209_072314_N112_iter77167.csv",
+    "bytes": 1324,
+    "sha256": "89bc708b78907645e1446aaacd3f4d4a03347efce6c8e60f4aaf67c4a1d24bdf"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcPositionForNodes/power_lulesh_calcPositionForNodes_20261209_072321_N128_iter51696.csv",
+    "bytes": 1228,
+    "sha256": "967fe9b17ca9b355a4ead49ae102d738857f3cfba6d1caf316b2930859e2aa1b"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcPositionForNodes/power_lulesh_calcPositionForNodes_20261209_072328_N144_iter36308.csv",
+    "bytes": 1156,
+    "sha256": "f6c1970a065843853eaf3d021b39b78fc122bd50f88e1c31ded5b93817f5cf78"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcPositionForNodes/power_lulesh_calcPositionForNodes_20261209_072335_N160_iter26469.csv",
+    "bytes": 1156,
+    "sha256": "902b91c6b3dc2f4b99c39ffaffb1fa481c2a168ae09abd15df0f16f337fdaf9a"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcPositionForNodes/power_lulesh_calcPositionForNodes_20261209_072342_N176_iter19886.csv",
+    "bytes": 1108,
+    "sha256": "38c65052cba1cdc679edfca6419860949a84bfc1875a395ca59ee319af8109a6"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcPositionForNodes/power_lulesh_calcPositionForNodes_20261209_072349_N192_iter15318.csv",
+    "bytes": 1084,
+    "sha256": "97f4942d8b2368648f65a9a2006925d9b5851f904c69a2affeab05add18b9af3"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcStrainRates/power_lulesh_calcStrainRates_20261209_072448_N96_iter146226.csv",
+    "bytes": 1348,
+    "sha256": "4e9e6cfe7125f8101d0cc5f9a5da6dea2d56997d537ff50227ac5968f9851e1e"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcStrainRates/power_lulesh_calcStrainRates_20261209_072455_N112_iter92084.csv",
+    "bytes": 1276,
+    "sha256": "522090876d836dbecbffd855b8d7c284bbc1333759dbd752ef035fa2cb8a530e"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcStrainRates/power_lulesh_calcStrainRates_20261209_072502_N128_iter61690.csv",
+    "bytes": 1180,
+    "sha256": "80ec029523f2cd8b7105722e858596f3344535abac996e2b421d7d00d3ef1cd5"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcStrainRates/power_lulesh_calcStrainRates_20261209_072509_N144_iter43327.csv",
+    "bytes": 1132,
+    "sha256": "8bdef504f66cc46db30799804f52c19cce7be21c8fc318ef55eea53e5920c65d"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcStrainRates/power_lulesh_calcStrainRates_20261209_072516_N160_iter31585.csv",
+    "bytes": 1132,
+    "sha256": "c97080fcc8c204b88e5d78a1ddad39649352b49fd501843d4145ef36934eae2b"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcStrainRates/power_lulesh_calcStrainRates_20261209_072522_N176_iter23731.csv",
+    "bytes": 1084,
+    "sha256": "1ebce40a8c599ea5815f5722d975c384885d4cfaaf4a6255d158e86c4a1ce3ea"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcStrainRates/power_lulesh_calcStrainRates_20261209_072529_N192_iter18279.csv",
+    "bytes": 1084,
+    "sha256": "2a6e149c7e440ecb4d1cc641c583a289cae0703d808de16722058f15eec75468"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcVelocityForNodes/power_lulesh_calcVelocityForNodes_20261209_072216_N96_iter125319.csv",
+    "bytes": 1372,
+    "sha256": "c413e9d074a379abf0a763735dcee94a85fd165095a7c2d50c33a18fa093f591"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcVelocityForNodes/power_lulesh_calcVelocityForNodes_20261209_072223_N112_iter78919.csv",
+    "bytes": 1276,
+    "sha256": "05c9c40de544d4615bf6c0dd7121f75f22c150c3e7c249f13278344d4fa96b80"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcVelocityForNodes/power_lulesh_calcVelocityForNodes_20261209_072230_N128_iter52869.csv",
+    "bytes": 1276,
+    "sha256": "c471df2df28b8d49a8b96022030cf640bfa5d49be9d44b906a5a7084980e2749"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcVelocityForNodes/power_lulesh_calcVelocityForNodes_20261209_072237_N144_iter37132.csv",
+    "bytes": 1228,
+    "sha256": "4a77bfdf0e59953c54bfd1dc59aaa17634d2c181fbe4a95e94396726a5c5ffdb"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcVelocityForNodes/power_lulesh_calcVelocityForNodes_20261209_072244_N160_iter27069.csv",
+    "bytes": 1180,
+    "sha256": "9931f32343312f97ec33e4151a7df93b91bf8b4ab6c705d5443c877623cce5f1"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcVelocityForNodes/power_lulesh_calcVelocityForNodes_20261209_072251_N176_iter20338.csv",
+    "bytes": 1132,
+    "sha256": "38748ec472a8e9d5ad2340cfe3ce69395f4fffaed65bf74ec2e00621e45fa507"
+  },
+  {
+    "path": "measurement/raw/lulesh_calcVelocityForNodes/power_lulesh_calcVelocityForNodes_20261209_072258_N192_iter15665.csv",
+    "bytes": 1108,
+    "sha256": "12d19accf2ea4e6c217198cbdbfcecb2a3c71285ad20955f91b3001e3669d7eb"
+  },
+  {
+    "path": "measurement/raw/lulesh_collect_final_force/power_lulesh_collect_final_force_20261209_071946_N96_iter5810.csv",
+    "bytes": 1060,
+    "sha256": "3f6309f85d2d1b314d14225ed18d722cf4324860baad87aaeeea93055a533c97"
+  },
+  {
+    "path": "measurement/raw/lulesh_collect_final_force/power_lulesh_collect_final_force_20261209_071952_N112_iter3659.csv",
+    "bytes": 1060,
+    "sha256": "7ac9a76b0e700c7d1936286f0f5708ba44d46bc25754a98419387863adde28c7"
+  },
+  {
+    "path": "measurement/raw/lulesh_collect_final_force/power_lulesh_collect_final_force_20261209_071959_N128_iter2451.csv",
+    "bytes": 1060,
+    "sha256": "31b23105f9239ccc25c9745e141fe6234c2645de5d48bc7c1eefaf31ac666b73"
+  },
+  {
+    "path": "measurement/raw/lulesh_collect_final_force/power_lulesh_collect_final_force_20261209_072006_N144_iter1722.csv",
+    "bytes": 1060,
+    "sha256": "b5dface24d95686bae6a840211776d94bc57a289e07a2b1c412c50e28fdeb9ec"
+  },
+  {
+    "path": "measurement/raw/lulesh_collect_final_force/power_lulesh_collect_final_force_20261209_072012_N160_iter1255.csv",
+    "bytes": 1084,
+    "sha256": "5c425b94866d140d1c070757bf52e6860c6368a879f4cc55d61429c725478bdf"
+  },
+  {
+    "path": "measurement/raw/lulesh_collect_final_force/power_lulesh_collect_final_force_20261209_072019_N176_iter943.csv",
+    "bytes": 1060,
+    "sha256": "1ac1cdf9057f8131d0378fac6ef7c79e66fa4a018000b94aea92e6d5edca2e00"
+  },
+  {
+    "path": "measurement/raw/lulesh_collect_final_force/power_lulesh_collect_final_force_20261209_072026_N192_iter727.csv",
+    "bytes": 1084,
+    "sha256": "9c6e8a89d7bcd449c2e22c2f433e9cb34b0183b9fb71033022737e233fead867"
+  },
+  {
+    "path": "measurement/raw/lulesh_fb/power_lulesh_fb_20261209_071857_N96_iter9711.csv",
+    "bytes": 1156,
+    "sha256": "521e936d39edc8dcf8c8dbefd21b53debc550c960252c26d6c227ab18a51f3be"
+  },
+  {
+    "path": "measurement/raw/lulesh_fb/power_lulesh_fb_20261209_071903_N112_iter6116.csv",
+    "bytes": 1132,
+    "sha256": "d5e3a63651919042da05be4a3f3e79be0b5bc9a8d958280410c611bbb10e3a95"
+  },
+  {
+    "path": "measurement/raw/lulesh_fb/power_lulesh_fb_20261209_071910_N128_iter4097.csv",
+    "bytes": 1108,
+    "sha256": "9107d2aa63b811e200cd6a0b974ee85376198985ff9719a32e7d67bce0be3c36"
+  },
+  {
+    "path": "measurement/raw/lulesh_fb/power_lulesh_fb_20261209_071917_N144_iter2878.csv",
+    "bytes": 1084,
+    "sha256": "496f92e102385b7e7e806b567f558a52ff82cc6375adac120c1b648d4d9b69ef"
+  },
+  {
+    "path": "measurement/raw/lulesh_fb/power_lulesh_fb_20261209_071924_N160_iter2098.csv",
+    "bytes": 1084,
+    "sha256": "c0f82fcba1ae76798c67e30af7088052de6fa5eb321c492c3a553f52a6103f12"
+  },
+  {
+    "path": "measurement/raw/lulesh_fb/power_lulesh_fb_20261209_071930_N176_iter1576.csv",
+    "bytes": 1060,
+    "sha256": "60bc016837e936915f69a93e9edcea81001090c8ad22e979126f77b684e0592b"
+  },
+  {
+    "path": "measurement/raw/lulesh_fb/power_lulesh_fb_20261209_071937_N192_iter1214.csv",
+    "bytes": 1060,
+    "sha256": "c284c6ebfb923c1750508bdffd24e27dd417a1a32c1d06753a876f93bc1adffb"
+  },
+  {
+    "path": "measurement/raw/lulesh_fill_sig/power_lulesh_fill_sig_20261209_071540_N96_iter255367.csv",
+    "bytes": 1204,
+    "sha256": "5e9dddc157b3c97e5cc85265ae004f8fa8a0dbe41abc50f93bbcd93bbfe05660"
+  },
+  {
+    "path": "measurement/raw/lulesh_fill_sig/power_lulesh_fill_sig_20261209_071547_N112_iter160814.csv",
+    "bytes": 1180,
+    "sha256": "d9806e83102e820670a7fc2197c5b61ee26601e617ce52eb98da7a0a5d792592"
+  },
+  {
+    "path": "measurement/raw/lulesh_fill_sig/power_lulesh_fill_sig_20261209_071554_N128_iter107733.csv",
+    "bytes": 1156,
+    "sha256": "52a8f122b6238743b187cdc497a3a4795064177015833539c217fbbd7f0b411f"
+  },
+  {
+    "path": "measurement/raw/lulesh_fill_sig/power_lulesh_fill_sig_20261209_071601_N144_iter75665.csv",
+    "bytes": 1108,
+    "sha256": "ac65d7138fd3306537af6622711f7a4af9e0b868a6cce0869c3061605fed53ab"
+  },
+  {
+    "path": "measurement/raw/lulesh_fill_sig/power_lulesh_fill_sig_20261209_071607_N160_iter55160.csv",
+    "bytes": 1084,
+    "sha256": "8a6e2f89e15efbff551603966ba12d07c965d461a308ea996b2a1dc170674c2a"
+  },
+  {
+    "path": "measurement/raw/lulesh_fill_sig/power_lulesh_fill_sig_20261209_071614_N176_iter41442.csv",
+    "bytes": 1084,
+    "sha256": "59348dc128e2892a011327485d4551859371d483b8a60a69241f79810f56ecd2"
+  },
+  {
+    "path": "measurement/raw/lulesh_fill_sig/power_lulesh_fill_sig_20261209_071621_N192_iter31921.csv",
+    "bytes": 1084,
+    "sha256": "fad7c1f9c73d5603d825d574a99be7c8365602fa7ebe4fabb2c0e63f78467e54"
+  },
+  {
+    "path": "measurement/raw/lulesh_hgc/power_lulesh_hgc_20261209_071807_N96_iter5626.csv",
+    "bytes": 1060,
+    "sha256": "4034b7bcd700cd1085dffeaeab0f7a9d17d64d7d859671b4146a19c6196eb05a"
+  },
+  {
+    "path": "measurement/raw/lulesh_hgc/power_lulesh_hgc_20261209_071814_N112_iter3543.csv",
+    "bytes": 1084,
+    "sha256": "b87317155ce93999cb0cbcc9cbfd2294df3c6cf9ddadb6486156c35c6a53a29d"
+  },
+  {
+    "path": "measurement/raw/lulesh_hgc/power_lulesh_hgc_20261209_071821_N128_iter2374.csv",
+    "bytes": 1084,
+    "sha256": "cb6399ee8b61d2a11439056f17585729dffdcb9e2121d309bb9b41e982c8db4f"
+  },
+  {
+    "path": "measurement/raw/lulesh_hgc/power_lulesh_hgc_20261209_071827_N144_iter1667.csv",
+    "bytes": 1084,
+    "sha256": "85c52b5140b11b1fd0869112f45f8c4cd305544c02cf9605d7caae9eba23f25c"
+  },
+  {
+    "path": "measurement/raw/lulesh_hgc/power_lulesh_hgc_20261209_071834_N160_iter1216.csv",
+    "bytes": 1084,
+    "sha256": "4ca1be153a2858a0859998c98ea45057d21c1ca4785d4072e0193baede126b4f"
+  },
+  {
+    "path": "measurement/raw/lulesh_hgc/power_lulesh_hgc_20261209_071841_N176_iter913.csv",
+    "bytes": 1084,
+    "sha256": "a262d5fe4aa8a0036614455300132d095f8619e0d1497e6f6b04b8ab062e345f"
+  },
+  {
+    "path": "measurement/raw/lulesh_hgc/power_lulesh_hgc_20261209_071847_N192_iter704.csv",
+    "bytes": 1084,
+    "sha256": "a0564ad046cb6766ea9dd4efeb4f8466dda973dd68289525bcc2b920cd1c3dfe"
+  },
+  {
+    "path": "measurement/raw/lulesh_integrateStress/power_lulesh_integrateStress_20261209_071630_N96_iter20285.csv",
+    "bytes": 1060,
+    "sha256": "13facdd7c13d2dd90c8fddeceafa2ef04ae1de06f0b4b84f428954d4a2810e6b"
+  },
+  {
+    "path": "measurement/raw/lulesh_integrateStress/power_lulesh_integrateStress_20261209_071636_N112_iter12774.csv",
+    "bytes": 1036,
+    "sha256": "e84c37957be28990e83f7717c600539ea8cdb98aec0cfa3a01bb0c1fa746b07f"
+  },
+  {
+    "path": "measurement/raw/lulesh_integrateStress/power_lulesh_integrateStress_20261209_071643_N128_iter8558.csv",
+    "bytes": 1036,
+    "sha256": "79c01595d0074572533f849d340d1cfc377250df1b381e6b2c674649dccec1e7"
+  },
+  {
+    "path": "measurement/raw/lulesh_integrateStress/power_lulesh_integrateStress_20261209_071650_N144_iter6011.csv",
+    "bytes": 1036,
+    "sha256": "4234bbb56f5d1d0e115edebd2c68f10e40e1d5a95e3d136c6b53f13a572cd785"
+  },
+  {
+    "path": "measurement/raw/lulesh_integrateStress/power_lulesh_integrateStress_20261209_071656_N160_iter4382.csv",
+    "bytes": 1036,
+    "sha256": "6f50155906b76d4b95a048a03c6e22b7db18ef53c90cacf82e8c207ed1d0ffcb"
+  },
+  {
+    "path": "measurement/raw/lulesh_integrateStress/power_lulesh_integrateStress_20261209_071703_N176_iter3292.csv",
+    "bytes": 1012,
+    "sha256": "e8d0160d69cc686bb2ecb32d26febb874c73c7e025f59893b9049b7a6c849e26"
+  },
+  {
+    "path": "measurement/raw/lulesh_integrateStress/power_lulesh_integrateStress_20261209_071709_N192_iter2536.csv",
+    "bytes": 1012,
+    "sha256": "7d81c3ca49fb32cb7cfaa3319612d2ca3203867455faf93825167077403cb0cd"
+  },
+  {
+    "path": "measurement/raw/spmm/power_spmm_20261209_071450_N1000000_iter66.csv",
+    "bytes": 1084,
+    "sha256": "be0479379c4d76f394c4fcfec3aae29d04b3137f793f2fcc9befdfd41e591fdd"
+  },
+  {
+    "path": "measurement/raw/spmm/power_spmm_20261209_071457_N2000000_iter33.csv",
+    "bytes": 1108,
+    "sha256": "865efd6ab23625e5bdebbafc43ae7bed0c4d944df1ee18b9af39fba6c7393c3e"
+  },
+  {
+    "path": "measurement/raw/spmm/power_spmm_20261209_071504_N4000000_iter17.csv",
+    "bytes": 1108,
+    "sha256": "7de485d37d34e51598fa2ac3f07b24d2b0a08c6f6e6b286fd002ffbb1b527948"
+  },
+  {
+    "path": "measurement/raw/spmm/power_spmm_20261209_071511_N6000000_iter11.csv",
+    "bytes": 1084,
+    "sha256": "31bd07574b7b4024ca7e41dbe0582d49b23486986a330428152e269b95804b06"
+  },
+  {
+    "path": "measurement/raw/spmm/power_spmm_20261209_071517_N8000000_iter9.csv",
+    "bytes": 1180,
+    "sha256": "80d3ceb04c2c70713880862c37cdbe976e97ea4a3969ae977f044d5b81fc1d7c"
+  },
+  {
+    "path": "measurement/raw/spmm/power_spmm_20261209_071524_N12000000_iter6.csv",
+    "bytes": 1180,
+    "sha256": "19f79d618aa43e0da7a31896a2890370f97238e377c2963ff94222d896e595ca"
+  },
+  {
+    "path": "measurement/raw/spmm/power_spmm_20261209_071532_N16000000_iter5.csv",
+    "bytes": 1300,
+    "sha256": "f500da4e1f2f2057b5c7ab9a070e62561b89d40a3c491ba5fffffed7d7dd7bbc"
+  },
+  {
+    "path": "measurement/raw/spmv/power_spmv_20261209_071419_N1000000_iter77453.csv",
+    "bytes": 964,
+    "sha256": "c955cad0a929a6f410d9c0c08dac1d8ca516c1cdb9da8f03114dcf7e816088b6"
+  },
+  {
+    "path": "measurement/raw/spmv/power_spmv_20261209_071424_N2000000_iter38727.csv",
+    "bytes": 604,
+    "sha256": "3ceb2de1205e707d42bb34e45b3e56f5d1137812146307db301a084765703464"
+  },
+  {
+    "path": "measurement/raw/spmv/power_spmv_20261209_071428_N4000000_iter19364.csv",
+    "bytes": 438,
+    "sha256": "05b65295c68507bfca3ba77638b34dd2426df774c141a95742deda003d88970c"
+  },
+  {
+    "path": "measurement/raw/spmv/power_spmv_20261209_071433_N6000000_iter12909.csv",
+    "bytes": 392,
+    "sha256": "4ecc48ca64331d498cdd21a91f7079517959755eabbc40cdf04b300c7a2034ef"
+  },
+  {
+    "path": "measurement/raw/spmv/power_spmv_20261209_071436_N8000000_iter9682.csv",
+    "bytes": 369,
+    "sha256": "2e08e9c4997e88ebabeaa6f8b2f9e72566f0a28f7360ea5edbf7276cf3f53989"
+  },
+  {
+    "path": "measurement/raw/spmv/power_spmv_20261209_071439_N12000000_iter6455.csv",
+    "bytes": 346,
+    "sha256": "b5ffd1c879cee3ce1b6ffcaa4cb6c96040d27d695185716988ab520e6367c14b"
+  },
+  {
+    "path": "measurement/raw/spmv/power_spmv_20261209_071442_N16000000_iter4841.csv",
+    "bytes": 346,
+    "sha256": "465dc673b63fc900b65c009f2a31288a4ebc8544b3f2cc9f2c690284a2ea6831"
+  },
+  {
+    "path": "measurement/sparse_measurements.log",
+    "bytes": 12229,
+    "sha256": "3a7ae31457ab0d83204bbf6a1ab85cb9274a5d2fd16550568cafdb43648ea15e"
+  },
+  {
+    "path": "measurement/spmm_plan.txt",
+    "bytes": 121,
+    "sha256": "28db9152c6983b7a9c49db1b693b9ca35354de6233354292fecc8b563f7f540d"
+  },
+  {
+    "path": "measurement/spmv_plan.txt",
+    "bytes": 142,
+    "sha256": "2069a78012f783ebc7aa86de42916f6d38b024b03982e9f81fd449d5e0991bdf"
+  },
+  {
+    "path": "native_predictions/predictions.csv",
+    "bytes": 4152,
+    "sha256": "4cb5034b97f65f9d7afaa0f76b540a70ee22933c8170a95ae9d101cbcad7d332"
+  },
+  {
+    "path": "native_predictions/raw_power/acc_final_force_n_112.txt",
+    "bytes": 376,
+    "sha256": "a378d8fa45a567741afd519cded985bc66c830944256c19b6be23d0d18a797ea"
+  },
+  {
+    "path": "native_predictions/raw_power/acc_final_force_n_144.txt",
+    "bytes": 377,
+    "sha256": "b3d06f83e9d1fac97ac77433fa3a0ea978367856a72bc547226c1c508ea1e410"
+  },
+  {
+    "path": "native_predictions/raw_power/acc_final_force_n_176.txt",
+    "bytes": 378,
+    "sha256": "b3843a983b0b68eaeb741f3a42b74447a529d815109a1248f19088126aef953b"
+  },
+  {
+    "path": "native_predictions/raw_power/accelerationForNode_n_112.txt",
+    "bytes": 371,
+    "sha256": "91b4e43f1aad212e40ebf24a1ef2904012ae107aef9946280e4436306adb410c"
+  },
+  {
+    "path": "native_predictions/raw_power/accelerationForNode_n_144.txt",
+    "bytes": 371,
+    "sha256": "bb315f301b5400ed19a415a7ff705bc91e42678c9dad4d4a7a7ac8327e099076"
+  },
+  {
+    "path": "native_predictions/raw_power/accelerationForNode_n_176.txt",
+    "bytes": 370,
+    "sha256": "45d4474f42d4fdb998e3c86b1d24b1cff4099297f9f592782e115a1e73e6f3b3"
+  },
+  {
+    "path": "native_predictions/raw_power/applyAccelerationBoundaryConditionsForNodes_n_112.txt",
+    "bytes": 347,
+    "sha256": "27951243c776e450c55f93078496038622b61ed908668c720a68ba69604a7320"
+  },
+  {
+    "path": "native_predictions/raw_power/applyAccelerationBoundaryConditionsForNodes_n_144.txt",
+    "bytes": 348,
+    "sha256": "9bcb5341ab2a4a09934d91c6c0f5aa7cbe95e59427092a1056c3a1dcf4fe5f0b"
+  },
+  {
+    "path": "native_predictions/raw_power/applyAccelerationBoundaryConditionsForNodes_n_176.txt",
+    "bytes": 346,
+    "sha256": "3d4b21260df245d54640e25932340a661b8c0dcb1615a1abed3cd6a40b66c17a"
+  },
+  {
+    "path": "native_predictions/raw_power/calcKinematicsForElems_n_112.txt",
+    "bytes": 374,
+    "sha256": "9e094a802829ecf02945a0136caae2966e42023a0b8eeaffd1cb43571610b6d6"
+  },
+  {
+    "path": "native_predictions/raw_power/calcKinematicsForElems_n_144.txt",
+    "bytes": 375,
+    "sha256": "0d78dd5b27eb307da320d17dc64d86d7aa83e1772d14aed8463c8b9168d75ef6"
+  },
+  {
+    "path": "native_predictions/raw_power/calcKinematicsForElems_n_176.txt",
+    "bytes": 373,
+    "sha256": "b135679893127469daa38093bfcb05f550bf8adabb27d0249bcf296dc96eb8d7"
+  },
+  {
+    "path": "native_predictions/raw_power/calcMonotonicQGradientsForElems_n_112.txt",
+    "bytes": 370,
+    "sha256": "8848d56bda92859b2b7fcb50c8d9723807bae24a4f4ba53139371031e15e4c30"
+  },
+  {
+    "path": "native_predictions/raw_power/calcMonotonicQGradientsForElems_n_144.txt",
+    "bytes": 375,
+    "sha256": "dc339f2db02dd3e6f2ea6efd6633188963db7be133ec4e0e667ce0492904a2a3"
+  },
+  {
+    "path": "native_predictions/raw_power/calcMonotonicQGradientsForElems_n_176.txt",
+    "bytes": 375,
+    "sha256": "80e40025a4b8c8344069723a5dd6ecebdfb9e832c344fe96b05519a9471051b2"
+  },
+  {
+    "path": "native_predictions/raw_power/calcPositionForNodes_n_112.txt",
+    "bytes": 365,
+    "sha256": "0d0ab7deb97aafbf8e33d3ba23dc5edeb46333e4a08b423551d64e2f27e2a345"
+  },
+  {
+    "path": "native_predictions/raw_power/calcPositionForNodes_n_144.txt",
+    "bytes": 369,
+    "sha256": "ce913213aa6b648975913d654e02deacbbbc19b369c59b0ea1abbf25f15bb373"
+  },
+  {
+    "path": "native_predictions/raw_power/calcPositionForNodes_n_176.txt",
+    "bytes": 368,
+    "sha256": "1379d06ecee7f2d157f5bba5697401822170b89a403f72fc81875023f918bb22"
+  },
+  {
+    "path": "native_predictions/raw_power/calcStrainRates_n_112.txt",
+    "bytes": 372,
+    "sha256": "b96647be9ef88ac73a82c124769cbb8104edf4f69dacfedea5b5af6af635c242"
+  },
+  {
+    "path": "native_predictions/raw_power/calcStrainRates_n_144.txt",
+    "bytes": 374,
+    "sha256": "e503b933d24cc278d28fa33cd19c2b83b6f5d2c41cda646e818af69188dc6ca1"
+  },
+  {
+    "path": "native_predictions/raw_power/calcStrainRates_n_176.txt",
+    "bytes": 374,
+    "sha256": "ed0139896d37be05f32591dbc02fa90939a659ac8606b631d3863af88291ba39"
+  },
+  {
+    "path": "native_predictions/raw_power/calcVelocityForNodes_n_112.txt",
+    "bytes": 365,
+    "sha256": "d4221705b68065e5b00493ebc1ce3458b9fe44586f61d09676b9d4763d4a0979"
+  },
+  {
+    "path": "native_predictions/raw_power/calcVelocityForNodes_n_144.txt",
+    "bytes": 365,
+    "sha256": "d585c5da996e77932429ca1ae5a2890332331f8f174a662fd5ba11e1da013348"
+  },
+  {
+    "path": "native_predictions/raw_power/calcVelocityForNodes_n_176.txt",
+    "bytes": 364,
+    "sha256": "a832b35bb42cebe9487e6c3c41c6c528a44376a1ecc487e66d6854dda281e241"
+  },
+  {
+    "path": "native_predictions/raw_power/collect_final_force_n_112.txt",
+    "bytes": 377,
+    "sha256": "32ec865f3f056b704ad1ee9ca78620ec4b84080c5a683231fbc47a748f41dd5e"
+  },
+  {
+    "path": "native_predictions/raw_power/collect_final_force_n_144.txt",
+    "bytes": 377,
+    "sha256": "bfe646f2645d1087382571216451a8fe00954e0d704822e4e0809c5c8897bc16"
+  },
+  {
+    "path": "native_predictions/raw_power/collect_final_force_n_176.txt",
+    "bytes": 378,
+    "sha256": "80c4ce1059a8db67ecafc8cafdc180e51777259d3aed00a61804946b49bddc99"
+  },
+  {
+    "path": "native_predictions/raw_power/fb_n_112.txt",
+    "bytes": 373,
+    "sha256": "fc41213f6b1c1fb8cb898d9708f16011b7b242fa320f66ac9e377ca8245a4737"
+  },
+  {
+    "path": "native_predictions/raw_power/fb_n_144.txt",
+    "bytes": 375,
+    "sha256": "474457d71c57b4bd46fa48d7aa6d309f5d46ac236a31d5c88279c9ab98c8da2a"
+  },
+  {
+    "path": "native_predictions/raw_power/fb_n_176.txt",
+    "bytes": 372,
+    "sha256": "93b46b22cfc7f519e07815ce9d8012ebe5d738d2f70f8ba5844731bb9ba02384"
+  },
+  {
+    "path": "native_predictions/raw_power/fill_sig_n_112.txt",
+    "bytes": 372,
+    "sha256": "6a6bf5cfad1509e4ed9dccfe53387970080cf9366f795ca43f2435f336cf2360"
+  },
+  {
+    "path": "native_predictions/raw_power/fill_sig_n_144.txt",
+    "bytes": 362,
+    "sha256": "f6dbfc3ce67bfde1902269c1b37201e397ac763fbf44a56eedc98d37b2a5f6ef"
+  },
+  {
+    "path": "native_predictions/raw_power/fill_sig_n_176.txt",
+    "bytes": 376,
+    "sha256": "54ebdc6efe65aeea2404e86cd65cd1f54f531decd53ef5fece7bd31257ffeaaa"
+  },
+  {
+    "path": "native_predictions/raw_power/hgc_n_112.txt",
+    "bytes": 374,
+    "sha256": "db47d3b6e332279063f805db9dd087c7e97b58be35ba9d7bf5d05005348e155d"
+  },
+  {
+    "path": "native_predictions/raw_power/hgc_n_144.txt",
+    "bytes": 370,
+    "sha256": "d2c7b1785f8aaaadece1b667820389aeb8554a4b2090b54f5f392c4b5840c241"
+  },
+  {
+    "path": "native_predictions/raw_power/hgc_n_176.txt",
+    "bytes": 370,
+    "sha256": "02e20b77db02f2bede85a2db434e287aabd73092f3e38996650553a815abd082"
+  },
+  {
+    "path": "native_predictions/raw_power/integrateStress_n_112.txt",
+    "bytes": 370,
+    "sha256": "a67ebb63f9b383b6b5e79e07bb5f01ea845dcb6583fe5bf7e8f18c620ca95a35"
+  },
+  {
+    "path": "native_predictions/raw_power/integrateStress_n_144.txt",
+    "bytes": 370,
+    "sha256": "489b92deaa2e8c1004e8a617a271e66e6d7bb6c6901473f51eae06980a120391"
+  },
+  {
+    "path": "native_predictions/raw_power/integrateStress_n_176.txt",
+    "bytes": 372,
+    "sha256": "a6cfd47ea1be5dce997f14c6e95affcb5fe62795d56c9e5ae9c3b211be8e6da0"
+  },
+  {
+    "path": "native_predictions/raw_power/spmm_n_12000000.txt",
+    "bytes": 368,
+    "sha256": "e8cf6f6df05202507e6b6f53f9d66c849f43f83c99bb7432c8e222706ab3b910"
+  },
+  {
+    "path": "native_predictions/raw_power/spmm_n_2000000.txt",
+    "bytes": 368,
+    "sha256": "945e1e7bb20cd0a2eeb2d2f5b0acd648bd46dd4aae6dd6e5fea454c434945fce"
+  },
+  {
+    "path": "native_predictions/raw_power/spmm_n_6000000.txt",
+    "bytes": 368,
+    "sha256": "bd483236fcc4d02626eb690d3d251638008640c312a9109c9e95f8310f924328"
+  },
+  {
+    "path": "native_predictions/raw_power/spmv_n_12000000.txt",
+    "bytes": 365,
+    "sha256": "b3cfcd1d29fa0029c69961c197f77a72aaa6bb4ec6fbfff68cd8c1b602a4c808"
+  },
+  {
+    "path": "native_predictions/raw_power/spmv_n_2000000.txt",
+    "bytes": 365,
+    "sha256": "d3b104b544f1956d0d0468eedd6bc4fa029b34011a3b1a7eeb0dcb6ae0647385"
+  },
+  {
+    "path": "native_predictions/raw_power/spmv_n_6000000.txt",
+    "bytes": 362,
+    "sha256": "9b76e6b445f7b4b3240361bed2c638d02e131eca6efd8b4418bb79f8be284760"
+  },
+  {
+    "path": "native_predictions/raw_runtime/acc_final_force_n_112.txt",
+    "bytes": 20897,
+    "sha256": "050b682c03bbc1be84c8864910e9b2de5f304108d0ca59b969b1c77e30e2d72f"
+  },
+  {
+    "path": "native_predictions/raw_runtime/acc_final_force_n_144.txt",
+    "bytes": 20896,
+    "sha256": "c50aa2c1fdd45d820e2f6b44469cef2038582a730bd6ef59de9ebde80fc237a6"
+  },
+  {
+    "path": "native_predictions/raw_runtime/acc_final_force_n_176.txt",
+    "bytes": 20899,
+    "sha256": "d6993a9c482eba6a054a953054239b65b1a65b28f65392159fe9e7255c981d24"
+  },
+  {
+    "path": "native_predictions/raw_runtime/accelerationForNode_n_112.txt",
+    "bytes": 21769,
+    "sha256": "5addae7e6c052eb7e5f38eaaaed3caf95f0cb37305cb59557e07c3f739288e08"
+  },
+  {
+    "path": "native_predictions/raw_runtime/accelerationForNode_n_144.txt",
+    "bytes": 21780,
+    "sha256": "33f6b2ee4b2a2d484944d77e414b3bc491bd529adb28b9fa1aa17b110d4fbe06"
+  },
+  {
+    "path": "native_predictions/raw_runtime/accelerationForNode_n_176.txt",
+    "bytes": 21780,
+    "sha256": "acc5fbd7d9dd44880526938f5e33c0250b1e254692914f2ce7cecb67d00acf01"
+  },
+  {
+    "path": "native_predictions/raw_runtime/applyAccelerationBoundaryConditionsForNodes_n_112.txt",
+    "bytes": 17508,
+    "sha256": "c9201abb4946b8fcaff8ccc26400e1cbe3e5e27aa8addf4421a07d4107c9f6b6"
+  },
+  {
+    "path": "native_predictions/raw_runtime/applyAccelerationBoundaryConditionsForNodes_n_144.txt",
+    "bytes": 17510,
+    "sha256": "e200a68287247bb57fa17286270f5aec41b7fe4b1c3af18903d1731df705d391"
+  },
+  {
+    "path": "native_predictions/raw_runtime/applyAccelerationBoundaryConditionsForNodes_n_176.txt",
+    "bytes": 17506,
+    "sha256": "f76947d25ba348f872218ff5edf4996b022e8277542f0d9c57ea0cf6c5ce6a35"
+  },
+  {
+    "path": "native_predictions/raw_runtime/calcKinematicsForElems_n_112.txt",
+    "bytes": 29383,
+    "sha256": "a231fdf8210962c4fc34e9da10e695afc692e2b08ef1a2897e24660c13f1da57"
+  },
+  {
+    "path": "native_predictions/raw_runtime/calcKinematicsForElems_n_144.txt",
+    "bytes": 29381,
+    "sha256": "08fbb08427d3a3d0de8fdb0b10c82a541a410db08fc3dc8d1f2833a1f40d67d6"
+  },
+  {
+    "path": "native_predictions/raw_runtime/calcKinematicsForElems_n_176.txt",
+    "bytes": 29379,
+    "sha256": "f9849e32ce35e312bdec006509339502a0435888126dbbb34d6f8a3632785327"
+  },
+  {
+    "path": "native_predictions/raw_runtime/calcMonotonicQGradientsForElems_n_112.txt",
+    "bytes": 23725,
+    "sha256": "a7e079868b7519d702285677eb79401237eb017c415b8e180c44e67b9bd0b45c"
+  },
+  {
+    "path": "native_predictions/raw_runtime/calcMonotonicQGradientsForElems_n_144.txt",
+    "bytes": 23725,
+    "sha256": "f5b5cdb41069a9170328bec2391f86a50ceee1e5845f9ed525c2cd69b4e59a54"
+  },
+  {
+    "path": "native_predictions/raw_runtime/calcMonotonicQGradientsForElems_n_176.txt",
+    "bytes": 23725,
+    "sha256": "6ca7d344ddb8ac64f26daffea9705bcaaf6f9dcf8898fd9bc8587a0cf9889390"
+  },
+  {
+    "path": "native_predictions/raw_runtime/calcPositionForNodes_n_112.txt",
+    "bytes": 22472,
+    "sha256": "8e04594ef1f9019828ccd00cc71498a02ddbeb425f485f936e1c414aea7fae59"
+  },
+  {
+    "path": "native_predictions/raw_runtime/calcPositionForNodes_n_144.txt",
+    "bytes": 22489,
+    "sha256": "0b939972746bbb04ff0337e6f6599b1e827e90c6f5108794d3b09d4885597377"
+  },
+  {
+    "path": "native_predictions/raw_runtime/calcPositionForNodes_n_176.txt",
+    "bytes": 22488,
+    "sha256": "8fdf2152677a2373ef7859107276a1f5513c8b1e6b0e3073b7b1889cbe28c1fb"
+  },
+  {
+    "path": "native_predictions/raw_runtime/calcStrainRates_n_112.txt",
+    "bytes": 18823,
+    "sha256": "0ddb67b1b6235e8cdec26c2a29bb0bbb01e637bd45057ab56981b1816133ff8e"
+  },
+  {
+    "path": "native_predictions/raw_runtime/calcStrainRates_n_144.txt",
+    "bytes": 18823,
+    "sha256": "0a7f8e93769b8ea7383b68abce286604a127bacf5f46c678daa52619aaaacdd0"
+  },
+  {
+    "path": "native_predictions/raw_runtime/calcStrainRates_n_176.txt",
+    "bytes": 18820,
+    "sha256": "973203cb9af760c9876f97f644eb071a215e736ce6c4842acf431d133037cb15"
+  },
+  {
+    "path": "native_predictions/raw_runtime/calcVelocityForNodes_n_112.txt",
+    "bytes": 22391,
+    "sha256": "d440dc2b56aba05d61f42f4d2b49f85f9ea56e7849beebbb664e1ac56172a915"
+  },
+  {
+    "path": "native_predictions/raw_runtime/calcVelocityForNodes_n_144.txt",
+    "bytes": 22404,
+    "sha256": "ed9a8209466baac584cb525ba8f65968c34f8564cc69365128e098a210a8bffe"
+  },
+  {
+    "path": "native_predictions/raw_runtime/calcVelocityForNodes_n_176.txt",
+    "bytes": 22403,
+    "sha256": "89ed20d9d9e120a13ce1900a4b1b16f3857e877804d0b63db73bf2a9cfb9de31"
+  },
+  {
+    "path": "native_predictions/raw_runtime/collect_final_force_n_112.txt",
+    "bytes": 21716,
+    "sha256": "d7391df771fb59f8ea4435a4d82b93fc5b704d23b2a16d47a445adcdc1a8aaad"
+  },
+  {
+    "path": "native_predictions/raw_runtime/collect_final_force_n_144.txt",
+    "bytes": 21716,
+    "sha256": "545546a997fa215a6613c884e797a2a26a4e94122f3ff6fff95091ae4dabf746"
+  },
+  {
+    "path": "native_predictions/raw_runtime/collect_final_force_n_176.txt",
+    "bytes": 21717,
+    "sha256": "6733f568bcf524d2bbfcdc73e6a6d214bdb88c56d141d0c0c94a53dfb04b35b1"
+  },
+  {
+    "path": "native_predictions/raw_runtime/fb_n_112.txt",
+    "bytes": 28772,
+    "sha256": "487aad231c12ad42d3238ff2a5892ff42c827b2f85c30d1bb7820e755b48a356"
+  },
+  {
+    "path": "native_predictions/raw_runtime/fb_n_144.txt",
+    "bytes": 28770,
+    "sha256": "8b2d4fb5b4cca609e8e43309c473dbca4566664c9045cc65a80ae61f92b4bddb"
+  },
+  {
+    "path": "native_predictions/raw_runtime/fb_n_176.txt",
+    "bytes": 28770,
+    "sha256": "fe864917d5590b596104249512121b5ce5bbb8de315aadb58f72f1dc48d60ad1"
+  },
+  {
+    "path": "native_predictions/raw_runtime/fill_sig_n_112.txt",
+    "bytes": 15726,
+    "sha256": "5a42d59fcfecc58faa47709af9a4fa034d2a9b743c5be666e04d19f98f583948"
+  },
+  {
+    "path": "native_predictions/raw_runtime/fill_sig_n_144.txt",
+    "bytes": 15726,
+    "sha256": "e4b44ef1112b55bd7d5a00687731ef5d7687c5bf6bacd798e4c5b095e898b09f"
+  },
+  {
+    "path": "native_predictions/raw_runtime/fill_sig_n_176.txt",
+    "bytes": 15726,
+    "sha256": "5642ca60756d62b8bafc22ffa1e3a0c496dad29f66ea5d991acd4e57b6893e18"
+  },
+  {
+    "path": "native_predictions/raw_runtime/hgc_n_112.txt",
+    "bytes": 24332,
+    "sha256": "f0147b0324019ea510b7c1a676d460fddd53910fba1fa19df8182949941d1d06"
+  },
+  {
+    "path": "native_predictions/raw_runtime/hgc_n_144.txt",
+    "bytes": 24332,
+    "sha256": "41fc13f90a07610949ceee3b6642442d297b6a65ba5eefce70893c841cdeea12"
+  },
+  {
+    "path": "native_predictions/raw_runtime/hgc_n_176.txt",
+    "bytes": 24328,
+    "sha256": "a29fb294fb7c94ab5d4b319a91b8d605370ae3fed811d7679001fc62c908ffed"
+  },
+  {
+    "path": "native_predictions/raw_runtime/integrateStress_n_112.txt",
+    "bytes": 23383,
+    "sha256": "8f144100cf703421acbd17c756fb955822f75e08b40c031a8b78db1d682e16d9"
+  },
+  {
+    "path": "native_predictions/raw_runtime/integrateStress_n_144.txt",
+    "bytes": 23383,
+    "sha256": "cf5a8a29e93e9241b2d25ce2eacad713ba97cb23c9db89b7c8113413fbfe4a27"
+  },
+  {
+    "path": "native_predictions/raw_runtime/integrateStress_n_176.txt",
+    "bytes": 23383,
+    "sha256": "ed79becc33ea7c8effe50184ed99941d68ed12af95c2beebbc4b281ced66f3ee"
+  },
+  {
+    "path": "native_predictions/raw_runtime/spmm_n_12000000.txt",
+    "bytes": 12733,
+    "sha256": "b30c92646ce2ba5e3dbf52f12d5ceefc4bc3e307d409e503faa8e725aff53f50"
+  },
+  {
+    "path": "native_predictions/raw_runtime/spmm_n_2000000.txt",
+    "bytes": 12729,
+    "sha256": "58ab91a9b9b467fc2be066ad4eadf1e0e646dc4d4b81514fc4811bb688590709"
+  },
+  {
+    "path": "native_predictions/raw_runtime/spmm_n_6000000.txt",
+    "bytes": 12731,
+    "sha256": "af438af758dfd84ec81f831967a7d5f25d1f6031c4192613263b5658ce9a7905"
+  },
+  {
+    "path": "native_predictions/raw_runtime/spmv_n_12000000.txt",
+    "bytes": 12598,
+    "sha256": "f46f4cf5634166694e7ddb265f4a8b3baf515b1436330a0b887fa9ee03a670c8"
+  },
+  {
+    "path": "native_predictions/raw_runtime/spmv_n_2000000.txt",
+    "bytes": 12592,
+    "sha256": "3911b5cee7b66e3ed5db2996692a09b68a54158b690b538b5be4abe37ec22be4"
+  },
+  {
+    "path": "native_predictions/raw_runtime/spmv_n_6000000.txt",
+    "bytes": 12596,
+    "sha256": "afcafba46418b28d02fc44baeb1c419489787ed70e264d5de076511ef8162417"
+  },
+  {
+    "path": "native_predictions/routing_audit.csv",
+    "bytes": 620,
+    "sha256": "eaa9e1a5ddcc7e8a3c40c7834c42bc94c61d31d9c9f8fbdff49406537ca0289d"
+  },
+  {
+    "path": "smoke/STATUS.txt",
+    "bytes": 39,
+    "sha256": "8140c9ecd23047aec845a698284ffb418329f2968489356ed853ef07849cbae3"
+  },
+  {
+    "path": "smoke/lulesh.txt",
+    "bytes": 1747,
+    "sha256": "695fdf2c026aca98549656af7908410d1f19add2e78602d7f83743673da6530e"
+  },
+  {
+    "path": "smoke/lulesh_acc_final_force.txt",
+    "bytes": 487,
+    "sha256": "7bdd25bfda84af74f209c5ba1c9e787bd98514aa49ff997d3da42bd5a687e080"
+  },
+  {
+    "path": "smoke/lulesh_accelerationForNode.txt",
+    "bytes": 499,
+    "sha256": "8ec0feb41e444c5ba38ecffcbe350f55fde1d1e87f9715c35e08764f62dc55a0"
+  },
+  {
+    "path": "smoke/lulesh_applyAccelerationBoundaryConditionsForNodes.txt",
+    "bytes": 571,
+    "sha256": "b63f3533dea43dc56539698a9f27dca722654b283b93efbf683fe125810efa62"
+  },
+  {
+    "path": "smoke/lulesh_calcKinematicsForElems.txt",
+    "bytes": 508,
+    "sha256": "fc2ae7fa71f19c9c922ecd43917bdc14c0480bf80d13eae415050c21ddc14c2f"
+  },
+  {
+    "path": "smoke/lulesh_calcMonotonicQGradientsForElems.txt",
+    "bytes": 535,
+    "sha256": "44aac2fe4e4507659e0542d5e5e65a1eb43daab51cd949dde1cb66b9130c249d"
+  },
+  {
+    "path": "smoke/lulesh_calcPositionForNodes.txt",
+    "bytes": 502,
+    "sha256": "ea2f29d094b1c7e8409d591d466bb94923f8463b5f518fbc5001b482628d802f"
+  },
+  {
+    "path": "smoke/lulesh_calcStrainRates.txt",
+    "bytes": 487,
+    "sha256": "90086899f65a921585c9b2a589e21bd5cbc807cf064c8f1276960661228681ea"
+  },
+  {
+    "path": "smoke/lulesh_calcVelocityForNodes.txt",
+    "bytes": 502,
+    "sha256": "7e829f14abb1868d4ab0016a3da9b2af03c40b0b5422a4dcbf7ccae21533c71a"
+  },
+  {
+    "path": "smoke/lulesh_collect_final_force.txt",
+    "bytes": 499,
+    "sha256": "86d8ff5f02661e0a6950b3de9f2e3adc687b09fa9385297a3b478fc5aa562d8d"
+  },
+  {
+    "path": "smoke/lulesh_fb.txt",
+    "bytes": 448,
+    "sha256": "bd3116adfce9c554e5546f0e737092d43e1d78648bd438e0c895d21d5ed3e8f6"
+  },
+  {
+    "path": "smoke/lulesh_fill_sig.txt",
+    "bytes": 466,
+    "sha256": "be50e12ee85d3ce46247398ff594519db0d2961641f3ba9ba1c4ef45275ee99e"
+  },
+  {
+    "path": "smoke/lulesh_hgc.txt",
+    "bytes": 451,
+    "sha256": "ccb706dd886ad3fad2672e7df4c08e7078987764bbf7e99cf4bdb85b03fc5fee"
+  },
+  {
+    "path": "smoke/lulesh_integrateStress.txt",
+    "bytes": 487,
+    "sha256": "cc2d84fe5cc20de834edaa0d243f794c7fc43f58c65832448f1705ab978ea218"
+  },
+  {
+    "path": "smoke/spmm.txt",
+    "bytes": 496,
+    "sha256": "453ca069125ea13d1cc178c2df00ad9b7e55c822a2ec432de386f44b9d6eb76f"
+  },
+  {
+    "path": "smoke/spmv.txt",
+    "bytes": 486,
+    "sha256": "d0f94acbfffb81863413c36194eefc96012d6d916f6506a78f3d65f1cd4b226f"
+  },
+  {
+    "path": "timings/stages.jsonl",
+    "bytes": 1102,
+    "sha256": "7f7850c0b41feecce3304a627901b0fa1f2badce57d10e6e476a21bb1a1dc19c"
+  }
+]

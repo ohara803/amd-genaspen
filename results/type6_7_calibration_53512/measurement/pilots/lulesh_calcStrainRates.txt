@@ -1,0 +1,7 @@
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 0 power/temperature samples to power_lulesh_calcStrainRates_20261209_072440_N192_iter3.csv
+Warning: measurement too short for reliable 50 ms polling; increase iterations.
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcStrainRates,192,3,0.000361085,0.120361663,0,0
+LULESH_REPLAY_SUCCESS kernel=calcStrainRates n=192 iterations=3 avg_ms=0.120361663

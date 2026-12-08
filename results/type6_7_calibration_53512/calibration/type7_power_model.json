@@ -1,0 +1,913 @@
+{
+  "intercept": 591.5943315219805,
+  "coefficients": [
+    2.4112797378608607e-08,
+    -1.8107199717751023e-11,
+    1.0933037337099432e-11,
+    1.4719110514220974e-10,
+    -0.00034481250665867525,
+    0.001788133108213574,
+    136.5822995430715,
+    -501.2998705886991,
+    -0.5691510970741079
+  ],
+  "coefficient_names": [
+    "warp",
+    "flop",
+    "load",
+    "store",
+    "bytes_per_warp",
+    "flops_per_warp",
+    "arith_intensity",
+    "store_fraction",
+    "load_store_ratio"
+  ],
+  "alpha": 3.162277660168379e-06,
+  "selection": "leave-one-size-out; minimize max kernel MAPE + 0.25 mean kernel MAPE",
+  "cv_balanced_score": 9.77646303468678,
+  "cv_kernel_mape_percent": {
+    "fill_sig": 8.415157662746653,
+    "integrateStress": 2.5180310539281074,
+    "acc_final_force": 5.218914271929842,
+    "hgc": 1.9206150717594075,
+    "fb": 0.9020176158290844,
+    "collect_final_force": 5.529842262251356,
+    "accelerationForNode": 8.59124573734151,
+    "applyAccelerationBoundaryConditionsForNodes": 2.3280013440993064,
+    "calcVelocityForNodes": 7.753417006444144,
+    "calcPositionForNodes": 7.9314056424746395,
+    "calcKinematicsForElems": 1.9172970324288885,
+    "calcStrainRates": 6.485698346000227,
+    "calcMonotonicQGradientsForElems": 2.119656414720858
+  },
+  "training_balanced_score": 7.852359235362947,
+  "training_kernel_mape_percent": {
+    "fill_sig": 6.5943314166304585,
+    "integrateStress": 1.8548189577039689,
+    "acc_final_force": 3.853119909917904,
+    "hgc": 1.6268426533977975,
+    "fb": 0.73782106508965,
+    "collect_final_force": 4.149561315133655,
+    "accelerationForNode": 6.910292710506321,
+    "applyAccelerationBoundaryConditionsForNodes": 1.8549428032893112,
+    "calcVelocityForNodes": 6.113701425603823,
+    "calcPositionForNodes": 6.265123613404186,
+    "calcKinematicsForElems": 1.3718790235004386,
+    "calcStrainRates": 6.154858401201365,
+    "calcMonotonicQGradientsForElems": 1.5001659971656256
+  },
+  "training_prediction": [
+    662.7475813596049,
+    684.4861726971238,
+    704.4047390064645,
+    704.506912262636,
+    747.1804698579444,
+    749.9679782839688,
+    752.5589156197575,
+    755.8442884002732,
+    566.0260604265721,
+    566.0309694817615,
+    565.9881589538676,
+    566.0735934059196,
+    736.151095606182,
+    735.2838834394471,
+    735.7260419060624,
+    736.021983606714,
+    756.7278021525727,
+    762.9732067528395,
+    766.0280377042327,
+    768.1326290034781,
+    566.8223726391907,
+    566.8271589864794,
+    566.7784162170851,
+    566.877273547709,
+    668.1676672624457,
+    683.9875421755829,
+    690.4208014462736,
+    677.5339689163972,
+    266.5513598314717,
+    274.60577079409586,
+    283.566404122381,
+    295.45050451347504,
+    611.825289851169,
+    625.2295868050145,
+    640.4065419683208,
+    651.535510421898,
+    595.5188490498591,
+    623.8942538541457,
+    634.5082784800811,
+    646.9637657863924,
+    782.3455905983586,
+    763.1393565214105,
+    759.584429698511,
+    772.6309838599477,
+    611.292302960508,
+    649.5857558999586,
+    667.9233221276158,
+    683.6818206086286,
+    769.4184197591035,
+    744.5534045387418,
+    739.591353485479,
+    758.7115109969625
+  ],
+  "alpha_records": [
+    {
+      "alpha": 0.0,
+      "balanced_cv_score": 9.866061814773257,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 5.632972857317997,
+        "integrateStress": 2.4919764925004024,
+        "acc_final_force": 5.235925174566506,
+        "hgc": 0.43381323473042355,
+        "fb": 1.072697260648009,
+        "collect_final_force": 5.616512359811545,
+        "accelerationForNode": 8.81884673976065,
+        "applyAccelerationBoundaryConditionsForNodes": 0.3844913805011979,
+        "calcVelocityForNodes": 8.30421690329575,
+        "calcPositionForNodes": 8.65373126949942,
+        "calcKinematicsForElems": 2.4129787350725547,
+        "calcStrainRates": 2.636453230836472,
+        "calcMonotonicQGradientsForElems": 2.7605682621146626
+      }
+    },
+    {
+      "alpha": 1e-14,
+      "balanced_cv_score": 9.866061812957646,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 5.632973024800345,
+        "integrateStress": 2.491976419928632,
+        "acc_final_force": 5.235925181712287,
+        "hgc": 0.4338132746358886,
+        "fb": 1.0726972152422187,
+        "collect_final_force": 5.616512349909925,
+        "accelerationForNode": 8.818846737049723,
+        "applyAccelerationBoundaryConditionsForNodes": 0.3844913439784575,
+        "calcVelocityForNodes": 8.304216911486229,
+        "calcPositionForNodes": 8.653731238708998,
+        "calcKinematicsForElems": 2.4129785759334945,
+        "calcStrainRates": 2.6364535470974086,
+        "calcMonotonicQGradientsForElems": 2.7605681267283906
+      }
+    },
+    {
+      "alpha": 3.1622776601683796e-14,
+      "balanced_cv_score": 9.866061809035116,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 5.632973386944236,
+        "integrateStress": 2.491976263005127,
+        "acc_final_force": 5.2359251971684255,
+        "hgc": 0.43381336091069533,
+        "fb": 1.072697117068705,
+        "collect_final_force": 5.6165123285048715,
+        "accelerationForNode": 8.818846731191016,
+        "applyAccelerationBoundaryConditionsForNodes": 0.3844912650084853,
+        "calcVelocityForNodes": 8.304216929200035,
+        "calcPositionForNodes": 8.653731172134302,
+        "calcKinematicsForElems": 2.4129782318279416,
+        "calcStrainRates": 2.6364542309429693,
+        "calcMonotonicQGradientsForElems": 2.760567833986433
+      }
+    },
+    {
+      "alpha": 1e-13,
+      "balanced_cv_score": 9.866061796626022,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 5.632974532135757,
+        "integrateStress": 2.491975766777316,
+        "acc_final_force": 5.2359252460361025,
+        "hgc": 0.4338136337600107,
+        "fb": 1.0726968066149367,
+        "collect_final_force": 5.616512260807535,
+        "accelerationForNode": 8.81884671265955,
+        "applyAccelerationBoundaryConditionsForNodes": 0.38449101527452956,
+        "calcVelocityForNodes": 8.304216985211191,
+        "calcPositionForNodes": 8.65373096160241,
+        "calcKinematicsForElems": 2.4129771436778467,
+        "calcStrainRates": 2.636456393446618,
+        "calcMonotonicQGradientsForElems": 2.7605669082527706
+      }
+    },
+    {
+      "alpha": 3.162277660168379e-13,
+      "balanced_cv_score": 9.866061757388131,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 5.632978153537125,
+        "integrateStress": 2.4919741975656855,
+        "acc_final_force": 5.235925400579433,
+        "hgc": 0.43381449655803817,
+        "fb": 1.0726958248813034,
+        "collect_final_force": 5.616512046741121,
+        "accelerationForNode": 8.81884665406061,
+        "applyAccelerationBoundaryConditionsForNodes": 0.3844902255642768,
+        "calcVelocityForNodes": 8.304217162333602,
+        "calcPositionForNodes": 8.653730295848176,
+        "calcKinematicsForElems": 2.4129737026593547,
+        "calcStrainRates": 2.6364632318591177,
+        "calcMonotonicQGradientsForElems": 2.760563980843214
+      }
+    },
+    {
+      "alpha": 1e-12,
+      "balanced_cv_score": 9.866061633315487,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 5.632989605246044,
+        "integrateStress": 2.491969235341032,
+        "acc_final_force": 5.235925889281165,
+        "hgc": 0.43381722492402963,
+        "fb": 1.0726927204186165,
+        "collect_final_force": 5.616511369812052,
+        "accelerationForNode": 8.818846468763422,
+        "applyAccelerationBoundaryConditionsForNodes": 0.3844877283018161,
+        "calcVelocityForNodes": 8.304217722435139,
+        "calcPositionForNodes": 8.653728190591664,
+        "calcKinematicsForElems": 2.412962821378506,
+        "calcStrainRates": 2.636484856521948,
+        "calcMonotonicQGradientsForElems": 2.7605547236920076
+      }
+    },
+    {
+      "alpha": 3.1622776601683794e-12,
+      "balanced_cv_score": 9.866061240979215,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 5.633025817017396,
+        "integrateStress": 2.4919535440281413,
+        "acc_final_force": 5.23592743462612,
+        "hgc": 0.4338258524506783,
+        "fb": 1.0726829037017216,
+        "collect_final_force": 5.616509229263967,
+        "accelerationForNode": 8.818845882823627,
+        "applyAccelerationBoundaryConditionsForNodes": 0.3844798315461556,
+        "calcVelocityForNodes": 8.30421949346582,
+        "calcPositionForNodes": 8.653721533539592,
+        "calcKinematicsForElems": 2.412928413554413,
+        "calcStrainRates": 2.6365532367362055,
+        "calcMonotonicQGradientsForElems": 2.760525451336751
+      }
+    },
+    {
+      "alpha": 1e-11,
+      "balanced_cv_score": 9.866060000523262,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 5.633140311614512,
+        "integrateStress": 2.4919039298767265,
+        "acc_final_force": 5.235932320814377,
+        "hgc": 0.4338531317379074,
+        "fb": 1.0726518651749424,
+        "collect_final_force": 5.616502461185774,
+        "accelerationForNode": 8.818844030190995,
+        "applyAccelerationBoundaryConditionsForNodes": 0.38445486261012296,
+        "calcVelocityForNodes": 8.304225092362227,
+        "calcPositionForNodes": 8.653700485703212,
+        "calcKinematicsForElems": 2.4128196244645075,
+        "calcStrainRates": 2.636769444255782,
+        "calcMonotonicQGradientsForElems": 2.7604328972868712
+      }
+    },
+    {
+      "alpha": 3.1622776601683794e-11,
+      "balanced_cv_score": 9.866056080020384,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 5.633502204607918,
+        "integrateStress": 2.4917470975593217,
+        "acc_final_force": 5.235947766020338,
+        "hgc": 0.4339393631106164,
+        "fb": 1.072553759148756,
+        "collect_final_force": 5.616481067868477,
+        "accelerationForNode": 8.818838174332702,
+        "applyAccelerationBoundaryConditionsForNodes": 0.38437593190853436,
+        "calcVelocityForNodes": 8.304242781645701,
+        "calcPositionForNodes": 8.653633962629172,
+        "calcKinematicsForElems": 2.4124757831353403,
+        "calcStrainRates": 2.6374528555169032,
+        "calcMonotonicQGradientsForElems": 2.7601403482755913
+      }
+    },
+    {
+      "alpha": 1e-10,
+      "balanced_cv_score": 9.866043703935672,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 5.634644906568603,
+        "integrateStress": 2.491251763434024,
+        "acc_final_force": 5.23599654544809,
+        "hgc": 0.4342117177182553,
+        "fb": 1.0722439841828275,
+        "collect_final_force": 5.6164135084681455,
+        "accelerationForNode": 8.81881968328522,
+        "applyAccelerationBoundaryConditionsForNodes": 0.3841266108204261,
+        "calcVelocityForNodes": 8.304298560682316,
+        "calcPositionForNodes": 8.653423957843462,
+        "calcKinematicsForElems": 2.4113902576851087,
+        "calcStrainRates": 2.639611026779148,
+        "calcMonotonicQGradientsForElems": 2.7592165509078947
+      }
+    },
+    {
+      "alpha": 3.1622776601683795e-10,
+      "balanced_cv_score": 9.86600478184773,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 5.6382414981006574,
+        "integrateStress": 2.4896914882386043,
+        "acc_final_force": 5.23615017567573,
+        "hgc": 0.43506966481229314,
+        "fb": 1.0712690002619374,
+        "collect_final_force": 5.616200784280645,
+        "accelerationForNode": 8.818761475682171,
+        "applyAccelerationBoundaryConditionsForNodes": 0.3833409707563684,
+        "calcVelocityForNodes": 8.304473366707311,
+        "calcPositionForNodes": 8.652763438787664,
+        "calcKinematicsForElems": 2.4079753813817186,
+        "calcStrainRates": 2.6464062559914097,
+        "calcMonotonicQGradientsForElems": 2.7563084199325574
+      }
+    },
+    {
+      "alpha": 1e-09,
+      "balanced_cv_score": 9.865883791535849,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 5.6494482960574715,
+        "integrateStress": 2.4848178218320496,
+        "acc_final_force": 5.236629829447467,
+        "hgc": 0.4377500662327394,
+        "fb": 1.0682311715385002,
+        "collect_final_force": 5.615537122567393,
+        "accelerationForNode": 8.818580016219164,
+        "applyAccelerationBoundaryConditionsForNodes": 0.38088393225576556,
+        "calcVelocityForNodes": 8.305010670877135,
+        "calcPositionForNodes": 8.650709755974296,
+        "calcKinematicsForElems": 2.3973518530725575,
+        "calcStrainRates": 2.667603990644313,
+        "calcMonotonicQGradientsForElems": 2.7472417897487693
+      }
+    },
+    {
+      "alpha": 3.1622776601683795e-09,
+      "balanced_cv_score": 9.865520540075757,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 5.68330703184721,
+        "integrateStress": 2.469987124936493,
+        "acc_final_force": 5.2380871295204665,
+        "hgc": 0.44591388195586723,
+        "fb": 1.0590552117938135,
+        "collect_final_force": 5.613524455790011,
+        "accelerationForNode": 8.81803070237753,
+        "applyAccelerationBoundaryConditionsForNodes": 0.3733742931411932,
+        "calcVelocityForNodes": 8.306565220551022,
+        "calcPositionForNodes": 8.644545754011956,
+        "calcKinematicsForElems": 2.365411308837598,
+        "calcStrainRates": 2.7318633979047795,
+        "calcMonotonicQGradientsForElems": 2.7198060476398584
+      }
+    },
+    {
+      "alpha": 1e-08,
+      "balanced_cv_score": 9.864525241734704,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 5.7768854108682905,
+        "integrateStress": 2.428262159258554,
+        "acc_final_force": 5.242163285876258,
+        "hgc": 0.4690013057571163,
+        "fb": 1.0337254934115276,
+        "collect_final_force": 5.607903046205911,
+        "accelerationForNode": 8.816497219520933,
+        "applyAccelerationBoundaryConditionsForNodes": 0.3518625348737925,
+        "calcVelocityForNodes": 8.31030152351494,
+        "calcPositionForNodes": 8.627820146699278,
+        "calcKinematicsForElems": 2.2783311292783104,
+        "calcStrainRates": 2.9109764161988267,
+        "calcMonotonicQGradientsForElems": 2.6437274836523055
+      }
+    },
+    {
+      "alpha": 3.162277660168379e-08,
+      "balanced_cv_score": 9.862193577334468,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 5.984850737830083,
+        "integrateStress": 2.333306546485181,
+        "acc_final_force": 5.251210988174002,
+        "hgc": 0.5232569803169745,
+        "fb": 0.9778451662099674,
+        "collect_final_force": 5.595108930767919,
+        "accelerationForNode": 8.812886111958983,
+        "applyAccelerationBoundaryConditionsForNodes": 0.2986346730754402,
+        "calcVelocityForNodes": 8.315260287843937,
+        "calcPositionForNodes": 8.592137719085162,
+        "calcKinematicsForElems": 2.0907076943335436,
+        "calcStrainRates": 3.3139708826264327,
+        "calcMonotonicQGradientsForElems": 2.474811480817529
+      }
+    },
+    {
+      "alpha": 1e-07,
+      "balanced_cv_score": 9.859378104201763,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 6.3066020192167,
+        "integrateStress": 2.286093971144745,
+        "acc_final_force": 5.2627398855077105,
+        "hgc": 0.6166188093434971,
+        "fb": 0.8948972276856426,
+        "collect_final_force": 5.574632439054391,
+        "accelerationForNode": 8.805560955924346,
+        "applyAccelerationBoundaryConditionsForNodes": 0.23865912673964873,
+        "calcVelocityForNodes": 8.310114783395669,
+        "calcPositionForNodes": 8.539402681345656,
+        "calcKinematicsForElems": 1.8130276877014628,
+        "calcStrainRates": 3.922463429538739,
+        "calcMonotonicQGradientsForElems": 2.22767869382752
+      }
+    },
+    {
+      "alpha": 3.162277660168379e-07,
+      "balanced_cv_score": 9.846386952623357,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 6.711130575775543,
+        "integrateStress": 2.248589437374351,
+        "acc_final_force": 5.263765908409077,
+        "hgc": 0.7517430184681373,
+        "fb": 0.8069376737990824,
+        "collect_final_force": 5.549158925295835,
+        "accelerationForNode": 8.787867178067149,
+        "applyAccelerationBoundaryConditionsForNodes": 0.17226083527535074,
+        "calcVelocityForNodes": 8.266841268114819,
+        "calcPositionForNodes": 8.467024805546497,
+        "calcKinematicsForElems": 1.4755065460126588,
+        "calcStrainRates": 4.544723527013442,
+        "calcMonotonicQGradientsForElems": 1.9974785777709143
+      }
+    },
+    {
+      "alpha": 1e-06,
+      "balanced_cv_score": 9.813837168940172,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 7.359424602809572,
+        "integrateStress": 2.1927874635327638,
+        "acc_final_force": 5.240069149833368,
+        "hgc": 1.0214487379073183,
+        "fb": 0.7559685965415786,
+        "collect_final_force": 5.51799814307826,
+        "accelerationForNode": 8.73405075617468,
+        "applyAccelerationBoundaryConditionsForNodes": 0.6707501248733372,
+        "calcVelocityForNodes": 8.117154711107286,
+        "calcPositionForNodes": 8.306283934306757,
+        "calcKinematicsForElems": 1.2218987953783038,
+        "calcStrainRates": 5.188515079681272,
+        "calcMonotonicQGradientsForElems": 1.8225433685810948
+      }
+    },
+    {
+      "alpha": 3.162277660168379e-06,
+      "balanced_cv_score": 9.77646303468678,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 8.415157662746653,
+        "integrateStress": 2.5180310539281074,
+        "acc_final_force": 5.218914271929842,
+        "hgc": 1.9206150717594075,
+        "fb": 0.9020176158290844,
+        "collect_final_force": 5.529842262251356,
+        "accelerationForNode": 8.59124573734151,
+        "applyAccelerationBoundaryConditionsForNodes": 2.3280013440993064,
+        "calcVelocityForNodes": 7.753417006444144,
+        "calcPositionForNodes": 7.9314056424746395,
+        "calcKinematicsForElems": 1.9172970324288885,
+        "calcStrainRates": 6.485698346000227,
+        "calcMonotonicQGradientsForElems": 2.119656414720858
+      }
+    },
+    {
+      "alpha": 9.999999999999999e-06,
+      "balanced_cv_score": 10.665372203270937,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 9.227915712577092,
+        "integrateStress": 3.42725583101734,
+        "acc_final_force": 5.441641089809249,
+        "hgc": 3.916519590569273,
+        "fb": 1.6402265498062396,
+        "collect_final_force": 5.827499629686631,
+        "accelerationForNode": 8.33055374698603,
+        "applyAccelerationBoundaryConditionsForNodes": 6.386426157282216,
+        "calcVelocityForNodes": 7.66850047270615,
+        "calcPositionForNodes": 7.785466895237084,
+        "calcKinematicsForElems": 4.231034861974036,
+        "calcStrainRates": 8.11969522715307,
+        "calcMonotonicQGradientsForElems": 2.745001751275528
+      }
+    },
+    {
+      "alpha": 3.1622776601683795e-05,
+      "balanced_cv_score": 17.194929839514394,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 8.301052932966687,
+        "integrateStress": 4.927612870146015,
+        "acc_final_force": 6.236584246303039,
+        "hgc": 7.943496545245951,
+        "fb": 2.4788481238588234,
+        "collect_final_force": 6.678262842748375,
+        "accelerationForNode": 7.948668185170982,
+        "applyAccelerationBoundaryConditionsForNodes": 15.33470600280764,
+        "calcVelocityForNodes": 8.7953422647905,
+        "calcPositionForNodes": 8.938137443504232,
+        "calcKinematicsForElems": 5.545686121286675,
+        "calcStrainRates": 10.384798839051388,
+        "calcMonotonicQGradientsForElems": 3.218443090871015
+      }
+    },
+    {
+      "alpha": 0.0001,
+      "balanced_cv_score": 34.3778781317827,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 5.366873502727918,
+        "integrateStress": 9.586987966592176,
+        "acc_final_force": 7.10844266909342,
+        "hgc": 13.327980556973039,
+        "fb": 0.5116049817820711,
+        "collect_final_force": 7.554473399593803,
+        "accelerationForNode": 9.04048381809954,
+        "applyAccelerationBoundaryConditionsForNodes": 31.899419625920245,
+        "calcVelocityForNodes": 11.584561480726533,
+        "calcPositionForNodes": 10.914542508982798,
+        "calcKinematicsForElems": 3.410391286520226,
+        "calcStrainRates": 14.01154422167738,
+        "calcMonotonicQGradientsForElems": 4.562536286158533
+      }
+    },
+    {
+      "alpha": 0.00031622776601683794,
+      "balanced_cv_score": 58.968481765189146,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 9.127891048423876,
+        "integrateStress": 16.090253466761546,
+        "acc_final_force": 7.272716532071518,
+        "hgc": 18.730362043482632,
+        "fb": 7.402134594866644,
+        "collect_final_force": 7.68812954644221,
+        "accelerationForNode": 14.100936219802215,
+        "applyAccelerationBoundaryConditionsForNodes": 55.127389646562214,
+        "calcVelocityForNodes": 14.568692011656893,
+        "calcPositionForNodes": 13.582331119652,
+        "calcKinematicsForElems": 6.122151372530437,
+        "calcStrainRates": 18.312878114687038,
+        "calcMonotonicQGradientsForElems": 11.6109244516614
+      }
+    },
+    {
+      "alpha": 0.001,
+      "balanced_cv_score": 81.6919201620827,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 14.706354544655168,
+        "integrateStress": 22.27670495868059,
+        "acc_final_force": 7.186944269445291,
+        "hgc": 23.502323243997033,
+        "fb": 17.853998932599993,
+        "collect_final_force": 7.561815480446402,
+        "accelerationForNode": 18.247343294192092,
+        "applyAccelerationBoundaryConditionsForNodes": 76.34429496192354,
+        "calcVelocityForNodes": 16.48800331266888,
+        "calcPositionForNodes": 15.182845199465174,
+        "calcKinematicsForElems": 17.415794172393284,
+        "calcStrainRates": 21.075006301058178,
+        "calcMonotonicQGradientsForElems": 20.23508173675061
+      }
+    },
+    {
+      "alpha": 0.0031622776601683794,
+      "balanced_cv_score": 94.55915372678577,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 17.034661411632005,
+        "integrateStress": 25.843755121514835,
+        "acc_final_force": 7.216586273441522,
+        "hgc": 26.374519796906906,
+        "fb": 24.74664014031197,
+        "collect_final_force": 7.563640956534066,
+        "accelerationForNode": 20.02572944086522,
+        "applyAccelerationBoundaryConditionsForNodes": 88.35457383314295,
+        "calcVelocityForNodes": 17.268075637459752,
+        "calcPositionForNodes": 15.77574699007516,
+        "calcKinematicsForElems": 24.618884370110393,
+        "calcStrainRates": 22.10061333559259,
+        "calcMonotonicQGradientsForElems": 25.714727161839136
+      }
+    },
+    {
+      "alpha": 0.01,
+      "balanced_cv_score": 99.76973629710355,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 17.792628909783748,
+        "integrateStress": 27.294692699618583,
+        "acc_final_force": 7.257007052384054,
+        "hgc": 27.578403116318224,
+        "fb": 27.706281830173076,
+        "collect_final_force": 7.591748456175429,
+        "accelerationForNode": 20.63200588433547,
+        "applyAccelerationBoundaryConditionsForNodes": 93.21854465792714,
+        "calcVelocityForNodes": 17.5260891037656,
+        "calcPositionForNodes": 15.957061379147234,
+        "calcKinematicsForElems": 27.667679562269797,
+        "calcStrainRates": 22.4076007495216,
+        "calcMonotonicQGradientsForElems": 28.032221835753127
+      }
+    },
+    {
+      "alpha": 0.03162277660168379,
+      "balanced_cv_score": 101.5699842165745,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 18.03031197543564,
+        "integrateStress": 27.79647280957642,
+        "acc_final_force": 7.275261289037616,
+        "hgc": 27.999721686173018,
+        "fb": 28.74974382706601,
+        "collect_final_force": 7.605605575853241,
+        "accelerationForNode": 20.82664440341734,
+        "applyAccelerationBoundaryConditionsForNodes": 94.89912937946306,
+        "calcVelocityForNodes": 17.60783659085992,
+        "calcPositionForNodes": 16.01221113071594,
+        "calcKinematicsForElems": 28.737046243312342,
+        "calcStrainRates": 22.49950690154847,
+        "calcMonotonicQGradientsForElems": 28.84495971733591
+      }
+    },
+    {
+      "alpha": 0.1,
+      "balanced_cv_score": 102.15617566798679,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 18.105054094715545,
+        "integrateStress": 27.959900024687748,
+        "acc_final_force": 7.281696062441711,
+        "hgc": 28.13749796108503,
+        "fb": 29.09176593075297,
+        "collect_final_force": 7.610592667773539,
+        "accelerationForNode": 20.888399511589228,
+        "applyAccelerationBoundaryConditionsForNodes": 95.44636765121577,
+        "calcVelocityForNodes": 17.633650685627686,
+        "calcPositionForNodes": 16.02935449695363,
+        "calcKinematicsForElems": 29.086962720268986,
+        "calcStrainRates": 22.527881931208213,
+        "calcMonotonicQGradientsForElems": 29.110893133773324
+      }
+    },
+    {
+      "alpha": 0.31622776601683794,
+      "balanced_cv_score": 102.34329423548607,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 18.128639417491534,
+        "integrateStress": 28.012071287681167,
+        "acc_final_force": 7.283801373372836,
+        "hgc": 28.181538074897354,
+        "fb": 29.20117389129983,
+        "collect_final_force": 7.612234216255503,
+        "accelerationForNode": 20.90794534152169,
+        "applyAccelerationBoundaryConditionsForNodes": 95.62105314322619,
+        "calcVelocityForNodes": 17.64180816981046,
+        "calcPositionForNodes": 16.034743180512564,
+        "calcKinematicsForElems": 29.198834828420704,
+        "calcStrainRates": 22.53677975449211,
+        "calcMonotonicQGradientsForElems": 29.195914118531505
+      }
+    },
+    {
+      "alpha": 1.0,
+      "balanced_cv_score": 102.40264308686857,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 18.13609245542117,
+        "integrateStress": 28.028618917471086,
+        "acc_final_force": 7.284474317335782,
+        "hgc": 28.19551248484619,
+        "fb": 29.23589834591045,
+        "collect_final_force": 7.6127599009983005,
+        "accelerationForNode": 20.9141278776759,
+        "applyAccelerationBoundaryConditionsForNodes": 95.67645868778027,
+        "calcVelocityForNodes": 17.64438716170262,
+        "calcPositionForNodes": 16.03644388382564,
+        "calcKinematicsForElems": 29.234335203476792,
+        "calcStrainRates": 22.539585767924912,
+        "calcMonotonicQGradientsForElems": 29.222893748222155
+      }
+    },
+    {
+      "alpha": 3.1622776601683795,
+      "balanced_cv_score": 102.4214285791163,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 18.13844877450546,
+        "integrateStress": 28.033856717008515,
+        "acc_final_force": 7.284687844034504,
+        "hgc": 28.199936369525073,
+        "fb": 29.24689189299188,
+        "collect_final_force": 7.612926799516885,
+        "accelerationForNode": 20.916083123827597,
+        "applyAccelerationBoundaryConditionsForNodes": 95.69399603066142,
+        "calcVelocityForNodes": 17.64520264530544,
+        "calcPositionForNodes": 16.036981355558723,
+        "calcKinematicsForElems": 29.245573784296518,
+        "calcStrainRates": 22.54047232798512,
+        "calcMonotonicQGradientsForElems": 29.231434854436348
+      }
+    },
+    {
+      "alpha": 10.0,
+      "balanced_cv_score": 102.42737084905785,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 18.139193853899037,
+        "integrateStress": 28.03551355314032,
+        "acc_final_force": 7.284755439562158,
+        "hgc": 28.201335804087115,
+        "fb": 29.250369630400154,
+        "collect_final_force": 7.612979643838428,
+        "accelerationForNode": 20.916701442489636,
+        "applyAccelerationBoundaryConditionsForNodes": 95.69954348436623,
+        "calcVelocityForNodes": 17.64546051727143,
+        "calcPositionForNodes": 16.037151285158938,
+        "calcKinematicsForElems": 29.249128974705357,
+        "calcStrainRates": 22.54075260474748,
+        "calcMonotonicQGradientsForElems": 29.234136730298257
+      }
+    },
+    {
+      "alpha": 31.622776601683793,
+      "balanced_cv_score": 102.42925013743736,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 18.139429463269607,
+        "integrateStress": 28.03603754059428,
+        "acc_final_force": 7.28477682239507,
+        "hgc": 28.20177839210966,
+        "fb": 29.25146951483763,
+        "collect_final_force": 7.612996361322036,
+        "accelerationForNode": 20.91689697356908,
+        "applyAccelerationBoundaryConditionsForNodes": 95.70129790921015,
+        "calcVelocityForNodes": 17.645542062885802,
+        "calcPositionForNodes": 16.037205018225166,
+        "calcKinematicsForElems": 29.250253348582337,
+        "calcStrainRates": 22.540841228220604,
+        "calcMonotonicQGradientsForElems": 29.23499123259356
+      }
+    },
+    {
+      "alpha": 100.0,
+      "balanced_cv_score": 102.42984443836829,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 18.139503968952106,
+        "integrateStress": 28.036203244963353,
+        "acc_final_force": 7.284783584965748,
+        "hgc": 28.201918355527617,
+        "fb": 29.251817341568326,
+        "collect_final_force": 7.613001648518891,
+        "accelerationForNode": 20.916958806080455,
+        "applyAccelerationBoundaryConditionsForNodes": 95.70185272365613,
+        "calcVelocityForNodes": 17.645567849807087,
+        "calcPositionForNodes": 16.037222009773423,
+        "calcKinematicsForElems": 29.250608919218717,
+        "calcStrainRates": 22.540869252641198,
+        "calcMonotonicQGradientsForElems": 29.23526145935934
+      }
+    },
+    {
+      "alpha": 316.2277660168379,
+      "balanced_cv_score": 102.43003237460066,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 18.13952752966336,
+        "integrateStress": 28.03625564578451,
+        "acc_final_force": 7.28478572355084,
+        "hgc": 28.201962616326224,
+        "fb": 29.251927335311578,
+        "collect_final_force": 7.613003320543738,
+        "accelerationForNode": 20.916978359252855,
+        "applyAccelerationBoundaryConditionsForNodes": 95.70202817304877,
+        "calcVelocityForNodes": 17.645576004340946,
+        "calcPositionForNodes": 16.037227382938816,
+        "calcKinematicsForElems": 29.250721361766463,
+        "calcStrainRates": 22.540878114662853,
+        "calcMonotonicQGradientsForElems": 29.2353469135072
+      }
+    },
+    {
+      "alpha": 1000.0,
+      "balanced_cv_score": 102.43009180543322,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 18.139534980209014,
+        "integrateStress": 28.036272216428987,
+        "acc_final_force": 7.284786399838081,
+        "hgc": 28.20197661286766,
+        "fb": 29.251962118514616,
+        "collect_final_force": 7.613003849291058,
+        "accelerationForNode": 20.916984542510427,
+        "applyAccelerationBoundaryConditionsForNodes": 95.70208365518423,
+        "calcVelocityForNodes": 17.645578583030314,
+        "calcPositionForNodes": 16.037229082079513,
+        "calcKinematicsForElems": 29.25075691934611,
+        "calcStrainRates": 22.540880917072343,
+        "calcMonotonicQGradientsForElems": 29.23537393657562
+      }
+    },
+    {
+      "alpha": 3162.2776601683795,
+      "balanced_cv_score": 102.43011059913049,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 18.139537336277858,
+        "integrateStress": 28.036277456531842,
+        "acc_final_force": 7.284786613699612,
+        "hgc": 28.20198103896746,
+        "fb": 29.251973117941915,
+        "collect_final_force": 7.613004016496306,
+        "accelerationForNode": 20.916986497828283,
+        "applyAccelerationBoundaryConditionsForNodes": 95.70210120019266,
+        "calcVelocityForNodes": 17.64557939848339,
+        "calcPositionForNodes": 16.0372296193946,
+        "calcKinematicsForElems": 29.25076816365246,
+        "calcStrainRates": 22.540881803271223,
+        "calcMonotonicQGradientsForElems": 29.23538248202956
+      }
+    },
+    {
+      "alpha": 10000.0,
+      "balanced_cv_score": 102.43011654222099,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 18.13953808133225,
+        "integrateStress": 28.03627911359841,
+        "acc_final_force": 7.284786681328686,
+        "hgc": 28.201982438623652,
+        "fb": 29.251976596267568,
+        "collect_final_force": 7.613004069371357,
+        "accelerationForNode": 20.91698711615416,
+        "applyAccelerationBoundaryConditionsForNodes": 95.70210674841294,
+        "calcVelocityForNodes": 17.645579656352353,
+        "calcPositionForNodes": 16.037229789308583,
+        "calcKinematicsForElems": 29.250771719415624,
+        "calcStrainRates": 22.5408820835119,
+        "calcMonotonicQGradientsForElems": 29.235385184340366
+      }
+    },
+    {
+      "alpha": 31622.776601683792,
+      "balanced_cv_score": 102.43011842159147,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 18.13953831693911,
+        "integrateStress": 28.036279637608903,
+        "acc_final_force": 7.284786702714846,
+        "hgc": 28.201982881233825,
+        "fb": 29.25197769621082,
+        "collect_final_force": 7.613004086091907,
+        "accelerationForNode": 20.91698731168595,
+        "applyAccelerationBoundaryConditionsForNodes": 95.70210850291451,
+        "calcVelocityForNodes": 17.64557973789766,
+        "calcPositionForNodes": 16.037229843040084,
+        "calcKinematicsForElems": 29.250772843846775,
+        "calcStrainRates": 22.540882172131745,
+        "calcMonotonicQGradientsForElems": 29.235386038886148
+      }
+    },
+    {
+      "alpha": 100000.0,
+      "balanced_cv_score": 102.43011901590063,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 18.139538391444532,
+        "integrateStress": 28.036279803315573,
+        "acc_final_force": 7.284786709477766,
+        "hgc": 28.20198302119945,
+        "fb": 29.25197804404343,
+        "collect_final_force": 7.613004091379399,
+        "accelerationForNode": 20.91698737351853,
+        "applyAccelerationBoundaryConditionsForNodes": 95.70210905773664,
+        "calcVelocityForNodes": 17.645579763684545,
+        "calcPositionForNodes": 16.037229860031474,
+        "calcKinematicsForElems": 29.25077319942314,
+        "calcStrainRates": 22.540882200155806,
+        "calcMonotonicQGradientsForElems": 29.235386309117267
+      }
+    },
+    {
+      "alpha": 316227.7660168379,
+      "balanced_cv_score": 102.43011920383768,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 18.139538415005223,
+        "integrateStress": 28.03627985571662,
+        "acc_final_force": 7.284786711616362,
+        "hgc": 28.20198306546048,
+        "fb": 29.25197815403777,
+        "collect_final_force": 7.613004093051445,
+        "accelerationForNode": 20.916987393071715,
+        "applyAccelerationBoundaryConditionsForNodes": 95.70210923318679,
+        "calcVelocityForNodes": 17.64557977183908,
+        "calcPositionForNodes": 16.03722986540462,
+        "calcKinematicsForElems": 29.250773311866265,
+        "calcStrainRates": 22.54088220901779,
+        "calcMonotonicQGradientsForElems": 29.23538639457185
+      }
+    },
+    {
+      "alpha": 1000000.0,
+      "balanced_cv_score": 102.43011926326858,
+      "cv_kernel_mape_percent": {
+        "fill_sig": 18.13953842245576,
+        "integrateStress": 28.036279872287288,
+        "acc_final_force": 7.28478671229266,
+        "hgc": 28.20198307945704,
+        "fb": 29.251978188821024,
+        "collect_final_force": 7.613004093580194,
+        "accelerationForNode": 20.916987399254964,
+        "applyAccelerationBoundaryConditionsForNodes": 95.70210928866899,
+        "calcVelocityForNodes": 17.64557977441777,
+        "calcPositionForNodes": 16.037229867103754,
+        "calcKinematicsForElems": 29.25077334742389,
+        "calcStrainRates": 22.540882211820197,
+        "calcMonotonicQGradientsForElems": 29.235386421594956
+      }
+    }
+  ]
+}

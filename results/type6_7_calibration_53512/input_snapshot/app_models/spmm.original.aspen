@@ -1,0 +1,21 @@
+model spmm {
+   param sizeof_double = 8
+   param n = 37138461
+   param cuda_logical_threads = n
+   data row as Array(n, sizeof_double)
+   data col as Array(n, sizeof_double)
+   data vals as Array(n, sizeof_double)
+   data vec as Array(n, sizeof_double)
+   data res as Array(n, sizeof_double)
+   kernel main {
+       execute [n*1024] {
+           flops [2] as dp
+           loads [(1*sizeof_double)] from vals as stride(0), vector
+           loads [(1*sizeof_double)] from col as stride(0), vector
+           loads [(1*sizeof_double)] from row as stride(0), vector
+           loads [(1*sizeof_double)] from vec as stride(sparse), vector
+           loads [(1*sizeof_double)] from res as stride(sparse), vector
+           stores [(1*sizeof_double)] to res as stride(sparse), vector
+       }
+   }
+}

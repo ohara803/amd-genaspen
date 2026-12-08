@@ -1,0 +1,7 @@
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 1 power/temperature samples to power_lulesh_calcMonotonicQGradientsForElems_20261209_072530_N192_iter3.csv
+Warning: measurement too short for reliable 50 ms polling; increase iterations.
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+calcMonotonicQGradientsForElems,192,3,0.001129295,0.376431674,0,0
+LULESH_REPLAY_SUCCESS kernel=calcMonotonicQGradientsForElems n=192 iterations=3 avg_ms=0.376431674

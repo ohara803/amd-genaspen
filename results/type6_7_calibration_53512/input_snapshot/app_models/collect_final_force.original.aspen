@@ -1,0 +1,35 @@
+model collect_final_force {
+   param sizeof_double = 8
+   param n = 400
+   param cuda_logical_threads = (n+1)*(n+1)*(n+1)
+   param sizeof_int = 4
+   data fx_elem as Array(8*n*n*n, 8)
+   data fy_elem as Array(8*n*n*n, 8)
+   data fz_elem as Array(8*n*n*n, 8)
+   data fx as Array((n+1)*(n+1)*(n+1), 8)
+   data fy as Array((n+1)*(n+1)*(n+1), 8)
+   data fz as Array((n+1)*(n+1)*(n+1), 8)
+   data nodeElemStart as Array((n+1)*(n+1)*(n+1)+1, 4)
+   data nodeElemCornerList as Array(8*n*n*n, 4)
+   kernel main {
+       execute [(n+1)*(n+1)*(n+1)] {
+           loads [(2*4)] from nodeElemStart as stride(0), vector
+       }
+       execute [8*n*n*n] {
+           flops [3] as dp
+           loads [(1*4)] from nodeElemCornerList as stride(0), vector
+           loads [(1*8)] from fx_elem as stride(sparse), vector
+           loads [(1*8)] from fy_elem as stride(sparse), vector
+           loads [(1*8)] from fz_elem as stride(sparse), vector
+       }
+       execute [(n+1)*(n+1)*(n+1)] {
+           flops [3] as dp
+           loads [(1*8)] from fx as stride(0), vector
+           stores [(1*8)] to fx as stride(0), vector
+           loads [(1*8)] from fy as stride(0), vector
+           stores [(1*8)] to fy as stride(0), vector
+           loads [(1*8)] from fz as stride(0), vector
+           stores [(1*8)] to fz as stride(0), vector
+       }
+   }
+}

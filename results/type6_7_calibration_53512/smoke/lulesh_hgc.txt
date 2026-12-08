@@ -1,0 +1,7 @@
+Measurement target: HIP GPU 0 / PCI 0002:02:00.0
+Temperature source: GPU metrics: hotspot
+Saved 0 power/temperature samples to power_lulesh_hgc_20261209_073423_N16_iter2.csv
+Warning: measurement too short for reliable 50 ms polling; increase iterations.
+kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s
+hgc,16,2,0.000020240,0.010120000,0,0
+LULESH_REPLAY_SUCCESS kernel=hgc n=16 iterations=2 avg_ms=0.010120000

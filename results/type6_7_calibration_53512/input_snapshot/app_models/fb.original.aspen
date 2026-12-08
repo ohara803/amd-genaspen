@@ -1,0 +1,68 @@
+model fb {
+   param sizeof_double = 8
+   param n = 400
+   param cuda_logical_threads = n*n*n
+   param sizeof_int = 4
+
+   data dvdx as Array(8*n*n*n, sizeof_double)
+   data dvdy as Array(8*n*n*n, sizeof_double)
+   data dvdz as Array(8*n*n*n, sizeof_double)
+   data x8n as Array(8*n*n*n, sizeof_double)
+   data y8n as Array(8*n*n*n, sizeof_double)
+   data z8n as Array(8*n*n*n, sizeof_double)
+   data determ as Array(n*n*n, sizeof_double)
+   data xd as Array((n+1)*(n+1)*(n+1), sizeof_double)
+   data yd as Array((n+1)*(n+1)*(n+1), sizeof_double)
+   data zd as Array((n+1)*(n+1)*(n+1), sizeof_double)
+   data ss as Array(n*n*n, sizeof_double)
+   data elemMass as Array(n*n*n, sizeof_double)
+   data nodelist as Array(8*n*n*n, sizeof_int)
+   data gamma as Array(32, sizeof_double)
+   data fx_elem as Array(8*n*n*n, sizeof_double)
+   data fy_elem as Array(8*n*n*n, sizeof_double)
+   data fz_elem as Array(8*n*n*n, sizeof_double)
+
+   kernel main {
+       execute [n*n*n] {
+           flops [1] as dp
+           loads [(1*8)] from ss as stride(0), vector
+           loads [(1*8)] from elemMass as stride(0), vector
+           loads [(1*8)] from determ as stride(0), vector
+           loads [(8*4)] from nodelist as stride(0), vector
+           loads [(8*8)] from xd as stride(sparse), vector
+           loads [(8*8)] from yd as stride(sparse), vector
+           loads [(8*8)] from zd as stride(sparse), vector
+       }
+       execute [n*n*n*4] {
+           flops [101] as dp
+           loads [(8*8)] from x8n as stride(0), vector
+           loads [(16*8)] from gamma as stride(0), vector
+           loads [(8*8)] from dvdx as stride(0), vector
+           loads [(8*8)] from dvdy as stride(0), vector
+           loads [(8*8)] from dvdz as stride(0), vector
+       }
+       execute [n*n*n*4] {
+           flops [15] as dp
+       }
+       execute [n*n*n*8] {
+           flops [7] as dp
+       }
+       execute [n*n*n*4] {
+           flops [15] as dp
+       }
+       execute [n*n*n*8] {
+           flops [7] as dp
+       }
+       execute [n*n*n*4] {
+           flops [15] as dp
+       }
+       execute [n*n*n*8] {
+           flops [7] as dp
+       }
+       execute [n*n*n] {
+           stores [(8*8)] to fx_elem as stride(0), vector
+           stores [(8*8)] to fy_elem as stride(0), vector
+           stores [(8*8)] to fz_elem as stride(0), vector
+       }
+   }
+}

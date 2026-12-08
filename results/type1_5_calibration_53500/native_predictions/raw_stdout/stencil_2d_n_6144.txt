@@ -1,0 +1,10 @@
+[reuse] Updated problem size to 6144: /var/tmp/pbs.53500.pbs/amd_genaspen_type1_5_supplement_53500/genaspen_work/kernels/stencil_2d/app.aspen
+flops 4.5269e+08
+
+loads 2.71614e+09
+
+stores 3.01793e+08
+
+runtime 0.741416
+power_W 571.004
+energy_J 0.423352

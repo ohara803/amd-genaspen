@@ -1,0 +1,171 @@
+=== PBS job ===
+PBS_JOBID=53512.pbs
+scratch_root=/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512
+run_root=/tmp/pbswrap-53512.pbs/out/work
+=== Clone authoritative repository ===
+Cloning into '/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/repo'...
+repo_commit=da1306dc88f539e769aa98a269cfa2eb7501bd20
+=== Compile full HIP applications and all replay binaries ===
+[COMPILE REPLAY] fill_sig
+[COMPILE REPLAY] integrateStress
+[COMPILE REPLAY] acc_final_force
+[COMPILE REPLAY] hgc
+[COMPILE REPLAY] fb
+[COMPILE REPLAY] collect_final_force
+[COMPILE REPLAY] accelerationForNode
+[COMPILE REPLAY] applyAccelerationBoundaryConditionsForNodes
+[COMPILE REPLAY] calcVelocityForNodes
+[COMPILE REPLAY] calcPositionForNodes
+[COMPILE REPLAY] calcKinematicsForElems
+[COMPILE REPLAY] calcStrainRates
+[COMPILE REPLAY] calcMonotonicQGradientsForElems
+=== Compile every extracted kernel-only HIP source ===
+=== Correctness smoke runs ===
+=== Reuse complete measurements from an earlier failed job ===
+=== Create isolated GenASPEN working copy ===
+=== Patch and build job-local Type6/Type7 predictors ===
+patched /var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/genaspen_work/aspen/tools/prediction/gpu_runtime_prediction.cpp
+patched /var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/genaspen_work/aspen/tools/prediction/gpu_power_prediction.cpp
+make: ディレクトリ '/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/genaspen_work/aspen/tools/prediction'　に入ります
+source='gpu_runtime_prediction.cpp' object='gpu_runtime_prediction.o' libtool=no depfile='./gpu_runtime_prediction.d'  \
+depmode=gcc3 /var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/genaspen_work/aspen/config/depcomp   \
+g++ -DHAVE_CXXABI_H -fPIC -g -I/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/genaspen_work/aspen/aspen -c gpu_runtime_prediction.cpp -o gpu_runtime_prediction.o
+g++ -I/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/genaspen_work/aspen/aspen -DHAVE_CXXABI_H -fPIC -g -rdynamic  gpu_runtime_prediction.o -o gpu_runtime_prediction -L/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/genaspen_work/aspen/lib -laspen
+source='gpu_power_prediction.cpp' object='gpu_power_prediction.o' libtool=no depfile='./gpu_power_prediction.d'  \
+depmode=gcc3 /var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/genaspen_work/aspen/config/depcomp   \
+g++ -DHAVE_CXXABI_H -fPIC -g -I/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/genaspen_work/aspen/aspen -c gpu_power_prediction.cpp -o gpu_power_prediction.o
+g++ -I/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/genaspen_work/aspen/aspen -DHAVE_CXXABI_H -fPIC -g -rdynamic  gpu_power_prediction.o -o gpu_power_prediction -L/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/genaspen_work/aspen/lib -laspen
+make: ディレクトリ '/var/tmp/pbs.53512.pbs/amd_genaspen_type6_7_53512/genaspen_work/aspen/tools/prediction' から出ます
+=== Calibrate Type6/Type7 and run native held-out predictions ===
+{
+  "status": "COMPLETE",
+  "validation": [
+    {
+      "group": "all",
+      "points": 45,
+      "runtime_mape_percent": 20.813520706844823,
+      "power_mape_percent": 4.808173867371314,
+      "energy_mape_percent": 19.168709878912885
+    },
+    {
+      "group": "spmv_spmm",
+      "points": 6,
+      "runtime_mape_percent": 1.3389663528003137,
+      "power_mape_percent": 1.4522214825493338,
+      "energy_mape_percent": 2.739150396807131
+    },
+    {
+      "group": "lulesh_all",
+      "points": 39,
+      "runtime_mape_percent": 23.809605992082442,
+      "power_mape_percent": 5.3244742342670035,
+      "energy_mape_percent": 21.69633441462146
+    },
+    {
+      "group": "spmv",
+      "points": 3,
+      "runtime_mape_percent": 1.930688825604469,
+      "power_mape_percent": 2.6686421482083595,
+      "energy_mape_percent": 4.614436931217233
+    },
+    {
+      "group": "spmm",
+      "points": 3,
+      "runtime_mape_percent": 0.7472438799961586,
+      "power_mape_percent": 0.23580081689030807,
+      "energy_mape_percent": 0.8638638623970296
+    },
+    {
+      "group": "fill_sig",
+      "points": 3,
+      "runtime_mape_percent": 9.955018811367873,
+      "power_mape_percent": 2.769344815076765,
+      "energy_mape_percent": 10.351495028852723
+    },
+    {
+      "group": "integrateStress",
+      "points": 3,
+      "runtime_mape_percent": 17.922536550527187,
+      "power_mape_percent": 4.8770389252235615,
+      "energy_mape_percent": 12.299239230925735
+    },
+    {
+      "group": "acc_final_force",
+      "points": 3,
+      "runtime_mape_percent": 82.27009098966724,
+      "power_mape_percent": 10.850114504573945,
+      "energy_mape_percent": 80.3433187919019
+    },
+    {
+      "group": "hgc",
+      "points": 3,
+      "runtime_mape_percent": 34.863341127790086,
+      "power_mape_percent": 4.938145762968286,
+      "energy_mape_percent": 31.66448214450026
+    },
+    {
+      "group": "fb",
+      "points": 3,
+      "runtime_mape_percent": 14.848516726697225,
+      "power_mape_percent": 3.916694204889367,
+      "energy_mape_percent": 11.686324406420951
+    },
+    {
+      "group": "collect_final_force",
+      "points": 3,
+      "runtime_mape_percent": 83.3599480859943,
+      "power_mape_percent": 10.575215679416024,
+      "energy_mape_percent": 81.59029373100894
+    },
+    {
+      "group": "accelerationForNode",
+      "points": 3,
+      "runtime_mape_percent": 12.748480560381005,
+      "power_mape_percent": 5.7490411019398335,
+      "energy_mape_percent": 8.33420845772658
+    },
+    {
+      "group": "applyAccelerationBoundaryConditionsForNodes",
+      "points": 3,
+      "runtime_mape_percent": 9.223961178545947,
+      "power_mape_percent": 1.868806625849791,
+      "energy_mape_percent": 7.94703897760477
+    },
+    {
+      "group": "calcVelocityForNodes",
+      "points": 3,
+      "runtime_mape_percent": 7.531493140701843,
+      "power_mape_percent": 6.164579812501395,
+      "energy_mape_percent": 8.144917953292767
+    },
+    {
+      "group": "calcPositionForNodes",
+      "points": 3,
+      "runtime_mape_percent": 8.646095885719163,
+      "power_mape_percent": 6.766644134600797,
+      "energy_mape_percent": 8.27089889710666
+    },
+    {
+      "group": "calcKinematicsForElems",
+      "points": 3,
+      "runtime_mape_percent": 7.122077370907824,
+      "power_mape_percent": 0.28986080164820444,
+      "energy_mape_percent": 7.379809756213099
+    },
+    {
+      "group": "calcStrainRates",
+      "points": 3,
+      "runtime_mape_percent": 7.2564955070677355,
+      "power_mape_percent": 7.109454125047186,
+      "energy_mape_percent": 4.071581895112197
+    },
+    {
+      "group": "calcMonotonicQGradientsForElems",
+      "points": 3,
+      "runtime_mape_percent": 13.776821961704266,
+      "power_mape_percent": 3.34322455173589,
+      "energy_mape_percent": 9.968738119412464
+    }
+  ]
+}
+TYPE6_7_CALIBRATION_SUCCESS

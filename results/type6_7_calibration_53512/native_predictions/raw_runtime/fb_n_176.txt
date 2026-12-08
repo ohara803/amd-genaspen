@@ -1,0 +1,949 @@
+App model fb:
+   Globals:
+      Identifier sizeof_double = 
+         Int: 8
+      Identifier n = 
+         Int: 176
+      Identifier cuda_logical_threads = 
+         Binary Op *
+            LHS
+               Binary Op *
+                  LHS
+                     Ident: n
+                  RHS
+                     Ident: n
+            RHS
+               Ident: n
+      Identifier power_model_type = 
+         Int: 7
+      Identifier runtime_model_type = 
+         Int: 7
+      Identifier sizeof_int = 
+         Int: 4
+      Data dvdx:
+         As:
+            Call Array with 2 args:
+               Binary Op *
+                  LHS
+                     Binary Op *
+                        LHS
+                           Binary Op *
+                              LHS
+                                 Int: 8
+                              RHS
+                                 Ident: n
+                        RHS
+                           Ident: n
+                  RHS
+                     Ident: n
+               Ident: sizeof_double
+      Data dvdy:
+         As:
+            Call Array with 2 args:
+               Binary Op *
+                  LHS
+                     Binary Op *
+                        LHS
+                           Binary Op *
+                              LHS
+                                 Int: 8
+                              RHS
+                                 Ident: n
+                        RHS
+                           Ident: n
+                  RHS
+                     Ident: n
+               Ident: sizeof_double
+      Data dvdz:
+         As:
+            Call Array with 2 args:
+               Binary Op *
+                  LHS
+                     Binary Op *
+                        LHS
+                           Binary Op *
+                              LHS
+                                 Int: 8
+                              RHS
+                                 Ident: n
+                        RHS
+                           Ident: n
+                  RHS
+                     Ident: n
+               Ident: sizeof_double
+      Data x8n:
+         As:
+            Call Array with 2 args:
+               Binary Op *
+                  LHS
+                     Binary Op *
+                        LHS
+                           Binary Op *
+                              LHS
+                                 Int: 8
+                              RHS
+                                 Ident: n
+                        RHS
+                           Ident: n
+                  RHS
+                     Ident: n
+               Ident: sizeof_double
+      Data y8n:
+         As:
+            Call Array with 2 args:
+               Binary Op *
+                  LHS
+                     Binary Op *
+                        LHS
+                           Binary Op *
+                              LHS
+                                 Int: 8
+                              RHS
+                                 Ident: n
+                        RHS
+                           Ident: n
+                  RHS
+                     Ident: n
+               Ident: sizeof_double
+      Data z8n:
+         As:
+            Call Array with 2 args:
+               Binary Op *
+                  LHS
+                     Binary Op *
+                        LHS
+                           Binary Op *
+                              LHS
+                                 Int: 8
+                              RHS
+                                 Ident: n
+                        RHS
+                           Ident: n
+                  RHS
+                     Ident: n
+               Ident: sizeof_double
+      Data determ:
+         As:
+            Call Array with 2 args:
+               Binary Op *
+                  LHS
+                     Binary Op *
+                        LHS
+                           Ident: n
+                        RHS
+                           Ident: n
+                  RHS
+                     Ident: n
+               Ident: sizeof_double
+      Data xd:
+         As:
+            Call Array with 2 args:
+               Binary Op *
+                  LHS
+                     Binary Op *
+                        LHS
+                           Binary Op +
+                              LHS
+                                 Ident: n
+                              RHS
+                                 Int: 1
+                        RHS
+                           Binary Op +
+                              LHS
+                                 Ident: n
+                              RHS
+                                 Int: 1
+                  RHS
+                     Binary Op +
+                        LHS
+                           Ident: n
+                        RHS
+                           Int: 1
+               Ident: sizeof_double
+      Data yd:
+         As:
+            Call Array with 2 args:
+               Binary Op *
+                  LHS
+                     Binary Op *
+                        LHS
+                           Binary Op +
+                              LHS
+                                 Ident: n
+                              RHS
+                                 Int: 1
+                        RHS
+                           Binary Op +
+                              LHS
+                                 Ident: n
+                              RHS
+                                 Int: 1
+                  RHS
+                     Binary Op +
+                        LHS
+                           Ident: n
+                        RHS
+                           Int: 1
+               Ident: sizeof_double
+      Data zd:
+         As:
+            Call Array with 2 args:
+               Binary Op *
+                  LHS
+                     Binary Op *
+                        LHS
+                           Binary Op +
+                              LHS
+                                 Ident: n
+                              RHS
+                                 Int: 1
+                        RHS
+                           Binary Op +
+                              LHS
+                                 Ident: n
+                              RHS
+                                 Int: 1
+                  RHS
+                     Binary Op +
+                        LHS
+                           Ident: n
+                        RHS
+                           Int: 1
+               Ident: sizeof_double
+      Data ss:
+         As:
+            Call Array with 2 args:
+               Binary Op *
+                  LHS
+                     Binary Op *
+                        LHS
+                           Ident: n
+                        RHS
+                           Ident: n
+                  RHS
+                     Ident: n
+               Ident: sizeof_double
+      Data elemMass:
+         As:
+            Call Array with 2 args:
+               Binary Op *
+                  LHS
+                     Binary Op *
+                        LHS
+                           Ident: n
+                        RHS
+                           Ident: n
+                  RHS
+                     Ident: n
+               Ident: sizeof_double
+      Data nodelist:
+         As:
+            Call Array with 2 args:
+               Binary Op *
+                  LHS
+                     Binary Op *
+                        LHS
+                           Binary Op *
+                              LHS
+                                 Int: 8
+                              RHS
+                                 Ident: n
+                        RHS
+                           Ident: n
+                  RHS
+                     Ident: n
+               Ident: sizeof_int
+      Data gamma:
+         As:
+            Call Array with 2 args:
+               Int: 32
+               Ident: sizeof_double
+      Data fx_elem:
+         As:
+            Call Array with 2 args:
+               Binary Op *
+                  LHS
+                     Binary Op *
+                        LHS
+                           Binary Op *
+                              LHS
+                                 Int: 8
+                              RHS
+                                 Ident: n
+                        RHS
+                           Ident: n
+                  RHS
+                     Ident: n
+               Ident: sizeof_double
+      Data fy_elem:
+         As:
+            Call Array with 2 args:
+               Binary Op *
+                  LHS
+                     Binary Op *
+                        LHS
+                           Binary Op *
+                              LHS
+                                 Int: 8
+                              RHS
+                                 Ident: n
+                        RHS
+                           Ident: n
+                  RHS
+                     Ident: n
+               Ident: sizeof_double
+      Data fz_elem:
+         As:
+            Call Array with 2 args:
+               Binary Op *
+                  LHS
+                     Binary Op *
+                        LHS
+                           Binary Op *
+                              LHS
+                                 Int: 8
+                              RHS
+                                 Ident: n
+                        RHS
+                           Ident: n
+                  RHS
+                     Ident: n
+               Ident: sizeof_double
+   Kernels:
+      Kernel main:
+         Control node '109': sequential:
+            Execution Block (control node '100')
+               Parallelism:
+                  Binary Op *
+                     LHS
+                        Binary Op *
+                           LHS
+                              Ident: n
+                           RHS
+                              Ident: n
+                     RHS
+                        Ident: n
+               Requires flops of quantity: 
+                  Int: 1
+                  As dp
+               Requires loads of quantity: 
+                  Binary Op *
+                     LHS
+                        Int: 1
+                     RHS
+                        Int: 8
+                  To/From: ss
+                  As stride with value:
+                     Int: 0
+                  As vector
+               Requires loads of quantity: 
+                  Binary Op *
+                     LHS
+                        Int: 1
+                     RHS
+                        Int: 8
+                  To/From: elemMass
+                  As stride with value:
+                     Int: 0
+                  As vector
+               Requires loads of quantity: 
+                  Binary Op *
+                     LHS
+                        Int: 1
+                     RHS
+                        Int: 8
+                  To/From: determ
+                  As stride with value:
+                     Int: 0
+                  As vector
+               Requires loads of quantity: 
+                  Binary Op *
+                     LHS
+                        Int: 8
+                     RHS
+                        Int: 4
+                  To/From: nodelist
+                  As stride with value:
+                     Int: 0
+                  As vector
+               Requires loads of quantity: 
+                  Binary Op *
+                     LHS
+                        Int: 8
+                     RHS
+                        Int: 8
+                  To/From: xd
+                  As stride with value:
+                     Ident: sparse
+                  As vector
+               Requires loads of quantity: 
+                  Binary Op *
+                     LHS
+                        Int: 8
+                     RHS
+                        Int: 8
+                  To/From: yd
+                  As stride with value:
+                     Ident: sparse
+                  As vector
+               Requires loads of quantity: 
+                  Binary Op *
+                     LHS
+                        Int: 8
+                     RHS
+                        Int: 8
+                  To/From: zd
+                  As stride with value:
+                     Ident: sparse
+                  As vector
+            Execution Block (control node '101')
+               Parallelism:
+                  Binary Op *
+                     LHS
+                        Binary Op *
+                           LHS
+                              Binary Op *
+                                 LHS
+                                    Ident: n
+                                 RHS
+                                    Ident: n
+                           RHS
+                              Ident: n
+                     RHS
+                        Int: 4
+               Requires flops of quantity: 
+                  Int: 101
+                  As dp
+               Requires loads of quantity: 
+                  Binary Op *
+                     LHS
+                        Int: 8
+                     RHS
+                        Int: 8
+                  To/From: x8n
+                  As stride with value:
+                     Int: 0
+                  As vector
+               Requires loads of quantity: 
+                  Binary Op *
+                     LHS
+                        Int: 16
+                     RHS
+                        Int: 8
+                  To/From: gamma
+                  As stride with value:
+                     Int: 0
+                  As vector
+               Requires loads of quantity: 
+                  Binary Op *
+                     LHS
+                        Int: 8
+                     RHS
+                        Int: 8
+                  To/From: dvdx
+                  As stride with value:
+                     Int: 0
+                  As vector
+               Requires loads of quantity: 
+                  Binary Op *
+                     LHS
+                        Int: 8
+                     RHS
+                        Int: 8
+                  To/From: dvdy
+                  As stride with value:
+                     Int: 0
+                  As vector
+               Requires loads of quantity: 
+                  Binary Op *
+                     LHS
+                        Int: 8
+                     RHS
+                        Int: 8
+                  To/From: dvdz
+                  As stride with value:
+                     Int: 0
+                  As vector
+            Execution Block (control node '102')
+               Parallelism:
+                  Binary Op *
+                     LHS
+                        Binary Op *
+                           LHS
+                              Binary Op *
+                                 LHS
+                                    Ident: n
+                                 RHS
+                                    Ident: n
+                           RHS
+                              Ident: n
+                     RHS
+                        Int: 4
+               Requires flops of quantity: 
+                  Int: 15
+                  As dp
+            Execution Block (control node '103')
+               Parallelism:
+                  Binary Op *
+                     LHS
+                        Binary Op *
+                           LHS
+                              Binary Op *
+                                 LHS
+                                    Ident: n
+                                 RHS
+                                    Ident: n
+                           RHS
+                              Ident: n
+                     RHS
+                        Int: 8
+               Requires flops of quantity: 
+                  Int: 7
+                  As dp
+            Execution Block (control node '104')
+               Parallelism:
+                  Binary Op *
+                     LHS
+                        Binary Op *
+                           LHS
+                              Binary Op *
+                                 LHS
+                                    Ident: n
+                                 RHS
+                                    Ident: n
+                           RHS
+                              Ident: n
+                     RHS
+                        Int: 4
+               Requires flops of quantity: 
+                  Int: 15
+                  As dp
+            Execution Block (control node '105')
+               Parallelism:
+                  Binary Op *
+                     LHS
+                        Binary Op *
+                           LHS
+                              Binary Op *
+                                 LHS
+                                    Ident: n
+                                 RHS
+                                    Ident: n
+                           RHS
+                              Ident: n
+                     RHS
+                        Int: 8
+               Requires flops of quantity: 
+                  Int: 7
+                  As dp
+            Execution Block (control node '106')
+               Parallelism:
+                  Binary Op *
+                     LHS
+                        Binary Op *
+                           LHS
+                              Binary Op *
+                                 LHS
+                                    Ident: n
+                                 RHS
+                                    Ident: n
+                           RHS
+                              Ident: n
+                     RHS
+                        Int: 4
+               Requires flops of quantity: 
+                  Int: 15
+                  As dp
+            Execution Block (control node '107')
+               Parallelism:
+                  Binary Op *
+                     LHS
+                        Binary Op *
+                           LHS
+                              Binary Op *
+                                 LHS
+                                    Ident: n
+                                 RHS
+                                    Ident: n
+                           RHS
+                              Ident: n
+                     RHS
+                        Int: 8
+               Requires flops of quantity: 
+                  Int: 7
+                  As dp
+            Execution Block (control node '108')
+               Parallelism:
+                  Binary Op *
+                     LHS
+                        Binary Op *
+                           LHS
+                              Ident: n
+                           RHS
+                              Ident: n
+                     RHS
+                        Ident: n
+               Requires stores of quantity: 
+                  Binary Op *
+                     LHS
+                        Int: 8
+                     RHS
+                        Int: 8
+                  To/From: fx_elem
+                  As stride with value:
+                     Int: 0
+                  As vector
+               Requires stores of quantity: 
+                  Binary Op *
+                     LHS
+                        Int: 8
+                     RHS
+                        Int: 8
+                  To/From: fy_elem
+                  As stride with value:
+                     Int: 0
+                  As vector
+               Requires stores of quantity: 
+                  Binary Op *
+                     LHS
+                        Int: 8
+                     RHS
+                        Int: 8
+                  To/From: fz_elem
+                  As stride with value:
+                     Int: 0
+                  As vector
+Machine model:
+   Globals:
+      Identifier kXCD = 
+         Int: 6
+      Identifier kCU_perXCD = 
+         Int: 38
+      Identifier kCUS = 
+         Int: 228
+      Identifier kSIMD = 
+         Int: 128
+      Identifier channel = 
+         Int: 16
+      Identifier clockspeed = 
+         Binary Op *
+            LHS
+               Int: 2100
+            RHS
+               Real: 1e+06
+      Identifier memclock = 
+         Binary Op *
+            LHS
+               Int: 2525
+            RHS
+               Real: 1e+06
+      Identifier cap = 
+         Binary Op *
+            LHS
+               Int: 24
+            RHS
+               Real: 1e+09
+      Identifier l2 = 
+         Int: 24
+      Identifier late = 
+         Binary Op /
+            LHS
+               Binary Op *
+                  LHS
+                     Real: 1.5
+                  RHS
+                     Real: 1e-09
+            RHS
+               Ident: kCUS
+      Identifier bw = 
+         Binary Op *
+            LHS
+               Real: 3833.33
+            RHS
+               Real: 1e+09
+      Identifier stream_bw_double = 
+         Binary Op *
+            LHS
+               Int: 3600
+            RHS
+               Real: 1e+09
+      Identifier stream_bw_float = 
+         Binary Op *
+            LHS
+               Int: 3485239
+            RHS
+               Real: 1e+06
+      Identifier power_warp_size = 
+         Int: 64
+      Identifier power_intercept_0 = 
+         Real: 755.025
+      Identifier power_warp_0 = 
+         Int: 0
+      Identifier power_flop_0 = 
+         Real: 8.62571e-13
+      Identifier power_load_0 = 
+         Int: 0
+      Identifier power_store_0 = 
+         Real: 8.6952e-13
+      Identifier power_intercept_1 = 
+         Real: 214.072
+      Identifier power_warp_1 = 
+         Int: 0
+      Identifier power_flop_1 = 
+         Int: 0
+      Identifier power_load_1 = 
+         Real: 3.12477e-10
+      Identifier power_store_1 = 
+         Real: 5.00976e-10
+      Identifier power_intercept_2 = 
+         Int: 0
+      Identifier power_warp_2 = 
+         Int: 0
+      Identifier power_flop_2 = 
+         Int: 0
+      Identifier power_load_2 = 
+         Real: 7.18846e-11
+      Identifier power_store_2 = 
+         Real: 4.24101e-09
+      Identifier power_intercept_3 = 
+         Int: 0
+      Identifier power_warp_3 = 
+         Int: 0
+      Identifier power_flop_3 = 
+         Int: 0
+      Identifier power_load_3 = 
+         Int: 0
+      Identifier power_store_3 = 
+         Real: 4.20169e-10
+      Identifier power_intercept_4 = 
+         Int: 0
+      Identifier power_warp_4 = 
+         Int: 0
+      Identifier power_flop_4 = 
+         Real: 6.46962e-10
+      Identifier power_load_4 = 
+         Int: 0
+      Identifier power_store_4 = 
+         Real: 4.32343e-10
+      Identifier power_intercept_5 = 
+         Real: 739.783
+      Identifier power_warp_5 = 
+         Int: 0
+      Identifier power_flop_5 = 
+         Int: 0
+      Identifier power_load_5 = 
+         Int: 0
+      Identifier power_store_5 = 
+         Int: 0
+      Identifier power_intercept_6 = 
+         Real: 10.0187
+      Identifier power_warp_6 = 
+         Unary Op -
+            Real: 9.14203e-07
+      Identifier power_flop_6 = 
+         Real: 3.22527e-09
+      Identifier power_load_6 = 
+         Real: 1.61263e-10
+      Identifier power_store_6 = 
+         Real: 8.06317e-10
+      Identifier power_bytes_per_warp_6 = 
+         Real: 7.18401e-06
+      Identifier power_flops_per_warp_6 = 
+         Real: 0.000172416
+      Identifier power_arith_intensity_6 = 
+         Int: 0
+      Identifier power_store_fraction_6 = 
+         Int: 0
+      Identifier power_load_store_ratio_6 = 
+         Int: 0
+      Identifier power_intercept_7 = 
+         Real: 591.594
+      Identifier power_warp_7 = 
+         Real: 2.41128e-08
+      Identifier power_flop_7 = 
+         Unary Op -
+            Real: 1.81072e-11
+      Identifier power_load_7 = 
+         Real: 1.0933e-11
+      Identifier power_store_7 = 
+         Real: 1.47191e-10
+      Identifier power_bytes_per_warp_7 = 
+         Unary Op -
+            Real: 0.000344813
+      Identifier power_flops_per_warp_7 = 
+         Real: 0.00178813
+      Identifier power_arith_intensity_7 = 
+         Real: 136.582
+      Identifier power_store_fraction_7 = 
+         Unary Op -
+            Real: 501.3
+      Identifier power_load_store_ratio_7 = 
+         Unary Op -
+            Real: 0.569151
+   Components:
+      socket: 'amd_mi300a'
+         Contains: core: CU
+            Of quantity: 
+               Ident: kXCD
+         Contains: memory: mem
+      core: 'CU'
+         Resource 'flops' (arg=number) quantity=
+            Binary Op /
+               LHS
+                  Ident: number
+               RHS
+                  Binary Op *
+                     LHS
+                        Ident: clockspeed
+                     RHS
+                        Ident: kCU_perXCD
+            Trait 'dp': quantity=
+                  Ident: base
+            Trait 'simd': quantity=
+                  Binary Op /
+                     LHS
+                        Ident: base
+                     RHS
+                        Ident: kSIMD
+            Trait 'fmad': quantity=
+                  Ident: base
+            Trait 'sin': quantity=
+                  Ident: base
+      memory: 'mem'
+         Property 'capacity'=
+            Ident: cap
+         Property 'bandwidth'=
+            Ident: bw
+         Property 'mv_xl1'=
+            Real: 7.79741
+         Property 'mv_xs'=
+            Int: 0
+         Property 'mv_xs1'=
+            Real: 13.3937
+         Property 'mv_xthread'=
+            Real: 99034.7
+         Property 'mv_xtri'=
+            Real: 2.10619
+         Property 'mv_xtri_exp'=
+            Unary Op -
+               Real: 0.00269522
+         Property 'mm_xl1'=
+            Real: 0.622155
+         Property 'mm_xln'=
+            Real: 0.622155
+         Property 'mm_xs'=
+            Real: 94.8819
+         Property 'mem_xstream'=
+            Int: 0
+         Property 'stencil_1d_multiplier'=
+            Real: 1.06348
+         Property 'stencil_constant_1'=
+            Real: 0.92747
+         Property 'stencil_constant_2'=
+            Real: 0.462135
+         Property 'stencil_constant_3'=
+            Real: 0.304643
+         Property 'stencil_constant_4'=
+            Int: 0
+         Property 'stencil_constant_5'=
+            Int: 0
+         Property 'sparse_ridge_intercept_ms'=
+            Real: 0.00499088
+         Property 'sparse_ridge_warp'=
+            Unary Op -
+               Real: 1.62117e-06
+         Property 'sparse_ridge_flop'=
+            Real: 5.44416e-09
+         Property 'sparse_ridge_load'=
+            Real: 2.72208e-10
+         Property 'sparse_ridge_store'=
+            Real: 1.36104e-09
+         Property 'sparse_ridge_bytes_per_warp'=
+            Real: 9.63911e-08
+         Property 'sparse_ridge_flops_per_warp'=
+            Real: 2.31339e-06
+         Property 'sparse_ridge_arith_intensity'=
+            Int: 0
+         Property 'sparse_ridge_store_fraction'=
+            Int: 0
+         Property 'sparse_ridge_load_store_ratio'=
+            Int: 0
+         Property 'lulesh_ridge_intercept_ms'=
+            Unary Op -
+               Real: 0.284725
+         Property 'lulesh_ridge_warp'=
+            Real: 2.58511e-06
+         Property 'lulesh_ridge_flop'=
+            Unary Op -
+               Real: 3.41705e-11
+         Property 'lulesh_ridge_load'=
+            Real: 2.18432e-11
+         Property 'lulesh_ridge_store'=
+            Real: 6.39485e-10
+         Property 'lulesh_ridge_bytes_per_warp'=
+            Unary Op -
+               Real: 7.71225e-07
+         Property 'lulesh_ridge_flops_per_warp'=
+            Real: 5.29614e-06
+         Property 'lulesh_ridge_arith_intensity'=
+            Unary Op -
+               Real: 0.150139
+         Property 'lulesh_ridge_store_fraction'=
+            Real: 0.412731
+         Property 'lulesh_ridge_load_store_ratio'=
+            Real: 0.0277901
+         Property 'lulesh_regular_multiplier'=
+            Real: 1.07493
+         Resource 'loads' (arg=numBytes) quantity=
+            Binary Op +
+               LHS
+                  Ident: late
+               RHS
+                  Binary Op /
+                     LHS
+                        Ident: numBytes
+                     RHS
+                        Ident: bw
+            Trait 'stride': quantity=
+                  Ident: base
+         Resource 'stores' (arg=numBytes) quantity=
+            Binary Op +
+               LHS
+                  Ident: late
+               RHS
+                  Binary Op /
+                     LHS
+                        Ident: numBytes
+                     RHS
+                        Ident: bw
+            Traits: none
+         Conflict: loads,stores
+      machine: 'Machine'
+         Contains: node: Node
+            Of quantity: 
+               Int: 1
+      node: 'Node'
+         Contains: socket: amd_mi300a
+            Of quantity: 
+               Int: 1
+
+-----------------------------------------------------
+
+
+ ------  Execution time prediction ------
+
+
+>> for socket type 'amd_mi300a' <<
+
+Type7 Ridge 9-feature runtime model
+ warps             : 85184
+ FLOPs             : 4.10519e+09
+ loads             : 9.72597e+09
+ stores            : 1.04674e+09
+ bytes/warp        : 126464
+ FLOPs/warp        : 48192
+ arithmetic int.   : 0.381073
+ store fraction    : 0.097166
+ load/store ratio  : 9.29167
+ Type7 Ridge runtime [ms] : 1.07583
+ Total execution time : 1.07583

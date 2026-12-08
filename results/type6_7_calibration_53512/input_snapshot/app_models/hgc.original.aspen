@@ -1,0 +1,63 @@
+model hgc {
+    param sizeof_double = 8
+    param n = 400
+    param cuda_logical_threads = n*n*n
+    param sizeof_int = 4
+
+    data dvdx as Array(8*n*n*n, sizeof_double)
+    data dvdy as Array(8*n*n*n, sizeof_double)
+    data dvdz as Array(8*n*n*n, sizeof_double)
+    data x8n as Array(8*n*n*n, sizeof_double)
+    data y8n as Array(8*n*n*n, sizeof_double)
+    data z8n as Array(8*n*n*n, sizeof_double)
+    data determ as Array(n*n*n, sizeof_double)
+    data x as Array((n+1)*(n+1)*(n+1), sizeof_double)
+    data y as Array((n+1)*(n+1)*(n+1), sizeof_double)
+    data z as Array((n+1)*(n+1)*(n+1), sizeof_double)
+    data nodelist as Array(8*n*n*n, sizeof_int)
+    data volo as Array(n*n*n, sizeof_double)
+    data v as Array(n*n*n, sizeof_double)
+    data vol_error as Array(1, sizeof_int)
+
+    kernel VoluDer {
+        execute [8] {
+            flops [72] as dp
+        }
+    }
+
+    kernel CalcElemVolumeDerivative {
+        execute [1] {
+            flops [576] as dp
+        }
+        iterate [1] {
+            call VoluDer
+        }
+    }
+
+    kernel main {
+        execute [n*n*n] {
+            loads [(8*sizeof_int)] from nodelist as stride(1), vector
+            loads [(8*sizeof_double)] from x as stride(sparse), vector
+            loads [(8*sizeof_double)] from y as stride(sparse), vector
+            loads [(8*sizeof_double)] from z as stride(sparse), vector
+        }
+        map [n*n*n] {
+            call CalcElemVolumeDerivative
+        }
+        execute [n*n*n*8] {
+            stores [(1*sizeof_double)] to dvdx as stride(1), vector
+            stores [(1*sizeof_double)] to dvdy as stride(1), vector
+            stores [(1*sizeof_double)] to dvdz as stride(1), vector
+            stores [(1*sizeof_double)] to x8n as stride(1), vector
+            stores [(1*sizeof_double)] to y8n as stride(1), vector
+            stores [(1*sizeof_double)] to z8n as stride(1), vector
+        }
+        execute [n*n*n] {
+            flops [1] as dp
+            loads [(1*sizeof_double)] from volo as stride(0), vector
+            loads [(1*sizeof_double)] from v as stride(0), vector
+            stores [(1*sizeof_double)] to determ as stride(0), vector
+            stores [(1*sizeof_int)] to vol_error as stride(0), vector
+        }
+    }
+}
