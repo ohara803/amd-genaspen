@@ -23,6 +23,59 @@ typedef int    Index_t ; // array subscript and loop index
 typedef real8  Real_t ;  // floating point representation
 typedef int    Int_t ;   // integer representation
 
+// Constants used by the extracted kernels in the original LULESH driver.
+#define ZERO  Real_t(0)
+#define HALF  Real_t(0.5)
+#define ONE   Real_t(1.0)
+#define THREE Real_t(3.0)
+#define FOUR  Real_t(4.0)
+#define C1    Real_t(.1111111e-36)
+#define C2    Real_t(.3333333e-18)
+#define SEVEN Real_t(7.0)
+#define EIGHT Real_t(8.0)
+#define C1S   Real_t(2.0/3.0)
+#define SIXTH Real_t(1.0/6.0)
+#define PTINY Real_t(1e-36)
+
+// Forward declarations needed when an extracted kernel is compiled alone.
+__device__ static inline void CalcElemShapeFunctionDerivatives(
+    Real_t const x[], Real_t const y[], Real_t const z[], Real_t b[][8],
+    Real_t* const volume);
+__device__ static inline void CalcElemNodeNormals(
+    Real_t pfx[8], Real_t pfy[8], Real_t pfz[8], const Real_t x[8],
+    const Real_t y[8], const Real_t z[8]);
+__device__ static inline void SumElemStressesToNodeForces(
+    const Real_t B[][8], Real_t stress_xx, Real_t stress_yy,
+    Real_t stress_zz, Real_t fx[], Real_t fy[], Real_t fz[]);
+__device__ static inline void SumElemFaceNormal(
+    Real_t*, Real_t*, Real_t*, Real_t*, Real_t*, Real_t*,
+    Real_t*, Real_t*, Real_t*, Real_t*, Real_t*, Real_t*,
+    Real_t, Real_t, Real_t, Real_t, Real_t, Real_t,
+    Real_t, Real_t, Real_t, Real_t, Real_t, Real_t);
+__device__ static inline void CalcElemVolumeDerivative(
+    Real_t dvdx[8], Real_t dvdy[8], Real_t dvdz[8], const Real_t x[8],
+    const Real_t y[8], const Real_t z[8]);
+__device__ static inline void VoluDer(
+    Real_t, Real_t, Real_t, Real_t, Real_t, Real_t,
+    Real_t, Real_t, Real_t, Real_t, Real_t, Real_t,
+    Real_t, Real_t, Real_t, Real_t, Real_t, Real_t,
+    Real_t*, Real_t*, Real_t*);
+__host__ __device__ Real_t CalcElemVolume(
+    const Real_t x[8], const Real_t y[8], const Real_t z[8]);
+__host__ __device__ static inline Real_t calcElemVolume(
+    Real_t, Real_t, Real_t, Real_t, Real_t, Real_t, Real_t, Real_t,
+    Real_t, Real_t, Real_t, Real_t, Real_t, Real_t, Real_t, Real_t,
+    Real_t, Real_t, Real_t, Real_t, Real_t, Real_t, Real_t, Real_t);
+__device__ static inline Real_t CalcElemCharacteristicLength(
+    const Real_t x[8], const Real_t y[8], const Real_t z[8], Real_t volume);
+__device__ static inline Real_t AreaFace(
+    Real_t, Real_t, Real_t, Real_t, Real_t, Real_t,
+    Real_t, Real_t, Real_t, Real_t, Real_t, Real_t);
+__device__ static inline void CalcElemVelocityGradient(
+    const Real_t* const xvel, const Real_t* const yvel,
+    const Real_t* const zvel, const Real_t b[][8], Real_t detJ,
+    Real_t* const d);
+
 enum { VolumeError = -1, QStopError = -2 } ;
 
 inline real4  SQRT(real4  arg) { return sqrtf(arg) ; }

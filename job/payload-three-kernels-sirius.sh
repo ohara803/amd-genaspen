@@ -43,8 +43,11 @@ for source in hip_kernels_only/lulesh/*.hip; do
     if [[ "$base" == "lulesh_types" ]]; then
         continue
     fi
-    hipcc -std=c++17 -O3 -x hip -c "$source" \
-        -o "../build/kernel_objects/${base}.o"
+    if ! hipcc -std=c++17 -O3 -x hip -c "$source" \
+        -o "../build/kernel_objects/${base}.o"; then
+        echo "ERROR: failed to compile $source" >&2
+        exit 1
+    fi
 done
 
 echo "=== Run standalone programs ==="
