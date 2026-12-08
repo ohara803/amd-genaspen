@@ -731,6 +731,12 @@ softmaxは`a[0]`と`a[i]`の2 load、`b[i]`の1 store、subtract/`expf`/divide�
 として`9*n`を出力するため12.5%過大となる。`tanh`を1 operationとして数える規約なら
 gelu flopも3サイズすべて誤差0%である。
 
+上表はASPENと既存ベンチマークが採用するlogical element規約である。softmaxの
+`a[0]`は`if (i < n)`の外にあるため、256-thread blockのlaunch切り上げも静的に数える
+厳密な規約では、270,000,000点だけ128 extra threadsによる1,024 Bの追加loadがある。
+その規約での同点のload APEは`0.000023704%`、3点load MAPEは`0.000007901%`で、
+1,000,000,000点と4,000,000,000点は256で割り切れるため0%である。
+
 ### 3サイズの予測値
 
 | kernel | n | flop | load bytes | store bytes |
