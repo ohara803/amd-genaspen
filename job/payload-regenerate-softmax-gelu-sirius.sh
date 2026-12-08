@@ -17,8 +17,6 @@ PYTHON_DIST="$stage_root/python"
 for required in \
     "$GENASPEN_SOURCE" \
     "$GENASPEN_SOURCE/.venv/lib" \
-    "$GENASPEN_SOURCE/kernels/softmax" \
-    "$GENASPEN_SOURCE/kernels/gelu" \
     "$OLLAMA_SOURCE/bin/ollama" \
     "$OLLAMA_MODELS_SOURCE" \
     "$UV_BIN" \
@@ -115,7 +113,17 @@ cp "$GENASPEN_SOURCE/uv.lock" "$genaspen_work/"
 cp "$GENASPEN_SOURCE/kernels/kernel_pairs.yaml" "$genaspen_work/kernels/"
 cp "$GENASPEN_SOURCE/kernels/run_kernel_size_energy.py" "$genaspen_work/kernels/"
 for kernel in softmax gelu; do
-    cp -a "$GENASPEN_SOURCE/kernels/$kernel" "$genaspen_work/kernels/"
+    kernel_dir="$genaspen_work/kernels/$kernel"
+    mkdir -p "$kernel_dir"
+    cp "$repo_root/type0/cached_apps/${kernel}.aspen" "$kernel_dir/app.aspen"
+    printf '%s\n' \
+        '    include ../../aspen/models/machine/sockets/amd_mi300a.aspen' \
+        '    machine Machine{' \
+        '        node [1] Node' \
+        '    }' \
+        '    node Node{' \
+        '        socket [1] amd_mi300a' \
+        '    }' > "$kernel_dir/mach.aspen"
 done
 
 mkdir -p "$genaspen_work/.venv/bin"
