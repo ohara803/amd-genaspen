@@ -14,6 +14,8 @@
     } \
 } while (0)
 
+#include "mi300a_power_sampler.hpp"
+
 constexpr int NUM_VECS = 1024;
 
 // COO SpMM port of kernels/spmm/spmm_kernel.cu. Indices remain 1-based.
@@ -78,6 +80,8 @@ int main(int argc, char** argv) {
     CHECK_HIP(hipEventCreate(&stop));
 
     float total_ms = 0.0f;
+    Mi300aPowerSampler power_sampler("spmm", static_cast<size_t>(nnz), iterations);
+    power_sampler.start();
     for (int iter = 0; iter < iterations; ++iter) {
         CHECK_HIP(hipMemset(d_result, 0, sizeof(double) * dense_elements));
         CHECK_HIP(hipEventRecord(start));
@@ -90,6 +94,7 @@ int main(int argc, char** argv) {
         CHECK_HIP(hipEventElapsedTime(&ms, start, stop));
         total_ms += ms;
     }
+    power_sampler.stop();
 
     CHECK_HIP(hipMemcpy(result.data(), d_result, sizeof(double) * dense_elements,
                         hipMemcpyDeviceToHost));
@@ -104,6 +109,9 @@ int main(int argc, char** argv) {
 
     const double seconds = total_ms / 1000.0;
     const double gflops = 2.0 * nnz * NUM_VECS * iterations / seconds / 1.0e9;
+    std::printf("kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s\n");
+    std::printf("spmm,%d,%d,%.9f,%.9f,%.9f,%.9f\n", nnz, iterations,
+                seconds, total_ms / iterations, gflops, gflops / 1000.0);
     std::printf("SPMM_SUCCESS nnz=%d width=%d iterations=%d avg_ms=%.6f GFLOP/s=%.6f checksum=%.0f\n",
                 nnz, NUM_VECS, iterations, total_ms / iterations, gflops, checksum);
 

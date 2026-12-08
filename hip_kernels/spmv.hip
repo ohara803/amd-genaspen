@@ -14,6 +14,8 @@
     } \
 } while (0)
 
+#include "mi300a_power_sampler.hpp"
+
 // COO SpMV port of kernels/spmv/spmv_kernel.cu. Indices remain 1-based.
 __global__ void spmv(const int* row, const int* col, const double* vals,
                      int nnz, const double* vec, double* res) {
@@ -70,6 +72,8 @@ int main(int argc, char** argv) {
     CHECK_HIP(hipEventCreate(&stop));
 
     float total_ms = 0.0f;
+    Mi300aPowerSampler power_sampler("spmv", static_cast<size_t>(nnz), iterations);
+    power_sampler.start();
     for (int iter = 0; iter < iterations; ++iter) {
         CHECK_HIP(hipMemset(d_result, 0, sizeof(double) * static_cast<size_t>(dimension)));
         CHECK_HIP(hipEventRecord(start));
@@ -82,6 +86,7 @@ int main(int argc, char** argv) {
         CHECK_HIP(hipEventElapsedTime(&ms, start, stop));
         total_ms += ms;
     }
+    power_sampler.stop();
 
     CHECK_HIP(hipMemcpy(result.data(), d_result,
                         sizeof(double) * static_cast<size_t>(dimension),
@@ -97,6 +102,9 @@ int main(int argc, char** argv) {
 
     const double seconds = total_ms / 1000.0;
     const double gflops = 2.0 * nnz * iterations / seconds / 1.0e9;
+    std::printf("kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s\n");
+    std::printf("spmv,%d,%d,%.9f,%.9f,%.9f,%.9f\n", nnz, iterations,
+                seconds, total_ms / iterations, gflops, gflops / 1000.0);
     std::printf("SPMV_SUCCESS nnz=%d iterations=%d avg_ms=%.6f GFLOP/s=%.6f checksum=%.0f\n",
                 nnz, iterations, total_ms / iterations, gflops, checksum);
 

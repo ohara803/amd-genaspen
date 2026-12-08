@@ -81,9 +81,11 @@ bin_dir="$scratch_root/bin"
 object_dir="$scratch_root/objects"
 mkdir -p "$bin_dir" "$object_dir" "$experiment_root/compile"
 hipcc -std=c++17 -O3 -x hip "$repo_root/hip_kernels/spmv.hip" \
-    -o "$bin_dir/spmv" > "$experiment_root/compile/spmv.log" 2>&1
+    -pthread -lamd_smi -o "$bin_dir/spmv" \
+    > "$experiment_root/compile/spmv.log" 2>&1
 hipcc -std=c++17 -O3 -x hip "$repo_root/hip_kernels/spmm.hip" \
-    -o "$bin_dir/spmm" > "$experiment_root/compile/spmm.log" 2>&1
+    -pthread -lamd_smi -o "$bin_dir/spmm" \
+    > "$experiment_root/compile/spmm.log" 2>&1
 hipcc -std=c++17 -O3 -x hip \
     "$repo_root/hip_kernels/lulesh.hip" \
     "$repo_root/hip_kernels/lulesh_init.hip" \
@@ -102,7 +104,7 @@ for index in "${!lulesh_kernels[@]}"; do
     echo "[COMPILE REPLAY] $kernel"
     hipcc -std=c++17 -O3 -x hip -DREPLAY_ID="$index" \
         "$repo_root/hip_kernels/lulesh_replay.hip" \
-        -o "$bin_dir/lulesh_$kernel" \
+        -pthread -lamd_smi -o "$bin_dir/lulesh_$kernel" \
         > "$experiment_root/compile/replay_${kernel}.log" 2>&1
 done
 

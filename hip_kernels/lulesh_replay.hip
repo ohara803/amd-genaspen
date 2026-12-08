@@ -50,6 +50,8 @@
   } \
 } while (0)
 
+#include "mi300a_power_sampler.hpp"
+
 namespace {
 
 constexpr unsigned int kThreads = 256;
@@ -231,6 +233,7 @@ void validate_sample(const Real_t* ptr) {
   for (int warmup_ = 0; warmup_ < 3; ++warmup_) { __VA_ARGS__; } \
   CHECK_HIP(hipGetLastError()); \
   CHECK_HIP(hipDeviceSynchronize()); \
+  power_sampler.start(); \
   CHECK_HIP(hipEventRecord(start)); \
   for (int iteration_ = 0; iteration_ < iterations; ++iteration_) { \
     __VA_ARGS__; \
@@ -238,6 +241,7 @@ void validate_sample(const Real_t* ptr) {
   CHECK_HIP(hipGetLastError()); \
   CHECK_HIP(hipEventRecord(stop)); \
   CHECK_HIP(hipEventSynchronize(stop)); \
+  power_sampler.stop(); \
 } while (0)
 
 int main(int argc, char** argv) {
@@ -272,6 +276,9 @@ int main(int argc, char** argv) {
   const dim3 plane_grid = grid_for(plane_count);
   const dim3 block(kThreads);
   Real_t* verified_output = nullptr;
+  const std::string power_kernel_name = std::string("lulesh_") + kernel_name();
+  Mi300aPowerSampler power_sampler(
+      power_kernel_name.c_str(), static_cast<size_t>(side), iterations);
 
 #if REPLAY_ID == 0
   Real_t* sigxx = real_array(num_elem, 0); Real_t* sigyy = real_array(num_elem, 0);
