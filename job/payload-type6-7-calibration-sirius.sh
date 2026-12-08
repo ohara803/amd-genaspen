@@ -17,6 +17,10 @@ GENASPEN_SOURCE="$STAGE_ROOT/genaspen"
 MEASURE_SOURCE="$SHARED_BASE/measurement"
 UV_BIN="$STAGE_ROOT/bin/uv"
 PYTHON_DIST="$STAGE_ROOT/python"
+app_model_source="${APP_MODEL_SOURCE:-$GENASPEN_SOURCE/kernels}"
+if [[ "$app_model_source" != /* ]]; then
+    app_model_source="$SHARED_BASE/$app_model_source"
+fi
 
 job_number="${PBS_JOBID%%.*}"
 if [[ ! "$job_number" =~ ^[0-9]+$ ]]; then
@@ -291,7 +295,7 @@ echo "=== Calibrate Type6/Type7 and run native held-out predictions ==="
     --lulesh-log "$lulesh_log" \
     --base-machine \
       "$repo_root/type6_7/base_machine/amd_mi300a_sirius_type1_5_balanced.aspen" \
-    --app-source "$GENASPEN_SOURCE/kernels" \
+    --app-source "$app_model_source" \
     --genaspen-root "$genaspen_work" \
     --output-dir "$experiment_root" \
     --repo-commit "$repo_commit"
