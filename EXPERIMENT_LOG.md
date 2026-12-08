@@ -684,3 +684,80 @@ geluのruntime誤差も悪化した。これは単一bw統合の不適合をさ�
 - 修正softmax 15点: `results/type0_softmax_corrected_51391/measurement/corrected_softmax.log`
 - source snapshot: `results/type0_softmax_corrected_51391/input_snapshot/softmax*.hip`
 - 実行ログ: `results/type0_softmax_corrected_51391/EXECUTION_LOG.md`
+
+## 2026-12-09 softmax/gelu application model再生成・静的特徴量検証
+
+### 実験構成
+
+- 成功ジョブID: `53488.pbs`
+- キュー / walltime上限: `mcrp` / `00:30:00`
+- ジョブがcloneしたcommit: `1f03bc274308820d369f2a24985368e2107b4201`
+- モデル生成入力サイズ: `n=4,000,000,000`
+- 生成回数: softmax/gelu各1回
+- 公式ASPEN予測サイズ: `270,000,000`、`1,000,000,000`、`4,000,000,000`
+- 予測metric: flop、load bytes、store bytes
+- GPUカーネル実測: なし
+
+先行ジョブ`53487.pbs`は、PBSWRAP stageに`kernels/softmax`と`kernels/gelu`が
+存在しないことを事前検査で検出し、モデル生成前に終了した。最小のkernel directoryを
+ジョブ内に作成するよう修正し、`53488.pbs`で生成と予測に成功した。成功後の追加投入はない。
+
+### 再生成モデルの一致
+
+| kernel | byte完全一致 | nと整形を除くsemantic token一致 |
+|---|---:|---:|
+| softmax | false | true |
+| gelu | false | true |
+
+byte完全一致しない理由は、既存キャッシュがsoftmax=`n=1,000,000,000`、
+gelu=`n=6,000,000,000`の固定値かつ4-space indentである一方、再生成モデルは
+`n=$SIZE`かつ3-space indentであるためである。演算、load/store、data、execute構造は
+両カーネルとも同一だった。
+
+### ソース静的解析との誤差
+
+| kernel | metric | source期待値/要素 | 3点MAPE | 符号付き平均誤差 |
+|---|---|---:|---:|---:|
+| softmax | flop | 3 | 0.0% | 0.0% |
+| softmax | load | 16 B | 0.0% | 0.0% |
+| softmax | store | 8 B | 0.0% | 0.0% |
+| gelu | flop | 8 | 12.5% | +12.5% |
+| gelu | load | 8 B | 0.0% | 0.0% |
+| gelu | store | 8 B | 0.0% | 0.0% |
+
+softmaxは`a[0]`と`a[i]`の2 load、`b[i]`の1 store、subtract/`expf`/divideの
+3 operationsとして完全一致した。geluはベンチマーク実行コードの
+`flops_per_iteration=8*n`（`tanh`を除外）に対し、再生成モデルは`tanh`を1 operation
+として`9*n`を出力するため12.5%過大となる。`tanh`を1 operationとして数える規約なら
+gelu flopも3サイズすべて誤差0%である。
+
+### 3サイズの予測値
+
+| kernel | n | flop | load bytes | store bytes |
+|---|---:|---:|---:|---:|
+| softmax | 270,000,000 | 810,000,000 | 4,320,000,000 | 2,160,000,000 |
+| softmax | 1,000,000,000 | 3,000,000,000 | 16,000,000,000 | 8,000,000,000 |
+| softmax | 4,000,000,000 | 12,000,000,000 | 64,000,000,000 | 32,000,000,000 |
+| gelu | 270,000,000 | 2,430,000,000 | 2,160,000,000 | 2,160,000,000 |
+| gelu | 1,000,000,000 | 9,000,000,000 | 8,000,000,000 | 8,000,000,000 |
+| gelu | 4,000,000,000 | 36,000,000,000 | 32,000,000,000 | 32,000,000,000 |
+
+### 生成時間・トークン
+
+| kernel | prompt tokens | completion tokens | LLM stage時間 | command wall time |
+|---|---:|---:|---:|---:|
+| softmax | 12,939 | 1,468 | 95.482 s | 213.562 s |
+| gelu | 12,947 | 1,293 | 41.628 s | 77.753 s |
+| 合計 | 25,886 | 2,761 | 137.110 s | 291.315 s |
+
+### 保存先
+
+- Sirius: `runs/53488.pbs/summary/type0_regenerated_models_53488.tar.gz`
+- ローカルarchive: `results/type0_regenerated_models_53488.tar.gz`
+- ローカル展開先: `results/type0_regenerated_models_53488/`
+- 実行ログ: `results/type0_regenerated_models_53488/EXECUTION_LOG.md`
+- モデル比較: `results/type0_regenerated_models_53488/model_comparison.csv`
+- 全18 metric比較: `results/type0_regenerated_models_53488/static_predictions/static_feature_errors.csv`
+- MAPE: `results/type0_regenerated_models_53488/static_predictions/static_feature_summary.csv`
+- stage別token/time: `results/type0_regenerated_models_53488/generation_metrics/`
+- 保存manifest: 45件すべて一致
