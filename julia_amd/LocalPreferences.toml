@@ -1,0 +1,6 @@
+[ROCm_Runtime]
+local = true
+
+[AMDGPU]
+eager_gc = true
+nonblocking_synchronization = true

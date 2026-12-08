@@ -1,0 +1,12 @@
+name = "MI300AJuliaKernels"
+uuid = "0d719563-bd34-4f4f-94a2-e2af803a723b"
+version = "0.1.0"
+
+[deps]
+AMDGPU = "21141c5a-9bdb-4563-92ae-f87d6854732e"
+
+[extras]
+ROCm_Runtime = "3129f4d2-de71-4ff3-9833-76037e3ea355"
+
+[compat]
+julia = "1.12"
