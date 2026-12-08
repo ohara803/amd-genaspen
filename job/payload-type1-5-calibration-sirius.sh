@@ -4,12 +4,21 @@ set -euo pipefail
 module load rocm/7.2.0
 
 REPO_URL="https://github.com/ohara803/amd-genaspen.git"
-SHARED_BASE="/work/CSPP/ohara_803/20261120_amd_genaspen"
-GENASPEN_SOURCE="/work/CSPP/ohara_803/genaspen"
+if [[ -n "${PBSWRAP_DATA:-}" && -n "${PBSWRAP_WORK:-}" ]]; then
+    SHARED_BASE="$PBSWRAP_DATA"
+    STAGE_ROOT="$PBSWRAP_DATA/pbswrap_stage_type0_20261125"
+    RUN_PARENT="$PBSWRAP_WORK"
+else
+    SHARED_BASE="/work/CSPP/ohara_803/20261120_amd_genaspen"
+    STAGE_ROOT="$SHARED_BASE/pbswrap_stage_type0_20261125"
+    RUN_PARENT="$SHARED_BASE/runs/type1_5_calibration_${PBS_JOBID%%.*}"
+fi
+GENASPEN_SOURCE="$STAGE_ROOT/genaspen"
 MEASURE_SOURCE="$SHARED_BASE/measurement"
 OLD_LOG_A="$MEASURE_SOURCE/run_all.sh.o50858"
 OLD_LOG_B="$MEASURE_SOURCE/run_all.sh.o51051"
-UV_BIN="/home/CSPP/ohara_803/.local/bin/uv"
+UV_BIN="$STAGE_ROOT/bin/uv"
+PYTHON_DIST="$STAGE_ROOT/python"
 
 job_number="${PBS_JOBID%%.*}"
 if [[ ! "$job_number" =~ ^[0-9]+$ ]]; then
@@ -20,7 +29,7 @@ fi
 scratch_root="${TMPDIR:-/tmp}/amd_genaspen_type1_5_${job_number}"
 repo_root="$scratch_root/repo"
 genaspen_work="$scratch_root/genaspen_work"
-run_root="$SHARED_BASE/runs/type1_5_calibration_${job_number}"
+run_root="$RUN_PARENT"
 experiment_root="$run_root/type1_5_calibration_${job_number}"
 summary_dir="$run_root/summary"
 mkdir -p "$scratch_root" "$experiment_root/logs" "$summary_dir"
@@ -51,7 +60,8 @@ echo "run_root=$run_root"
 
 for required in "$GENASPEN_SOURCE" "$OLD_LOG_A" "$OLD_LOG_B" \
                 "$MEASURE_SOURCE/mi300a_measure.py" \
-                "$MEASURE_SOURCE/power_plateau.py" "$UV_BIN"; do
+                "$MEASURE_SOURCE/power_plateau.py" "$UV_BIN" \
+                "$PYTHON_DIST/bin/python3.13"; do
     if [[ ! -e "$required" ]]; then
         echo "ERROR: required input missing: $required" >&2
         exit 1
@@ -117,7 +127,13 @@ cp "$GENASPEN_SOURCE/config.py" "$GENASPEN_SOURCE/pyproject.toml" \
    "$GENASPEN_SOURCE/uv.lock" "$genaspen_work/"
 cp "$GENASPEN_SOURCE/kernels/kernel_pairs.yaml" \
    "$GENASPEN_SOURCE/kernels/run_kernel_size_energy.py" "$genaspen_work/kernels/"
-ln -s "$GENASPEN_SOURCE/.venv" "$genaspen_work/.venv"
+mkdir -p "$genaspen_work/.venv/bin"
+ln -s "$PYTHON_DIST/bin/python3.13" "$genaspen_work/.venv/bin/python"
+ln -s python "$genaspen_work/.venv/bin/python3"
+ln -s python "$genaspen_work/.venv/bin/python3.13"
+ln -s "$GENASPEN_SOURCE/.venv/lib" "$genaspen_work/.venv/lib"
+cp "$GENASPEN_SOURCE/.venv/pyvenv.cfg" "$genaspen_work/.venv/pyvenv.cfg"
+sed -i "s#^home =.*#home = $PYTHON_DIST/bin#" "$genaspen_work/.venv/pyvenv.cfg"
 
 echo "=== Apply and build job-local Type3 runtime coefficient patch ==="
 patch -p1 -d "$genaspen_work" < "$repo_root/type1_5/runtime_type3_multiplier.patch"
@@ -130,11 +146,12 @@ export PYTHONDONTWRITEBYTECODE=1
 export UV_PYTHON_DOWNLOADS=never
 
 echo "=== Calibrate Type1--5 and run native held-out predictions ==="
-"$GENASPEN_SOURCE/.venv/bin/python" "$repo_root/type1_5/calibrate_type1_5.py" \
+"$genaspen_work/.venv/bin/python" "$repo_root/type1_5/calibrate_type1_5.py" \
     --old-log-a "$OLD_LOG_A" \
     --old-log-b "$OLD_LOG_B" \
     --new-log "$new_log" \
     --base-machine "$repo_root/type1_5/base_machine/amd_mi300a_type0_balanced.aspen" \
+    --old-power-root "$MEASURE_SOURCE/power_data" \
     --output-dir "$experiment_root" \
     --repo-root "$repo_root" \
     --genaspen-root "$genaspen_work" \

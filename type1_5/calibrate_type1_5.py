@@ -749,6 +749,7 @@ def main() -> int:
     parser.add_argument("--old-log-b", required=True, type=Path)
     parser.add_argument("--new-log", required=True, type=Path)
     parser.add_argument("--base-machine", required=True, type=Path)
+    parser.add_argument("--old-power-root", type=Path)
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--repo-root", required=True, type=Path)
     parser.add_argument("--genaspen-root", type=Path)
@@ -765,6 +766,9 @@ def main() -> int:
         old_raw_dir.mkdir(parents=True, exist_ok=True)
         for row in measurements:
             raw = Path(row["raw_power_csv"])
+            if (not raw.is_file() and args.old_power_root
+                    and row["source"] != args.new_log.name):
+                raw = args.old_power_root/row["kernel"]/raw.name
             if row["source"] != args.new_log.name and raw.is_file():
                 shutil.copy2(raw, old_raw_dir/f"{row['kernel']}_{row['phase']}_n{row['n']}_{raw.name}")
         train = [row for row in measurements if row["phase"] == "train"]
