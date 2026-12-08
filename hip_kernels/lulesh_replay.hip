@@ -227,13 +227,13 @@ void validate_sample(const Real_t* ptr) {
 
 }  // namespace
 
-#define TIME_LAUNCH(launch_expression) do { \
-  for (int warmup_ = 0; warmup_ < 3; ++warmup_) { launch_expression; } \
+#define TIME_LAUNCH(...) do { \
+  for (int warmup_ = 0; warmup_ < 3; ++warmup_) { __VA_ARGS__; } \
   CHECK_HIP(hipGetLastError()); \
   CHECK_HIP(hipDeviceSynchronize()); \
   CHECK_HIP(hipEventRecord(start)); \
   for (int iteration_ = 0; iteration_ < iterations; ++iteration_) { \
-    launch_expression; \
+    __VA_ARGS__; \
   } \
   CHECK_HIP(hipGetLastError()); \
   CHECK_HIP(hipEventRecord(stop)); \
@@ -277,8 +277,8 @@ int main(int argc, char** argv) {
   Real_t* sigxx = real_array(num_elem, 0); Real_t* sigyy = real_array(num_elem, 0);
   Real_t* sigzz = real_array(num_elem, 0); Real_t* p = real_array(num_elem);
   Real_t* q = real_array(num_elem, Real_t(0.25));
-  TIME_LAUNCH((hipLaunchKernelGGL(fill_sig, elem_grid, block, 0, 0,
-                                  sigxx, sigyy, sigzz, p, q, (Index_t)num_elem)));
+  TIME_LAUNCH(hipLaunchKernelGGL(fill_sig, elem_grid, block, 0, 0,
+                                 sigxx, sigyy, sigzz, p, q, (Index_t)num_elem));
   verified_output = sigxx;
 #elif REPLAY_ID == 1
   MeshArrays m = make_mesh(num_node, num_elem, side, false);
@@ -286,9 +286,9 @@ int main(int argc, char** argv) {
   Real_t* fz = real_array(corner_count, 0); Real_t* sx = real_array(num_elem);
   Real_t* sy = real_array(num_elem); Real_t* sz = real_array(num_elem);
   Real_t* determ = real_array(num_elem, 0);
-  TIME_LAUNCH((hipLaunchKernelGGL(integrateStress, elem_grid, block, 0, 0,
+  TIME_LAUNCH(hipLaunchKernelGGL(integrateStress, elem_grid, block, 0, 0,
       fx, fy, fz, m.x, m.y, m.z, m.nodelist, sx, sy, sz, determ,
-      (Index_t)num_elem)));
+      (Index_t)num_elem));
   verified_output = determ;
 #elif REPLAY_ID == 2 || REPLAY_ID == 5
   Real_t* fxe = real_array(corner_count); Real_t* fye = real_array(corner_count);
@@ -296,11 +296,11 @@ int main(int argc, char** argv) {
   Real_t* fy = real_array(num_node, 0); Real_t* fz = real_array(num_node, 0);
   NodeElem ne = make_node_elem(num_node, corner_count);
 #if REPLAY_ID == 2
-  TIME_LAUNCH((hipLaunchKernelGGL(acc_final_force, node_grid, block, 0, 0,
-      fxe, fye, fze, fx, fy, fz, ne.starts, ne.corners, (Index_t)num_node)));
+  TIME_LAUNCH(hipLaunchKernelGGL(acc_final_force, node_grid, block, 0, 0,
+      fxe, fye, fze, fx, fy, fz, ne.starts, ne.corners, (Index_t)num_node));
 #else
-  TIME_LAUNCH((hipLaunchKernelGGL(collect_final_force, node_grid, block, 0, 0,
-      fxe, fye, fze, fx, fy, fz, ne.starts, ne.corners, (Index_t)num_node)));
+  TIME_LAUNCH(hipLaunchKernelGGL(collect_final_force, node_grid, block, 0, 0,
+      fxe, fye, fze, fx, fy, fz, ne.starts, ne.corners, (Index_t)num_node));
 #endif
   verified_output = fx;
 #elif REPLAY_ID == 3
@@ -311,9 +311,9 @@ int main(int argc, char** argv) {
   Real_t* determ = real_array(num_elem); Real_t* volo = real_array(num_elem);
   Real_t* v = real_array(num_elem); int* error = device_alloc<int>(1);
   CHECK_HIP(hipMemset(error, 0xff, sizeof(int)));
-  TIME_LAUNCH((hipLaunchKernelGGL(hgc, elem_grid, block, 0, 0,
+  TIME_LAUNCH(hipLaunchKernelGGL(hgc, elem_grid, block, 0, 0,
       dvdx, dvdy, dvdz, x8n, y8n, z8n, determ, m.x, m.y, m.z, m.nodelist,
-      volo, v, error, (Index_t)num_elem)));
+      volo, v, error, (Index_t)num_elem));
   verified_output = determ;
 #elif REPLAY_ID == 4
   MeshArrays m = make_mesh(num_node, num_elem, side, true);
@@ -326,17 +326,17 @@ int main(int argc, char** argv) {
   Real_t* gamma = real_array(32, Real_t(0.125));
   Real_t* fx = real_array(corner_count, 0); Real_t* fy = real_array(corner_count, 0);
   Real_t* fz = real_array(corner_count, 0);
-  TIME_LAUNCH((hipLaunchKernelGGL(fb, elem_grid, block, 0, 0,
+  TIME_LAUNCH(hipLaunchKernelGGL(fb, elem_grid, block, 0, 0,
       dvdx, dvdy, dvdz, x8n, y8n, z8n, determ, m.xd, m.yd, m.zd, ss, mass,
-      m.nodelist, gamma, fx, fy, fz, Real_t(3.0), (Index_t)num_elem)));
+      m.nodelist, gamma, fx, fy, fz, Real_t(3.0), (Index_t)num_elem));
   verified_output = fx;
 #elif REPLAY_ID == 6
   Real_t* fx = real_array(num_node); Real_t* fy = real_array(num_node);
   Real_t* fz = real_array(num_node); Real_t* mass = real_array(num_node);
   Real_t* xdd = real_array(num_node, 0); Real_t* ydd = real_array(num_node, 0);
   Real_t* zdd = real_array(num_node, 0);
-  TIME_LAUNCH((hipLaunchKernelGGL(accelerationForNode, node_grid, block, 0, 0,
-      fx, fy, fz, mass, xdd, ydd, zdd, (Index_t)num_node)));
+  TIME_LAUNCH(hipLaunchKernelGGL(accelerationForNode, node_grid, block, 0, 0,
+      fx, fy, fz, mass, xdd, ydd, zdd, (Index_t)num_node));
   verified_output = xdd;
 #elif REPLAY_ID == 7
   Index_t* sx = int_array(plane_count); Index_t* sy = int_array(plane_count);
@@ -346,9 +346,9 @@ int main(int argc, char** argv) {
   hipLaunchKernelGGL(init_symmetry, plane_grid, block, 0, 0, sz, plane_count, num_node);
   Real_t* xdd = real_array(num_node); Real_t* ydd = real_array(num_node);
   Real_t* zdd = real_array(num_node);
-  TIME_LAUNCH((hipLaunchKernelGGL(applyAccelerationBoundaryConditionsForNodes,
+  TIME_LAUNCH(hipLaunchKernelGGL(applyAccelerationBoundaryConditionsForNodes,
       plane_grid, block, 0, 0, sx, sy, sz, xdd, ydd, zdd,
-      0, 0, 0, (Index_t)plane_count)));
+      0, 0, 0, (Index_t)plane_count));
   verified_output = xdd;
 #elif REPLAY_ID == 8
   Real_t* xd = real_array(num_node, Real_t(0.1));
@@ -357,17 +357,17 @@ int main(int argc, char** argv) {
   Real_t* xdd = real_array(num_node, Real_t(0.01));
   Real_t* ydd = real_array(num_node, Real_t(0.01));
   Real_t* zdd = real_array(num_node, Real_t(0.01));
-  TIME_LAUNCH((hipLaunchKernelGGL(calcVelocityForNodes, node_grid, block, 0, 0,
+  TIME_LAUNCH(hipLaunchKernelGGL(calcVelocityForNodes, node_grid, block, 0, 0,
       xd, yd, zd, xdd, ydd, zdd, Real_t(1.0e-4), Real_t(1.0e-20),
-      (Index_t)num_node)));
+      (Index_t)num_node));
   verified_output = xd;
 #elif REPLAY_ID == 9
   Real_t* x = real_array(num_node); Real_t* y = real_array(num_node);
   Real_t* z = real_array(num_node); Real_t* xd = real_array(num_node, Real_t(0.1));
   Real_t* yd = real_array(num_node, Real_t(0.1));
   Real_t* zd = real_array(num_node, Real_t(0.1));
-  TIME_LAUNCH((hipLaunchKernelGGL(calcPositionForNodes, node_grid, block, 0, 0,
-      x, y, z, xd, yd, zd, Real_t(1.0e-7), (Index_t)num_node)));
+  TIME_LAUNCH(hipLaunchKernelGGL(calcPositionForNodes, node_grid, block, 0, 0,
+      x, y, z, xd, yd, zd, Real_t(1.0e-7), (Index_t)num_node));
   verified_output = x;
 #elif REPLAY_ID == 10
   MeshArrays m = make_mesh(num_node, num_elem, side, true);
@@ -375,9 +375,9 @@ int main(int argc, char** argv) {
   Real_t* delv = real_array(num_elem, 0); Real_t* arealg = real_array(num_elem, 0);
   Real_t* dxx = real_array(num_elem, 0); Real_t* dyy = real_array(num_elem, 0);
   Real_t* dzz = real_array(num_elem, 0); Real_t* vnew = real_array(num_elem, 0);
-  TIME_LAUNCH((hipLaunchKernelGGL(calcKinematicsForElems, elem_grid, block, 0, 0,
+  TIME_LAUNCH(hipLaunchKernelGGL(calcKinematicsForElems, elem_grid, block, 0, 0,
       m.xd, m.yd, m.zd, m.x, m.y, m.z, m.nodelist, volo, v, delv, arealg,
-      dxx, dyy, dzz, vnew, Real_t(1.0e-7), (Index_t)num_elem)));
+      dxx, dyy, dzz, vnew, Real_t(1.0e-7), (Index_t)num_elem));
   verified_output = vnew;
 #elif REPLAY_ID == 11
   Real_t* dxx = real_array(num_elem, Real_t(0.3));
@@ -385,8 +385,8 @@ int main(int argc, char** argv) {
   Real_t* dzz = real_array(num_elem, Real_t(0.1));
   Real_t* vnew = real_array(num_elem); Real_t* vdov = real_array(num_elem, 0);
   int* error = device_alloc<int>(1); CHECK_HIP(hipMemset(error, 0xff, sizeof(int)));
-  TIME_LAUNCH((hipLaunchKernelGGL(calcStrainRates, elem_grid, block, 0, 0,
-      dxx, dyy, dzz, vnew, vdov, error, (Index_t)num_elem)));
+  TIME_LAUNCH(hipLaunchKernelGGL(calcStrainRates, elem_grid, block, 0, 0,
+      dxx, dyy, dzz, vnew, vdov, error, (Index_t)num_elem));
   verified_output = vdov;
 #elif REPLAY_ID == 12
   MeshArrays m = make_mesh(num_node, num_elem, side, true);
@@ -394,9 +394,9 @@ int main(int argc, char** argv) {
   Real_t* dve = real_array(num_elem, 0); Real_t* dxe = real_array(num_elem, 0);
   Real_t* dvz = real_array(num_elem, 0); Real_t* dxz = real_array(num_elem, 0);
   Real_t* dvx = real_array(num_elem, 0); Real_t* dxx = real_array(num_elem, 0);
-  TIME_LAUNCH((hipLaunchKernelGGL(calcMonotonicQGradientsForElems,
+  TIME_LAUNCH(hipLaunchKernelGGL(calcMonotonicQGradientsForElems,
       elem_grid, block, 0, 0, m.xd, m.yd, m.zd, m.x, m.y, m.z, m.nodelist,
-      volo, dve, dxe, dvz, dxz, dvx, dxx, vnew, (Index_t)num_elem)));
+      volo, dve, dxe, dvz, dxz, dvx, dxx, vnew, (Index_t)num_elem));
   verified_output = dve;
 #endif
 
