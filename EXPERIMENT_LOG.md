@@ -767,3 +767,76 @@ gelu flopも3サイズすべて誤差0%である。
 - MAPE: `results/type0_regenerated_models_53488/static_predictions/static_feature_summary.csv`
 - stage別token/time: `results/type0_regenerated_models_53488/generation_metrics/`
 - 保存manifest: 45件すべて一致
+
+## 2026-12-09 MI300A Type0均衡型machine model calibration
+
+### 分類確認
+
+- SiriusジョブID: `53491.pbs`
+- ジョブがcloneしたcommit: `bbd00ddfece277c206c826a9153727724d9c3f5a`
+- 学習: 6カーネル x 8サイズ = 48点
+- 保持検証: 6カーネル x 7サイズ = 42点
+- GPU再測定 / LLM生成: なし / なし
+
+`gpu_runtime_prediction.cpp`では、sparse専用分岐に入らないregular modelは
+`access_type==0`の`(load+store)*element_size/bandwidth`を使う。
+`gpu_power_prediction.cpp`はmatrix、sparse、stencilのいずれにも該当しないmodelを
+`get_access_type()==0`として`power_*_0`係数へ送る。native routing auditにより、
+axpy/copy/dot/softmax/gelu/reluの6カーネルすべてでruntime=`Base/access_type_0`、
+power=`Access type : 0`を確認した。
+
+### calibration方針と係数
+
+平均MAPEだけではなく、kernel別学習MAPEの最大値を第一目的として最小化する
+lexicographic minimax LPを使用した。同点解では全点平均APEを最小化し、powerはさらに
+非負制約と最小rate係数を用いてrank deficientな相殺解を抑制した。
+
+- runtime bw: `3833.328781108055 GB/s`
+- runtime最大学習kernel MAPE: `45.120752%`
+- power最大学習kernel MAPE: `4.490157%`
+- `power_intercept_0 = 755.02542123655849`
+- `power_warp_0 = 0`
+- `power_flop_0 = 8.6257073019740848e-13`
+- `power_load_0 = 0`
+- `power_store_0 = 8.6952038742673366e-13`
+
+較正コードは`type0/calibrate_type0_balanced.py`、Sirius payloadは
+`job/payload-type0-balanced-calibration-sirius.sh`へ保存した。canonical GenASPENと
+canonical MI300A machine modelは変更せず、ジョブ内コピーと成果物だけに反映した。
+
+### 42点native end-to-end MAPE
+
+| group | points | runtime MAPE | power MAPE | energy MAPE |
+|---|---:|---:|---:|---:|
+| all | 42 | 18.072953% | 0.823939% | 17.754185% |
+| axpy | 7 | 3.930458% | 0.809119% | 3.379799% |
+| copy | 7 | 5.411368% | 1.753665% | 5.725772% |
+| dot | 7 | 3.867214% | 1.417035% | 2.686308% |
+| softmax | 7 | 45.090203% | 0.064251% | 44.997289% |
+| gelu | 7 | 45.050394% | 0.012561% | 45.049425% |
+| relu | 7 | 5.088083% | 0.887004% | 4.686516% |
+
+従来較正の全体MAPE `18.317903% / 3.576270% / 18.224545%`から、
+`18.072953% / 0.823939% / 17.754185%`へ改善した。kernel別最大MAPEはruntimeが
+`48.560304% -> 45.090203%`、powerが`6.750842% -> 1.753665%`、energyが
+`45.087723% -> 45.049425%`となった。
+
+単一bwの妥協点ではsoftmaxとgeluのruntime誤差が約45%で均衡する。softmaxの論理traffic
+過大計上とgeluの`tanh`計算時間を同じ`bytes/bw`だけで表すため、片方を改善するともう
+片方が悪化する。したがって45%は今回のminimax探索不足ではなくType0 runtime式の構造限界
+であり、さらに改善するにはcache reuse/SFU compute項またはsubtype分離が必要である。
+
+### 実行・保存
+
+- runtime calibration: `0.230 s`
+- power calibration: `0.161 s`
+- 42点native予測: `6.896 s`
+- LLM prompt/completion tokens: `0 / 0`
+- native/direct一致: 42/42
+- routing audit: 6/6 Type0
+- manifest: 120件すべて一致
+- Sirius: `runs/53491.pbs/summary/type0_balanced_calibration_53491.tar.gz`
+- ローカル: `results/type0_balanced_calibration_53491/`
+- 実行ログ: `results/type0_balanced_calibration_53491/EXECUTION_LOG.md`
+- machine model: `results/type0_balanced_calibration_53491/machine_model/`
+- baseline比較: `results/type0_balanced_calibration_53491/evaluation/baseline_vs_balanced.csv`
