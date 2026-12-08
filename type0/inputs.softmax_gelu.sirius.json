@@ -1,0 +1,14 @@
+{
+  "softmax": {
+    "kernel_file": "/work/CSPP/ohara_803/20261120_amd_genaspen/hip_kernels_only/softmax_kernel.hip",
+    "device": "amd_mi300a",
+    "metrics": ["flops", "loads", "stores"],
+    "n": 4000000000
+  },
+  "gelu": {
+    "kernel_file": "/work/CSPP/ohara_803/20261120_amd_genaspen/hip_kernels_only/gelu_kernel.hip",
+    "device": "amd_mi300a",
+    "metrics": ["flops", "loads", "stores"],
+    "n": 4000000000
+  }
+}
