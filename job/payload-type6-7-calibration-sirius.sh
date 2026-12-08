@@ -142,6 +142,31 @@ measurement_root="$experiment_root/measurement"
 mkdir -p "$measurement_root/raw/spmv" "$measurement_root/raw/spmm" \
          "$measurement_root/pilots"
 
+reuse_measurement_root="${REUSE_MEASUREMENT_ROOT:-}"
+if [[ -n "$reuse_measurement_root" ]]; then
+    echo "=== Reuse complete measurements from an earlier failed job ==="
+    for required in "$reuse_measurement_root/sparse_measurements.log" \
+                    "$reuse_measurement_root/lulesh_measurements.log"; do
+        if [[ ! -f "$required" ]]; then
+            echo "ERROR: reusable measurement input missing: $required" >&2
+            exit 1
+        fi
+    done
+    sparse_done="$(grep -c '\[DONE\] 7 measurements' \
+        "$reuse_measurement_root/sparse_measurements.log")"
+    lulesh_done="$(grep -c '\[DONE\] 7 measurements' \
+        "$reuse_measurement_root/lulesh_measurements.log")"
+    if [[ "$sparse_done" != 2 || "$lulesh_done" != 13 ]]; then
+        echo "ERROR: incomplete reusable measurements: sparse=$sparse_done lulesh=$lulesh_done" >&2
+        exit 1
+    fi
+    cp -a "$reuse_measurement_root/." "$measurement_root/"
+    printf '%s\n' "$reuse_measurement_root" \
+        > "$experiment_root/input_snapshot/reused_measurement_root.txt"
+    sparse_log="$measurement_root/sparse_measurements.log"
+    lulesh_log="$measurement_root/lulesh_measurements.log"
+else
+
 pilot_ms() {
     local binary="$1"
     local size="$2"
@@ -223,6 +248,7 @@ for kernel in "${lulesh_kernels[@]}"; do
         "$bin_dir/lulesh_$kernel" "$measurement_root/raw/lulesh_$kernel" \
         < "$plan" 2>&1 | tee -a "$lulesh_log"
 done
+fi
 
 echo "=== Create isolated GenASPEN working copy ==="
 mkdir -p "$genaspen_work/kernels"
@@ -233,7 +259,6 @@ cp "$GENASPEN_SOURCE/config.py" "$GENASPEN_SOURCE/pyproject.toml" \
    "$GENASPEN_SOURCE/uv.lock" "$genaspen_work/"
 cp "$GENASPEN_SOURCE/kernels/kernel_pairs.yaml" \
    "$GENASPEN_SOURCE/kernels/run_kernel_size_energy.py" \
-   "$GENASPEN_SOURCE/kernels/run_lulesh_size_energy.py" \
    "$genaspen_work/kernels/"
 mkdir -p "$genaspen_work/.venv/bin"
 ln -s "$PYTHON_DIST/bin/python3.13" "$genaspen_work/.venv/bin/python"
