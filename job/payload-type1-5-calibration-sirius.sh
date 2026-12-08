@@ -118,6 +118,19 @@ echo "=== Measure disjoint validation sizes and Type5 train/validation sizes ===
     measure_kernel stencil_3d $'train 300 3500\ntrain 400 1600\ntrain 500 850\ntrain 600 500\ntrain 700 300\ntarget 350 2300\ntarget 450 1100\ntarget 550 650\ntarget 650 380'
 } 2>&1 | tee "$new_log"
 
+supplemental_log="$measurement_root/supplemental_training.log"
+echo "=== Measure disjoint supplemental training points ==="
+{
+    measure_kernel gemv $'train 5120 1400\ntrain 8192 900\ntrain 14336 500'
+    measure_kernel syr $'train 5120 1100\ntrain 8192 450\ntrain 14336 230'
+    measure_kernel trmv $'train 5120 1700\ntrain 8192 700\ntrain 14336 350'
+    measure_kernel gemm $'train 640 3000\ntrain 1280 450\ntrain 2560 55'
+    measure_kernel symm $'train 640 6000\ntrain 1280 850\ntrain 2560 110'
+    measure_kernel trmm $'train 640 3000\ntrain 1280 450\ntrain 2560 55'
+    measure_kernel stencil_2d $'train 4096 8000\ntrain 8192 2000\ntrain 16384 500'
+    measure_kernel laplace $'train 4096 11000\ntrain 8192 2500\ntrain 16384 600'
+} 2>&1 | tee "$supplemental_log"
+
 echo "=== Create isolated GenASPEN working copy ==="
 mkdir -p "$genaspen_work/kernels"
 cp -a "$GENASPEN_SOURCE/aspen" "$genaspen_work/"
@@ -150,6 +163,7 @@ echo "=== Calibrate Type1--5 and run native held-out predictions ==="
     --old-log-a "$OLD_LOG_A" \
     --old-log-b "$OLD_LOG_B" \
     --new-log "$new_log" \
+    --supplemental-log "$supplemental_log" \
     --base-machine "$repo_root/type1_5/base_machine/amd_mi300a_type0_balanced.aspen" \
     --old-power-root "$MEASURE_SOURCE/power_data" \
     --output-dir "$experiment_root" \

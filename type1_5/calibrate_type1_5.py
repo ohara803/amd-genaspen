@@ -19,6 +19,7 @@ import time
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Optional
 
 import numpy as np
 from scipy.optimize import differential_evolution, linprog, minimize_scalar
@@ -36,21 +37,18 @@ ACCESS_TYPE = {
     "stencil_3d": 5,
 }
 TRAIN_SIZES = {
-    "gemv": (4096, 8192, 16384),
-    "syr": (4096, 8192, 16384),
-    "trmv": (4096, 8192, 16384),
-    "gemm": (512, 1024, 2048),
-    "symm": (512, 1024, 2048),
-    "trmm": (512, 1024, 2048),
+    "gemv": (5120, 8192, 14336),
+    "syr": (5120, 8192, 14336),
+    "trmv": (5120, 8192, 14336),
+    "gemm": (640, 1280, 2560),
+    "symm": (640, 1280, 2560),
+    "trmm": (640, 1280, 2560),
     "stencil_1d": (67_108_864, 268_435_456, 1_073_741_824, 2_147_483_648),
-    "stencil_2d": (4096, 8192, 16384, 32768),
-    "laplace": (4096, 8192, 16384, 32768),
+    "stencil_2d": (4096, 8192, 16384),
+    "laplace": (4096, 8192, 16384),
     "stencil_3d": (300, 400, 500, 600, 700),
 }
-OLD_TARGET_SIZES = {
-    "gemm": (4096,), "symm": (4096,), "trmm": (4096,),
-    "stencil_2d": (8000, 32000), "laplace": (8000, 32000),
-}
+OLD_TARGET_SIZES: dict[str, tuple[int, ...]] = {}
 NEW_TARGET_SIZES = {
     "gemv": (6144, 10240, 12288),
     "syr": (6144, 10240, 12288),
@@ -173,17 +171,23 @@ def parse_measurement_log(path: Path, source: str) -> list[dict]:
     return [row for row in rows if row["kernel"] in KERNELS]
 
 
-def select_measurements(old_a: Path, old_b: Path, new_log: Path) -> list[dict]:
+def select_measurements(old_a: Path, old_b: Path, new_log: Path,
+                        supplemental_log: Optional[Path] = None) -> list[dict]:
     candidates = (
         parse_measurement_log(old_a, old_a.name)
         + parse_measurement_log(old_b, old_b.name)
         + parse_measurement_log(new_log, new_log.name)
+        + (parse_measurement_log(supplemental_log, supplemental_log.name)
+           if supplemental_log else [])
     )
     chosen: dict[tuple[str, str, int], dict] = {}
     for row in candidates:
         kernel, n = row["kernel"], row["n"]
         phase = None
-        if row["source"] == new_log.name:
+        if supplemental_log and row["source"] == supplemental_log.name:
+            if n in TRAIN_SIZES.get(kernel, ()):
+                phase = "train"
+        elif row["source"] == new_log.name:
             if kernel == "stencil_3d" and row["original_phase"] == "train":
                 phase = "train"
             elif n in NEW_TARGET_SIZES.get(kernel, ()):
@@ -312,7 +316,7 @@ def runtime_values(rows: list[dict], model: dict) -> np.ndarray:
             interior = max(n-2, 0)**dim
             boundary = n**dim-interior
             seconds = multiplier*(interior*2*8)/bw
-            if boundary:
+            if boundary and kernel != "stencil_2d":
                 seconds += model["type2"]["mm_xs"]*boundary*8/bw
         values.append(seconds*1000.0)
     return np.asarray(values)
@@ -748,6 +752,7 @@ def main() -> int:
     parser.add_argument("--old-log-a", required=True, type=Path)
     parser.add_argument("--old-log-b", required=True, type=Path)
     parser.add_argument("--new-log", required=True, type=Path)
+    parser.add_argument("--supplemental-log", type=Path)
     parser.add_argument("--base-machine", required=True, type=Path)
     parser.add_argument("--old-power-root", type=Path)
     parser.add_argument("--output-dir", required=True, type=Path)
@@ -760,16 +765,22 @@ def main() -> int:
     root = args.output_dir.resolve(); root.mkdir(parents=True, exist_ok=True)
     timings = root/"timings/stages.jsonl"
     with timed_stage(timings, "load_and_validate_measurements"):
-        measurements = select_measurements(args.old_log_a, args.old_log_b, args.new_log)
+        measurements = select_measurements(
+            args.old_log_a, args.old_log_b, args.new_log,
+            args.supplemental_log,
+        )
         write_csv(root/"input_snapshot/measurement_summary.csv", measurements)
         old_raw_dir = root/"input_snapshot/old_power_csv"
         old_raw_dir.mkdir(parents=True, exist_ok=True)
         for row in measurements:
             raw = Path(row["raw_power_csv"])
+            generated_logs = {args.new_log.name}
+            if args.supplemental_log:
+                generated_logs.add(args.supplemental_log.name)
             if (not raw.is_file() and args.old_power_root
-                    and row["source"] != args.new_log.name):
+                    and row["source"] not in generated_logs):
                 raw = args.old_power_root/row["kernel"]/raw.name
-            if row["source"] != args.new_log.name and raw.is_file():
+            if row["source"] not in generated_logs and raw.is_file():
                 shutil.copy2(raw, old_raw_dir/f"{row['kernel']}_{row['phase']}_n{row['n']}_{raw.name}")
         train = [row for row in measurements if row["phase"] == "train"]
         target = [row for row in measurements if row["phase"] == "target"]
