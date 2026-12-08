@@ -257,8 +257,13 @@ echo "=== calibrate pilot machine model ==="
     --measurements "$measurements" \
     --base-machine "$genaspen_work/aspen/models/machine/sockets/amd_mi300a.aspen" \
     --output "$experiment/calibration"
+# WrapperCollection derives the socket type from the requested machine-model
+# filename. The calibrated file intentionally retains `socket amd_mi300a`, so
+# install it under that basename inside this job's isolated GenASPEN copy.
+cp "$genaspen_work/aspen/models/machine/sockets/amd_mi300a.aspen" \
+    "$experiment/input_snapshot/amd_mi300a.before_calibration.aspen"
 cp "$experiment/calibration/amd_mi300a_julia_axpy.aspen" \
-    "$genaspen_work/aspen/models/machine/sockets/"
+    "$genaspen_work/aspen/models/machine/sockets/amd_mi300a.aspen"
 
 echo "=== native predictions at held-out sizes ==="
 for method in julia jlir_llm; do
@@ -273,7 +278,7 @@ for method in julia jlir_llm; do
             --stderr "$experiment/predictions/$method/axpy_n_${n}.stderr.txt" \
             --cwd "$genaspen_work" -- \
             "$uv_bin" run --no-sync "$script" --aspen --reuse -f -l -s -r -p \
-            --kernel axpy -n "$n" -mach amd_mi300a_julia_axpy
+            --kernel axpy -n "$n" -mach amd_mi300a
         if ! grep -q '^energy_J ' "$experiment/predictions/$method/axpy_n_${n}.txt"; then
             echo "native prediction failed for $method n=$n" >&2
             cat "$experiment/predictions/$method/axpy_n_${n}.stderr.txt" >&2

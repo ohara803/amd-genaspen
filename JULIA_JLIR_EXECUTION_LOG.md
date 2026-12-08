@@ -46,3 +46,23 @@ GenASPEN tree.
 | target | 94,906,266 | 0.623694938 | 750.419355 |
 | target | 379,625,062 | 2.418294848 | 751.333333 |
 | target | 759,250,125 | 4.791226022 | 754.937500 |
+
+## Job 53507.pbs (model generation succeeded; native prediction failed)
+
+- Julia and JLIR+LLM model generation both succeeded. They independently
+  produced the same axpy structure: 2 DP FLOPs, two 8-byte loads, and one
+  8-byte store per element.
+- Generation elapsed time was 148.735 s for Julia and 88.151 s for JLIR+LLM.
+  The JLIR generation log reported 1,199 input tokens and 201 output tokens
+  for JSON IR, and 5,711 input tokens and 1,015 output tokens for the full
+  prediction workflow.
+- The first native held-out prediction failed before MAPE evaluation. The
+  calibrated file was named `amd_mi300a_julia_axpy.aspen` but still declared
+  `socket amd_mi300a`. `WrapperCollection` therefore emitted a wrapper that
+  requested the nonexistent type `amd_mi300a_julia_axpy`; the native runtime
+  predictor terminated with SIGSEGV while traversing that invalid machine
+  hierarchy.
+- Retry fix: preserve the internal socket name and install the calibrated file
+  as `amd_mi300a.aspen` only in the per-job isolated GenASPEN tree. Prediction
+  now requests `-mach amd_mi300a`. The shared Sirius GenASPEN tree remains
+  unchanged.
