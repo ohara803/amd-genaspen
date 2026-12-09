@@ -25,6 +25,7 @@ exec > >(tee "$summary/run.log") 2>&1
 
 status=FAILED
 ollama_pid=""
+ollama_warmed=0
 job_started="$(date +%s)"
 cleanup() {
     set +e
@@ -207,18 +208,28 @@ export OLLAMA_CONTEXT_LENGTH=16384 OLLAMA_KEEP_ALIVE=-1
 export NO_PROXY=localhost,127.0.0.1,::1 no_proxy=localhost,127.0.0.1,::1
 
 start_ollama() {
-    if [[ -n "$ollama_pid" ]] && kill -0 "$ollama_pid" 2>/dev/null; then return; fi
-    ollama serve >> "$result/logs/ollama.log" 2>&1 & ollama_pid=$!
-    local ready=0
-    for _ in $(seq 1 90); do
-        if curl --noproxy '*' -fsS http://127.0.0.1:11434/api/version \
-            > "$result/input_snapshot/ollama_version.json" 2>/dev/null; then
-            ready=1; break
-        fi
-        kill -0 "$ollama_pid" 2>/dev/null || break
-        sleep 2
-    done
-    [[ "$ready" == 1 ]]
+    if [[ -z "$ollama_pid" ]] || ! kill -0 "$ollama_pid" 2>/dev/null; then
+        ollama serve >> "$result/logs/ollama.log" 2>&1 & ollama_pid=$!
+        ollama_warmed=0
+        local ready=0
+        for _ in $(seq 1 90); do
+            if curl --noproxy '*' -fsS http://127.0.0.1:11434/api/version \
+                > "$result/input_snapshot/ollama_version.json" 2>/dev/null; then
+                ready=1; break
+            fi
+            kill -0 "$ollama_pid" 2>/dev/null || break
+            sleep 2
+        done
+        [[ "$ready" == 1 ]]
+    fi
+    if [[ "$ollama_warmed" -eq 0 ]]; then
+        curl --noproxy '*' -fsS --max-time 300 \
+            -H 'Content-Type: application/json' \
+            -d '{"model":"gpt-oss:120b","prompt":"Return OK.","stream":false,"options":{"num_predict":1}}' \
+            http://127.0.0.1:11434/api/generate \
+            > "$result/input_snapshot/ollama_warmup.json"
+        ollama_warmed=1
+    fi
 }
 
 collect_generated() {

@@ -15,7 +15,8 @@ only clarify helper expansion and memory-count units.
    thread-local tuples, or small local arrays as global arrays.
 5. A load of one struct is one element load of that struct, not one load for
    each scalar field. In the active XSBench UNIONIZED path, each microscopic
-   cross-section evaluation loads exactly two `NuclideGridPoint` records.
+   cross-section evaluation loads one `mats` Int32, one `concs` Float64, one
+   `index_grid` Int32, and exactly two `NuclideGridPoint` records.
 6. If the FMO context supplies a source-derived aggregate per logical work
    item, use that aggregate instead of leaving the integral-core helper as an
    unresolved call or omitting its work.
