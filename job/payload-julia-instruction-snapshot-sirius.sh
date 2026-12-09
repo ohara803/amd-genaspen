@@ -22,7 +22,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-for path in src/agenticGenASPEN llm_assistants; do
+for path in src/agenticGenASPEN src/prompts llm_assistants; do
     [[ -d "$genaspen_source/$path" ]] || {
         echo "missing staged path: $genaspen_source/$path" >&2
         exit 1
@@ -36,6 +36,7 @@ for path in src/agenticGenASPEN llm_assistants; do
             cp "$source" "$result/$relative"
         done
 done
+cp "$genaspen_source/config.py" "$result/config.py"
 
 find "$result" -type f -exec sha256sum {} + > "$result/SHA256SUMS.txt"
 status=SUCCESS
