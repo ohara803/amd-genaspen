@@ -1056,7 +1056,10 @@ number of work items.
   `n*1024` inner updates; `integrateStress` has 401 FLOPs, 416 load bytes,
   and 200 store bytes per one of the `n*n*n` elements; and
   `calcMonotonicQGradientsForElems` has 216 FLOPs, 432 load bytes, and
-  48 store bytes per element. Preserve source arrays and access patterns, but
+  48 store bytes per element. `calcKinematicsForElems` has 542 FLOPs,
+  432 load bytes, and 48 store bytes per element; `fb` has 798 FLOPs,
+  632 load bytes, and 192 store bytes per element. Preserve source arrays and
+  access patterns, but
   correct helper/loop factoring until the aggregate totals match. In
   particular, never put a factor of 8 in both an execute count and that
   block's per-execution FLOP or byte count.
