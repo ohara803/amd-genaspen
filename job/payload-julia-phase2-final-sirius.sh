@@ -125,6 +125,19 @@ for group in retry_fill retry_ints retry_bc retry_vel retry_pos \
     cp -a "$source/logs" "$result/generation/${id}_${group}_logs"
 done
 
+# The hgc retry produced a parseable JLIR+LLM model but an invalid Julia model
+# name (`hgc!`).  Keep the parseable Julia model from the original group and
+# overlay only the JLIR+LLM half of this retry.
+group=retry_hgc
+id="${retry_model_jobs[$group]}"
+archive="$PBSWRAP_DATA/runs/${id}.pbs/work/summary/julia_phase2_models_${group}_${id}.tar.gz"
+[[ -s "$archive" ]] || { echo "missing retry model archive: $archive" >&2; exit 1; }
+tar -xzf "$archive" -C "$model_stage"
+source="$model_stage/julia_phase2_models_${group}_${id}"
+cp -a "$source/models/jlir_llm/." "$result/models/jlir_llm/"
+cp "$source/timings/commands.jsonl" "$result/generation/${id}_${group}_commands.jsonl"
+cp -a "$source/logs" "$result/generation/${id}_${group}_logs"
+
 # Six LULESH components remained invalid after strict AMD retries.  Use the
 # parse-valid GH1 reference models only for those components and retain an
 # explicit per-kernel provenance manifest in the result archive.
