@@ -115,9 +115,13 @@ function run_lulesh_campaign_loaded(args)
             KernelAbstractions.synchronize(backend)
             launch = last(launchers[index])
             launch(); KernelAbstractions.synchronize(backend)
-            probe_started = time_ns()
-            launch(); KernelAbstractions.synchronize(backend)
-            probe = max((time_ns() - probe_started) / 1e9, 1e-6)
+            probe = Inf
+            for _ in 1:3
+                probe_started = time_ns()
+                launch(); KernelAbstractions.synchronize(backend)
+                probe = min(probe, (time_ns() - probe_started) / 1e9)
+            end
+            probe = max(probe, 1e-6)
             iterations = clamp(ceil(Int, row.min_seconds / probe), 3, 1_000_000)
 
             stem = "$(row.kernel)_$(row.phase)_n$(row.n)"
