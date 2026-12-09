@@ -292,13 +292,21 @@ for method in cuda_direct julia_direct; do
         parser_valid=0
         if [[ "$copy_status" -eq 0 ]]; then
             validation_log="$result/logs/validate_${method}_${key}.log"
+            validation_model="$result/generation/validation/${method}_${key}.aspen"
+            if [[ "$key" == direct ]]; then validation_n=1464616; else validation_n=134217728; fi
+            "$python_bin" - "$destination" "$validation_model" "$validation_n" <<'PY'
+import pathlib, sys
+source, destination, n = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), sys.argv[3]
+destination.parent.mkdir(parents=True, exist_ok=True)
+destination.write_text(source.read_text().replace("$SIZE", n))
+PY
             set +e
             valid_status=0
-            "$genaspen_work/aspen/tools/prediction/flop_prediction" "$destination" > "$validation_log" 2>&1
+            "$genaspen_work/aspen/tools/prediction/flop_prediction" "$validation_model" > "$validation_log" 2>&1
             [[ "$?" -eq 0 ]] || valid_status=1
-            "$genaspen_work/aspen/tools/prediction/load_prediction" "$destination" >> "$validation_log" 2>&1
+            "$genaspen_work/aspen/tools/prediction/load_prediction" "$validation_model" >> "$validation_log" 2>&1
             [[ "$?" -eq 0 ]] || valid_status=1
-            "$genaspen_work/aspen/tools/prediction/store_prediction" "$destination" >> "$validation_log" 2>&1
+            "$genaspen_work/aspen/tools/prediction/store_prediction" "$validation_model" >> "$validation_log" 2>&1
             [[ "$?" -eq 0 ]] || valid_status=1
             set -e
             [[ "$valid_status" -eq 0 ]] && parser_valid=1

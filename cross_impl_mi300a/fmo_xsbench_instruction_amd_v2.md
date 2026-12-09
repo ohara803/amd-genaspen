@@ -20,6 +20,8 @@ only clarify helper expansion and memory-count units.
    this path as: `[n]` with 2 DP FLOPs, 1 `num_nucs` Int32 load and 22
    `unionized_energy` Float64 loads; `[55.383*n]` with 28 DP FLOPs and the four
    microscopic loads just listed; and `[n]` with 1 `verification` Int32 store.
+   These three blocks are exhaustive: add no other FLOPs or global loads, and
+   never declare the function-local `distribution` constant as a data array.
 6. If the FMO context supplies a source-derived aggregate per logical work
    item, use that aggregate instead of leaving the integral-core helper as an
    unresolved call or omitting its work.
