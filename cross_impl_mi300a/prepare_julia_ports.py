@@ -41,10 +41,13 @@ def port_fmo(source: Path, destination: Path) -> None:
             "CUDA.atomic_add!(pointer(d.V_frg, ij + 1), contribution)",
             "AMDGPU.@atomic d.V_frg[ij + 1] += contribution",
         )
-        # AMDGPU @roc gridsize is the global number of work-items.
+        # AMDGPU @roc gridsize is the number of workgroups, matching CUDA's
+        # blocks= value.  Multiplying by threads over-launches every kernel and
+        # causes out-of-bounds accesses in kernels without a global bounds
+        # guard (for example FMO's private-G clear kernel).
         text = re.sub(
             r"@cuda\s+threads=([^\s]+)\s+blocks=(.*?)\s+(gpu_[A-Za-z0-9_]+!\()",
-            r"AMDGPU.@roc groupsize=\1 gridsize=(\1)*(\2) \3",
+            r"AMDGPU.@roc groupsize=\1 gridsize=\2 \3",
             text,
         )
         text = text.replace("synchronize()", "AMDGPU.synchronize()")
@@ -59,12 +62,12 @@ def port_xscg(reference: Path, destination: Path) -> None:
         # The canonical launch helpers name their block count `blocks`.
         text = re.sub(
             r"CUDA\.@cuda\s+threads=([^\s]+)\s+blocks=([^\s]+)\s+",
-            r"AMDGPU.@roc groupsize=\1 gridsize=(\1)*(\2) ",
+            r"AMDGPU.@roc groupsize=\1 gridsize=\2 ",
             text,
         )
         text = re.sub(
             r"@cuda\s+threads=([^\s]+)\s+blocks=([^\s]+)\s+",
-            r"AMDGPU.@roc groupsize=\1 gridsize=(\1)*(\2) ",
+            r"AMDGPU.@roc groupsize=\1 gridsize=\2 ",
             text,
         )
         # MeasurementContext is unused by our MI300A driver.  Keep the file

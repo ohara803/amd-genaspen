@@ -165,9 +165,33 @@ def gh1_model(reference: Path, family: str, method: str,
     return xscg_model(reference, method, kernel)
 
 
-def extract(source: Path, n: int, tools: Path, cwd: Path, temp: Path) -> dict:
+def model_n(family: str, kernel: str, n: int) -> int:
+    """Translate the experiment size into the Aspen kernel trip count."""
+    if family == "fmo":
+        p = n * (n + 1) // 2
+        q = p * (p + 1) // 2
+        return {
+            "gmat_clr": q,
+            "direct": q,
+            "gmat_add": n * n,
+            "ifc_clear": p,
+            "ifc": p * p,
+            "ifc_psum": p,
+        }[kernel]
+    if kernel == "CG_reduce_partial":
+        return math.ceil(n / 8)
+    return n
+
+
+def extract(source: Path, n: int | None, tools: Path, cwd: Path, temp: Path) -> dict:
     temp.parent.mkdir(parents=True, exist_ok=True)
-    set_n(source, temp, n)
+    if n is None:
+        # GH1 FMO models are already generated for the exact N and their
+        # `param n` is the derived kernel trip count (P, Q, N^2, or P^2), not
+        # the molecular characterization size shown in the filename.
+        shutil.copy2(source, temp)
+    else:
+        set_n(source, temp, n)
     return {metric: run_metric(tools / executable, temp, cwd)
             for metric, executable in (("flops", "flop_prediction"),
                                        ("loads", "load_prediction"),
@@ -233,8 +257,9 @@ def main() -> int:
                     if not source.is_file(): source = None
                 if source is None: continue
                 destination = temp_root / source_label / method / f"{family}_{kernel}_n{n}.aspen"
-                generated = extract(source, n if kernel != "CG_reduce_partial" else math.ceil(n/8),
-                                    tools, args.genaspen, destination)
+                parameter_n = (None if source_label == "gh1" and family == "fmo"
+                               else model_n(family, kernel, n))
+                generated = extract(source, parameter_n, tools, args.genaspen, destination)
                 generated["threads"] = actual["features"]["threads"]
                 model = calibrations[(implementation, family)]
                 runtime = max(predict(model["runtime"], generated, False,

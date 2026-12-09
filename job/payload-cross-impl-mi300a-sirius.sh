@@ -236,19 +236,22 @@ import json, pathlib, sys
 ports, ref, out = map(pathlib.Path, sys.argv[1:])
 common = {"device":"amd_mi300a", "metrics":["flops","loads","stores","runtime"]}
 generated = out.parent/'amd_generated'; generated.mkdir(exist_ok=True)
+fmo_size = 58
+fmo_pairs = fmo_size * (fmo_size + 1) // 2
+fmo_direct_trip_count = fmo_pairs * (fmo_pairs + 1) // 2
 hip = {
- "direct": {"kernel_file":str(ports/'hip/fmo/gpu_twoint_direct_ssss_static_mixed.cu'), "app_output_path":str(generated/'hip_direct.aspen'), "n":58, "prompt_profile":"generic", "use_shared_machine_model":True, **common},
+ "direct": {"kernel_file":str(ports/'hip/fmo/gpu_twoint_direct_ssss_static_mixed.cu'), "app_output_path":str(generated/'hip_direct.aspen'), "n":fmo_direct_trip_count, "prompt_profile":"generic", "use_shared_machine_model":True, **common},
  "xsbench": {"kernel_file":str(ports/'hip/xsbench/xsbench_kernel.cu'), "app_output_path":str(generated/'hip_xsbench.aspen'), "n":134217728, "prompt_profile":"generic", "use_shared_machine_model":True, **common},
 }
 julia = {
- "direct": {"kernel_file":str(ports/'julia/fmo/gpu_twoint_direct_ssss_static_mixed.jl'), "app_output_path":str(generated/'julia_direct.aspen'), "n":58, "prompt_profile":"generic", "use_shared_machine_model":True, **common},
+ "direct": {"kernel_file":str(ports/'julia/fmo/gpu_twoint_direct_ssss_static_mixed.jl'), "app_output_path":str(generated/'julia_direct.aspen'), "n":fmo_direct_trip_count, "prompt_profile":"generic", "use_shared_machine_model":True, **common},
  "xsbench": {"kernel_file":str(ports/'julia/xscg/kernel_only/xsbench_kernel.jl'), "app_output_path":str(generated/'julia_xsbench.aspen'), "n":134217728, "prompt_profile":"generic", "use_shared_machine_model":True, **common},
 }
 jlir = {
  "direct": {"kernel_file":julia['direct']['kernel_file'],
    "jlir_file":str(ref/'fmo/jlir_raw/gpu_twoint_direct_ssss_static_mixed.jlir'),
    "julia_file":julia['direct']['kernel_file'], "entry_function":"gpu_twoint_direct_ssss_static_mixed!",
-   "app_output_path":str(generated/'jlir_direct.aspen'), "n":58, "prompt_profile":"generic", "use_shared_machine_model":True, **common},
+   "app_output_path":str(generated/'jlir_direct.aspen'), "n":fmo_direct_trip_count, "prompt_profile":"generic", "use_shared_machine_model":True, **common},
  "xsbench": {"kernel_file":julia['xsbench']['kernel_file'],
    "jlir_file":str(ref/'xscg/xsbench_kernel.jlir'),
    "julia_file":julia['xsbench']['kernel_file'], "entry_function":"xsbench_lookup_kernel!",

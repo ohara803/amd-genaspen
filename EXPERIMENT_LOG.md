@@ -1010,3 +1010,17 @@ gather/reduction subtypeを分離することである。今回は追加ジョ�
 - calibrated machine: `results/type6_7_calibration_53512/machine_model/`
 - route audit: `results/type6_7_calibration_53512/native_predictions/routing_audit.csv`
 - 実行ログ: `results/type6_7_calibration_53512/EXECUTION_LOG.md`
+
+## 2026-12-09 GH1 CUDA / Julia / JLIR+LLMのMI300A比較（初回失敗）
+
+- GitHub commit: `6de3dd408e6411326071cfb6227f616a0dc85979`
+- Siriusジョブ: `53600.pbs`（mcrp、walltime 30分）
+- 結果: `FAILED`
+- HIP FMO N=24は6カーネルすべて測定成功。
+- Julia FMO N=24の最初の`gmat_clr`でGPU memory access faultとなった。
+- 原因: CUDAの`blocks`をAMDGPU.jlの`@roc gridsize`へ移す際に、誤って
+  `threads * blocks`を渡していた。AMDGPU.jlの`gridsize`はワークグループ数なので、
+  128倍のグループが起動してprivate-G配列外へアクセスした。
+- 併せて、FMOのAspen `param n`は分子サイズNではなくP/Q/N^2/P^2の派生trip countで
+  あるため、GH1サイズ別モデルをNで上書きしないよう評価処理を修正した。
+- GH1上のファイルは読み取り専用で確認し、変更していない。
