@@ -1,0 +1,42 @@
+{
+  "application": "OpenFMO static-mixed direct ERI",
+  "benchmark_case": {
+    "name": "FMO direct ssss static ownership",
+    "description": "One logical GPU work item evaluates one accepted shell quartet and performs six global G updates. Dynamic queues and screening are absent."
+  },
+  "problem_size": {
+    "symbol": "n",
+    "meaning": "Number of accepted shell quartets and therefore the number of active logical GPU work items",
+    "value_source": "The n field in inputs_fmo_direct.json"
+  },
+  "active_path": {
+    "screening": false,
+    "dynamic_work_queue": false,
+    "integral_core": "gpu_twoint_core_ssss_static_mixed",
+    "global_g_updates_per_work_item": 6
+  },
+  "reference_static_work_per_logical_item": {
+    "dp_flops": 2752,
+    "global_loads": [
+      {"arrays": ["ijcs", "klcs", "csp_leading_ps_pair", "csp_ics", "csp_jcs", "shel_atm", "shel_ini"], "aggregate_elements": 18, "element_type": "Int32", "aggregate_bytes": 72},
+      {"arrays": ["atom_x", "atom_y", "atom_z"], "aggregate_elements": 12, "element_type": "Float64", "aggregate_bytes": 96},
+      {"arrays": ["psp_zeta", "psp_dkps", "psp_xiza"], "aggregate_elements": 270, "element_type": "Float64", "aggregate_bytes": 2160},
+      {"arrays": ["fmt_table"], "aggregate_elements": 324, "element_type": "Float64", "aggregate_bytes": 2592},
+      {"arrays": ["Ds", "G_b"], "aggregate_elements": 12, "element_type": "Float64", "aggregate_bytes": 96}
+    ],
+    "aggregate_load_bytes": 5016,
+    "global_stores": [
+      {"arrays": ["G_b"], "aggregate_elements": 6, "element_type": "Float64", "aggregate_bytes": 48}
+    ],
+    "aggregate_store_bytes": 48
+  },
+  "data_types": {
+    "Int32": "32-bit signed integer, 4 bytes",
+    "Float64": "64-bit floating-point value, 8 bytes"
+  },
+  "modeling_requirements": [
+    "Use one execute count of n for the active work-item path.",
+    "Inline the integral-core work and emit no Aspen call statement.",
+    "Do not double count the six G read-modify-write operations already included in the aggregate loads and stores."
+  ]
+}
