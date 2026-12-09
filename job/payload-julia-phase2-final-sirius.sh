@@ -38,7 +38,7 @@ declare -A model_jobs=(
   [g02a]=53603 [g02b]=53604
   [l02]=53591 [g01]=53592 [l01]=53593
 )
-lulesh_measure_job=53622
+lulesh_measure_job=53632
 
 check_success() {
     local id="$1" path="$PBSWRAP_DATA/runs/${1}.pbs/work/summary/JOB_STATUS.txt"
