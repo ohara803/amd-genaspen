@@ -74,7 +74,10 @@ def run_metric(tool: Path, model: Path, cwd: Path) -> float:
 
 
 def metadata_for(debug_root: Path, kernel: str) -> tuple[list[dict], Path]:
-    run_dirs = sorted(path.parent for path in (debug_root / kernel).glob("*/application_model.aspen"))
+    debug_name = kernel.removeprefix("lulesh_")
+    run_dirs = sorted(
+        path.parent for path in (debug_root / debug_name).glob("*/application_model.aspen")
+    )
     unique = list(dict.fromkeys(run_dirs))
     if len(unique) != 1:
         raise RuntimeError(f"expected one generation run for {kernel}, found {len(unique)}")
