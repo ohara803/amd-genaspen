@@ -82,6 +82,8 @@ find "$ports" -type f -exec sha256sum {} + > "$result/input_snapshot/ported_SHA2
 
 echo '=== Compile measurement programs ==='
 bin="$PBSWRAP_WORK/bin"; mkdir -p "$bin"
+measurement_reuse="$repo_root/cross_impl_mi300a/reuse/measurements_53615.csv"
+if [[ ! -f "$measurement_reuse" ]]; then
 hipcc -std=c++17 -O2 -pthread "$repo_root/cross_impl_mi300a/absolute_power_sampler.cpp" \
     -I"$ROCM_PATH/include" -L"$ROCM_PATH/lib" -Wl,-rpath,"$ROCM_PATH/lib" \
     -lamd_smi -o "$bin/absolute_power_sampler" \
@@ -97,6 +99,7 @@ hipcc -std=c++17 -O3 -x hip \
     "$ports/hip/xsbench/Materials.cu" "$ports/hip/xsbench/XSutils.cu" \
     -I"$ports/hip/xsbench" -lm -o "$bin/xsbench_hip_measure" \
     > "$result/compile/xsbench_hip.log" 2>&1
+fi
 printf '{"stage":"port_and_compile","elapsed_seconds":%d}\n' "$(( $(date +%s)-stage_started ))" \
     >> "$result/timings/stages.jsonl"
 
@@ -122,6 +125,27 @@ merge_row() {
         --runtime "$1" --interval "$2" --power "$3" --output "$measurements"
 }
 
+if [[ -f "$measurement_reuse" ]]; then
+    echo '=== Reuse complete MI300A measurements from failed post-measurement job 53615 ==='
+    cp "$measurement_reuse" "$measurements"
+    "$python_dist/bin/python3.13" - "$measurements" <<'PY'
+import csv, pathlib, sys
+path = pathlib.Path(sys.argv[1])
+rows = list(csv.DictReader(path.open()))
+keys = {(r['implementation'], r['family'], r['kernel'], r['phase'], r['n']) for r in rows}
+if len(rows) != 162 or len(keys) != 162:
+    raise SystemExit(f'invalid reused measurement coverage: rows={len(rows)} keys={len(keys)}')
+if {r['implementation'] for r in rows} != {'hip', 'julia'}:
+    raise SystemExit('reused measurements lack one implementation')
+if min(int(r['power_samples']) for r in rows) < 8:
+    raise SystemExit('reused measurements contain insufficient power coverage')
+print('MEASUREMENT_REUSE_AUDIT_OK rows=162 source_job=53615')
+PY
+    cp "$measurement_reuse" "$result/input_snapshot/measurements_53615.csv"
+    cp "$repo_root/cross_impl_mi300a/reuse/README.md" "$result/input_snapshot/MEASUREMENT_PROVENANCE.md"
+    printf '{"stage":"measurement_reuse","elapsed_seconds":0,"source_job":53615,"rows":162}\n' \
+        >> "$result/timings/stages.jsonl"
+else
 echo '=== FMO measurements: exact GH1 target sizes plus four training sizes ==='
 stage_started="$(date +%s)"
 fmo_inputs="$PBSWRAP_WORK/fmo_inputs"; mkdir -p "$fmo_inputs"
@@ -203,6 +227,7 @@ for item in 'train 67108864' 'target 33554432' 'target 134217728' 'target 402653
 done
 printf '{"stage":"xscg_measurement","elapsed_seconds":%d}\n' "$(( $(date +%s)-stage_started ))" \
     >> "$result/timings/stages.jsonl"
+fi
 
 echo '=== Create isolated GenASPEN workspace ==='
 genaspen_work="$PBSWRAP_WORK/genaspen_work"
@@ -228,10 +253,17 @@ sed -i "s#/home/k43012/20260630_genaspen/0_julia/julia_aspen#$genaspen_work/juli
     "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_julia.py"
 sed -i "s#/home/k43012/20260630_genaspen/0_julia/jlir_aspen#$genaspen_work/jlir_aspen#g" \
     "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_jlir+llm.py"
-for script in agenticGenASPEN_cot.py agenticGenASPEN_cot_julia.py 'agenticGenASPEN_cot_jlir+llm.py'; do
-    "$python_bin" "$repo_root/type0/instrument_genaspen.py" "$genaspen_work/src/agenticGenASPEN/$script"
-    cp "$genaspen_work/src/agenticGenASPEN/$script" "$result/input_snapshot/$script"
+"$python_bin" "$repo_root/type0/instrument_genaspen.py" \
+    "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot.py"
+for script in agenticGenASPEN_cot_julia.py 'agenticGenASPEN_cot_jlir+llm.py'; do
+    "$python_bin" "$repo_root/type0/instrument_genaspen.py" --response-durations-only \
+        "$genaspen_work/src/agenticGenASPEN/$script"
 done
+"$python_bin" -m py_compile \
+    "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot.py" \
+    "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_julia.py" \
+    "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_jlir+llm.py"
+cp "$genaspen_work/src/agenticGenASPEN"/agenticGenASPEN_cot*.py "$result/input_snapshot/"
 
 "$python_bin" - "$ports" "$reference" "$genaspen_work/examples" <<'PY'
 import json, pathlib, sys
@@ -283,11 +315,19 @@ done
 
 copy_generated() {
     local method="$1" key="$2" destination="$3"
-    "$python_bin" - "$genaspen_work/result_agentic_workflow/generation_debug" "$key" "$destination" <<'PY'
+    "$python_bin" - "$genaspen_work" "$method" "$key" "$destination" <<'PY'
 import pathlib, shutil, sys
-root, key, destination = pathlib.Path(sys.argv[1]), sys.argv[2], pathlib.Path(sys.argv[3])
-found=sorted((root/key).glob('*/application_model.aspen'), key=lambda p:p.stat().st_mtime)
+root, method, key, destination = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3], pathlib.Path(sys.argv[4])
+if method == 'cuda_direct':
+    found = sorted((root/'result_agentic_workflow/generation_debug'/key).glob('*/application_model.aspen'), key=lambda p:p.stat().st_mtime)
+elif method == 'julia_direct':
+    found = sorted((root/'julia_aspen').glob('*.aspen'), key=lambda p:p.stat().st_mtime)
+elif method == 'jlir_llm':
+    found = [root/'jlir_aspen'/f'{key}.aspen']
+else:
+    raise SystemExit(f'unknown method {method}')
 if not found: raise SystemExit(f'generated model missing for {key}')
+if not found[-1].is_file(): raise SystemExit(f'generated model missing: {found[-1]}')
 destination.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(found[-1],destination)
 PY
 }
@@ -326,9 +366,13 @@ printf '{"stage":"calibration_and_evaluation","elapsed_seconds":%d}\n' "$(( $(da
 import csv, json, pathlib, sys, time
 root, commit, job_id, started = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3], int(sys.argv[4])
 metadata=[]
-for path in root.parent.joinpath('genaspen_work/result_agentic_workflow/generation_debug').glob('**/*_metadata.json'):
-    try: metadata.append(json.loads(path.read_text()))
-    except Exception: pass
+for debug_root in (
+    root.parent/'genaspen_work/result_agentic_workflow/generation_debug',
+    root.parent/'genaspen_work/jlir_result_agentic_workflow/generation_debug',
+):
+    for path in debug_root.glob('**/*_metadata.json'):
+        try: metadata.append(json.loads(path.read_text()))
+        except Exception: pass
 commands=[]
 path=root/'timings/generation.jsonl'
 if path.exists():
@@ -339,7 +383,9 @@ summary={
  "models_saved":len(list((root/'generation/models').glob('*/*.aspen'))),
  "prompt_tokens":sum(int(x.get('prompt_eval_count') or x.get('prompt_tokens') or 0) for x in metadata),
  "completion_tokens":sum(int(x.get('eval_count') or x.get('completion_tokens') or 0) for x in metadata),
- "llm_metadata_elapsed_seconds":sum(float(x.get('elapsed_seconds') or 0) for x in metadata),
+ "llm_metadata_elapsed_seconds":sum(
+     float(x.get('elapsed_seconds') or 0) + float(x.get('total_duration_ns') or 0)/1e9
+     for x in metadata),
  "generation_command_elapsed_seconds":sum(float(x.get('elapsed_seconds') or 0) for x in commands),
 }
 (root/'generation_token_time_summary.json').write_text(json.dumps(summary,indent=2)+'\n')

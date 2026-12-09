@@ -1035,6 +1035,16 @@ gather/reduction subtypeを分離することである。今回は追加ジョ�
   同じ反復数が短時間で終わることが原因である。単発runtime値は維持し、電力区間だけ
   monotonic実時間が指定秒数に達するまでbatchを追加する修正を行った。
 
+### 再投入 `53615.pbs`
+
+- 実行commit: `910448c41a3de8074ad645289d97f1cf28f1b63a`
+- FMO 84行、XSCG 78行、合計162行のHIP/Julia runtime・power・energy測定は完了。
+- 最小power sample数は9、全162点のキーは重複なし。
+- port/compile 59秒、FMO測定547秒、XSCG測定474秒。
+- モデル生成直前、CUDA/HIP生成器専用のinstrumentationを構造の異なるJulia生成器へ
+  適用して停止した。測定データは完全なので、SHA-256付きCSVを次ジョブの入力として
+  再利用し、追加GPU測定を行わない。
+
 ## 2026-12-09 Sirius HIP app model再生成・Aspen解析検証
 
 Sirius上のGenASPEN/Ollama（`device=amd_mi300a`、`gpt-oss:120b`）で、通常10、

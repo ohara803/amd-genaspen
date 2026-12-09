@@ -21,6 +21,14 @@ def replace_once(text: str, old: str, new: str, label: str) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("generator", type=Path)
+    parser.add_argument(
+        "--response-durations-only",
+        action="store_true",
+        help=(
+            "record Ollama response durations without assuming the CUDA/HIP "
+            "generator's exact client.generate layout"
+        ),
+    )
     args = parser.parse_args()
 
     path = args.generator.resolve()
@@ -28,6 +36,29 @@ def main() -> int:
         raise RuntimeError("refusing to modify the canonical GenASPEN tree")
 
     source = path.read_text(encoding="utf-8")
+    if args.response_durations_only:
+        source = replace_once(
+            source,
+            '            "thinking_length": len(thinking_text),\n',
+            '            "thinking_length": len(thinking_text),\n'
+            '            "total_duration_ns": get_response_field(\n'
+            '                response, "total_duration", None\n'
+            '            ),\n'
+            '            "load_duration_ns": get_response_field(\n'
+            '                response, "load_duration", None\n'
+            '            ),\n'
+            '            "prompt_eval_duration_ns": get_response_field(\n'
+            '                response, "prompt_eval_duration", None\n'
+            '            ),\n'
+            '            "eval_duration_ns": get_response_field(\n'
+            '                response, "eval_duration", None\n'
+            '            ),\n',
+            "Ollama response duration fields",
+        )
+        path.write_text(source, encoding="utf-8")
+        print(f"instrumented response durations: {path}")
+        return 0
+
     source = replace_once(
         source,
         "import json\n",
