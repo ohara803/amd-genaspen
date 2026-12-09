@@ -1047,4 +1047,8 @@ number of work items.
   final cross-check after helper expansion. They include every reachable
   helper once at its actual call multiplicity. Do not multiply them by the
   launch domain twice.
+- For flattened LULESH per-corner vectors such as
+  `a[8*(i-1)+j]`, keep the access type `stride(0)` as required by the
+  Julia direct-vector validator. The fixed local `j in 1:8` loop does not
+  turn that one-dimensional vector into a `stride(1)` matrix access.
 
