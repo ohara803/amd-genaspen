@@ -1353,3 +1353,28 @@ GH1 CUDA direct（N=67）は99.128%/94.155%、GH1 JLIR+LLM（3点平均）は約
 - 評価開始時、staged GenASPENに存在しない`.venv/bin/python`を参照して失敗した。
 - 測定値は`results/dedicated4_minimal_53696/measurement/xsbench_extra_train.csv`へ保全した。
 - retryではGPU測定を繰り返さず、この14行をSHA-256付きで再利用する。
+
+### 成功retry 53700.pbs
+
+- 実行commit: `8aca34964b1465cbb0e0c64823db18991ac40dd7`
+- 状態: `SUCCESS`、全処理9秒。LLM呼出・tokenは0。GPU追加測定は行わず、
+  `53696.pbs`の14行を再利用した。
+- 監査: measurements 176行、performance 100行、static 200行、
+  FMO/XSBench/CG別集計9行、予測失敗0件。
+- 専用4係数の訓練MAPE: HIP FMO 2.774582%、Julia FMO 3.054843%、
+  HIP XSBench 0.556049%、Julia XSBench 0.207037%。予測対象点は学習に未使用。
+- CUDA direct FMOの1規則補正により、MOP MAPEは6120.687434%から13.544577%、
+  Runtime MAPEは903.759779%から10.987214%へ低下した。
+- FMOの専用4係数はCUDA directでPower 8.342962%→6.424126%、
+  Energy 16.435815%→12.779167%へ改善した。JLIR+LLMはEnergyのみ
+  11.540360%→9.524260%へ改善し、Powerは8.847052%→11.725883%へ悪化した。
+- XSBenchでは既存Runtime誤差がrate分母へ入るため、専用4係数のPower MAPEは
+  CUDA/Julia/JLIRで41.765707%/13.319961%/12.917020%となり、既存Powerの
+  11.907609%/7.346022%/7.390398%より悪化した。一方、Julia/JLIRのEnergyは
+  27.125532%/27.644131%から17.055104%/17.328299%へ改善した。CUDA Energyは悪化した。
+- CGは既存係数を固定し、CUDA/Julia/JLIRのRuntime/Power/Energy値は旧評価と同一。
+- archive: `results/dedicated4_retry_53700.tar.gz`
+- 展開結果: `results/dedicated4_retry_53700/`
+- archive SHA-256: `d3318bb5116d20921633d949d11edf06c2135d5aae12eaabfa6d266639684754`
+- archive内manifestはjob-local絶対パスをローカル相対パスへ対応付け、
+  manifest自身を除く72ファイルでSHA-256不一致0件を確認した。

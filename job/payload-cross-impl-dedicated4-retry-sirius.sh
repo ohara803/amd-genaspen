@@ -160,6 +160,7 @@ PY
 
 cp "$repo_root/cross_impl_mi300a/dedicated4_compare.py" "$result/input_snapshot/"
 cp "$repo_root/job/payload-cross-impl-dedicated4-retry-sirius.sh" "$result/input_snapshot/"
-find "$result" -type f -exec sha256sum {} + > "$result/SHA256SUMS.txt"
+( cd "$result" && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | \
+    xargs -0 sha256sum > SHA256SUMS.txt )
 status=SUCCESS
 echo DEDICATED4_RETRY_SUCCESS
