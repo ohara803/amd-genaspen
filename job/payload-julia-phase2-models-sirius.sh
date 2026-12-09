@@ -43,6 +43,9 @@ for required in "$genaspen_source" "$ollama_source/bin/ollama" \
     [[ -e "$required" ]] || { echo "missing input: $required" >&2; exit 1; }
 done
 
+if [[ -n "${MODEL_KERNELS:-}" ]]; then
+IFS=',' read -r -a kernels <<< "$MODEL_KERNELS"
+else
 case "$MODEL_GROUP" in
 g01) kernels=(copy dot gemv) ;;
 g02) kernels=(syr trmv gemm) ;;
@@ -60,6 +63,7 @@ l03) kernels=(lulesh_accelerationForNode lulesh_applyAccelerationBoundaryConditi
 l04) kernels=(lulesh_calcPositionForNodes lulesh_calcKinematicsForElems lulesh_calcStrainRates lulesh_calcMonotonicQGradientsForElems) ;;
 *) echo "unknown MODEL_GROUP=$MODEL_GROUP" >&2; exit 2 ;;
 esac
+fi
 printf '%s\n' "${kernels[@]}" | tee "$result/input_snapshot/kernels.txt"
 
 git clone --depth 1 --branch main --single-branch "$REPO_URL" repo
@@ -111,6 +115,15 @@ for key in kernels:
         julia_file = root / "julia_kernel_only" / "lulesh_julia" / f"{component}.jl"
         jlir_file = root / "JLIR" / "lulesh_jlir" / f"{component}.jlir"
         n = 192
+        if component in {
+            "acc_final_force", "collect_final_force", "accelerationForNode",
+            "calcVelocityForNodes", "calcPositionForNodes",
+        }:
+            execution_count = (n + 1) ** 3
+        elif component == "applyAccelerationBoundaryConditionsForNodes":
+            execution_count = (n + 1) ** 2
+        else:
+            execution_count = n ** 3
     else:
         julia_file = root / "julia_kernel_only" / f"{key}_kernel.jl"
         jlir_file = root / "JLIR" / f"{key}_kernel.jlir"
@@ -118,6 +131,8 @@ for key in kernels:
     if not julia_file.is_file() or not jlir_file.is_file():
         raise SystemExit(f"missing input for {key}: {julia_file} {jlir_file}")
     common = {"device": "amd_mi300a", "metrics": ["flops", "loads", "stores", "runtime"], "n": n}
+    if key.startswith("lulesh_"):
+        common["execution_count"] = execution_count
     julia[key] = {"kernel_file": str(julia_file), **common}
     jlir[key] = {"kernel_file": str(jlir_file), "julia_file": str(julia_file), **common}
 (out / "phase2_julia.json").write_text(json.dumps(julia, indent=2) + "\n")
@@ -172,7 +187,10 @@ find "$genaspen_work/jlir_aspen" -maxdepth 1 -type f -name '*.aspen' \
 julia_count="$(find "$result/models/julia" -type f -name '*.aspen' | wc -l)"
 jlir_count="$(find "$result/models/jlir_llm" -type f -name '*.aspen' | wc -l)"
 expected="${#kernels[@]}"
-[[ "$julia_count" -eq "$expected" && "$jlir_count" -eq "$expected" ]]
+if [[ "$julia_count" -ne "$expected" || "$jlir_count" -ne "$expected" ]]; then
+    echo "model generation count mismatch expected=$expected julia=$julia_count jlir=$jlir_count" >&2
+    exit 1
+fi
 find "$result" -type f -exec sha256sum {} + > "$result/SHA256SUMS.txt"
 status=SUCCESS
 echo "JULIA_PHASE2_MODELS_SUCCESS group=$MODEL_GROUP julia=$julia_count jlir=$jlir_count"

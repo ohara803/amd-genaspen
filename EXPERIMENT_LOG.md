@@ -1107,3 +1107,63 @@ logical thread数を渡す明示的な変換が必要である。SpMMのload差�
 - 最終summary: `results/hip_model_validation_53630/summary.json`
 - 最終archive SHA-256:
   `e65706aec1daa6bc3589d288a690654dcab67319f709036311b55c824acc1b6a`
+
+## 2026-12-09 GH1 CUDA / Julia / JLIR+LLMモデルのMI300A比較（最終監査）
+
+- Siriusジョブ: `53651.pbs`（実行commit `7ad8e1140685397b025181eecd4894f93c2953ec`）
+- 結果: `SUCCESS`（比較評価と最終監査の完走。AMD側6経路すべての生成成功を意味しない）
+- 実行時間: 457秒。既存ジョブ`53615`の測定162行をSHA-256監査して再利用し、追加GPU測定は行っていない。
+- 評価行: performance 100行、static 400行。全153成果物のSHA-256を再検証し不一致0件。
+- GH1上の参照ファイルは読み取り専用で取得し、変更していない。
+
+### AMD上の代表モデル生成監査
+
+| method | FMO direct | XSBench lookup |
+|---|---|---|
+| HIP（CUDA lineage） | コマンド成功、FLOP/load/store/runtime予測成功。ただしarchive collectorが実保存先を回収できずstatus上は`model_copied=0` | Ollama接続失敗 |
+| Julia direct | raw model保存、`call`構文でAspen parser失敗、非対話expert入力でEOF | 同左 |
+| JLIR+LLM | raw model保存、`call`構文でAspen parser失敗、非対話expert入力でEOF | JLIR converterが`shl`未対応 |
+
+厳格なarchive内判定ではraw model 3/6、parser-valid model 0/6だった。一方、HIP FMO directは
+生成ログ上でAspen toolの4指標予測まで成功しているため、「生成成功・成果物回収失敗」と区別する。
+そのモデルを生成時サイズN=58（logical work items 1,464,616）で静的解析すると、
+FLOP APE 99.345947%、MOP APE 92.417062%であり、構文は実行可能でも静的精度は低い。
+
+### GH1由来モデルをMI300A実測へ適用した性能MAPE
+
+| method | family | points | runtime | power | energy |
+|---|---|---:|---:|---:|---:|
+| CUDA direct（HIP実測） | FMO | 14 | 903.760% | 8.361% | 922.037% |
+| CUDA direct（HIP実測） | XSCG | 18 | 24.545% | 11.450% | 23.855% |
+| Julia direct | FMO | 14 | 39.636% | 612,592,000.983% | 35.104% |
+| Julia direct | XSCG | 18 | 34.215% | 3,894,717,809.304% | 36.495% |
+| JLIR+LLM | FMO | 18 | 16.701% | 8.847% | 11.540% |
+| JLIR+LLM | XSCG | 18 | 17.744% | 7.337% | 20.775% |
+
+CUDA/FMO runtimeは`ifc_clear`の外挿誤差（kernel MAPE 4169.302%）に支配される。Juliaの巨大な
+power MAPEは実測電力がゼロだったためではなく、`gmat_clr`と`CG_update_x_r_z`で直接生成モデルの
+静的特徴量が外れ、回帰器が64.4～362.8 GW相当を外挿したためである。中央値power APEは
+CUDA 7.767%、Julia 6.555%、JLIR+LLM 6.031%であり、平均値のみでは典型誤差を表さない。
+
+### GH1モデル生成の静的MAPE
+
+| method | family | points | FLOP | MOP bytes |
+|---|---|---:|---:|---:|
+| CUDA direct | FMO | 14 | 14.160835% | 6120.687434% |
+| CUDA direct | XSCG | 18 | 0.003041% | 97.119140% |
+| Julia direct | FMO | 14 | 28.469372% | 34.066645% |
+| Julia direct | XSCG | 18 | 0.021540% | 2.083409% |
+| JLIR+LLM | FMO | 18 | 0.017725% | 0.000000% |
+| JLIR+LLM | XSCG | 18 | 0.590447% | 0.000087% |
+
+FMO direct kernel単体でも、AMD HIP生成（N=58）はFLOP/MOP APE 99.346%/92.417%、
+GH1 CUDA direct（N=67）は99.128%/94.155%、GH1 JLIR+LLM（3点平均）は約0.106%/0%だった。
+したがって今回の差はAMD machine modelより前段のapp model静的特徴量生成が主因である。
+
+### 保存先
+
+- archive: `results/cross_impl_mi300a_53651.tar.gz`
+- 展開結果: `results/cross_impl_mi300a_53651/`
+- 生成監査: `results/cross_impl_mi300a_53651/generation/status.csv`
+- 性能MAPE: `results/cross_impl_mi300a_53651/evaluation/performance_mape_by_kernel.csv`
+- 静的MAPE: `results/cross_impl_mi300a_53651/evaluation/static_generation_mape.csv`
