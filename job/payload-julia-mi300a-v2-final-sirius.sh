@@ -38,7 +38,8 @@ check_success() {
 }
 baseline_job=53682
 check_success "$baseline_job"
-IFS=',' read -r -a v2_model_jobs <<< "$V2_MODEL_JOBS"
+v2_model_job_list="${V2_MODEL_JOBS//:/,}"
+IFS=',' read -r -a v2_model_jobs <<< "$v2_model_job_list"
 [[ "${#v2_model_jobs[@]}" -eq 4 ]] || {
     echo "expected four v2 model jobs, got: $V2_MODEL_JOBS" >&2
     exit 1
