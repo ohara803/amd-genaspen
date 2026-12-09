@@ -159,6 +159,8 @@ sed -i "s#/home/k43012/20260630_genaspen/0_julia/julia_aspen#$genaspen_work/juli
     "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot.py"
 "$python_bin" "$repo_root/type0/instrument_genaspen.py" --response-durations-only \
     "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_julia.py"
+sed -i 's#http://127.0.0.1:11435#http://127.0.0.1:11434#g' \
+    "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot.py"
 "$python_bin" -m py_compile \
     "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot.py" \
     "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_julia.py"

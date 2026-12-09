@@ -16,7 +16,12 @@ only clarify helper expansion and memory-count units.
 5. A load of one struct is one element load of that struct, not one load for
    each scalar field. In the active XSBench UNIONIZED path, each microscopic
    cross-section evaluation loads one `mats` Int32, one `concs` Float64, one
-   `index_grid` Int32, and exactly two `NuclideGridPoint` records.
+   `index_grid` Int32, and exactly two `NuclideGridPoint` records. Represent
+   this path as: `[n]` with 2 DP FLOPs, 1 `num_nucs` Int32 load and 22
+   `unionized_energy` Float64 loads; `[55.383*n]` with 28 DP FLOPs and the four
+   microscopic loads just listed; and `[n]` with 1 `verification` Int32 store.
 6. If the FMO context supplies a source-derived aggregate per logical work
    item, use that aggregate instead of leaving the integral-core helper as an
    unresolved call or omitting its work.
+7. Every Aspen model must declare `param n = $SIZE` before any data declaration
+   and set `param cuda_logical_threads = n`.
