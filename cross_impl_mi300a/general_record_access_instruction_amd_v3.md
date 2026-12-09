@@ -9,7 +9,10 @@ prompt.
    present in the supplied source. Inline its arithmetic and global-memory
    effects into the caller while preserving the source control-flow and
    execution-count expressions. Do not emit a top-level `helpers` array and do
-   not leave reachable helper calls unresolved.
+   not leave reachable helper calls unresolved. Build the summary bottom-up
+   from leaf helpers, multiply each summary by its source call-site and loop
+   repetition, and retain every reachable effect; flattening must never mean
+   dropping a helper's work.
 2. Count a global-memory operation when the source performs the memory access,
    not once for every later arithmetic use of the loaded value. Reuse of a
    previously loaded local value does not create another global-memory access.
@@ -25,9 +28,14 @@ prompt.
    traverse matrix rows, columns, or tiles.
 5. Count only global-memory traffic. Do not model registers, scalar temporaries,
    thread-local tuples, or small fixed local arrays as global arrays.
-6. Every JSON-IR execute block must have an empty `calls` list after reachable
+6. When application context supplies an active path or a source-derived
+   expected iteration count for data-dependent control flow, use it as the
+   corresponding symbolic execution-count factor. Do not replace such a loop
+   with one iteration, and do not create a numeric total absent from the
+   supplied source or context.
+7. Every JSON-IR execute block must have an empty `calls` list after reachable
    helper expansion. The final Aspen model must contain only explicit execute,
    FLOP, load, and store effects for those helpers.
-7. Preserve symbolic problem-size expressions from the source and application
+8. Preserve symbolic problem-size expressions from the source and application
    context. Declare `param n = $SIZE` and set
    `param cuda_logical_threads = n` in the final Aspen model.

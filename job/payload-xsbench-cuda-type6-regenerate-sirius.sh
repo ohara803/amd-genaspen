@@ -217,6 +217,7 @@ if [[ "$generation_status" -ne 0 ]]; then
     echo "model generation failed with status $generation_status" >&2
     exit "$generation_status"
 fi
+cp -a "$genaspen_work/result_agentic_workflow/generation_debug/." "$result/generation/debug/"
 grep -q 'Loaded application context:' "$generation_stdout"
 
 generated_app="$result/generation/models/cuda_direct_xsbench.aspen"
@@ -231,7 +232,6 @@ destination.parent.mkdir(parents=True, exist_ok=True)
 shutil.copy2(source, destination)
 print(source)
 PY
-cp -a "$genaspen_work/result_agentic_workflow/generation_debug/." "$result/generation/debug/"
 
 validation_model="$result/generation/models/cuda_direct_xsbench_n134217728.aspen"
 "$python_bin" - "$generated_app" "$validation_model" <<'PY'

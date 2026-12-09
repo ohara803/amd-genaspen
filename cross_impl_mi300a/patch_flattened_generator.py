@@ -37,10 +37,14 @@ def main() -> int:
         "        json_ir_rules += (\n"
         '            "\\n\\nHIGHEST-PRECEDENCE GENERAL OVERRIDE:\\n"\n'
         '            "Recursively inline every reachable helper whose definition is "\n'
-        '            "present. Omit the optional top-level helpers representation, "\n'
-        '            "and make every execute_blocks[].calls list empty. Derive all "\n'
-        '            "counts from source semantics and application context; do not "\n'
-        '            "invent or copy expected totals.\\n"\n'
+        '            "present by summarizing the call graph bottom-up. Multiply each "\n'
+        '            "leaf summary by its source call-site, loop, and context-provided "\n'
+        '            "expected repetition. Never omit reachable helper work. Omit the "\n'
+        '            "optional top-level helpers representation, and make every "\n'
+        '            "execute_blocks[].calls list empty. Derive all counts from source "\n'
+        '            "semantics and application context; do not invent or copy expected "\n'
+        '            "totals. Every active global-array role in application context "\n'
+        '            "must be represented by a source-derived memory operation.\\n"\n'
         "        )\n"
         "        json_ir_rules += (\n",
         "general flattened prompt override",
@@ -64,8 +68,35 @@ def main() -> int:
         "                        \"General flattened contract requires every calls list \"\n"
         "                        f\"to be empty after recursive inlining; blocks={nonempty_calls}.\"\n"
         "                    )\n"
+        "                modeled_arrays = {\n"
+        "                    name\n"
+        "                    for block in parsed[\"execute_blocks\"]\n"
+        "                    for name in block.get(\"memory_operations\", {})\n"
+        "                }\n"
+        "                missing_context_roles = []\n"
+        "                if application_context:\n"
+        "                    for layout in application_context.get(\"array_layouts\", []):\n"
+        "                        aliases = set(layout.get(\"names\", []))\n"
+        "                        if aliases and not aliases.intersection(modeled_arrays):\n"
+        "                            missing_context_roles.append(layout.get(\"role\", sorted(aliases)))\n"
+        "                if missing_context_roles:\n"
+        "                    raise ValueError(\n"
+        "                        \"Flattening omitted active global-array roles from \"\n"
+        "                        f\"application context: {missing_context_roles}. \"\n"
+        "                        \"Recompute the reachable call graph bottom-up.\"\n"
+        "                    )\n"
         "                json_ir_object = parsed\n",
         "flattened JSON validation",
+    )
+    source = replace_once(
+        source,
+        '        application_context = info.get("application_context")\n\n'
+        "        source_with_context = source_kernel\n",
+        '        application_context = info.get("application_context")\n'
+        "        if application_context:\n"
+        '            print("Loaded application context: active")\n\n'
+        "        source_with_context = source_kernel\n",
+        "application-context audit message",
     )
 
     expert_pattern = re.compile(
