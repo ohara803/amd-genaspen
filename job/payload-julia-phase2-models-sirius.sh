@@ -46,7 +46,11 @@ done
 case "$MODEL_GROUP" in
 g01) kernels=(copy dot gemv) ;;
 g02) kernels=(syr trmv gemm) ;;
+g02a) kernels=(syr trmv) ;;
+g02b) kernels=(gemm) ;;
 g03) kernels=(symm trmm softmax) ;;
+g03a) kernels=(symm trmm) ;;
+g03b) kernels=(softmax) ;;
 g04) kernels=(gelu relu stencil_1d) ;;
 g05) kernels=(stencil_2d stencil_3d laplace) ;;
 g06) kernels=(spmv spmm) ;;
