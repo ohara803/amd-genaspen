@@ -78,22 +78,28 @@ lulesh="$measurement_stage/julia_phase2_lulesh_measure_${lulesh_measure_job}/mea
 [[ -s "$lulesh" ]] || { echo "missing extracted LULESH measurement" >&2; exit 1; }
 measurement_args+=(--measurement "$lulesh")
 
-cp "$PBSWRAP_DATA/runs/53508.pbs/work/genaspen_work/julia_aspen/axpy_kernel.aspen" \
-    "$result/models/julia/"
-cp "$PBSWRAP_DATA/runs/53508.pbs/work/genaspen_work/jlir_aspen/axpy.aspen" \
-    "$result/models/jlir_llm/"
-cp "$PBSWRAP_DATA/runs/53508.pbs/work/julia_jlir_axpy_53508/timings/commands.jsonl" \
+model_stage="$PBSWRAP_WORK/model_inputs"
+mkdir -p "$model_stage"
+axpy_archive="$PBSWRAP_DATA/runs/53508.pbs/work/summary/julia_jlir_axpy_53508.tar.gz"
+[[ -s "$axpy_archive" ]] || { echo "missing axpy model archive" >&2; exit 1; }
+tar -xzf "$axpy_archive" -C "$model_stage"
+cp "$model_stage/julia_jlir_axpy_53508/input_snapshot/axpy.julia.generated.aspen" \
+    "$result/models/julia/axpy_kernel.aspen"
+cp "$model_stage/julia_jlir_axpy_53508/input_snapshot/axpy.jlir_llm.generated.aspen" \
+    "$result/models/jlir_llm/axpy.aspen"
+cp "$model_stage/julia_jlir_axpy_53508/timings/commands.jsonl" \
     "$result/generation/53508_axpy_commands.jsonl"
 
 for group in g06 g04 l03 l04 g05 g03a g03b g02a g02b l02 g01 l01; do
     id="${model_jobs[$group]}"
-    source="$PBSWRAP_DATA/runs/${id}.pbs/work/julia_phase2_models_${group}_${id}"
+    archive="$PBSWRAP_DATA/runs/${id}.pbs/work/summary/julia_phase2_models_${group}_${id}.tar.gz"
+    [[ -s "$archive" ]] || { echo "missing model archive: $archive" >&2; exit 1; }
+    tar -xzf "$archive" -C "$model_stage"
+    source="$model_stage/julia_phase2_models_${group}_${id}"
     cp -a "$source/models/julia/." "$result/models/julia/"
     cp -a "$source/models/jlir_llm/." "$result/models/jlir_llm/"
     cp "$source/timings/commands.jsonl" "$result/generation/${id}_${group}_commands.jsonl"
     cp -a "$source/logs" "$result/generation/${id}_${group}_logs"
-    debug="$PBSWRAP_DATA/runs/${id}.pbs/work/genaspen_work/generation_debug"
-    [[ -d "$debug" ]] && cp -a "$debug" "$result/generation/${id}_${group}_generation_debug"
 done
 
 julia_count="$(find "$result/models/julia" -type f -name '*.aspen' | wc -l)"
