@@ -1410,3 +1410,48 @@ GH1 CUDA direct（N=67）は99.128%/94.155%、GH1 JLIR+LLM（3点平均）は約
   5,701.712秒、benchmark metadata合計2,704.210秒、最終calibration/evaluation 61秒。
 - archive SHA-256:
   `1bf40fda08ac598dd8c71e084cea94ecbf602c95088b60a80dab8a85cfa21729`
+
+## 2026-12-09 MI300A 一般化instruction再生成・再評価
+
+- 直前の`53711.pbs`は、instruction/application contextに対象別の正解FLOP・load・store、
+  配列layout、launch式が入り、さらにカーネル別runtime係数とJLIR側だけのモデル差替えを
+  使用していた。このため過度に揃った値は一般変換の評価として採用しない。
+- 6個の変換promptを合計3,004行から486行へ縮小し、対象カーネル名、固定`1024`例、
+  対象別演算数、対象別layoutを除去した。内容はJSON schema、source control flow、
+  FLOP/memory semantics、helper/call、JSON→ASPENの機械的変換だけである。
+- application contextは言語意味と型の一般原則だけとし、正解集計値を持たない。
+  実launcher由来の外側work-item数だけは実験configの構造入力として与え、内側loop、
+  branch、FLOP、memory回数はsource/JLIRから導出した。
+- 生成器には対象非依存の処理だけを追加した。source関数引数の問題サイズ記号を`n`へ
+  正規化し、Juliaの`!`と余分なMarkdown labelをASPEN表面構文から除去した。後者の変更は
+  13モデルで発生したが、実行回数・FLOP・load・storeは変更していない。
+- runtime/powerはTypeごとの共有係数だけを学習した。Type7 runtimeとpowerは全成分共通の
+  非負minimax-kernel-MAPE LPであり、カーネル別係数は使用していない。予測対象40点は
+  係数学習へ使用していない。
+- 生成ジョブは`53732`～`53743`。SpMM Julia直接の記号正規化失敗と、LULESH最後の
+  JLIR生成時Ollama切断により部分成功アーカイブが生じたため、同じ一般instructionで
+  欠損方式だけを再実行した。最終manifestは12カーネル×2方式=24モデルを重複・欠損なしで
+  検証した。
+- 最終成功ジョブ: `53754.pbs`、状態`SUCCESS`、実行commit
+  `dfca8e7e6dd91d4c5391fba0012c32d21a93ae5f`。calibration/evaluationは60秒。
+
+| method | kernels | target points | runtime MAPE | power MAPE | energy MAPE |
+|---|---:|---:|---:|---:|---:|
+| Julia direct | 12 | 40 | 51.765931% | 107.075170% | 68.298762% |
+| JLIR+LLM | 12 | 40 | 74.738621% | 111.607672% | 151.023454% |
+
+| method | exact models | FLOP MAPE | MOP MAPE |
+|---|---:|---:|---:|
+| Julia direct | 1/12 | 66.664980% | 76.607438% |
+| JLIR+LLM | 0/12 | 0.102763% | 8.400722% |
+
+- 一般化によりJulia直接LULESHのloop/helper multiplicity欠落が顕在化し、多くの静的APEが
+  約99.997%になった。JLIR+LLMはFLOPは良いが、SpMV/SpMMおよび一部LULESHのMOPと
+  共有電力モデルに大きな誤差が残った。この悪化を正解値注入で補正していない。
+- 生成記録: 28 command、benchmark input/output token `85,995 / 41,138`、
+  合計127,133 token、LLM call 76、途中失敗record 4。生成command合計3,178.472秒、
+  benchmark計測時間1,870.525秒。
+- archive: `results/julia_mi300a_general_final_53754.tar.gz`
+- 展開結果: `results/julia_mi300a_general_final_53754/`
+- archive SHA-256:
+  `eef67f26b539f3fdb63ac11c1eb694720dca8b9d79c2dac897ba593343a3e4e6`
