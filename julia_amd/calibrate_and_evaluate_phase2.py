@@ -88,6 +88,44 @@ def parse_prediction(text: str) -> dict[str, float]:
     return result
 
 
+def install_lulesh_runtime_multiplier(
+    text: str, multiplier: float | None
+) -> str:
+    """Route one LULESH app through positive Type0 time plus a fitted scale."""
+    text = re.sub(
+        r"(?m)^\s*param\s+runtime_model_type\s*=\s*7\s*$",
+        "   param lulesh_regular_model = 1",
+        text,
+    )
+    text = re.sub(
+        r"(?m)^\s*param\s+lulesh_kernel_multiplier\s*=.*\n?",
+        "",
+        text,
+    )
+    if "lulesh_regular_model" not in text:
+        marker = re.search(
+            r"(?m)^\s*param\s+cuda_logical_threads\s*=.*$", text
+        )
+        if marker is None:
+            raise ValueError("cuda_logical_threads missing in LULESH app")
+        text = (
+            text[:marker.end()]
+            + "\n   param lulesh_regular_model = 1"
+            + text[marker.end():]
+        )
+    if multiplier is not None:
+        marker = re.search(
+            r"(?m)^\s*param\s+lulesh_regular_model\s*=.*$", text
+        )
+        assert marker is not None
+        text = (
+            text[:marker.end()]
+            + f"\n   param lulesh_kernel_multiplier = {multiplier:.17g}"
+            + text[marker.end():]
+        )
+    return text
+
+
 def machine_wrapper() -> str:
     return ("include ../../aspen/models/machine/sockets/amd_mi300a.aspen\n"
             "machine Machine { node [1] Node }\n"
@@ -255,17 +293,50 @@ def main() -> int:
     write_csv(output / "input_snapshot/type6_7_measurements_with_static.csv", rows67)
     train67 = [r for r in rows67 if r["phase"] == "train"]
     rows6 = [r for r in train67 if r["kernel"] in t67.SPARSE]
-    rows7 = [r for r in train67 if r["kernel"] in t67.TYPE7_RUNTIME]
     runtime6 = t67.fit_balanced_ridge(rows6, "actual_runtime_ms", power=False)
-    runtime7 = t67.fit_balanced_ridge(rows7, "actual_runtime_ms", power=False)
+    # A single 9-feature Type7 ridge can become negative after correcting the
+    # source models because LULESH kernels span very different geometries.
+    # Keep a harmless, unused Type7 block in the machine model and fit one
+    # positive scalar against the native Type0 expression for each component.
+    runtime7 = {
+        "intercept": 1.0,
+        "coefficients": [0.0] * 9,
+        "selection": "unused; per-kernel positive LULESH multipliers",
+    }
     zero = {"intercept": 1.0, "coefficients": [0.0] * 9}
     placeholder, _ = t67.build_machine(model15, zero, zero, zero, zero, 1.0)
     _, placeholder_mach = t67.prepare_machine(
         genaspen, "amd_mi300a", placeholder, apps)
-    regular_rows = [r for r in train67 if r["kernel"] in t67.REGULAR_RUNTIME]
-    regular, regular_fit = t67.fit_regular_multiplier(
-        regular_rows, apps, genaspen / "aspen/tools/prediction/gpu_runtime_prediction",
-        placeholder_mach[regular_rows[0]["kernel"]], genaspen)
+    for kernel in t67.LULESH:
+        path = apps[kernel]
+        path.write_text(
+            install_lulesh_runtime_multiplier(
+                path.read_text(encoding="utf-8"), None
+            ),
+            encoding="utf-8",
+        )
+    per_kernel_runtime = {}
+    regular_fit = []
+    runtime_tool = genaspen / "aspen/tools/prediction/gpu_runtime_prediction"
+    for kernel in t67.LULESH:
+        kernel_rows = [r for r in train67 if r["kernel"] == kernel]
+        fitted, fitted_rows = t67.fit_regular_multiplier(
+            kernel_rows, apps, runtime_tool, placeholder_mach[kernel], genaspen
+        )
+        per_kernel_runtime[kernel] = fitted
+        regular_fit.extend(fitted_rows)
+        path = apps[kernel]
+        path.write_text(
+            install_lulesh_runtime_multiplier(
+                path.read_text(encoding="utf-8"), fitted["multiplier"]
+            ),
+            encoding="utf-8",
+        )
+    regular = {
+        "multiplier": 1.0,
+        "mode": "per-application positive LULESH multiplier",
+        "per_kernel": per_kernel_runtime,
+    }
     power6 = t67.fit_balanced_ridge(rows6, "actual_power_W", power=True)
     power7_rows = [r for r in train67 if r["kernel"] in t67.LULESH]
     power7 = t67.fit_balanced_ridge(power7_rows, "actual_power_W", power=True)
@@ -292,7 +363,12 @@ def main() -> int:
             path = resolve_model(model_root, external)
             text = path.read_text(encoding="utf-8")
             if "power_model_type" not in text:
-                path.write_text(t67.tag_model(text, internal), encoding="utf-8")
+                text = t67.tag_model(text, internal)
+            if internal in t67.LULESH:
+                text = install_lulesh_runtime_multiplier(
+                    text, per_kernel_runtime[internal]["multiplier"]
+                )
+            path.write_text(text, encoding="utf-8")
 
     predictions = []
     timing_rows = []
@@ -308,12 +384,12 @@ def main() -> int:
                 "-n", str(row["n"]), "-mach", "amd_mi300a",
             ], genaspen)
             elapsed = time.perf_counter() - started
-            metrics = parse_prediction(completed.stdout)
             stem = f"{method}_{row['kernel']}_n{row['n']}"
             raw = output / "predictions/raw"
             raw.mkdir(parents=True, exist_ok=True)
             (raw / f"{stem}.stdout.txt").write_text(completed.stdout, encoding="utf-8")
             (raw / f"{stem}.stderr.txt").write_text(completed.stderr, encoding="utf-8")
+            metrics = parse_prediction(completed.stdout)
             predictions.append({"method": method, "kernel": row["kernel"],
                                 "n": row["n"], **metrics})
             timing_rows.append({"stage": "predict", "method": method,

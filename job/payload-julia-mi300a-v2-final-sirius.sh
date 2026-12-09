@@ -40,8 +40,8 @@ baseline_job=53682
 check_success "$baseline_job"
 v2_model_job_list="${V2_MODEL_JOBS//:/,}"
 IFS=',' read -r -a v2_model_jobs <<< "$v2_model_job_list"
-[[ "${#v2_model_jobs[@]}" -eq 4 ]] || {
-    echo "expected four v2 model jobs, got: $V2_MODEL_JOBS" >&2
+[[ "${#v2_model_jobs[@]}" -ge 4 ]] || {
+    echo "expected at least four v2 model jobs, got: $V2_MODEL_JOBS" >&2
     exit 1
 }
 for id in "${v2_model_jobs[@]}"; do check_success "$id"; done
@@ -90,10 +90,10 @@ for method in ("julia", "jlir_llm"):
     target_root = result / "models" / method
     for kernel in kernels:
         bare = kernel.removeprefix("lulesh_")
-        names = (
+        names = tuple(dict.fromkeys((
             f"{bare}.aspen", f"{kernel}.aspen",
             f"{bare}_kernel.aspen", f"{kernel}_kernel.aspen",
-        )
+        )))
         found = [source_root / name for name in names if (source_root / name).is_file()]
         if len(found) != 1:
             raise SystemExit(f"{method} {kernel}: expected one v2 model, found {found}")
@@ -107,10 +107,26 @@ for method in ("julia", "jlir_llm"):
             destination = target_root / f"{bare}.aspen"
         shutil.copy2(found[0], destination)
 PY
+    cat "$source/input_snapshot/kernels.txt" \
+        >> "$result/input_snapshot/v2_overlay_kernels.txt"
     cp "$source/timings/commands.jsonl" "$result/generation/${id}_commands.jsonl"
     cp -a "$source/logs" "$result/generation/${id}_logs"
     cp -a "$source/input_snapshot/instructions" "$result/generation/${id}_instructions"
 done
+
+"$python_dist/bin/python3.13" - "$result/input_snapshot/v2_overlay_kernels.txt" <<'PY'
+import pathlib, sys
+observed = set(pathlib.Path(sys.argv[1]).read_text().split())
+expected = {
+    "gelu", "spmv", "spmm", "lulesh_fill_sig", "lulesh_integrateStress",
+    "lulesh_hgc", "lulesh_applyAccelerationBoundaryConditionsForNodes",
+    "lulesh_calcVelocityForNodes", "lulesh_calcPositionForNodes",
+    "lulesh_calcKinematicsForElems", "lulesh_fb",
+    "lulesh_calcMonotonicQGradientsForElems",
+}
+if not expected.issubset(observed):
+    raise SystemExit(f"missing v2 overlays: {sorted(expected - observed)}")
+PY
 
 "$python_dist/bin/python3.13" - "$result/input_snapshot/model_provenance.csv" \
     "$V2_MODEL_JOBS" <<'PY'

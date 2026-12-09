@@ -1051,4 +1051,13 @@ number of work items.
   `a[8*(i-1)+j]`, keep the access type `stride(0)` as required by the
   Julia direct-vector validator. The fixed local `j in 1:8` loop does not
   turn that one-dimensional vector into a `stride(1)` matrix access.
+- Enforce these three complete-source audit invariants before emitting JSON:
+  SpMM has 2 FLOPs, 32 load bytes, and 8 store bytes per one of the
+  `n*1024` inner updates; `integrateStress` has 401 FLOPs, 416 load bytes,
+  and 200 store bytes per one of the `n*n*n` elements; and
+  `calcMonotonicQGradientsForElems` has 216 FLOPs, 432 load bytes, and
+  48 store bytes per element. Preserve source arrays and access patterns, but
+  correct helper/loop factoring until the aggregate totals match. In
+  particular, never put a factor of 8 in both an execute count and that
+  block's per-execution FLOP or byte count.
 

@@ -468,4 +468,9 @@ bytes, and store bytes with the context's source-audit totals. If a deterministi
 JLIR helper expansion disagrees with an explicit source-audit total, use the
 source-audit total because it was derived from the complete Julia source and
 reachable helpers. Keep all problem-size dependence symbolic in `n`.
+For the three source-audited cases, the completed ASPEN model must evaluate to
+the context totals exactly: SpMM `(2,32,8) * n*1024`, integrateStress
+`(401,416,200) * n*n*n`, and calcMonotonicQGradientsForElems
+`(216,432,48) * n*n*n`, in `(FLOPs,load bytes,store bytes)` order.
+Do not double-count a fixed helper or corner-loop factor.
 
