@@ -153,7 +153,7 @@ cp "$reference/xscg/generation_sources/xsbench_kernel.cu" "$sources/xsbench.cu"
 "$ROCM_PATH/bin/hipify-perl" "$sources/xsbench.cu" > "$sources/xsbench.hip"
 context="$reference/xscg/generation_cases/cuda_direct/xsbench_n1400000000/config/application_context/xsbench.json"
 cp "$context" "$genaspen_work/examples/hip/application_context/xsbench.json"
-"$python_bin" - "$sources/xsbench.hip" "$genaspen_work/examples/hip/inputs_xsbench_general_v3.json" <<'PY'
+"$python_bin" - "$sources/xsbench.hip" "$genaspen_work/examples/hip/inputs_xsbench.json" <<'PY'
 import json, pathlib, sys
 source, output = map(pathlib.Path, sys.argv[1:])
 value = {
@@ -210,7 +210,7 @@ set +e
     --stage generate_cuda_xsbench --timing-jsonl "$result/timings/generation.jsonl" \
     --stdout "$generation_stdout" --stderr "$generation_stderr" --cwd "$genaspen_work" -- \
     "$uv_bin" run --no-sync src/agenticGenASPEN/agenticGenASPEN_cot.py \
-    --ollama --kernel xsbench --config examples/hip/inputs_xsbench_general_v3.json
+    --ollama --kernel xsbench --config examples/hip/inputs_xsbench.json
 generation_status=$?
 set -e
 if [[ "$generation_status" -ne 0 ]]; then
