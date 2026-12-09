@@ -1455,3 +1455,41 @@ GH1 CUDA direct（N=67）は99.128%/94.155%、GH1 JLIR+LLM（3点平均）は約
 - 展開結果: `results/julia_mi300a_general_final_53754/`
 - archive SHA-256:
   `eef67f26b539f3fdb63ac11c1eb694720dca8b9d79c2dac897ba593343a3e4e6`
+
+## 2026-12-09 XSBench CUDA-direct GH1 Type-6再生成・MI300A評価
+
+- 対象はXSBench CUDA-directだけとし、CGとは別のapplication modelを使用した。
+  Runtime分類はGH1の確定XSBenchモデルと生予測結果を参照し、MI300A native
+  `Type6 Ridge`へ合わせた。Type-6係数は、別々のSpMV、SpMM、XSBenchモデルの
+  学習行をbalanced fitした。PowerはXSBench専用4特徴モデルである。
+- Aspen application modelの直接修正は行っていない。既存instructionを複製し、
+  helper展開、application-context global role、非アフィンsparse access、record単位を
+  対象名・期待集計値なしの一般則として追加し、毎回モデルを再生成した。評価時の変更は
+  `param n`のサイズ代入だけである。
+- 不採用ジョブ: `53725`（対話expert待ち）、`53731`（helper work欠落）、`53738`
+  （application context未読込）、`53741`（sparse gatherをmatrix分類）、`53746`
+  （thread-local配列をglobal traffic化）、`53752`（全アクセスをdense化）、`53755`
+  （record field数とrecord byte sizeの二重計上）。各ジョブは最終監査で`FAILED`とした。
+- 成功ジョブ: `53759.pbs`、commit
+  `df3849002df851cdbc8911dd5164936eca33da37`、状態`SUCCESS`、全処理200秒。
+
+| target N | Runtime APE | Power APE | Energy APE |
+|---:|---:|---:|---:|
+| 33,554,432 | 0.995111% | 0.920302% | 0.083967% |
+| 134,217,728 | 0.497483% | 0.202739% | 0.293736% |
+| 402,653,184 | 0.402938% | 0.650685% | 0.250369% |
+| 3点MAPE | 0.631844% | 0.591242% | 0.209357% |
+
+- Type-6別モデルtarget Runtime MAPE: SpMV 1.930762%、SpMM 0.747311%、
+  XSBench 0.631957%。全3 targetでnative標準出力の`Type6 Ridge`を確認した。
+- 生成モデル静的精度: FLOP MAPE 4.186246%、MOP byte MAPE 0.000118%（11サイズ）。
+- XSBench学習サイズ: 1,048,576、4,194,304、16,777,216、67,108,864、
+  268,435,456、536,870,912、1,073,741,824、1,600,000,000。上記3 targetは学習外。
+- 生成モデルSHA-256 `0d922b69af0f08589d435cdd543ca3a0f90fd6391297ec718906408e9f5002af`。
+  生成直後モデルと評価入力モデルのハッシュ一致、semantic edits 0を確認した。
+- LLM accounting: input 34,332 token、output 10,494 token、記録LLM時間
+  100.765680秒、生成command時間139.063255秒。
+- archive: `results/xsbench_cuda_type6_regenerated_53759.tar.gz`
+- 展開結果: `results/xsbench_cuda_type6_regenerated_53759/`
+- archive SHA-256:
+  `facf9af50fd5870456dbb2d8163a2548fa0ed93d98f5db9e4b573309f00b4e4d`
