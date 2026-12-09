@@ -6,4 +6,4 @@ length(ARGS) == 5 || error(
 # include because of stricter world-age handling.
 include(ARGS[1])
 include(joinpath(@__DIR__, "lulesh_component_campaign.jl"))
-exit(run_lulesh_campaign_loaded(ARGS))
+exit(Base.invokelatest(run_lulesh_campaign_loaded, ARGS))
