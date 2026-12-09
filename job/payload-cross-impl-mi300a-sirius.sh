@@ -188,7 +188,8 @@ for item in 'train 67108864' 'target 33554432' 'target 134217728' 'target 402653
         interval="$result/measurement/raw/${stem}.interval.csv"
         if [[ "$implementation" == hip ]]; then
             iterations=$(( (100000000 + n - 1) / n ))
-            run_sampled "$stem" env POWER_MEASUREMENT_ONLY=1 POWER_INTERVAL_CSV="$interval" \
+            run_sampled "$stem" env POWER_MEASUREMENT_ONLY=1 POWER_TARGET_SECONDS=0.8 \
+                POWER_INTERVAL_CSV="$interval" \
                 "$bin/xsbench_hip_measure" -m event -s large -l "$n" -r "$iterations"
             "$python_dist/bin/python3.13" "$repo_root/cross_impl_mi300a/xscg_log_to_runtime.py" \
                 --log "$result/logs/${stem}.log" --phase "$phase" --output "$runtime"
@@ -229,6 +230,7 @@ sed -i "s#/home/k43012/20260630_genaspen/0_julia/jlir_aspen#$genaspen_work/jlir_
     "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_jlir+llm.py"
 for script in agenticGenASPEN_cot.py agenticGenASPEN_cot_julia.py 'agenticGenASPEN_cot_jlir+llm.py'; do
     "$python_bin" "$repo_root/type0/instrument_genaspen.py" "$genaspen_work/src/agenticGenASPEN/$script"
+    cp "$genaspen_work/src/agenticGenASPEN/$script" "$result/input_snapshot/$script"
 done
 
 "$python_bin" - "$ports" "$reference" "$genaspen_work/examples" <<'PY'
@@ -260,6 +262,7 @@ jlir = {
 for name,value in (("amd_hip.json",hip),("amd_julia.json",julia),("amd_jlir.json",jlir)):
  (out/name).write_text(json.dumps(value,indent=2)+"\n")
 PY
+cp "$genaspen_work/examples"/amd_*.json "$result/input_snapshot/"
 mkdir -p "$genaspen_work/examples/application_context"
 cp "$reference/xscg/generation_cases/cuda_direct/xsbench_n1400000000/config/application_context/xsbench.json" \
     "$genaspen_work/examples/application_context/"

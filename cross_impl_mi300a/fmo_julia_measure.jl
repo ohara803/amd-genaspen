@@ -39,18 +39,26 @@ function main()
                 runtime_ms > 0 && isfinite(runtime_ms) || error("invalid runtime")
                 repetitions = clamp(ceil(Int, min_seconds * 1000 / runtime_ms), 3, 200_000)
                 begin_s = monotonic_seconds()
-                for _ in 1:repetitions
-                    launch_nonbatch!(state, kernel)
+                total_repetitions = 0
+                end_s = begin_s
+                # A synchronized single launch includes host overhead that a
+                # queued batch amortizes. Extend whole batches based on the
+                # observed interval so the power sampler always has coverage.
+                while end_s - begin_s < min_seconds
+                    for _ in 1:repetitions
+                        launch_nonbatch!(state, kernel)
+                    end
+                    AMDGPU.synchronize()
+                    total_repetitions += repetitions
+                    end_s = monotonic_seconds()
                 end
-                AMDGPU.synchronize()
-                end_s = monotonic_seconds()
                 @printf(intervals, "%s,1,%.12f,%.12f,repeat\n",
                         String(kernel), begin_s, end_s)
                 @printf(runtime, "julia,fmo,%s,%s,%d,%d,%d,%.12f\n",
-                        String(kernel), phase, n, n, repetitions, runtime_ms)
+                        String(kernel), phase, n, n, total_repetitions, runtime_ms)
                 flush(runtime); flush(intervals)
                 @printf("MEASURED,julia,fmo,%s,%d,%.12f,%d\n",
-                        String(kernel), n, runtime_ms, repetitions)
+                        String(kernel), n, runtime_ms, total_repetitions)
             end
         end
     end

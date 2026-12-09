@@ -1024,3 +1024,13 @@ gather/reduction subtypeを分離することである。今回は追加ジョ�
 - 併せて、FMOのAspen `param n`は分子サイズNではなくP/Q/N^2/P^2の派生trip countで
   あるため、GH1サイズ別モデルをNで上書きしないよう評価処理を修正した。
 - GH1上のファイルは読み取り専用で確認し、変更していない。
+
+### 再投入 `53610.pbs`
+
+- GitHub commit: `acdfafb1f56b5fb60a1b3520b3f658419d7aca72`
+- Julia FMO N=24はlaunch geometry修正後、6カーネルすべて実行成功。
+- `ifc_clear`の電力区間が0.236秒となり、50 ms周期のサンプルが5点だけだったため、
+  最低8点を要求するmerge検査で停止した。
+- 単発runtime中央値から計算した反復数は同期・launch overheadを含み、非同期batchでは
+  同じ反復数が短時間で終わることが原因である。単発runtime値は維持し、電力区間だけ
+  monotonic実時間が指定秒数に達するまでbatchを追加する修正を行った。

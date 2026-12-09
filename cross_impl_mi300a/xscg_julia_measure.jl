@@ -27,12 +27,17 @@ function measure_launch(launch, min_seconds)
     runtime_ms = median(samples)
     iterations = clamp(ceil(Int, min_seconds * 1000 / runtime_ms), 1, 200_000)
     begin_s = monotonic_seconds()
-    for _ in 1:iterations
-        launch()
+    total_iterations = 0
+    end_s = begin_s
+    while end_s - begin_s < min_seconds
+        for _ in 1:iterations
+            launch()
+        end
+        AMDGPU.synchronize()
+        total_iterations += iterations
+        end_s = monotonic_seconds()
     end
-    AMDGPU.synchronize()
-    end_s = monotonic_seconds()
-    return runtime_ms, iterations, begin_s, end_s
+    return runtime_ms, total_iterations, begin_s, end_s
 end
 
 function allocate_cg(kernel, n)

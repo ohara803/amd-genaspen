@@ -38,16 +38,24 @@ int main(int argc, char** argv) {
       long long repetitions = std::max(3LL, std::min(200000LL,
           static_cast<long long>(std::ceil(min_seconds * 1000.0 / median))));
       const double started = monotonic_now();
-      for (long long repeat = 0; repeat < repetitions; ++repeat) state.launch(k);
-      CHECK(hipDeviceSynchronize());
-      const double stopped = monotonic_now();
+      long long total_repetitions = 0;
+      double stopped = started;
+      // A synchronized single-launch time includes more host overhead than a
+      // queued batch.  Extend whole batches until the observed monotonic
+      // interval itself is long enough for the 50 ms power sampler.
+      do {
+        for (long long repeat = 0; repeat < repetitions; ++repeat) state.launch(k);
+        CHECK(hipDeviceSynchronize());
+        total_repetitions += repetitions;
+        stopped = monotonic_now();
+      } while (stopped - started < min_seconds);
       intervals << names[k] << ",1," << std::setprecision(12) << started << ','
                 << stopped << ",repeat\n";
       runtime << "hip,fmo," << names[k] << ',' << phase << ',' << state.n << ','
-              << state.n << ',' << repetitions << ',' << std::setprecision(12)
+              << state.n << ',' << total_repetitions << ',' << std::setprecision(12)
               << median << '\n';
       std::cout << "MEASURED,hip,fmo," << names[k] << ',' << state.n << ','
-                << median << ',' << repetitions << std::endl;
+                << median << ',' << total_repetitions << std::endl;
     }
     return 0;
   } catch (const std::exception& error) {
