@@ -1,0 +1,163 @@
+#!/bin/bash
+set -euo pipefail
+
+#PBSWRAP MODULE rocm/7.2.0
+
+REPO_URL="https://github.com/ohara803/amd-genaspen.git"
+STAGE_NAME="pbswrap_stage_type0_20261125"
+
+cd "$PBSWRAP_WORK"
+stage_root="$PBSWRAP_SRC/$STAGE_NAME"
+genaspen_source="$stage_root/genaspen"
+uv_bin="$stage_root/bin/uv"
+python_dist="$stage_root/python"
+job_number="${PBS_JOBID%%.*}"
+result="$PBSWRAP_WORK/julia_phase2_final_${job_number}"
+genaspen_work="$PBSWRAP_WORK/genaspen_work"
+summary="$PBSWRAP_WORK/summary"
+mkdir -p "$result"/{input_snapshot,generation,logs,models/julia,models/jlir_llm} "$summary"
+exec > >(tee "$summary/run.log") 2>&1
+
+status=FAILED
+cleanup() {
+    set +e
+    printf '%s\n' "$status" > "$summary/JOB_STATUS.txt"
+    cp "$summary/run.log" "$result/logs/job.log" 2>/dev/null
+    tar -C "$PBSWRAP_WORK" -czf "$summary/julia_phase2_final_${job_number}.tar.gz" \
+        "$(basename "$result")"
+}
+trap cleanup EXIT
+
+declare -A measurement_jobs=(
+  [blas2]=53572 [blas3]=53578 [stencils]=53582 [type0b]=53587
+  [sparse]=53589 [type0a]=53590
+)
+declare -A model_jobs=(
+  [g06]=53579 [g04]=53580 [l03]=53581 [l04]=53583 [g05]=53585
+  [g03]=53586 [g02]=53588 [l02]=53591 [g01]=53592 [l01]=53593
+)
+lulesh_measure_job=53584
+
+check_success() {
+    local id="$1" path="$PBSWRAP_DATA/runs/${1}.pbs/work/summary/JOB_STATUS.txt"
+    [[ -f "$path" ]] || { echo "missing JOB_STATUS for $id" >&2; exit 1; }
+    [[ "$(tr -d '\r\n' < "$path")" == SUCCESS ]] || {
+        echo "upstream job $id was not successful" >&2; exit 1;
+    }
+}
+check_success 53508
+for id in "${measurement_jobs[@]}" "$lulesh_measure_job" "${model_jobs[@]}"; do
+    check_success "$id"
+done
+
+git clone --depth 1 --branch main --single-branch "$REPO_URL" repo
+repo_root="$PBSWRAP_WORK/repo"
+git -C "$repo_root" rev-parse HEAD | tee "$result/input_snapshot/repo_commit.txt"
+
+measurement_args=()
+axpy="$PBSWRAP_DATA/runs/53508.pbs/work/julia_jlir_axpy_53508/measurement/measurements.csv"
+test -s "$axpy"; measurement_args+=(--measurement "$axpy")
+for group in blas2 blas3 stencils type0b sparse type0a; do
+    id="${measurement_jobs[$group]}"
+    path="$PBSWRAP_DATA/runs/${id}.pbs/work/julia_phase2_measure_${group}_${id}/measurement/measurements.csv"
+    test -s "$path"; measurement_args+=(--measurement "$path")
+done
+lulesh="$PBSWRAP_DATA/runs/${lulesh_measure_job}.pbs/work/julia_phase2_lulesh_measure_${lulesh_measure_job}/measurement/measurements.csv"
+test -s "$lulesh"; measurement_args+=(--measurement "$lulesh")
+
+cp "$PBSWRAP_DATA/runs/53508.pbs/work/genaspen_work/julia_aspen/axpy_kernel.aspen" \
+    "$result/models/julia/"
+cp "$PBSWRAP_DATA/runs/53508.pbs/work/genaspen_work/jlir_aspen/axpy.aspen" \
+    "$result/models/jlir_llm/"
+cp "$PBSWRAP_DATA/runs/53508.pbs/work/julia_jlir_axpy_53508/timings/commands.jsonl" \
+    "$result/generation/53508_axpy_commands.jsonl"
+
+for group in g06 g04 l03 l04 g05 g03 g02 l02 g01 l01; do
+    id="${model_jobs[$group]}"
+    source="$PBSWRAP_DATA/runs/${id}.pbs/work/julia_phase2_models_${group}_${id}"
+    cp -a "$source/models/julia/." "$result/models/julia/"
+    cp -a "$source/models/jlir_llm/." "$result/models/jlir_llm/"
+    cp "$source/timings/commands.jsonl" "$result/generation/${id}_${group}_commands.jsonl"
+    cp -a "$source/logs" "$result/generation/${id}_${group}_logs"
+    debug="$PBSWRAP_DATA/runs/${id}.pbs/work/genaspen_work/generation_debug"
+    [[ -d "$debug" ]] && cp -a "$debug" "$result/generation/${id}_${group}_generation_debug"
+done
+
+[[ "$(find "$result/models/julia" -type f -name '*.aspen' | wc -l)" -eq 31 ]]
+[[ "$(find "$result/models/jlir_llm" -type f -name '*.aspen' | wc -l)" -eq 31 ]]
+
+mkdir -p "$genaspen_work/kernels"
+for item in aspen src llm_assistants examples cache paper; do
+    cp -a "$genaspen_source/$item" "$genaspen_work/"
+done
+cp "$genaspen_source/config.py" "$genaspen_source/pyproject.toml" \
+    "$genaspen_source/uv.lock" "$genaspen_work/"
+cp "$genaspen_source/kernels/kernel_pairs.yaml" \
+    "$genaspen_source/kernels/run_kernel_size_energy_julia.py" \
+    "$genaspen_source/kernels/run_kernel_size_energy_jlir.py" \
+    "$genaspen_work/kernels/"
+mkdir -p "$genaspen_work/.venv/bin"
+ln -s "$python_dist/bin/python3.13" "$genaspen_work/.venv/bin/python"
+ln -s python "$genaspen_work/.venv/bin/python3"
+ln -s python "$genaspen_work/.venv/bin/python3.13"
+ln -s "$genaspen_source/.venv/lib" "$genaspen_work/.venv/lib"
+cp "$genaspen_source/.venv/pyvenv.cfg" "$genaspen_work/.venv/pyvenv.cfg"
+sed -i "s#^home =.*#home = $python_dist/bin#" "$genaspen_work/.venv/pyvenv.cfg"
+
+cp -a "$result/models/julia" "$genaspen_work/julia_aspen"
+cp -a "$result/models/jlir_llm" "$genaspen_work/jlir_aspen"
+sed -i "s#/home/k43012/20260630_genaspen/0_julia/julia_aspen#$genaspen_work/julia_aspen#g" \
+    "$genaspen_work/kernels/run_kernel_size_energy_julia.py"
+sed -i "s#/home/k43012/20260630_genaspen/0_julia/jlir_aspen#$genaspen_work/jlir_aspen#g" \
+    "$genaspen_work/kernels/run_kernel_size_energy_jlir.py"
+
+cp "$genaspen_work/aspen/models/machine/sockets/amd_mi300a.aspen" \
+    "$result/input_snapshot/amd_mi300a.base.aspen"
+patch -p1 -d "$genaspen_work" < "$repo_root/type1_5/runtime_type3_multiplier.patch"
+"$genaspen_work/.venv/bin/python" \
+    "$repo_root/type6_7/patch_prediction_sources.py" "$genaspen_work"
+make -C "$genaspen_work/aspen/tools/prediction" \
+    TOPDIR="$genaspen_work/aspen" -B gpu_runtime_prediction gpu_power_prediction
+
+export PATH="$(dirname "$uv_bin"):$PATH"
+export PYTHONPATH="$genaspen_work:$genaspen_work/src"
+export PYTHONDONTWRITEBYTECODE=1 UV_PYTHON_DOWNLOADS=never
+started="$(date +%s)"
+"$genaspen_work/.venv/bin/python" \
+    "$repo_root/julia_amd/calibrate_and_evaluate_phase2.py" \
+    --repo "$repo_root" --genaspen "$genaspen_work" \
+    --base-machine "$result/input_snapshot/amd_mi300a.base.aspen" \
+    --julia-models "$genaspen_work/julia_aspen" \
+    --jlir-models "$genaspen_work/jlir_aspen" \
+    "${measurement_args[@]}" --output "$result" --uv "$uv_bin" \
+    2>&1 | tee "$result/logs/calibration_and_evaluation.log"
+ended="$(date +%s)"
+printf '{"stage":"calibration_and_evaluation","elapsed_seconds":%d}\n' \
+    "$((ended-started))" > "$result/timings/final_stage.jsonl"
+
+"$genaspen_work/.venv/bin/python" - "$result/generation" "$result/generation_token_time_summary.json" <<'PY'
+import json, pathlib, sys
+root, output = map(pathlib.Path, sys.argv[1:])
+commands=[]
+for path in root.glob("*_commands.jsonl"):
+    for line in path.read_text().splitlines():
+        if line.strip(): commands.append(json.loads(line))
+metadata=[]
+for path in root.rglob("*_metadata.json"):
+    try: metadata.append(json.loads(path.read_text()))
+    except Exception: pass
+summary={
+  "command_records": len(commands),
+  "command_elapsed_seconds": sum(float(x.get("elapsed_seconds",0)) for x in commands),
+  "metadata_records": len(metadata),
+  "prompt_tokens": sum(int(x.get("prompt_eval_count") or x.get("prompt_tokens") or 0) for x in metadata),
+  "completion_tokens": sum(int(x.get("eval_count") or x.get("completion_tokens") or 0) for x in metadata),
+  "metadata_elapsed_seconds": sum(float(x.get("elapsed_seconds") or 0) for x in metadata),
+}
+output.write_text(json.dumps(summary,indent=2)+"\n")
+PY
+
+test -s "$result/evaluation/mape_summary.csv"
+find "$result" -type f -exec sha256sum {} + > "$result/SHA256SUMS.txt"
+status=SUCCESS
+echo JULIA_PHASE2_FINAL_SUCCESS
