@@ -139,6 +139,18 @@ max_n = {
     "stencil_2d": 24576, "laplace": 24576, "stencil_3d": 700,
     "spmv": 16000000, "spmm": 16000000,
 }
+launch_extent = {
+    "gelu": "n", "spmv": "n", "spmm": "n",
+    "lulesh_fill_sig": "n*n*n",
+    "lulesh_integrateStress": "n*n*n",
+    "lulesh_hgc": "n*n*n",
+    "lulesh_applyAccelerationBoundaryConditionsForNodes": "(n+1)*(n+1)",
+    "lulesh_calcVelocityForNodes": "(n+1)*(n+1)*(n+1)",
+    "lulesh_calcPositionForNodes": "(n+1)*(n+1)*(n+1)",
+    "lulesh_calcKinematicsForElems": "n*n*n",
+    "lulesh_fb": "n*n*n",
+    "lulesh_calcMonotonicQGradientsForElems": "n*n*n",
+}
 generic_julia, generic_jlir = {}, {}
 context_julia, context_jlir = {}, {}
 for key in kernels:
@@ -153,7 +165,12 @@ for key in kernels:
         n = max_n[key]
     if not julia_file.is_file() or not jlir_file.is_file():
         raise SystemExit(f"missing input for {key}: {julia_file} {jlir_file}")
-    common = {"device": "amd_mi300a", "metrics": ["flops", "loads", "stores", "runtime"], "n": n}
+    common = {
+        "device": "amd_mi300a",
+        "metrics": ["flops", "loads", "stores", "runtime"],
+        "n": n,
+        "execution_count": launch_extent[key],
+    }
     direct = {"kernel_file": str(julia_file), **common}
     lowered = {"kernel_file": str(jlir_file), "julia_file": str(julia_file), **common}
     if key == "gelu":
