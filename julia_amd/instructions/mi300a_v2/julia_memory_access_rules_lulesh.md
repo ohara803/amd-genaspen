@@ -58,9 +58,9 @@ One label is shared by reads/writes in each target. For mixed patterns use
 sparse > stencil (highest dimension) > stride(n) > stride(1) > stride(0).
 If a helper target has several global callers, combine their patterns by this
 same convention. Other target IDs remain independent.
-## MI300A v2 clarification
+## MI300A v2 general clarification
 
-LULESH connectivity and symmetry arrays contain 4-byte integer indices.
-Classify the arrays reached through those values as `stride(sparse)`, and do
-not confuse local tuples returned by helper functions with global arrays.
+Classify loaded-index accesses as indirect regardless of the index type or
+array name. Preserve the declared width of the index value, and do not confuse
+local tuples or thread-local temporary storage with global arrays.
 

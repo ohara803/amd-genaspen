@@ -998,22 +998,21 @@ end
 For this source, check these fields together before emitting JSON: threads `n`, update executions `n*(n+1)/2`, and matrix `a` load/store `stride(1)`. A draft with threads `n*n` or `n*(n+1)/2`, or with `a` as `stride(0)`, contradicts the selected mapping; correct the draft before output.
 
 Equivalent ordinary-loop syntax or ordinary sequential rectangular loops guarded by `j <= i`, with no other work, use the same mapping only when `j` is not an explicit GPU coordinate. Preserve variable renaming and scalar index aliases. If both `i` and `j` are independently derived from GPU axes, keep the rectangular logical launch (`n*n` for two size-`n` axes) and use the triangular count only for the guarded execute block. This example does not authorize changing an explicit GPU mapping, native multidimensional layout, additional output dimensions, arithmetic, or source load scopes. In particular, only count two inner-loop loads from `b` when both array reads occur there; an actual scalar load before the loop remains in its own outer-frequency block.
-## MI300A v2 source-audit corrections
+## MI300A v2 general source-semantics clarifications
 
-These are source-language corrections, not hardware-specific scaling factors.
-Apply them only when the named Julia source construct is present.
+Apply these rules to any Julia kernel without relying on its name or on an
+expected aggregate operation count.
 
-- Count the supplied `gelu_kernel!` expression as 9 floating-point operations
-  per in-bounds element under this project's convention: the transcendental
-  `tanh` call counts once, and constants/assignments do not add operations.
-- Preserve declared or application-context element widths. In particular,
-  COO `row` and `col` arrays are 4-byte `Int32`/`Int_t`, while `vals`, `vec`,
-  and `res` are 8-byte floating-point arrays. Never infer array width from the
-  target machine.
-- A Julia `CUDA.@atomic dst[index] += value` is read-modify-write: count one
-  floating-point addition, one load of `dst[index]`, and one store to it.
-  Count the multiplication producing `value` separately.
-- In the supplied SpMM source, the fixed `NUM_VECS = 1024` loop is part of the
-  execution count. Memory references lexically inside that loop execute
-  `n*1024` times; do not collapse the loop or drop the atomic destination read.
+- Derive execution counts from the source control flow. Preserve compile-time
+  constants and fixed or symbolic loop bounds; do not replace them with a
+  guessed problem-size factor.
+- Preserve element widths from source declarations or neutral type metadata.
+  Do not infer an application's data type from the target machine.
+- Treat every atomic or non-atomic compound update as read-modify-write: count
+  the destination read, the destination write, and the arithmetic expressed by
+  the update exactly once.
+- Count memory references and arithmetic at their lexical execution scope.
+  A surrounding loop or helper-call multiplicity applies once, and only once.
+- Use the existing project-wide FLOP convention consistently for ordinary and
+  transcendental operations. Do not inject a kernel-specific expected total.
 

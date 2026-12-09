@@ -293,9 +293,10 @@ model <kernel_name> {
     }
 }
 ```
-## MI300A v2 translation correction
+## MI300A v2 general translation correction
 
-Preserve JSON-IR execution counts and source element widths exactly. A 4-byte
-integer index load must use a 4-byte size parameter; do not rewrite it as
-`sizeof_double`. Preserve an atomic destination as both load and store.
+Preserve JSON-IR execution counts and source-declared element widths exactly.
+Integer and floating-point widths must remain distinct when their declarations
+differ. Preserve every compound-update destination as both a load and a store.
+Do not alter the model to match an expected kernel-specific aggregate.
 

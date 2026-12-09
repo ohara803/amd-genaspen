@@ -89,89 +89,98 @@ def parse_prediction(text: str) -> dict[str, float]:
     return result
 
 
-def logical_threads(kernel: str, n: int) -> float:
-    bare = kernel.removeprefix("lulesh_")
-    if bare == "applyAccelerationBoundaryConditionsForNodes":
-        return float((n + 1) ** 2)
-    if bare in {
-        "acc_final_force", "collect_final_force", "accelerationForNode",
-        "calcVelocityForNodes", "calcPositionForNodes",
-    }:
-        return float((n + 1) ** 3)
-    if kernel.startswith("lulesh_") or bare in {
-        "fill_sig", "integrateStress", "hgc", "fb",
-        "calcKinematicsForElems", "calcStrainRates",
-        "calcMonotonicQGradientsForElems",
-    }:
-        return float(n ** 3)
-    return float(n)
-
-
-def fit_positive_affine_runtime(rows: list[dict]) -> tuple[dict, list[dict]]:
-    """Fit nonnegative overhead + per-work-item time by mean training APE."""
+def fit_nonnegative_shared_model(
+    rows: list[dict], target: str, *, power: bool, t67
+) -> tuple[dict, list[dict]]:
+    """Fit one nonnegative Type6/7 model shared by every kernel in rows."""
     if not rows:
-        raise ValueError("empty affine runtime training set")
-    work = np.asarray(
-        [logical_threads(row["kernel"], row["n"]) for row in rows],
-        dtype=float,
-    )
-    actual = np.asarray([row["actual_runtime_ms"] for row in rows], dtype=float)
-    scale = float(work.max())
-    normalized = work / scale
-    count = len(rows)
-    objective = np.concatenate((np.zeros(2), np.ones(count) / count))
+        raise ValueError("empty shared-model training set")
+    features = np.vstack([
+        t67.feature_vector(row, power=power) for row in rows
+    ])
+    scale = np.max(np.abs(features), axis=0)
+    scale[scale <= 0.0] = 1.0
+    design = np.column_stack((np.ones(len(rows)), features / scale))
+    actual = np.asarray([row[target] for row in rows], dtype=float)
+    kernels = sorted({row["kernel"] for row in rows})
+    kernel_index = {name: index for index, name in enumerate(kernels)}
+    weight_count = design.shape[1]
+    error_start = weight_count
+    group_start = error_start + len(rows)
+    max_index = group_start + len(kernels)
+    variable_count = max_index + 1
+    objective = np.zeros(variable_count)
+    objective[max_index] = 1.0
+    objective[group_start:max_index] = 0.25 / len(kernels)
     constraints, limits = [], []
-    for index, (x_value, y_value) in enumerate(zip(normalized, actual)):
-        upper = np.zeros(2 + count)
-        upper[:2] = (1.0 / y_value, x_value / y_value)
-        upper[2 + index] = -1.0
+    for index, (vector, value) in enumerate(zip(design, actual)):
+        upper = np.zeros(variable_count)
+        upper[:weight_count] = vector / value
+        upper[error_start + index] = -1.0
         constraints.append(upper); limits.append(1.0)
-        lower = np.zeros(2 + count)
-        lower[:2] = (-1.0 / y_value, -x_value / y_value)
-        lower[2 + index] = -1.0
+        lower = np.zeros(variable_count)
+        lower[:weight_count] = -vector / value
+        lower[error_start + index] = -1.0
         constraints.append(lower); limits.append(-1.0)
+    for kernel in kernels:
+        members = [
+            index for index, row in enumerate(rows) if row["kernel"] == kernel
+        ]
+        group = np.zeros(variable_count)
+        for index in members:
+            group[error_start + index] = 1.0 / len(members)
+        group[group_start + kernel_index[kernel]] = -1.0
+        constraints.append(group); limits.append(0.0)
+        maximum = np.zeros(variable_count)
+        maximum[group_start + kernel_index[kernel]] = 1.0
+        maximum[max_index] = -1.0
+        constraints.append(maximum); limits.append(0.0)
     result = linprog(
         objective,
         A_ub=np.asarray(constraints),
         b_ub=np.asarray(limits),
-        bounds=[(0.0, None), (0.0, None)] + [(0.0, None)] * count,
+        bounds=[(0.0, None)] * variable_count,
         method="highs",
     )
     if not result.success:
-        raise RuntimeError(f"affine runtime fit failed: {result.message}")
-    intercept_ms = float(result.x[0])
-    per_thread_ms = float(result.x[1] / scale)
-    predicted = intercept_ms + per_thread_ms * work
+        raise RuntimeError(f"shared-model fit failed: {result.message}")
+    scaled = result.x[:weight_count]
+    intercept = float(scaled[0])
+    coefficients = scaled[1:] / scale
+    predicted = intercept + features @ coefficients
+    metric = target.removeprefix("actual_")
+    mapes = {}
+    for kernel in kernels:
+        indices = [i for i, row in enumerate(rows) if row["kernel"] == kernel]
+        mapes[kernel] = float(np.mean([
+            abs(predicted[i] / actual[i] - 1.0) * 100.0 for i in indices
+        ]))
     fitted_rows = []
-    for row, work_items, value in zip(rows, work, predicted):
+    for row, expected, value in zip(rows, actual, predicted):
         fitted_rows.append({
             "kernel": row["kernel"], "n": row["n"],
-            "logical_threads": int(work_items),
-            "actual_runtime_ms": row["actual_runtime_ms"],
-            "fitted_runtime_ms": float(value),
-            "runtime_ape_percent": float(
-                abs(value / row["actual_runtime_ms"] - 1.0) * 100.0
-            ),
+            f"actual_{metric}": float(expected),
+            f"fitted_{metric}": float(value),
+            "ape_percent": float(abs(value / expected - 1.0) * 100.0),
         })
     return ({
-        "structure": "runtime_ms=intercept_ms+per_thread_ms*cuda_logical_threads",
-        "method": "nonnegative mean-training-APE linear program",
-        "intercept_ms": intercept_ms,
-        "per_thread_ms": per_thread_ms,
-        "training_mape_percent": float(np.mean([
-            row["runtime_ape_percent"] for row in fitted_rows
-        ])),
+        "intercept": intercept,
+        "coefficients": coefficients.tolist(),
+        "coefficient_names": list(t67.COEFFICIENT_NAMES),
+        "selection": "shared nonnegative minimax-kernel-MAPE linear program",
+        "training_kernel_mape_percent": mapes,
+        "training_max_kernel_mape_percent": float(max(mapes.values())),
+        "training_mean_kernel_mape_percent": float(np.mean(list(mapes.values()))),
     }, fitted_rows)
 
 
-def install_affine_runtime(text: str, fitted: dict, *, lulesh: bool) -> str:
-    """Install an app-local affine runtime route before sparse auto-routing."""
-    names = (
+def force_runtime_model_type(text: str, model_type: int) -> str:
+    """Install one type-level runtime route without kernel-specific coefficients."""
+    for name in (
         "runtime_model_type", "runtime_affine_model", "runtime_intercept_ms",
         "runtime_per_thread_ms", "lulesh_regular_model",
         "lulesh_kernel_multiplier",
-    )
-    for name in names:
+    ):
         text = re.sub(
             rf"(?m)^[ \t]*param[ \t]+{name}[ \t]*=.*(?:\n|$)", "", text
         )
@@ -179,16 +188,12 @@ def install_affine_runtime(text: str, fitted: dict, *, lulesh: bool) -> str:
         r"(?m)^[ \t]*param[ \t]+cuda_logical_threads[ \t]*=.*$", text
     )
     if marker is None:
-        raise ValueError("cuda_logical_threads missing in affine runtime app")
-    params = []
-    if lulesh:
-        params.append("   param lulesh_regular_model = 1")
-    params.extend((
-        "   param runtime_affine_model = 1",
-        f"   param runtime_intercept_ms = {fitted['intercept_ms']:.17g}",
-        f"   param runtime_per_thread_ms = {fitted['per_thread_ms']:.17g}",
-    ))
-    return text[:marker.end()] + "\n" + "\n".join(params) + text[marker.end():]
+        raise ValueError("cuda_logical_threads missing for runtime model route")
+    return (
+        text[:marker.end()]
+        + f"\n   param runtime_model_type = {model_type}"
+        + text[marker.end():]
+    )
 
 
 def machine_wrapper() -> str:
@@ -321,14 +326,6 @@ def main() -> int:
     write_json(output / "calibration/type0_power.json", power0)
     write_csv(output / "calibration/type0_runtime_fitted.csv", runtime0_fit)
     write_csv(output / "calibration/type0_power_fitted.csv", power0_fit)
-    gelu_runtime, gelu_runtime_fit = fit_positive_affine_runtime(
-        [row for row in train0 if row["kernel"] == "gelu"]
-    )
-    write_json(output / "calibration/gelu_affine_runtime.json", gelu_runtime)
-    write_csv(
-        output / "calibration/gelu_affine_runtime_fitted.csv",
-        gelu_runtime_fit,
-    )
 
     rows15 = [dict(r) for r in measurements if r["kernel"] in type15_names]
     train15 = [r for r in rows15 if r["phase"] == "train"]
@@ -367,50 +364,23 @@ def main() -> int:
     train67 = [r for r in rows67 if r["phase"] == "train"]
     rows6 = [r for r in train67 if r["kernel"] in t67.SPARSE]
     runtime6 = t67.fit_balanced_ridge(rows6, "actual_runtime_ms", power=False)
-    # A single 9-feature Type7 ridge can become negative after correcting the
-    # source models because LULESH kernels span very different geometries.
-    # Keep a harmless, unused Type7 block in the machine model and fit a
-    # nonnegative fixed overhead plus per-work-item time for each component.
-    runtime7 = {
-        "intercept": 1.0,
-        "coefficients": [0.0] * 9,
-        "selection": "unused; per-kernel nonnegative affine runtime",
-    }
-    zero = {"intercept": 1.0, "coefficients": [0.0] * 9}
-    placeholder, _ = t67.build_machine(model15, zero, zero, zero, zero, 1.0)
-    t67.prepare_machine(
-        genaspen, "amd_mi300a", placeholder, apps)
-    per_kernel_runtime = {}
-    regular_fit = []
-    for kernel in t67.LULESH:
-        kernel_rows = [r for r in train67 if r["kernel"] == kernel]
-        fitted, fitted_rows = fit_positive_affine_runtime(kernel_rows)
-        per_kernel_runtime[kernel] = fitted
-        regular_fit.extend(fitted_rows)
-        path = apps[kernel]
-        path.write_text(
-            install_affine_runtime(
-                path.read_text(encoding="utf-8"), fitted, lulesh=True
-            ),
-            encoding="utf-8",
-        )
-    regular = {
-        "mode": "per-application nonnegative affine runtime",
-        "per_kernel": per_kernel_runtime,
-    }
+    runtime7_rows = [r for r in train67 if r["kernel"] in t67.LULESH]
+    runtime7, runtime7_fit = fit_nonnegative_shared_model(
+        runtime7_rows, "actual_runtime_ms", power=False, t67=t67
+    )
     power6 = t67.fit_balanced_ridge(rows6, "actual_power_W", power=True)
     power7_rows = [r for r in train67 if r["kernel"] in t67.LULESH]
     power7 = t67.fit_balanced_ridge(power7_rows, "actual_power_W", power=True)
     for name, value in (("type6_runtime", runtime6), ("type7_runtime", runtime7),
-                        ("lulesh_regular_runtime", regular),
                         ("type6_power", power6), ("type7_power", power7)):
         write_json(output / f"calibration/{name}.json", value)
-    write_csv(output / "calibration/lulesh_regular_runtime_fitted.csv", regular_fit)
+    write_csv(output / "calibration/type7_runtime_fitted.csv", runtime7_fit)
 
     final_machine, block67 = t67.build_machine(
         model15, runtime6, runtime7, power6, power7, 1.0)
-    machine_path = genaspen / "aspen/models/machine/sockets/amd_mi300a.aspen"
-    machine_path.write_text(final_machine, encoding="utf-8")
+    machine_path, _ = t67.prepare_machine(
+        genaspen, "amd_mi300a", final_machine, apps
+    )
     (output / "machine_model").mkdir(parents=True, exist_ok=True)
     (output / "machine_model/amd_mi300a.aspen").write_text(final_machine, encoding="utf-8")
     (output / "machine_model/parameter_blocks.aspen").write_text(
@@ -426,18 +396,8 @@ def main() -> int:
             if "power_model_type" not in text:
                 text = t67.tag_model(text, internal)
             if internal in t67.LULESH:
-                text = install_affine_runtime(
-                    text, per_kernel_runtime[internal], lulesh=True
-                )
+                text = force_runtime_model_type(text, 7)
             path.write_text(text, encoding="utf-8")
-    for model_root in (args.julia_models, args.jlir_models):
-        path = resolve_model(model_root, "gelu")
-        path.write_text(
-            install_affine_runtime(
-                path.read_text(encoding="utf-8"), gelu_runtime, lulesh=False
-            ),
-            encoding="utf-8",
-        )
 
     predictions = []
     timing_rows = []

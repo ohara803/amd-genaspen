@@ -458,21 +458,12 @@ operation must have a corresponding data declaration.
 
 When Application Context is absent, preserve the
 existing array declaration conventions.
-## MI300A v2 translation correction
+## MI300A v2 general translation correction
 
-The application context is authoritative for symbolic launch domains and array
-element widths. Use 4 bytes for `Int32`, `Int_t`, and `Index_t`, and 8 bytes for
-`Float64`, `double`, and `Real_t`. Preserve atomic read-modify-write as both a
-load and a store. Before returning the model, compare aggregate FLOPs, load
-bytes, and store bytes with the context's source-audit totals. If a deterministic
-JLIR helper expansion disagrees with an explicit source-audit total, use the
-source-audit total because it was derived from the complete Julia source and
-reachable helpers. Keep all problem-size dependence symbolic in `n`.
-For the source-audited cases, the completed ASPEN model must evaluate to
-the context totals exactly: SpMM `(2,32,8) * n*1024`, integrateStress
-`(401,416,200) * n*n*n`, and calcMonotonicQGradientsForElems
-`(216,432,48) * n*n*n`, in `(FLOPs,load bytes,store bytes)` order.
-Also enforce calcKinematicsForElems `(542,432,48) * n*n*n` and fb
-`(798,632,192) * n*n*n` in the same order.
-Do not double-count a fixed helper or corner-loop factor.
+Preserve symbolic launch domains, source-declared element widths, compound
+read-modify-write accesses, and the lexical multiplicity of loops and helper
+calls. When deterministic lowering and a source-level interpretation disagree,
+resolve the discrepancy by tracing definitions and control flow, not by using a
+known aggregate result. Do not add kernel-specific operation totals or scaling
+factors to the ASPEN model.
 

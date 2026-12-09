@@ -78,6 +78,21 @@ python_bin="$genaspen_work/.venv/bin/python"
 mkdir -p "$genaspen_work/julia_aspen" "$genaspen_work/jlir_aspen"
 instruction_root="$repo_root/julia_amd/instructions/mi300a_v2"
 mkdir -p "$result/input_snapshot/instructions"/{original,mi300a_v2,diff}
+"$python_bin" - "$instruction_root/application_context.json" <<'PY'
+import json, pathlib, sys
+path = pathlib.Path(sys.argv[1])
+context = json.loads(path.read_text())
+forbidden = {
+    "kernel_execution_counts", "source_audit_totals_per_logical_item",
+    "array_layouts",
+}
+present = forbidden.intersection(context)
+if present:
+    raise SystemExit(f"non-general application context keys: {sorted(present)}")
+PY
+printf '%s\n' \
+    'general source-semantics instructions; no kernel-specific reference totals' \
+    > "$result/input_snapshot/conversion_policy.txt"
 for prompt in json_ir_kernel_rules_julia.md \
               json_ir_kernel_rules_julia_lulesh.md \
               aspen_rules.md aspen_rules_lulesh.md \

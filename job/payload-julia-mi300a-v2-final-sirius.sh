@@ -40,8 +40,6 @@ baseline_job=53682
 check_success "$baseline_job"
 v2_model_job_list="${V2_MODEL_JOBS//:/,}"
 IFS=',' read -r -a v2_model_jobs <<< "$v2_model_job_list"
-jlir_only_job_list=",${JLIR_ONLY_MODEL_JOBS:-},"
-jlir_only_job_list="${jlir_only_job_list//:/,}"
 [[ "${#v2_model_jobs[@]}" -ge 4 ]] || {
     echo "expected at least four v2 model jobs, got: $V2_MODEL_JOBS" >&2
     exit 1
@@ -72,11 +70,8 @@ cp "$baseline/static_audit/per_model.csv" "$result/input_snapshot/baseline_stati
 cp -a "$baseline/models/julia/." "$result/models/julia/"
 cp -a "$baseline/models/jlir_llm/." "$result/models/jlir_llm/"
 measurement_args=(--measurement "$result/input_snapshot/combined_measurements.csv")
-printf 'job_id,overlay_mode\n' > "$result/input_snapshot/v2_overlay_modes.csv"
 
 for id in "${v2_model_jobs[@]}"; do
-    overlay_mode=both
-    [[ "$jlir_only_job_list" == *",${id},"* ]] && overlay_mode=jlir_only
     archives=("$PBSWRAP_DATA/runs/${id}.pbs/work/summary/"/julia_mi300a_v2_models_*_${id}.tar.gz)
     [[ "${#archives[@]}" -eq 1 && -s "${archives[0]}" ]] || {
         echo "expected one model archive for $id, found ${archives[*]}" >&2
@@ -86,13 +81,11 @@ for id in "${v2_model_jobs[@]}"; do
     tar -xzf "$archive" -C "$model_stage"
     base="$(basename "$archive" .tar.gz)"
     source="$model_stage/$base"
-    "$python_dist/bin/python3.13" - "$source" "$result" "$overlay_mode" <<'PY'
+    "$python_dist/bin/python3.13" - "$source" "$result" <<'PY'
 import pathlib, shutil, sys
-source, result = map(pathlib.Path, sys.argv[1:3])
-overlay_mode = sys.argv[3]
+source, result = map(pathlib.Path, sys.argv[1:])
 kernels = (source / "input_snapshot/kernels.txt").read_text().split()
-methods = ("jlir_llm",) if overlay_mode == "jlir_only" else ("julia", "jlir_llm")
-for method in methods:
+for method in ("julia", "jlir_llm"):
     source_root = source / "models" / method
     target_root = result / "models" / method
     for kernel in kernels:
@@ -114,8 +107,6 @@ for method in methods:
             destination = target_root / f"{bare}.aspen"
         shutil.copy2(found[0], destination)
 PY
-    printf '%s,%s\n' "$id" "$overlay_mode" \
-        >> "$result/input_snapshot/v2_overlay_modes.csv"
     cat "$source/input_snapshot/kernels.txt" \
         >> "$result/input_snapshot/v2_overlay_kernels.txt"
     cp "$source/timings/commands.jsonl" "$result/generation/${id}_commands.jsonl"
@@ -152,7 +143,7 @@ targets = [
 with output.open("w", newline="") as stream:
     writer = csv.writer(stream)
     writer.writerow(["kernel", "julia_model", "jlir_llm_model", "source_jobs"])
-    writer.writerows((kernel, "MI300A v2 regenerated", "MI300A v2 regenerated", jobs)
+    writer.writerows((kernel, "MI300A general regenerated", "MI300A general regenerated", jobs)
                      for kernel in targets)
 PY
 

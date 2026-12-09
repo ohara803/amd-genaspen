@@ -1028,39 +1028,24 @@ end
 For this source, check these fields together before emitting JSON: threads `n`, update executions `n*(n+1)/2`, and matrix `a` load/store `stride(1)`. A draft with threads `n*n` or `n*(n+1)/2`, or with `a` as `stride(0)`, contradicts the selected mapping; correct the draft before output.
 
 Equivalent ordinary-loop syntax or ordinary sequential rectangular loops guarded by `j <= i`, with no other work, use the same mapping only when `j` is not an explicit GPU coordinate. Preserve variable renaming and scalar index aliases. If both `i` and `j` are independently derived from GPU axes, keep the rectangular logical launch (`n*n` for two size-`n` axes) and use the triangular count only for the guarded execute block. This example does not authorize changing an explicit GPU mapping, native multidimensional layout, additional output dimensions, arithmetic, or source load scopes. In particular, only count two inner-loop loads from `b` when both array reads occur there; an actual scalar load before the loop remains in its own outer-frequency block.
-## MI300A v2 source-audit corrections
+## MI300A v2 general source-semantics clarifications
 
-Treat the supplied application context as authoritative for the meaning of
-`n`, array element types, and launch domains. `n` is the COO nonzero count for
-SpMV/SpMM and the mesh edge length for LULESH; it is not automatically the
-number of work items.
+Apply these rules without using kernel names or expected aggregate totals.
 
-- COO `row` and `col` and LULESH connectivity/symmetry arrays are 4-byte
-  integer arrays. Real-valued arrays are 8-byte arrays.
-- Atomic `+=` is a read-modify-write and contributes both a destination load
-  and a destination store, plus the floating-point addition.
-- SpMM has `NUM_VECS = 1024`; operations in that loop execute `n*1024` times.
-- LULESH element kernels execute `n*n*n` work items, node kernels execute
-  `(n+1)*(n+1)*(n+1)`, and the symmetry-boundary kernel executes
-  `(n+1)*(n+1)`. Keep these expressions symbolic.
-- Use the source-audited per-work-item totals in the application context as a
-  final cross-check after helper expansion. They include every reachable
-  helper once at its actual call multiplicity. Do not multiply them by the
-  launch domain twice.
-- For flattened LULESH per-corner vectors such as
-  `a[8*(i-1)+j]`, keep the access type `stride(0)` as required by the
-  Julia direct-vector validator. The fixed local `j in 1:8` loop does not
-  turn that one-dimensional vector into a `stride(1)` matrix access.
-- Enforce these three complete-source audit invariants before emitting JSON:
-  SpMM has 2 FLOPs, 32 load bytes, and 8 store bytes per one of the
-  `n*1024` inner updates; `integrateStress` has 401 FLOPs, 416 load bytes,
-  and 200 store bytes per one of the `n*n*n` elements; and
-  `calcMonotonicQGradientsForElems` has 216 FLOPs, 432 load bytes, and
-  48 store bytes per element. `calcKinematicsForElems` has 542 FLOPs,
-  432 load bytes, and 48 store bytes per element; `fb` has 798 FLOPs,
-  632 load bytes, and 192 store bytes per element. Preserve source arrays and
-  access patterns, but
-  correct helper/loop factoring until the aggregate totals match. In
-  particular, never put a factor of 8 in both an execute count and that
-  block's per-execution FLOP or byte count.
+- A problem-size symbol is not automatically a launch count. Derive launch and
+  execution domains from the supplied source, configuration, and control flow,
+  and keep the resulting expressions symbolic.
+- Preserve element widths from declarations or neutral type metadata. Do not
+  infer widths from array roles, names, or the target accelerator.
+- Treat atomic and non-atomic compound updates as read-modify-write and count
+  their expressed arithmetic exactly once.
+- Preserve fixed loop bounds and compile-time constants from the source. Count
+  operations inside a loop at that loop's lexical multiplicity.
+- Model a helper as one invocation. Apply caller and helper loop multiplicities
+  once each; never copy a caller's total execution count into the helper body.
+- Distinguish thread-local temporary storage from global arrays. A fixed local
+  loop does not by itself determine the global access classification; derive
+  that classification from the global address expression across work items.
+- Validate the model structurally against the source. Do not use a known
+  per-kernel FLOP, load-byte, or store-byte total as a correction target.
 

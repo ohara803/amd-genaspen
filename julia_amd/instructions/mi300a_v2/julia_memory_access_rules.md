@@ -63,10 +63,10 @@ The existing IR stores one aggregate label per scope/array, shared by its reads
 and writes. When a target contains mixed patterns, preserve that convention:
 sparse > stencil (highest dimension) > stride(n) > stride(1) > stride(0).
 Do not propagate a classification to other IDs just because the array is shared.
-## MI300A v2 clarification
+## MI300A v2 general clarification
 
-For `CUDA.@atomic dst[index] += value`, classify the destination index from the
-Julia source and retain the read-modify-write semantics; it is not a store-only
-access. Indirect indices loaded from 4-byte integer arrays remain
-`stride(sparse)` regardless of element width.
+For an atomic or non-atomic compound update, classify the destination index
+from the source expression and retain read-modify-write semantics; it is not a
+store-only access. An access reached through a loaded index remains indirect
+regardless of the index element width.
 
