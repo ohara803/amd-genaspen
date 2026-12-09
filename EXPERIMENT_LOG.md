@@ -1034,3 +1034,50 @@ gather/reduction subtypeを分離することである。今回は追加ジョ�
 - 単発runtime中央値から計算した反復数は同期・launch overheadを含み、非同期batchでは
   同じ反復数が短時間で終わることが原因である。単発runtime値は維持し、電力区間だけ
   monotonic実時間が指定秒数に達するまでbatchを追加する修正を行った。
+
+## 2026-12-09 Sirius HIP app model再生成・Aspen解析検証
+
+Sirius上のGenASPEN/Ollama（`device=amd_mi300a`、`gpt-oss:120b`）で、通常10、
+SpMV/SpMM 2、LULESH 15の計27 HIP kernelからapp modelを再生成した。
+
+- 生成ジョブ: `53597.pbs`（mcrp、walltime 30分）
+- 生成コマンド成功: 27 / 27
+- `application_model.aspen`生成: 27 / 27
+- prompt/completion tokens: 26,139 / 4,811
+- LLM stage合計時間: 303.590 s
+- 生成ジョブの集計は、通常10 kernelの参照modelが古いstageになかったことと、
+  LULESH debug directory名のprefix差により2 / 27の`PARTIAL`になった。生成自体の
+  失敗ではないため、生成済みmodelを別の計算ノードジョブで再検証した。
+
+検証ジョブ`53628.pbs`は比較用archiveのdirectory階層が1段ずれ、17 / 27のみ判定した。
+階層を修正した最終検証ジョブ`53630.pbs`（mcrp、walltime 10分）では、27 / 27の生成modelを
+Sirius上のAspen `flop_prediction`、`load_prediction`、`store_prediction`でparse・評価できた。
+validator commitは`48d7fbb583ea0b0854f133a1f09b4368323f7dbb`、結果は`COMPLETE`である。
+
+### 既存CUDA由来app modelとの静的特徴量比較
+
+| group | kernels | result |
+|---|---:|---|
+| gemv/syr/trmv/gemm/symm/trmm/stencil_1d/2d/3d/laplace | 10 | flop/load/storeすべて一致 |
+| SpMV | 1 | flop/load/storeすべて一致 |
+| SpMM | 1 | flop/store一致、load APE 59.960938% |
+| LULESH | 15 | Aspen parse成功。ただし多くのflop/load/store APEが約99.99% |
+
+LULESH差分の主因はparameter semanticsである。例として`acc_final_force`の既存modelは
+`n`をmesh一辺としてtrip countを`(n+1)^3`や`8*n^3`で表すが、HIPからの再生成modelは
+`n=$SIZE`をlogical thread数としてtrip countを`n`や`8*n`で表した。検証値`n=192`を
+両modelへ同じように渡すと、生成modelは4,608 flop、既存modelは169,869,000 flopとなる。
+したがって、Sirius上でのHIPからAspen構文への変換とAspen tool実行は成功したが、LULESHを
+既存prediction workflowへ採用するには、`n`をmesh一辺へ統一するか、生成modelの`n`へ
+logical thread数を渡す明示的な変換が必要である。SpMMのload差も採用前にload-count規則を
+確認する。今回の検証ではcanonical GenASPEN source、machine model、採用中app modelを
+置換していない。
+
+### 保存先
+
+- 生成結果: `results/hip_model_regeneration_53597/`
+- 最終検証結果: `results/hip_model_validation_53630/`
+- 全kernel比較: `results/hip_model_validation_53630/model_validation.csv`
+- 最終summary: `results/hip_model_validation_53630/summary.json`
+- 最終archive SHA-256:
+  `e65706aec1daa6bc3589d288a690654dcab67319f709036311b55c824acc1b6a`
