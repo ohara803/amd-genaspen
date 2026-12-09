@@ -293,4 +293,6 @@ function main(args=ARGS)
     return 0
 end
 
-exit(main())
+if abspath(PROGRAM_FILE) == @__FILE__
+    exit(main())
+end
