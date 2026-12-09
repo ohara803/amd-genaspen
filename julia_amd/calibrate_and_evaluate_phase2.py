@@ -370,11 +370,14 @@ def main() -> int:
     )
     power6 = t67.fit_balanced_ridge(rows6, "actual_power_W", power=True)
     power7_rows = [r for r in train67 if r["kernel"] in t67.LULESH]
-    power7 = t67.fit_balanced_ridge(power7_rows, "actual_power_W", power=True)
+    power7, power7_fit = fit_nonnegative_shared_model(
+        power7_rows, "actual_power_W", power=True, t67=t67
+    )
     for name, value in (("type6_runtime", runtime6), ("type7_runtime", runtime7),
                         ("type6_power", power6), ("type7_power", power7)):
         write_json(output / f"calibration/{name}.json", value)
     write_csv(output / "calibration/type7_runtime_fitted.csv", runtime7_fit)
+    write_csv(output / "calibration/type7_power_fitted.csv", power7_fit)
 
     final_machine, block67 = t67.build_machine(
         model15, runtime6, runtime7, power6, power7, 1.0)
