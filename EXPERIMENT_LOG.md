@@ -1108,6 +1108,70 @@ logical thread数を渡す明示的な変換が必要である。SpMMのload差�
 - 最終archive SHA-256:
   `e65706aec1daa6bc3589d288a690654dcab67319f709036311b55c824acc1b6a`
 
+## 2026-12-09 SpMM/LULESH application context・instruction修正
+
+前回の`53597.pbs`は設定名が`hip_campaign.json`であり、GenASPENのapplication context
+自動読込条件`inputs_<application>.json`を満たしていなかった。生成ログにも
+`Loaded application context`はなく、LULESHではapplication contextを使用していなかった。
+
+既存instruction本体は変更せず、次の短いaddendumを新規作成してHIP->JSON IRと
+JSON IR->Aspenの両instruction末尾へ追加した。
+
+- `n`の意味・派生サイズ・型・global array extentはapplication contextを優先する。
+- LULESHは`n`をmesh edge lengthとし、`numElem=n^3`、`numNode=(n+1)^3`、
+  `numNodeBC=(n+1)^2`、corner traversalを`8*n^3`とする。
+- SpMMは`n=nnz`、`NUM_VECS=1024`。row/colは各nonzeroで1回、j loop内は
+  `n*1024`回とし、atomicAddを1 load + 1 store、乗算+加算の2 flopとする。
+- 32-bit integerと64-bit Real_t/doubleを区別し、空`execute` blockを出力しない。
+
+application contextは別JSONとし、既存modelの予測値はプロンプトへ与えていない。
+設定名を`inputs_spmm_lulesh_*.json`、contextを同名の
+`examples/application_context/spmm_lulesh_*.json`としたことで、全生成ログに
+`Loaded application context`が記録された。
+
+初回`53647.pbs`は15 / 16 modelをAspen parseできたが、`integrateStress`が空の
+`execute` blockを生成したため`PARTIAL`となり、予測前に停止した。addendumへ
+SpMMの2 flopと空block禁止だけを追記し、`53658.pbs`でSpMMとintegrateStressの2件だけ
+再生成した。残り14件は53647成果物を再利用した。
+
+### 最終結果 `53658.pbs`
+
+- Job status: `SUCCESS`
+- application context読込: 再生成2 / 2（前段53647では16 / 16）
+- app model生成・Aspen flop/load/store parse: 16 / 16
+- SpMM: 2 flop/iteration、row/colは4-byte、atomic resultはload+storeとして生成
+- LULESH: mesh edge `n`から`n^3`、`(n+1)^3`、`8*n^3`を使うmodelへ修正
+- 2件の再生成prompt/completion tokens: 42,918 / 10,832
+- 2件のLLM stage合計: 138.588 s
+- 係数学習: runtime 0.162 s、power 0.034 s
+- 45点native予測: 0.563 s
+
+| model set | runtime MAPE | power MAPE | energy MAPE |
+|---|---:|---:|---:|
+| 旧cached model・全45点 | 20.813521% | 4.808174% | 19.168710% |
+| corrected model・全45点 | 23.041289% | 5.464736% | 20.667827% |
+| corrected SpMV/SpMM・6点 | 1.338966% | 1.452221% | 2.739150% |
+| corrected LULESH・39点 | 26.380108% | 6.082046% | 23.426085% |
+
+SpMMは静的load数が旧modelと39.980469%異なるが、Type6係数を同じtraining dataで
+再学習すると保持3点のMAPEはruntime 0.747244%、power 0.235801%、energy 0.863864%で
+旧結果と同じになった。LULESHでは`fill_sig`、`integrateStress`、`accelerationForNode`、
+`calcKinematicsForElems`のruntime MAPEは改善した一方、`calcVelocityForNodes`、
+`calcPositionForNodes`、`calcStrainRates`などが悪化し、LULESH全体では2.57 point悪化した。
+サイズ意味の修正と予測式の精度は別問題であり、現行の共有Type7/regular multiplierでは
+修正後の静的特徴量を十分に吸収できていない。canonical app/machine modelは置換していない。
+
+### 保存先
+
+- instruction addendum: `type6_7/spmm_lulesh_instruction_addendum.md`
+- application context: `type6_7/spmm_lulesh_application_context.json`
+- 最終結果: `results/spmm_lulesh_repaired_53658/`
+- 静的比較: `results/spmm_lulesh_repaired_53658/model_validation.csv`
+- MAPE表: `results/spmm_lulesh_repaired_53658/calibrated/evaluation/mape_summary.csv`
+- 全45点: `results/spmm_lulesh_repaired_53658/calibrated/evaluation/end_to_end_comparison.csv`
+- archive SHA-256:
+  `2b76ec0af9f8af0419784cb460170414d8c47ada445e9c6cfbe66420ba999d68`
+
 ## 2026-12-09 GH1 CUDA / Julia / JLIR+LLMモデルのMI300A比較（最終監査）
 
 - Siriusジョブ: `53651.pbs`（実行commit `7ad8e1140685397b025181eecd4894f93c2953ec`）
