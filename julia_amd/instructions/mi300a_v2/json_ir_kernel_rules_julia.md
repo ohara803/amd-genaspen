@@ -56,8 +56,8 @@ add fields that are not in this schema.
   Prefer the launcher configuration when supplied; otherwise derive it from the
   source's explicit parallel coordinates and guards.
 - A sequential loop never increases `cuda_logical_threads`.
-- An execute block's `execution_count` is the number of times one copy of that
-  block executes across the whole launch. Combine the outer work-item count,
+- An execute block's `execution_count` is the number of times that block
+  executes across the whole launch. Combine the outer work-item count,
   exact loop trip counts, and applicable branch-domain size once.
 - Preserve affine offsets and inclusive/exclusive bounds. Julia GPU indices and
   ordinary Julia ranges are one-based; compute the actual integer domain.

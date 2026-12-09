@@ -56,6 +56,18 @@ esac
 fi
 printf '%s\n' "${kernels[@]}" | tee "$result/input_snapshot/kernels.txt"
 
+model_methods=",${MODEL_METHODS:-julia,jlir_llm},"
+run_julia=0
+run_jlir=0
+[[ "$model_methods" == *,julia,* ]] && run_julia=1
+[[ "$model_methods" == *,jlir_llm,* ]] && run_jlir=1
+if [[ "$run_julia" == 0 && "$run_jlir" == 0 ]]; then
+    echo "MODEL_METHODS must select julia and/or jlir_llm" >&2
+    exit 2
+fi
+printf '%s\n' "${MODEL_METHODS:-julia,jlir_llm}" \
+    > "$result/input_snapshot/model_methods.txt"
+
 git clone --depth 1 --branch main --single-branch "$REPO_URL" repo
 repo_root="$PBSWRAP_WORK/repo"
 git -C "$repo_root" rev-parse HEAD | tee "$result/input_snapshot/repo_commit.txt"
@@ -78,7 +90,7 @@ python_bin="$genaspen_work/.venv/bin/python"
 mkdir -p "$genaspen_work/julia_aspen" "$genaspen_work/jlir_aspen"
 instruction_root="$repo_root/julia_amd/instructions/mi300a_v2"
 mkdir -p "$result/input_snapshot/instructions"/{original,mi300a_v2,diff}
-"$python_bin" - "$instruction_root/application_context.json" <<'PY'
+if ! "$python_bin" - "$instruction_root/application_context.json" <<'PY'
 import json, pathlib, sys
 path = pathlib.Path(sys.argv[1])
 context = json.loads(path.read_text())
@@ -90,8 +102,11 @@ present = forbidden.intersection(context)
 if present:
     raise SystemExit(f"non-general application context keys: {sorted(present)}")
 PY
+then
+    exit 1
+fi
 
-"$python_bin" - "$instruction_root" <<'PY'
+if ! "$python_bin" - "$instruction_root" <<'PY'
 import pathlib, re, sys
 
 root = pathlib.Path(sys.argv[1])
@@ -115,6 +130,9 @@ for path in prompts:
 if violations:
     raise SystemExit("non-general prompt content: " + ", ".join(violations))
 PY
+then
+    exit 1
+fi
 printf '%s\n' \
     'general source-semantics instructions; no target identities, fixed target loops, or reference totals' \
     > "$result/input_snapshot/conversion_policy.txt"
@@ -145,9 +163,13 @@ sed -i "s#/home/k43012/20260630_genaspen/0_julia/julia_aspen#$genaspen_work/juli
 sed -i "s#/home/k43012/20260630_genaspen/0_julia/jlir_aspen#$genaspen_work/jlir_aspen#g" \
     "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_jlir+llm.py"
 "$python_bin" "$repo_root/type0/instrument_genaspen.py" \
-    "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_julia.py"
+    --response-durations-only \
+    "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_julia.py" || exit 1
 "$python_bin" "$repo_root/type0/instrument_genaspen.py" \
-    "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_jlir+llm.py"
+    --response-durations-only \
+    "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_jlir+llm.py" || exit 1
+"$python_bin" "$repo_root/julia_amd/patch_general_symbol_normalization.py" \
+    "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_julia.py" || exit 1
 
 "$python_bin" - "$original_root" "$genaspen_work/examples" \
     "$instruction_root/application_context.json" "${kernels[@]}" <<'PY'
@@ -246,22 +268,26 @@ for kernel in "${kernels[@]}"; do
         julia_config=examples/inputs_mi300a_v2_context_julia.json
         jlir_config=examples/inputs_mi300a_v2_context_jlir.json
     fi
-    "$python_bin" "$repo_root/type0/run_logged_command.py" \
-        --stage "generate_julia_${kernel}" \
-        --timing-jsonl "$result/timings/commands.jsonl" \
-        --stdout "$result/logs/generate_julia_${kernel}.stdout.txt" \
-        --stderr "$result/logs/generate_julia_${kernel}.stderr.txt" \
-        --cwd "$genaspen_work" -- \
-        "$uv_bin" run --no-sync src/agenticGenASPEN/agenticGenASPEN_cot_julia.py \
-        --ollama --kernel "$kernel" --config "$julia_config"
-    "$python_bin" "$repo_root/type0/run_logged_command.py" \
-        --stage "generate_jlir_llm_${kernel}" \
-        --timing-jsonl "$result/timings/commands.jsonl" \
-        --stdout "$result/logs/generate_jlir_llm_${kernel}.stdout.txt" \
-        --stderr "$result/logs/generate_jlir_llm_${kernel}.stderr.txt" \
-        --cwd "$genaspen_work" -- \
-        "$uv_bin" run --no-sync 'src/agenticGenASPEN/agenticGenASPEN_cot_jlir+llm.py' \
-        --ollama --kernel "$kernel" --config "$jlir_config"
+    if [[ "$run_julia" == 1 ]]; then
+        "$python_bin" "$repo_root/type0/run_logged_command.py" \
+            --stage "generate_julia_${kernel}" \
+            --timing-jsonl "$result/timings/commands.jsonl" \
+            --stdout "$result/logs/generate_julia_${kernel}.stdout.txt" \
+            --stderr "$result/logs/generate_julia_${kernel}.stderr.txt" \
+            --cwd "$genaspen_work" -- \
+            "$uv_bin" run --no-sync src/agenticGenASPEN/agenticGenASPEN_cot_julia.py \
+            --ollama --kernel "$kernel" --config "$julia_config"
+    fi
+    if [[ "$run_jlir" == 1 ]]; then
+        "$python_bin" "$repo_root/type0/run_logged_command.py" \
+            --stage "generate_jlir_llm_${kernel}" \
+            --timing-jsonl "$result/timings/commands.jsonl" \
+            --stdout "$result/logs/generate_jlir_llm_${kernel}.stdout.txt" \
+            --stderr "$result/logs/generate_jlir_llm_${kernel}.stderr.txt" \
+            --cwd "$genaspen_work" -- \
+            "$uv_bin" run --no-sync 'src/agenticGenASPEN/agenticGenASPEN_cot_jlir+llm.py' \
+            --ollama --kernel "$kernel" --config "$jlir_config"
+    fi
 done
 
 kill "$ollama_pid" 2>/dev/null || true
@@ -274,8 +300,10 @@ find "$genaspen_work/jlir_aspen" -maxdepth 1 -type f -name '*.aspen' \
 julia_count="$(find "$result/models/julia" -type f -name '*.aspen' | wc -l)"
 jlir_count="$(find "$result/models/jlir_llm" -type f -name '*.aspen' | wc -l)"
 expected="${#kernels[@]}"
-if [[ "$julia_count" -ne "$expected" || "$jlir_count" -ne "$expected" ]]; then
-    echo "model generation count mismatch expected=$expected julia=$julia_count jlir=$jlir_count" >&2
+expected_julia=$((expected * run_julia))
+expected_jlir=$((expected * run_jlir))
+if [[ "$julia_count" -ne "$expected_julia" || "$jlir_count" -ne "$expected_jlir" ]]; then
+    echo "model generation count mismatch julia=$julia_count/$expected_julia jlir=$jlir_count/$expected_jlir" >&2
     exit 1
 fi
 find "$result" -type f -exec sha256sum {} + > "$result/SHA256SUMS.txt"
