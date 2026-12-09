@@ -244,6 +244,33 @@ summary={
   "completion_tokens": sum(int(x.get("eval_count") or x.get("completion_tokens") or 0) for x in metadata),
   "metadata_elapsed_seconds": sum(float(x.get("elapsed_seconds") or 0) for x in metadata),
 }
+# The JLIR+LLM driver emits token accounting as benchmark text rather than
+# metadata JSON.  Parse only per-command stdout files so duplicated job.log
+# copies are not counted twice.
+import re
+benchmark = re.compile(
+    r"\[Benchmark ([^]]+)\] ([^:]+): elapsed=([0-9.]+)s, "
+    r"input_tokens=(\d+), output_tokens=(\d+), total_tokens=(\d+), "
+    r"complete=(\w+), llm_calls=(\d+), success=(\w+)"
+)
+records = []
+for path in root.glob("*_logs/generate_jlir_llm_*.stdout.txt"):
+    for match in benchmark.finditer(path.read_text(errors="replace")):
+        records.append({
+            "elapsed_seconds": float(match.group(3)),
+            "input_tokens": int(match.group(4)),
+            "output_tokens": int(match.group(5)),
+            "total_tokens": int(match.group(6)),
+            "llm_calls": int(match.group(8)),
+            "success": match.group(9) == "True",
+        })
+summary["benchmark_records"] = len(records)
+summary["benchmark_elapsed_seconds"] = sum(x["elapsed_seconds"] for x in records)
+summary["benchmark_input_tokens"] = sum(x["input_tokens"] for x in records)
+summary["benchmark_output_tokens"] = sum(x["output_tokens"] for x in records)
+summary["benchmark_total_tokens"] = sum(x["total_tokens"] for x in records)
+summary["benchmark_llm_calls"] = sum(x["llm_calls"] for x in records)
+summary["benchmark_failed_records"] = sum(not x["success"] for x in records)
 output.write_text(json.dumps(summary,indent=2)+"\n")
 PY
 
@@ -252,6 +279,7 @@ if [[ ! -s "$result/evaluation/mape_summary.csv" || \
     echo "required evaluation output missing" >&2
     exit 1
 fi
-find "$result" -type f -exec sha256sum {} + > "$result/SHA256SUMS.txt"
+find "$result" -type f ! -name SHA256SUMS.txt \
+    -exec sha256sum {} + > "$result/SHA256SUMS.txt"
 status=SUCCESS
 echo JULIA_PHASE2_FINAL_SUCCESS

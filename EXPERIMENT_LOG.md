@@ -1172,6 +1172,65 @@ SpMMは静的load数が旧modelと39.980469%異なるが、Type6係数を同じt
 - archive SHA-256:
   `2b76ec0af9f8af0419784cb460170414d8c47ada445e9c6cfbe66420ba999d68`
 
+## 2026-12-09 Julia-only / JLIR+LLM 31カーネル MI300A最終評価
+
+- 非公開fallback stage: `53679.pbs` (`SUCCESS`、SHA-256照合済み)
+- 最終評価: `53680.pbs`はJulia `hgc!`構文エラー、`53681.pbs`はJLIR hgc欠落で失敗。
+- 修正後最終ジョブ: `53682.pbs` (`SUCCESS`)
+- 実行commit: `166ed4839020fd7cd3416544082495461687b8a5`
+- 測定: 31カーネル、254行（header除く）。予測検証: 2手法各117点。
+- 選択モデル: Julia-only / JLIR+LLMとも31件。各手法25件はSirius上の
+  `gpt-oss:120b`生成、6件は生成不能だったLULESH成分のGH1 fallback。
+- GH1本体は変更せず、fallbackモデル本体はPublic GitHubへ置かず、Siriusの
+  ジョブ成果物経由でのみ使用した。`model_provenance.csv`に全31件の来歴を保存。
+
+### 予測MAPE
+
+| method | 範囲 | points | runtime | power | energy |
+|---|---|---:|---:|---:|---:|
+| Julia-only | 全点 | 117 | 37.737539% | 55,185,059.609485% | 37.457226% |
+| JLIR+LLM | 全点 | 117 | 43.385102% | 55,185,059.111542% | 45.459379% |
+| Julia-only | stencil_3d除外 | 113 | 35.533558% | 8.710633% | 35.260439% |
+| JLIR+LLM | stencil_3d除外 | 113 | 41.381035% | 8.195064% | 43.545855% |
+
+全点power MAPEは`stencil_3d`の予測電力約`1.215e10 W`という外れ値に支配される。
+実測は約752--753 Wで、4点のpower APEは約`1.613e9%`。中央値power APEは
+Julia-only 1.226584%、JLIR+LLM 1.632940%であり、全体平均は典型誤差を表さない。
+LULESH 39点だけではruntime/power/energy MAPEがJulia-only
+68.374452%/17.951886%/67.913653%、JLIR+LLM
+84.687468%/16.221728%/91.719684%だった。
+
+### FLOP/MOP静的監査とGH1比較
+
+| system / model set | method | models | FLOP MAPE | MOP MAPE |
+|---|---|---:|---:|---:|
+| Sirius AMD生成のみ | Julia-only | 25 | 24.443937% | 28.771913% |
+| Sirius AMD生成のみ | JLIR+LLM | 25 | 0.044351% | 3.610404% |
+| Sirius + GH1 fallback | Julia-only | 31 | 19.851327% | 23.203166% |
+| Sirius + GH1 fallback | JLIR+LLM | 31 | 0.039835% | 2.911626% |
+| GH1 Gemma参照 | Julia-only | 30 valid | 11.782615% | 3.519481% |
+| GH1 Gemma参照 | JLIR+LLM | 31 | 0.039752% | 1.290323% |
+
+AMD Julia-onlyではLULESH 6成分がFLOP/MOPともほぼ100%過小で、`n`をmesh edgeの
+まま`execute [n]`にして`n^3`へ展開できていないことが主因。JLIR+LLMのFLOPはGH1と
+ほぼ同等だが、MOPはboundary条件33.333%、SpMV/SpMM各20%などによりGH1より悪い。
+したがってAMD machine model係数だけでなく、app model静的特徴量生成の修正が優先。
+
+### 係数・ログ・成果物
+
+- MI300A machine modelを全測定のtrain点で再学習して保存。
+- Type0 calibrated bandwidth: 3987.135078 GB/s。
+- 生成コマンド記録: 88件、累積11526.084秒。
+- JLIR benchmarkログから回収できたtoken下限値: input 205,300、output 61,032、
+  total 266,332、172 LLM calls、49 stage records、累積4688.947秒。
+  初期axpyとJulia-direct側などtoken表示のないログは含まない。
+- 結果: `results/julia_phase2_final_53682/`
+- archive: `results/julia_phase2_final_53682.tar.gz`
+- archive SHA-256:
+  `400ce37952ec8c79441e301d89eec6a7a8ddd4c9ee62bd1b270de3069e2b3210`
+- ジョブ内checksumは全成果物で一致し、自己参照した`SHA256SUMS.txt`自身だけ不一致。
+  後続用payloadではmanifest自身を対象外に修正した。
+
 ## 2026-12-09 GH1 CUDA / Julia / JLIR+LLMモデルのMI300A比較（最終監査）
 
 - Siriusジョブ: `53651.pbs`（実行commit `7ad8e1140685397b025181eecd4894f93c2953ec`）
