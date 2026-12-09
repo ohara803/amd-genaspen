@@ -20,6 +20,17 @@ mkdir -p "$result/input_snapshot/reference_models" "$result/logs" "$summary"
 run_log="$summary/run_${job_number}.log"
 exec > >(tee "$run_log") 2>&1
 
+source_archive="$PBSWRAP_DATA/$SOURCE_ARCHIVE_NAME"
+regular_reference_archive="$PBSWRAP_DATA/$REFERENCE_ARCHIVE_NAME"
+if [[ "${EMBEDDED_VALIDATION_INPUTS:-0}" == 1 ]]; then
+    source_archive="$PBSWRAP_WORK/$SOURCE_ARCHIVE_NAME"
+    regular_reference_archive="$PBSWRAP_WORK/$REFERENCE_ARCHIVE_NAME"
+    awk '/^__SOURCE_ARCHIVE__$/{copy=1;next}/^__REFERENCE_ARCHIVE__$/{copy=0}copy' \
+        "$0" | base64 -d > "$source_archive"
+    awk '/^__REFERENCE_ARCHIVE__$/{copy=1;next}/^__END_ARCHIVES__$/{copy=0}copy' \
+        "$0" | base64 -d > "$regular_reference_archive"
+fi
+
 status=FAILED
 cleanup() {
     set +e
@@ -46,8 +57,6 @@ repo_root="$PBSWRAP_WORK/repo"
 repo_commit="$(git -C "$repo_root" rev-parse HEAD)"
 printf '%s\n' "$repo_commit" > "$result/input_snapshot/validator_repo_commit.txt"
 
-source_archive="$PBSWRAP_DATA/$SOURCE_ARCHIVE_NAME"
-regular_reference_archive="$PBSWRAP_DATA/$REFERENCE_ARCHIVE_NAME"
 test -f "$source_archive"
 test -f "$regular_reference_archive"
 tar -xzf "$source_archive" -C "$PBSWRAP_WORK"
@@ -78,3 +87,4 @@ find "$result/input_snapshot" -type f -exec sha256sum {} + \
 find "$result" -type f -exec sha256sum {} + > "$result/SHA256SUMS.txt"
 status=SUCCESS
 echo "HIP_MODEL_VALIDATION_SUCCESS source_job=$SOURCE_JOB kernels=27"
+exit 0
