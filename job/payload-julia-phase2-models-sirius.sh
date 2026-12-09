@@ -1,0 +1,174 @@
+#!/bin/bash
+set -euo pipefail
+
+#PBSWRAP MODULE rocm/7.2.0
+
+REPO_URL="https://github.com/ohara803/amd-genaspen.git"
+STAGE_NAME="pbswrap_stage_type0_20261125"
+JULIA_STAGE_NAME="julia_stage_20261209"
+: "${MODEL_GROUP:?set MODEL_GROUP}"
+
+cd "$PBSWRAP_WORK"
+stage_root="$PBSWRAP_SRC/$STAGE_NAME"
+genaspen_source="$stage_root/genaspen"
+ollama_source="$stage_root/ollama-v0321"
+ollama_models="$stage_root/ollama-models"
+uv_bin="$stage_root/bin/uv"
+python_dist="$stage_root/python"
+original_root="$PBSWRAP_DATA/$JULIA_STAGE_NAME/gh1_original"
+job_number="${PBS_JOBID%%.*}"
+result="$PBSWRAP_WORK/julia_phase2_models_${MODEL_GROUP}_${job_number}"
+genaspen_work="$PBSWRAP_WORK/genaspen_work"
+summary="$PBSWRAP_WORK/summary"
+mkdir -p "$result"/{input_snapshot,logs,timings,models/julia,models/jlir_llm} "$summary"
+exec > >(tee "$summary/run.log") 2>&1
+
+status=FAILED
+ollama_pid=""
+cleanup() {
+    set +e
+    [[ -n "$ollama_pid" ]] && kill "$ollama_pid" 2>/dev/null
+    [[ -n "$ollama_pid" ]] && wait "$ollama_pid" 2>/dev/null
+    printf '%s\n' "$status" > "$summary/JOB_STATUS.txt"
+    cp "$summary/run.log" "$result/logs/job.log" 2>/dev/null
+    tar -C "$PBSWRAP_WORK" -czf \
+        "$summary/julia_phase2_models_${MODEL_GROUP}_${job_number}.tar.gz" \
+        "$(basename "$result")"
+}
+trap cleanup EXIT
+
+for required in "$genaspen_source" "$ollama_source/bin/ollama" \
+    "$ollama_models" "$uv_bin" "$python_dist/bin/python3.13" \
+    "$original_root/julia_kernel_only" "$original_root/JLIR"; do
+    [[ -e "$required" ]] || { echo "missing input: $required" >&2; exit 1; }
+done
+
+case "$MODEL_GROUP" in
+g01) kernels=(copy dot gemv) ;;
+g02) kernels=(syr trmv gemm) ;;
+g03) kernels=(symm trmm softmax) ;;
+g04) kernels=(gelu relu stencil_1d) ;;
+g05) kernels=(stencil_2d stencil_3d laplace) ;;
+g06) kernels=(spmv spmm) ;;
+l01) kernels=(lulesh_fill_sig lulesh_integrateStress lulesh_acc_final_force) ;;
+l02) kernels=(lulesh_hgc lulesh_fb lulesh_collect_final_force) ;;
+l03) kernels=(lulesh_accelerationForNode lulesh_applyAccelerationBoundaryConditionsForNodes lulesh_calcVelocityForNodes) ;;
+l04) kernels=(lulesh_calcPositionForNodes lulesh_calcKinematicsForElems lulesh_calcStrainRates lulesh_calcMonotonicQGradientsForElems) ;;
+*) echo "unknown MODEL_GROUP=$MODEL_GROUP" >&2; exit 2 ;;
+esac
+printf '%s\n' "${kernels[@]}" | tee "$result/input_snapshot/kernels.txt"
+
+git clone --depth 1 --branch main --single-branch "$REPO_URL" repo
+repo_root="$PBSWRAP_WORK/repo"
+git -C "$repo_root" rev-parse HEAD | tee "$result/input_snapshot/repo_commit.txt"
+
+mkdir -p "$genaspen_work"
+for item in aspen src llm_assistants examples cache paper; do
+    cp -a "$genaspen_source/$item" "$genaspen_work/"
+done
+cp "$genaspen_source/config.py" "$genaspen_source/pyproject.toml" \
+    "$genaspen_source/uv.lock" "$genaspen_work/"
+mkdir -p "$genaspen_work/.venv/bin"
+ln -s "$python_dist/bin/python3.13" "$genaspen_work/.venv/bin/python"
+ln -s python "$genaspen_work/.venv/bin/python3"
+ln -s python "$genaspen_work/.venv/bin/python3.13"
+ln -s "$genaspen_source/.venv/lib" "$genaspen_work/.venv/lib"
+cp "$genaspen_source/.venv/pyvenv.cfg" "$genaspen_work/.venv/pyvenv.cfg"
+sed -i "s#^home =.*#home = $python_dist/bin#" "$genaspen_work/.venv/pyvenv.cfg"
+python_bin="$genaspen_work/.venv/bin/python"
+
+mkdir -p "$genaspen_work/julia_aspen" "$genaspen_work/jlir_aspen"
+sed -i "s#/home/k43012/20260630_genaspen/0_julia/julia_aspen#$genaspen_work/julia_aspen#g" \
+    "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_julia.py"
+sed -i "s#/home/k43012/20260630_genaspen/0_julia/jlir_aspen#$genaspen_work/jlir_aspen#g" \
+    "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_jlir+llm.py"
+"$python_bin" "$repo_root/type0/instrument_genaspen.py" \
+    "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_julia.py"
+"$python_bin" "$repo_root/type0/instrument_genaspen.py" \
+    "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_jlir+llm.py"
+
+"$python_bin" - "$original_root" "$genaspen_work/examples" "${kernels[@]}" <<'PY'
+import json, pathlib, sys
+root = pathlib.Path(sys.argv[1])
+out = pathlib.Path(sys.argv[2])
+kernels = sys.argv[3:]
+max_n = {
+    "copy": 2147483648, "dot": 2147483648, "softmax": 2147483648,
+    "gelu": 2147483648, "relu": 2147483648, "stencil_1d": 2147483648,
+    "gemv": 14336, "syr": 14336, "trmv": 14336,
+    "gemm": 3072, "symm": 3072, "trmm": 3072,
+    "stencil_2d": 24576, "laplace": 24576, "stencil_3d": 700,
+    "spmv": 16000000, "spmm": 16000000,
+}
+julia, jlir = {}, {}
+for key in kernels:
+    if key.startswith("lulesh_"):
+        component = key.removeprefix("lulesh_")
+        julia_file = root / "julia_kernel_only" / "lulesh_julia" / f"{component}.jl"
+        jlir_file = root / "JLIR" / "lulesh_jlir" / f"{component}.jlir"
+        n = 192
+    else:
+        julia_file = root / "julia_kernel_only" / f"{key}_kernel.jl"
+        jlir_file = root / "JLIR" / f"{key}_kernel.jlir"
+        n = max_n[key]
+    if not julia_file.is_file() or not jlir_file.is_file():
+        raise SystemExit(f"missing input for {key}: {julia_file} {jlir_file}")
+    common = {"device": "amd_mi300a", "metrics": ["flops", "loads", "stores", "runtime"], "n": n}
+    julia[key] = {"kernel_file": str(julia_file), **common}
+    jlir[key] = {"kernel_file": str(jlir_file), "julia_file": str(julia_file), **common}
+(out / "phase2_julia.json").write_text(json.dumps(julia, indent=2) + "\n")
+(out / "phase2_jlir.json").write_text(json.dumps(jlir, indent=2) + "\n")
+PY
+cp "$genaspen_work/examples/phase2_"*.json "$result/input_snapshot/"
+
+export PATH="$stage_root/bin:$ollama_source/bin:$PATH"
+export PYTHONPATH="$genaspen_work:$genaspen_work/src"
+export PYTHONDONTWRITEBYTECODE=1 UV_PYTHON_DOWNLOADS=never
+export OLLAMA_MODELS="$ollama_models" OLLAMA_HOST=127.0.0.1:11434
+export OLLAMA_IGPU_ENABLE=1 OLLAMA_CONTEXT_LENGTH=4096 OLLAMA_KEEP_ALIVE=-1
+export NO_PROXY=localhost,127.0.0.1,::1 no_proxy=localhost,127.0.0.1,::1
+export GENASPEN_JLIR_DIR="$original_root/JLIR"
+
+ollama serve > "$result/logs/ollama.log" 2>&1 & ollama_pid=$!
+ready=0
+for _ in $(seq 1 90); do
+    if curl --noproxy '*' -fsS http://127.0.0.1:11434/api/version \
+        > "$result/input_snapshot/ollama_version.json" 2>/dev/null; then ready=1; break; fi
+    kill -0 "$ollama_pid" 2>/dev/null || exit 1
+    sleep 2
+done
+[[ "$ready" == 1 ]] || { echo "Ollama startup timeout" >&2; exit 1; }
+
+for kernel in "${kernels[@]}"; do
+    "$python_bin" "$repo_root/type0/run_logged_command.py" \
+        --stage "generate_julia_${kernel}" \
+        --timing-jsonl "$result/timings/commands.jsonl" \
+        --stdout "$result/logs/generate_julia_${kernel}.stdout.txt" \
+        --stderr "$result/logs/generate_julia_${kernel}.stderr.txt" \
+        --cwd "$genaspen_work" -- \
+        "$uv_bin" run --no-sync src/agenticGenASPEN/agenticGenASPEN_cot_julia.py \
+        --ollama --kernel "$kernel" --config examples/phase2_julia.json
+    "$python_bin" "$repo_root/type0/run_logged_command.py" \
+        --stage "generate_jlir_llm_${kernel}" \
+        --timing-jsonl "$result/timings/commands.jsonl" \
+        --stdout "$result/logs/generate_jlir_llm_${kernel}.stdout.txt" \
+        --stderr "$result/logs/generate_jlir_llm_${kernel}.stderr.txt" \
+        --cwd "$genaspen_work" -- \
+        "$uv_bin" run --no-sync 'src/agenticGenASPEN/agenticGenASPEN_cot_jlir+llm.py' \
+        --ollama --kernel "$kernel" --config examples/phase2_jlir.json
+done
+
+kill "$ollama_pid" 2>/dev/null || true
+wait "$ollama_pid" 2>/dev/null || true
+ollama_pid=""
+find "$genaspen_work/julia_aspen" -maxdepth 1 -type f -name '*.aspen' \
+    -exec cp {} "$result/models/julia/" \;
+find "$genaspen_work/jlir_aspen" -maxdepth 1 -type f -name '*.aspen' \
+    -exec cp {} "$result/models/jlir_llm/" \;
+julia_count="$(find "$result/models/julia" -type f -name '*.aspen' | wc -l)"
+jlir_count="$(find "$result/models/jlir_llm" -type f -name '*.aspen' | wc -l)"
+expected="${#kernels[@]}"
+[[ "$julia_count" -eq "$expected" && "$jlir_count" -eq "$expected" ]]
+find "$result" -type f -exec sha256sum {} + > "$result/SHA256SUMS.txt"
+status=SUCCESS
+echo "JULIA_PHASE2_MODELS_SUCCESS group=$MODEL_GROUP julia=$julia_count jlir=$jlir_count"
