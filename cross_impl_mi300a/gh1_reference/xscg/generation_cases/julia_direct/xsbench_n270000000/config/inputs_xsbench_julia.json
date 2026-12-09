@@ -1,0 +1,16 @@
+{
+  "xsbench": {
+    "kernel_file": "/home/k43012/20260630_genaspen/0_julia/julia_kernel_only/xsbench_kernel.jl",
+    "app_output_path": "/home/k43012/20260630_genaspen/0_julia/20261208_xsbench_cg_generation_time_tokens/cases/julia_direct/xsbench_n270000000/models/app.aspen",
+    "prompt_profile": "lulesh",
+    "use_shared_machine_model": true,
+    "device": "nvidia_h100_julia",
+    "metrics": [
+      "flops",
+      "loads",
+      "stores",
+      "runtime"
+    ],
+    "n": 270000000
+  }
+}

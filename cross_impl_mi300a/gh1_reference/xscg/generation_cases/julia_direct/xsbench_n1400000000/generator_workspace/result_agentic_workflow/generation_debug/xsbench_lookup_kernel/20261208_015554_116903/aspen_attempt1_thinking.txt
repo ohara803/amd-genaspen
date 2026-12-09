@@ -1,0 +1,98 @@
+We need to produce ASPEN DSL for given JSON IR with application context providing array lengths and element types.
+
+No helpers present (helpers array absent). So only kernel main.
+
+First, list arrays: ["unionized_energy","verification","mats","concs","index_grid","nuclide_grid","num_nucs"]
+
+Need data declarations using length from array_layouts:
+
+- unionized_energy: length "355*11303", element_type Real_t (8 bytes). So Array(355*11303, sizeof_double) where sizeof_double = 8.
+
+- verification: length "n", element_type Int_t (4 bytes). Need param sizeof_int = 4? The spec says declare param sizeof_int = 4 when needed. Since verification uses Int_t, we need to use size 4 in loads/stores and data declaration. Data declaration syntax expects size expression; they used sizeof_double earlier but for int we can use sizeof_int. Probably we should define param sizeof_int = 4.
+
+- mats: length "12*321", element_type Index_t (4 bytes). So Array(12*321, sizeof_int) maybe using same param.
+
+- concs: length "12*321", element_type Real_t (8 bytes).
+
+- index_grid: length "355*11303*355", element_type Index_t (4 bytes).
+
+- nuclide_grid: length "355*11303", element_type NuclideGridPoint (48 bytes). Need param sizeof_nuclidegridpoint = 48.
+
+- num_nucs: length "12", element_type Int_t (4 bytes).
+
+Thus we need params:
+
+sizeof_double = 8
+sizeof_int = 4
+sizeof_nuclidegridpoint = 48
+
+Also n param as $SIZE.
+
+Now data declarations:
+
+data unionized_energy as Array(355*11303, sizeof_double)
+data verification as Array(n, sizeof_int) (since int)
+
+data mats as Array(12*321, sizeof_int)
+data concs as Array(12*321, sizeof_double)
+data index_grid as Array(355*11303*355, sizeof_int)
+data nuclide_grid as Array(355*11303, sizeof_nuclidegridpoint)
+data num_nucs as Array(12, sizeof_int)
+
+Now kernel main with execute blocks.
+
+Four blocks:
+
+1) execution_count "n", flops 0, memory_operations unionized_energy loads 22 stores 0, data_type vector, access_type stride(1). So we need loads line: loads [(22*sizeof_double)] from unionized_energy as stride(1), vector. No stores. Since flops zero and no integer ops, but there is load, we still create execute block.
+
+2) execution_count "n", memory_operations num_nucs loads 1. data_type vector (but element type int). However JSON says data_type "vector". Access_type stride(0). So loads [(1*sizeof_int)] from num_nucs as stride(0), vector? Data_type is vector, but we need to reflect element size using appropriate param. Use sizeof_int.
+
+3) execution_count "55.383*n", flops 28, memory_operations: mats loads 1 (vector, stride(0)), concs loads 1 (vector, stride(0)), index_grid loads 1 (vector, stride(sparse)), nuclide_grid loads 2 (vector, stride(sparse)). Need to use appropriate sizes: mats is int => sizeof_int; concs double => sizeof_double; index_grid int => sizeof_int; nuclide_grid record => sizeof_nuclidegridpoint.
+
+Also flops present. So execute block includes flops line and loads lines.
+
+4) execution_count "n", verification stores 1 (vector, stride(0)). No loads. Store size: sizeof_int.
+
+Now ordering of loads/stores as per spec: within block, after flops then iops then loads then stores. For block 3 there are multiple loads; order according to JSON memory_operations object iteration order? The JSON lists mats, concs, index_grid, nuclide_grid in that order. We'll preserve.
+
+Now produce ASPEN DSL:
+
+model xsbench_lookup_kernel {
+   param sizeof_double = 8
+   param sizeof_int = 4
+   param sizeof_nuclidegridpoint = 48
+   param n = $SIZE
+   param cuda_logical_threads = n
+   data unionized_energy as Array(355*11303, sizeof_double)
+   data verification as Array(n, sizeof_int)
+   data mats as Array(12*321, sizeof_int)
+   data concs as Array(12*321, sizeof_double)
+   data index_grid as Array(355*11303*355, sizeof_int)
+   data nuclide_grid as Array(355*11303, sizeof_nuclidegridpoint)
+   data num_nucs as Array(12, sizeof_int)
+
+   kernel main {
+       execute [n] {
+           loads [(22*sizeof_double)] from unionized_energy as stride(1), vector
+       }
+       execute [n] {
+           loads [(1*sizeof_int)] from num_nucs as stride(0), vector
+       }
+       execute [55.383*n] {
+           flops [28] as dp
+           loads [(1*sizeof_int)] from mats as stride(0), vector
+           loads [(1*sizeof_double)] from concs as stride(0), vector
+           loads [(1*sizeof_int)] from index_grid as stride(sparse), vector
+           loads [(2*sizeof_nuclidegridpoint)] from nuclide_grid as stride(sparse), vector
+       }
+       execute [n] {
+           stores [(1*sizeof_int)] to verification as stride(0), vector
+       }
+   }
+}
+
+Check syntax: For loads/stores, they expect "loads [(<count>*sizeof_double)]". We used appropriate size param. That's okay.
+
+Make sure we include iops none.
+
+Now final answer only ASPEN model.

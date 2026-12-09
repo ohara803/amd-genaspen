@@ -1,0 +1,13 @@
+function gpu_ifc4c_ClearVfrg!(nao, V)
+    nao = Int(nao)
+    t0 = (Int(blockIdx().x) - 1) * blockDim().x + threadIdx().x - 1
+    nt = Int(gridDim().x) * blockDim().x
+    ntri = div(nao * nao + nao, 2)
+    CUDA.threadfence()
+    for i in t0:nt:(ntri - 1)
+        set0!(V, i, 0.0)
+    end
+    CUDA.sync_threads()
+    CUDA.threadfence()
+    return nothing
+end

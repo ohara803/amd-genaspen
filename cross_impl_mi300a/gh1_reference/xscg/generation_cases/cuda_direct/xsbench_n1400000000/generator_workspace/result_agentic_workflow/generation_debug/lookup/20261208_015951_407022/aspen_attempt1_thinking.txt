@@ -1,0 +1,83 @@
+We need to produce ASPEN DSL for this kernel "lookup". No helpers array present, so only main kernel.
+
+We must use Application Context for array lengths and element sizes.
+
+Arrays list: ["num_nucs","concentrations","materials","nuclide_grid","verification","unionized_energy","index_grid"]
+
+From array_layouts:
+
+- num_nucs: length "12", element_type "Int_t" (4 bytes). So data declaration: Array(12, sizeof_int) where param sizeof_int = 4.
+
+- concentrations: length "12*321", element_type "Real_t" (8 bytes). So Array(12*321, sizeof_double).
+
+- materials: length "12*321", element_type "Index_t" (4 bytes). So Array(12*321, sizeof_int) maybe need separate param for int size. Use same sizeof_int.
+
+- nuclide_grid: length "355*11303", element_type "NuclideGridPoint" 48 bytes. Need param sizeof_nuclidegridpoint = 48.
+
+- verification: length "n", element_type "Int_t". So Array(n, sizeof_int).
+
+- unionized_energy: length "355*11303", element_type "Real_t". So Array(355*11303, sizeof_double).
+
+- index_grid: length "355*11303*355", element_type "Index_t". So Array(355*11303*355, sizeof_int).
+
+We need to include params: sizeof_double = 8, sizeof_int = 4, sizeof_nuclidegridpoint = 48. Also param n = $SIZE and cuda_logical_threads.
+
+Now execute block:
+
+execution_count "n", flops 1553.
+
+memory_operations with loads counts possibly fractional? loads values like 55.383 etc. Those are expected average loads per lookup. Use as given; they may be non-integer but we can still embed numeric expression. For loads, need to multiply count * element size (sizeof). For each array:
+
+- num_nucs: loads 1, vector, stride(0), data_type vector? Actually data_type "vector". So use loads [(1*sizeof_int)] from num_nucs as stride(0), vector.
+
+- concentrations: loads 55.383, vector, stride(0) element size double. loads [(55.383*sizeof_double)]
+
+- materials: loads 55.383, vector, stride(0) element size int (sizeof_int). loads [(55.383*sizeof_int)]
+
+- unionized_energy: loads 22, vector, stride(0), element size double.
+
+- index_grid: loads 55.383, vector, stride(sparse), element type Index_t => sizeof_int.
+
+- nuclide_grid: loads 886.128, vector, stride(sparse), element type NuclideGridPoint => sizeof_nuclidegridpoint.
+
+- verification: stores 1, vector, stride(0), element type Int_t => sizeof_int.
+
+No integer_ops.
+
+Now produce ASPEN:
+
+model lookup {
+   param sizeof_double = 8
+   param sizeof_int = 4
+   param sizeof_nuclidegridpoint = 48
+   param n = $SIZE
+   param cuda_logical_threads = n
+   data num_nucs as Array(12, sizeof_int)
+   data concentrations as Array(12*321, sizeof_double)
+   data materials as Array(12*321, sizeof_int)
+   data nuclide_grid as Array(355*11303, sizeof_nuclidegridpoint)
+   data verification as Array(n, sizeof_int)
+   data unionized_energy as Array(355*11303, sizeof_double)
+   data index_grid as Array(355*11303*355, sizeof_int)
+
+   kernel main {
+       execute [n] {
+           flops [1553] as dp
+           loads [(1*sizeof_int)] from num_nucs as stride(0), vector
+           loads [(55.383*sizeof_double)] from concentrations as stride(0), vector
+           loads [(55.383*sizeof_int)] from materials as stride(0), vector
+           loads [(22*sizeof_double)] from unionized_energy as stride(0), vector
+           loads [(55.383*sizeof_int)] from index_grid as stride(sparse), vector
+           loads [(886.128*sizeof_nuclidegridpoint)] from nuclide_grid as stride(sparse), vector
+           stores [(1*sizeof_int)] to verification as stride(0), vector
+       }
+   }
+}
+
+Check ordering: flops then loads then stores.
+
+All good.
+
+No helpers, so no extra kernels.
+
+Return only model.

@@ -1,0 +1,71 @@
+We need to produce JSON per rules.
+
+Kernel name: stencil_ap
+
+Arrays: p, ap (both double*). No other arrays.
+
+Determine logical threads: The kernel computes one output per i from 0..n-1. So cuda_logical_threads = n.
+
+Execution count: total number of thread executions that pass the guard i>=n? Actually each launched thread may be more than n but we consider only those that do work. Execution count should reflect actual executed threads (i < n). That's n. However there are three different branches with different operations. Need separate execute blocks for boundary rows vs interior.
+
+We have:
+
+- For i == 0: compute ap[0] = 2.0 * p[0] - p[1]; FLOPs? Multiplication and subtraction: 2* p[i] is multiplication (2.0 * p[i]) => 1 mul, then minus p[i+1] => 1 sub => total 2 FLOPs. Also assignment no flop.
+
+Memory ops: loads: p[0], p[1]; stores: ap[0]. So loads=2, stores=1. Access patterns: p accessed with stride(0) (contiguous). For i==0 case, still stride(0). Since only one thread executes this block, but pattern classification remains stride(0). Data type vector.
+
+- For i == n-1 (i+1 == n): compute ap[n-1] = 2.0 * p[n-1] - p[n-2]; same FLOPs 2, loads: p[n-1], p[n-2] => 2 loads, store ap[n-1] => 1 store.
+
+- For interior i (1 <= i <= n-2): compute ap[i] = 2.0 * p[i] - p[i-1] - p[i+1]; Let's count FLOPs: multiplication (2.0 * p[i]) = 1 mul, then subtract p[i-1] => 1 sub, then subtract p[i+1] => another sub. That's total 3 FLOPs.
+
+Memory loads: p[i], p[i-1], p[i+1] => three distinct offsets; but they are unique per execution (i). So loads = 3. Store ap[i] = 1 store.
+
+Access pattern for p: multiple offsets i-1,i,i+1 -> stencil(1) because one dimension. So access_type "stencil(1)". For ap: single offset stride(0).
+
+Now execution counts:
+
+- Boundary first element: 1 thread (i==0). Execution count = 1.
+
+- Boundary last element: also 1 thread, but only if n>1. Assuming n>=2. So execution count = 1.
+
+But we could combine both boundaries into one block with execution_count=2 and same FLOPs etc? However they have same FLOP count (2) and same memory pattern (loads 2). The loads are from p[i] and neighbor; for i==0 loads p[0],p[1]; for last loads p[n-1],p[n-2]. Both still stride(0) loads. So we could combine them into a single block with execution_count=2, flops=2, loads=2 per exec, stores=1 per exec.
+
+But the rule: separate execute blocks for operations that execute at different frequencies. Here both boundaries have same frequency (2 threads). Could combine. Simpler to have one block for boundary rows with execution_count = 2, flops=2, loads=2, stores=1.
+
+Edge case n==1 would cause only first branch executed; but we ignore.
+
+Interior: execution count = n-2 (assuming n>=2). So expression "n-2". Use normalized symbol n.
+
+Now produce JSON:
+
+{
+"kernel_name":"stencil_ap",
+"cuda_logical_threads":"n",
+"arrays":["p","ap"],
+"execute_blocks":[
+  {
+    "execution_count":"2",
+    "flops":2,
+    "memory_operations":{
+      "p":{"loads":2,"stores":0,"data_type":"vector","access_type":"stride(0)"},
+      "ap":{"loads":0,"stores":1,"data_type":"vector","access_type":"stride(0)"}
+    }
+  },
+  {
+    "execution_count":"n-2",
+    "flops":3,
+    "memory_operations":{
+      "p":{"loads":3,"stores":0,"data_type":"vector","access_type":"stencil(1)"},
+      "ap":{"loads":0,"stores":1,"data_type":"vector","access_type":"stride(0)"}
+    }
+  }
+]
+}
+
+Check if need calls field: none.
+
+Make sure JSON syntax correct, no trailing commas. Also ensure execution_count for interior is expression "n-2". For boundary block we used constant "2". That's fine.
+
+Potential note about n may be less than 2 but ignore.
+
+Return only JSON.

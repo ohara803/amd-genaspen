@@ -1,0 +1,12 @@
+{
+  "method": "julia_direct",
+  "group": "cg",
+  "kernel": "cg_dot_partial",
+  "problem_n": 1600000000,
+  "model_n": 1600000000,
+  "reduction_n_rule": "problem_n",
+  "generator_script": "/home/k43012/20260630_genaspen/0_julia/20261203_agentic_xsbench_cg_actual_validation/scripts/agenticGenASPEN_cot_julia_time_tokens_helper_validation.py",
+  "config": "/home/k43012/20260630_genaspen/0_julia/20261208_xsbench_cg_generation_time_tokens/cases/julia_direct/cg_dot_partial_n1600000000/config/inputs_cg_julia.json",
+  "expected_model_path": "/home/k43012/20260630_genaspen/0_julia/20261208_xsbench_cg_generation_time_tokens/cases/julia_direct/cg_dot_partial_n1600000000/models/app.aspen",
+  "generated_app_model": "/home/k43012/20260630_genaspen/0_julia/20261208_xsbench_cg_generation_time_tokens/cases/julia_direct/cg_dot_partial_n1600000000/models/generated/dot_partial_kernel.aspen"
+}

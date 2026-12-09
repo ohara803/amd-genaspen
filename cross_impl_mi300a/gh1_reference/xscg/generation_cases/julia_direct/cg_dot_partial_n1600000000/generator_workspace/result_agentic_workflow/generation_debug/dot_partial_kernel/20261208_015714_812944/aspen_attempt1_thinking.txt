@@ -1,0 +1,70 @@
+We need to translate JSON to ASPEN DSL following rules.
+
+First, identify kernel_name: dot_partial_kernel
+
+cuda_logical_threads expression: "(n+7)/8"
+
+Arrays list: ["a","b","partial"]
+
+Now we must determine data_type for each array from memory_operations across execute blocks. For a and b: vector. partial: vector.
+
+Check if any stencil(3) etc; none, so no 3-D companion fields.
+
+Thus declarations:
+
+data a as Array(n, sizeof_double)
+data b as Array(n, sizeof_double)
+data partial as Array(n, sizeof_double)
+
+Now kernel main with two execute blocks in order.
+
+First block:
+execution_count: "n"
+flops:2 -> include flops line.
+memory_operations: a loads 1 stride(0) vector; b loads 1 stride(0) vector. No stores.
+calls empty.
+
+Thus inside:
+
+flops [2] as dp
+loads [(1*sizeof_double)] from a as stride(0), vector
+loads [(1*sizeof_double)] from b as stride(0), vector
+
+Second block:
+execution_count: "(n+7)/8"
+flops 0 -> no flops line (since zero)
+memory_operations: partial stores 1 stride(0) vector; loads 0.
+Thus include store.
+
+stores [(1*sizeof_double)] to partial as stride(0), vector
+
+No calls.
+
+Now assemble model:
+
+model dot_partial_kernel {
+    param sizeof_double = 8
+    param n = $SIZE
+    param cuda_logical_threads = (n+7)/8
+    data a as Array(n, sizeof_double)
+    data b as Array(n, sizeof_double)
+    data partial as Array(n, sizeof_double)
+    kernel main {
+        execute [n] {
+            flops [2] as dp
+            loads [(1*sizeof_double)] from a as stride(0), vector
+            loads [(1*sizeof_double)] from b as stride(0), vector
+        }
+        execute [(n+7)/8] {
+            stores [(1*sizeof_double)] to partial as stride(0), vector
+        }
+    }
+}
+
+Check ordering: params, data declarations, kernel main. Inside each execute block: flops then loads then stores.
+
+Second block has only store; fine.
+
+Make sure spacing and brackets correct. Use parentheses for execution count? In example they used [n] not [(n+7)/8]? The rule says execute [<execution_count>]. If expression includes parentheses, we can include as is inside brackets: [(n+7)/8] or [(n+7)/8]? Example earlier didn't have such case. Use [(n+7)/8] to be safe.
+
+Thus final answer.

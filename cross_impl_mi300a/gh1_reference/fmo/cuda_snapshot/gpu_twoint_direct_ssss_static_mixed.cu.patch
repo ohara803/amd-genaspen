@@ -1,0 +1,52 @@
+--- /home/k43012/20260630_genaspen/0_julia/20261207_openfmo_cuda_static_mixed_runtime/before/cuda/gpu_twoint_direct_ssss_static_mixed.cu
++++ /home/k43012/20260630_genaspen/0_julia/openfmo_genaspen/cuda/static_mixed/gpu_twoint_direct_ssss_static_mixed.cu
+@@ -4,9 +4,9 @@
+ // counts, symmetry decisions, the integral core, and all six G updates retain
+ // the OpenFMO equations used by the Julia static-mixed counterpart.
+ __global__ void gpu_twoint_direct_ssss_static_mixed(
+-    StaticMixedDirectData d, StaticMixedDirectWork w, int32_t nquartets) {
+-    const int32_t q =
+-        (int32_t)(blockIdx.x * blockDim.x + threadIdx.x);
++    StaticMixedDirectData d, StaticMixedDirectWork w, int64_t nquartets) {
++    const int64_t q =
++        (int64_t)blockIdx.x * blockDim.x + threadIdx.x;
+     if (q >= nquartets) return;
+ 
+     const int32_t ijcs = w.ijcs[q];
+@@ -52,8 +52,8 @@
+         dcx, dcy, dcz, acx, acy, acz,
+         d.fmt_table, d.fmt_step, d.fmt_inv_step, d.fmt_max_m1);
+ 
+-    const int32_t ijao = packed0(iao, jao);
+-    const int32_t klao = packed0(kao, lao);
++    const int64_t ijao = packed0(iao, jao);
++    const int64_t klao = packed0(kao, lao);
+     double symmetry = 1.0;
+     if (iao == jao) symmetry *= 0.5;
+     if (kao == lao) symmetry *= 0.5;
+@@ -62,13 +62,13 @@
+     const double x4 = 4.0 * x;
+     x *= -d.x_coef;
+ 
+-    const int32_t ij = flat0(iao, jao, d.nao);
+-    const int32_t ik = flat0(iao, kao, d.nao);
+-    const int32_t il = flat0(iao, lao, d.nao);
+-    const int32_t jk = flat0(jao, kao, d.nao);
+-    const int32_t jl = flat0(jao, lao, d.nao);
+-    const int32_t kl = flat0(kao, lao, d.nao);
+-    const int32_t gbase = q * d.nao * d.nao;
++    const int64_t ij = flat0(iao, jao, d.nao);
++    const int64_t ik = flat0(iao, kao, d.nao);
++    const int64_t il = flat0(iao, lao, d.nao);
++    const int64_t jk = flat0(jao, kao, d.nao);
++    const int64_t jl = flat0(jao, lao, d.nao);
++    const int64_t kl = flat0(kao, lao, d.nao);
++    const int64_t gbase = q * d.nao * d.nao;
+ 
+     d.G_b[gbase + ik] += x * d.Ds[jl];
+     d.G_b[gbase + il] += x * d.Ds[jk];
+@@ -77,4 +77,3 @@
+     d.G_b[gbase + kl] += x4 * d.Ds[ij];
+     d.G_b[gbase + ij] += x4 * d.Ds[kl];
+ }
+-

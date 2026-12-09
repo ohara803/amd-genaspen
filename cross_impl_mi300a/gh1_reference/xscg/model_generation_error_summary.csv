@@ -1,0 +1,10 @@
+method,method_label,metric,expected_models,available_models,nonzero_reference_cells,zero_reference_cells,zero_reference_mismatches,full_panel_status,full_panel_MAPE_percent,available_subset_MAPE_percent
+cuda_direct,CUDA direct LLM,flops,18,14,8,6,0,INCOMPLETE,,24.7814617117174
+cuda_direct,CUDA direct LLM,loads_bytes,18,14,8,6,0,INCOMPLETE,,23.8349760507058
+cuda_direct,CUDA direct LLM,stores_bytes,18,14,14,0,0,INCOMPLETE,,6107.14285714286
+julia_direct,Julia direct LLM,flops,18,14,9,5,0,INCOMPLETE,,44.2856903698396
+julia_direct,Julia direct LLM,loads_bytes,18,14,9,5,0,INCOMPLETE,,42.0911450013465
+julia_direct,Julia direct LLM,stores_bytes,18,14,14,0,0,INCOMPLETE,,7.14284258179314
+jlir_llm,JLIR+LLM,flops,18,18,12,6,0,OK,0.0265873112842448,0.0265873112842448
+jlir_llm,JLIR+LLM,loads_bytes,18,18,12,6,0,OK,0,0
+jlir_llm,JLIR+LLM,stores_bytes,18,18,18,0,0,OK,0,0

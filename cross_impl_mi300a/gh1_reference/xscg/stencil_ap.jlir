@@ -1,0 +1,62 @@
+module {
+  func @stencil_ap_kernel!(%p: any, %ap: any, %n: any) {
+    %_call = call @blockIdx()
+    %_call_x = get %_call.x
+    %_c = const 1 : i32
+    %_r = sub %_call_x, %_c
+    %_call_2 = call @blockDim()
+    %_call_x_2 = get %_call_2.x
+    %_r_2 = mul %_r, %_call_x_2
+    %_call_3 = call @threadIdx()
+    %_call_x_3 = get %_call_3.x
+    %_r_3 = add %_r_2, %_call_x_3
+    %i = assign %_r_3
+    %_cond = cmp isle %i, %n
+    if %_cond {
+      %_c_2 = const 1 : i32
+      %_cond_2 = cmp ieq %i, %_c_2
+      if %_cond_2 {
+        %_c_3 = const 2.0 : f64
+        %_load = load %p[%i]
+        %_r_4 = mul %_c_3, %_load
+        %_c_4 = const 1 : i32
+        %_r_5 = add %i, %_c_4
+        %_load_2 = load %p[%_r_5]
+        %_r_6 = sub %_r_4, %_load_2
+        store %_r_6, %ap[%i]
+        yield
+      } else {
+        %_cond_3 = cmp ieq %i, %n
+        if %_cond_3 {
+          %_c_5 = const 2.0 : f64
+          %_load_3 = load %p[%i]
+          %_r_7 = mul %_c_5, %_load_3
+          %_c_6 = const 1 : i32
+          %_r_8 = sub %i, %_c_6
+          %_load_4 = load %p[%_r_8]
+          %_r_9 = sub %_r_7, %_load_4
+          store %_r_9, %ap[%i]
+          yield
+        } else {
+          %_c_7 = const 2.0 : f64
+          %_load_5 = load %p[%i]
+          %_r_10 = mul %_c_7, %_load_5
+          %_c_8 = const 1 : i32
+          %_r_11 = sub %i, %_c_8
+          %_load_6 = load %p[%_r_11]
+          %_r_12 = sub %_r_10, %_load_6
+          %_c_9 = const 1 : i32
+          %_r_13 = add %i, %_c_9
+          %_load_7 = load %p[%_r_13]
+          %_r_14 = sub %_r_12, %_load_7
+          store %_r_14, %ap[%i]
+          yield
+        }
+        yield
+      }
+      yield
+    }
+    %nothing = const @nothing : any
+    return %nothing
+  }
+}

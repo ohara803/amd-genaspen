@@ -1,0 +1,19 @@
+model gmat_add_N44 {
+    param n = 1936
+    param openfmo_runtime_model_type = 8
+    param openfmo_power_model_type = 10
+   param sizeof_double = 8
+
+   param cuda_logical_threads = 1936
+   data G_b as Array(949695120, sizeof_double)
+   data G_d as Array(1936, sizeof_double)
+   kernel main {
+       execute [949695120] {
+           flops [1] as dp
+           loads [(1*sizeof_double)] from G_b as stride(0), vector
+       }
+       execute [1936] {
+           stores [(1*sizeof_double)] to G_d as stride(0), vector
+       }
+   }
+}

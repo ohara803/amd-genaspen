@@ -1,0 +1,43 @@
+We need to translate JSON to ASPEN DSL following rules.
+
+Given kernel_name "update_x_r_z_kernel". cuda_logical_threads = "n". arrays: ["x","r","z","p","ap"].
+
+execute_blocks: one block with execution_count "n", flops 5, memory_operations for each array all vector and stride(0). loads/stores counts as given. No calls.
+
+We need to determine data declarations. All arrays are vectors (data_type vector) per memory_operations. No stencil(3) etc. So use Array(n, sizeof_double).
+
+Thus model:
+
+model update_x_r_z_kernel {
+    param sizeof_double = 8
+    param n = $SIZE
+    param cuda_logical_threads = n
+    data x as Array(n, sizeof_double)
+    data r as Array(n, sizeof_double)
+    data z as Array(n, sizeof_double)
+    data p as Array(n, sizeof_double)
+    data ap as Array(n, sizeof_double)
+    kernel main {
+        execute [n] {
+            flops [5] as dp
+            loads [(1*sizeof_double)] from x as stride(0), vector
+            loads [(2*sizeof_double)] from r as stride(0), vector
+            loads [(1*sizeof_double)] from z as stride(0), vector
+            loads [(1*sizeof_double)] from p as stride(0), vector
+            loads [(1*sizeof_double)] from ap as stride(0), vector
+            stores [(1*sizeof_double)] to x as stride(0), vector
+            stores [(1*sizeof_double)] to r as stride(0), vector
+            stores [(1*sizeof_double)] to z as stride(0), vector
+        }
+    }
+}
+
+Note ordering: flops, then loads (in order of arrays in JSON memory_operations). The JSON order is x,r,z,p,ap. So loads accordingly.
+
+Then stores: only those with stores>0: x (1), r (1), z (1). p and ap have 0 stores, so omitted.
+
+No calls.
+
+Make sure syntax matches exactly: "flops [5] as dp". For loads line: "loads [(<count>*sizeof_double)] from <array> as <access_type>, <data_type>". Use parentheses around count*... Already given.
+
+Thus final answer.

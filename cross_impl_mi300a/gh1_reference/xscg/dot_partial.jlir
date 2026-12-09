@@ -1,0 +1,44 @@
+module {
+  func @dot_partial_kernel!(%a: any, %b: any, %partial: any, %n: any) {
+    %_call = call @blockIdx()
+    %_call_x = get %_call.x
+    %_c = const 1 : i32
+    %_r = sub %_call_x, %_c
+    %_call_2 = call @blockDim()
+    %_call_x_2 = get %_call_2.x
+    %_r_2 = mul %_r, %_call_x_2
+    %_call_3 = call @threadIdx()
+    %_call_x_3 = get %_call_3.x
+    %_r_3 = add %_r_2, %_call_x_3
+    %output_index = assign %_r_3
+    %_c_2 = const 1 : i32
+    %_r_4 = sub %output_index, %_c_2
+    %_c_3 = const 8 : i32
+    %_r_5 = mul %_r_4, %_c_3
+    %_c_4 = const 1 : i32
+    %_r_6 = add %_r_5, %_c_4
+    %begin_index = assign %_r_6
+    %_cond = cmp isle %begin_index, %n
+    if %_cond {
+      %_c_5 = const 7 : i32
+      %_r_7 = add %begin_index, %_c_5
+      %_call_4 = call @min(%_r_7, %n)
+      %end_index = assign %_call_4
+      %_c_6 = const 0.0 : f64
+      %sum = assign %_c_6
+      %_c_7 = const 1 : index
+      for %i = %begin_index to %end_index step %_c_7 iter_args(%sum_2 = %sum) {
+        %_load = load %a[%i]
+        %_load_2 = load %b[%i]
+        %_r_8 = mul %_load, %_load_2
+        %_r_9 = add %sum_2, %_r_8
+        %sum_3 = assign %_r_9
+        yield %sum_3
+      } -> %sum_4
+      store %sum_4, %partial[%output_index]
+      yield
+    }
+    %nothing = const @nothing : any
+    return %nothing
+  }
+}

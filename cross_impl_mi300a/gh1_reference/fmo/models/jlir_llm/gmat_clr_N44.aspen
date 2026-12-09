@@ -1,0 +1,18 @@
+model gmat_clr_N44 {
+    param n = 490545
+    param openfmo_runtime_model_type = 8
+    param openfmo_power_model_type = 10
+   param sizeof_double = 8
+
+   param cuda_logical_threads = 62789760
+   data G_b as Array(949695120, sizeof_double)
+   data Gkl_b as Array(0, sizeof_double)
+   kernel main {
+       execute [(490545)*(1936)] {
+           stores [(1*sizeof_double)] to G_b as stride(0), vector
+       }
+       execute [(490545)*(0)] {
+           stores [(1*sizeof_double)] to Gkl_b as stride(0), vector
+       }
+   }
+}

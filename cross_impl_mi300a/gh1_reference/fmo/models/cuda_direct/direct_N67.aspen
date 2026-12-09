@@ -1,0 +1,63 @@
+model gpu_twoint_direct_ssss_static_mixed {
+    param openfmo_power_model_type = 10
+    param n = 2595781
+    param openfmo_runtime_model_type = 8
+    param cuda_logical_threads = 2595781
+   param sizeof_double = 8
+   param sizeof_int = 4
+
+   data ijcs as Array(2595781, sizeof_int)
+   data klcs as Array(2595781, sizeof_int)
+   data csp_leading_ps_pair as Array(2279, sizeof_int)
+   data csp_ics as Array(2278, sizeof_int)
+   data csp_jcs as Array(2278, sizeof_int)
+   data shel_atm as Array(67, sizeof_int)
+   data shel_ini as Array(67, sizeof_int)
+   data atom_x as Array(67, sizeof_double)
+   data atom_y as Array(67, sizeof_double)
+   data atom_z as Array(67, sizeof_double)
+   data psp_zeta as Array(20502, sizeof_double)
+   data psp_dkps as Array(20502, sizeof_double)
+   data psp_xiza as Array(20502, sizeof_double)
+   data fmt_table as Array(401422, sizeof_double)
+   data Ds as Array(4489, sizeof_double)
+   data G_b as Array(11652460909, sizeof_double)
+
+   kernel gpu_twoint_core_ssss_static_mixed {
+       iterate [1] {
+           call gpu_boys0_static_mixed
+       }
+   }
+
+   kernel gpu_boys0_static_mixed {
+       execute [1] {
+           loads [(4*sizeof_double)] from fmt_table as stride(0), vector
+       }
+   }
+
+   kernel main {
+       execute [n] {
+           flops [12] as dp
+           loads [(1*sizeof_int)] from ijcs as stride(sparse), vector
+           loads [(1*sizeof_int)] from klcs as stride(sparse), vector
+           loads [(4*sizeof_int)] from csp_leading_ps_pair as stride(sparse), vector
+           loads [(2*sizeof_int)] from csp_ics as stride(sparse), vector
+           loads [(2*sizeof_int)] from csp_jcs as stride(sparse), vector
+           loads [(4*sizeof_int)] from shel_atm as stride(sparse), vector
+           loads [(4*sizeof_int)] from shel_ini as stride(sparse), vector
+           loads [(4*sizeof_double)] from atom_x as stride(sparse), vector
+           loads [(4*sizeof_double)] from atom_y as stride(sparse), vector
+           loads [(4*sizeof_double)] from atom_z as stride(sparse), vector
+       }
+
+       map [n] {
+           call gpu_twoint_core_ssss_static_mixed
+       }
+
+       execute [n] {
+           flops [12] as dp
+           loads [(6*sizeof_double)] from Ds as stride(sparse), vector
+           stores [(6*sizeof_double)] to G_b as stride(sparse), vector
+       }
+   }
+}

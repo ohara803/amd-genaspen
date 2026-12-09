@@ -1,0 +1,57 @@
+module {
+  func @gpu_Gmat_clr!(%G_b: any, %Gkl_b: any, %nao: any, %num_Gkl: any) {
+    %cast = cast %nao to i64
+    %cast_2 = cast %num_Gkl to i64
+    %tup = call @tuple(%cast, %cast_2)
+    %_c = const 1 : i64
+    %nao_2 = call @getindex(%tup, %_c)
+    %_c_2 = const 2 : i64
+    %num_Gkl_2 = call @getindex(%tup, %_c_2)
+    %_call = call @threadIdx()
+    %_call_x = get %_call.x
+    %cast_3 = cast %_call_x to i64
+    %_c_3 = const 1 : i32
+    %_r = sub %cast_3, %_c_3
+    %t0 = assign %_r
+    %_call_2 = call @blockIdx()
+    %_call_x_2 = get %_call_2.x
+    %cast_4 = cast %_call_x_2 to i64
+    %_c_4 = const 1 : i32
+    %_r_2 = sub %cast_4, %_c_4
+    %b0 = assign %_r_2
+    %_call_3 = call @blockDim()
+    %_call_x_3 = get %_call_3.x
+    %cast_5 = cast %_call_x_3 to i64
+    %nt = assign %cast_5
+    %_call_4 = call @*(%b0, %nao_2, %nao_2)
+    %gbase = assign %_call_4
+    %_r_3 = mul %b0, %num_Gkl_2
+    %klbase = assign %_r_3
+    %CUDA = const @CUDA : any
+    %CUDA_threadfence = get %CUDA.threadfence
+    %_call_5 = call %CUDA_threadfence()
+    %_r_4 = mul %nao_2, %nao_2
+    %_c_5 = const 1 : i32
+    %_r_5 = sub %_r_4, %_c_5
+    for %i = %t0 to %_r_5 step %nt {
+      %_r_6 = add %gbase, %i
+      %_c_6 = const 0.0 : f64
+      %_call_6 = call @set0!(%G_b, %_r_6, %_c_6)
+    }
+    %_c_7 = const 1 : i32
+    %_r_7 = sub %num_Gkl_2, %_c_7
+    for %i_2 = %t0 to %_r_7 step %nt {
+      %_r_8 = add %klbase, %i_2
+      %_c_8 = const 0.0 : f64
+      %_call_7 = call @set0!(%Gkl_b, %_r_8, %_c_8)
+    }
+    %CUDA_2 = const @CUDA : any
+    %CUDA_sync_threads = get %CUDA_2.sync_threads
+    %_call_8 = call %CUDA_sync_threads()
+    %CUDA_3 = const @CUDA : any
+    %CUDA_threadfence_2 = get %CUDA_3.threadfence
+    %_call_9 = call %CUDA_threadfence_2()
+    %nothing = const @nothing : any
+    return %nothing
+  }
+}

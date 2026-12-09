@@ -1,0 +1,71 @@
+model ifc_N58 {
+    param n = 2927521
+    param openfmo_runtime_model_type = 8
+    param openfmo_power_model_type = 10
+   param sizeof_double = 8
+   param sizeof_int = 4
+
+   param cuda_logical_threads = 2927521
+
+   data V_frg as Array(1711, sizeof_double)
+   data ijcs as Array(2927521, sizeof_int)
+   data klcs as Array(2927521, sizeof_int)
+   data csp_leading_ps_pair_frg as Array(1712, sizeof_int)
+   data csp_leading_ps_pair_mon as Array(1712, sizeof_int)
+   data csp_ics_frg as Array(1711, sizeof_int)
+   data csp_jcs_frg as Array(1711, sizeof_int)
+   data csp_ics_mon as Array(1711, sizeof_int)
+   data csp_jcs_mon as Array(1711, sizeof_int)
+   data shel_atm_frg as Array(58, sizeof_int)
+   data shel_atm_mon as Array(58, sizeof_int)
+   data shel_ini_frg as Array(58, sizeof_int)
+   data shel_ini_mon as Array(58, sizeof_int)
+   data atom_x_frg as Array(58, sizeof_double)
+   data atom_y_frg as Array(58, sizeof_double)
+   data atom_z_frg as Array(58, sizeof_double)
+   data atom_x_mon as Array(58, sizeof_double)
+   data atom_y_mon as Array(58, sizeof_double)
+   data atom_z_mon as Array(58, sizeof_double)
+   data psp_zeta_frg as Array(15399, sizeof_double)
+   data psp_dkps_frg as Array(15399, sizeof_double)
+   data psp_xiza_frg as Array(15399, sizeof_double)
+   data psp_zeta_mon as Array(15399, sizeof_double)
+   data psp_dkps_mon as Array(15399, sizeof_double)
+   data psp_xiza_mon as Array(15399, sizeof_double)
+   data fmt_table as Array(401422, sizeof_double)
+   data D_mon as Array(1711, sizeof_double)
+
+   kernel main {
+       execute [n] {
+           flops [2739] as dp
+           loads [(1*sizeof_double)] from V_frg as stride(sparse), matrix
+           stores [(1*sizeof_double)] to V_frg as stride(sparse), matrix
+           loads [(1*sizeof_int)] from ijcs as stride(0), vector
+           loads [(1*sizeof_int)] from klcs as stride(0), vector
+           loads [(2*sizeof_int)] from csp_leading_ps_pair_frg as stride(0), vector
+           loads [(2*sizeof_int)] from csp_leading_ps_pair_mon as stride(0), vector
+           loads [(1*sizeof_int)] from csp_ics_frg as stride(0), vector
+           loads [(1*sizeof_int)] from csp_jcs_frg as stride(0), vector
+           loads [(1*sizeof_int)] from csp_ics_mon as stride(0), vector
+           loads [(1*sizeof_int)] from csp_jcs_mon as stride(0), vector
+           loads [(2*sizeof_int)] from shel_atm_frg as stride(0), vector
+           loads [(2*sizeof_int)] from shel_atm_mon as stride(0), vector
+           loads [(2*sizeof_int)] from shel_ini_frg as stride(0), vector
+           loads [(2*sizeof_int)] from shel_ini_mon as stride(0), vector
+           loads [(2*sizeof_double)] from atom_x_frg as stride(0), vector
+           loads [(2*sizeof_double)] from atom_y_frg as stride(0), vector
+           loads [(2*sizeof_double)] from atom_z_frg as stride(0), vector
+           loads [(2*sizeof_double)] from atom_x_mon as stride(0), vector
+           loads [(2*sizeof_double)] from atom_y_mon as stride(0), vector
+           loads [(2*sizeof_double)] from atom_z_mon as stride(0), vector
+           loads [(9*sizeof_double)] from psp_zeta_frg as stride(0), vector
+           loads [(9*sizeof_double)] from psp_dkps_frg as stride(0), vector
+           loads [(9*sizeof_double)] from psp_xiza_frg as stride(0), vector
+           loads [(81*sizeof_double)] from psp_zeta_mon as stride(0), vector
+           loads [(81*sizeof_double)] from psp_dkps_mon as stride(0), vector
+           loads [(81*sizeof_double)] from psp_xiza_mon as stride(0), vector
+           loads [(324*sizeof_double)] from fmt_table as stride(0), vector
+           loads [(1*sizeof_double)] from D_mon as stride(0), vector
+       }
+   }
+}

@@ -1,0 +1,86 @@
+We need to translate JSON to ASPEN DSL following rules.
+
+First, identify kernel_name: dot_partial
+
+cuda_logical_threads: "(n+7)/8"
+
+arrays: ["a","b","partial"]
+
+Now we must determine data declarations. Need to inspect memory_operations for each array across execute blocks.
+
+Execute block 1:
+- a: loads 1, vector, stride(0)
+- b: loads 1, vector, stride(0)
+
+No stencil operations; no matrix arrays. So both are vectors => Array(n, sizeof_double).
+
+Execute block 2:
+- partial: stores 1, vector, stride(0). No stencil.
+
+Thus all three arrays are vectors. No matrix or stencil(3) so no 3-D companion fields.
+
+Therefore data declarations:
+
+data a as Array(n, sizeof_double)
+data b as Array(n, sizeof_double)
+data partial as Array(n, sizeof_double)
+
+Now kernel main with two execute blocks.
+
+First block:
+execution_count: "((n+7)/8)*8"
+flops:2 => include flops line.
+memory_operations: a loads 1; b loads 1. No stores.
+
+Thus inside block:
+
+flops [2] as dp
+loads [(1*sizeof_double)] from a as stride(0), vector
+loads [(1*sizeof_double)] from b as stride(0), vector
+
+calls empty => none.
+
+Second block:
+execution_count: "(n+7)/8"
+flops 0 => no flops line (since zero). memory_operations: partial stores 1. No loads.
+
+Thus:
+
+stores [(1*sizeof_double)] to partial as stride(0), vector
+
+No calls.
+
+Now ordering: within execute block, flops first then loads then stores. For second block only store.
+
+Now produce final ASPEN DSL.
+
+Make sure formatting matches example: indent with 4 spaces inside model? Example uses 4 spaces for inner lines. We'll follow similar.
+
+Thus:
+
+model dot_partial {
+    param sizeof_double = 8
+    param n = $SIZE
+    param cuda_logical_threads = (n+7)/8
+    data a as Array(n, sizeof_double)
+    data b as Array(n, sizeof_double)
+    data partial as Array(n, sizeof_double)
+    kernel main {
+        execute [((n+7)/8)*8] {
+            flops [2] as dp
+            loads [(1*sizeof_double)] from a as stride(0), vector
+            loads [(1*sizeof_double)] from b as stride(0), vector
+        }
+        execute [(n+7)/8] {
+            stores [(1*sizeof_double)] to partial as stride(0), vector
+        }
+    }
+}
+
+Check: execution_count second block is "(n+7)/8". In example they used [n]. So we need brackets with expression. Should be execute [(n+7)/8] { ... }.
+
+Make sure parentheses correct: first block "((n+7)/8)*8" inside brackets.
+
+All good.
+
+Return only the model.

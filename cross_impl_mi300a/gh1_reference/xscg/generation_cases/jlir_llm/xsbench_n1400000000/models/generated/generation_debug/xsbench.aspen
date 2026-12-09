@@ -1,0 +1,26 @@
+model xsbench {
+   param sizeof_double = 8
+   param sizeof_int = 4
+   param sizeof_nuclidegrid = 48
+   param n = $SIZE
+   param cuda_logical_threads = n
+   data verification as Array(n, sizeof_int)
+   data num_nucs as Array(12, sizeof_int)
+   data unionized_energy as Array(355*11303, sizeof_double)
+   data mats as Array(12*321, sizeof_int)
+   data concs as Array(12*321, sizeof_double)
+   data index_grid as Array(355*11303*355, sizeof_int)
+   data nuclide_grid as Array(355*11303, sizeof_nuclidegrid)
+   kernel main {
+       execute [n] {
+           flops [1607.724] as dp
+           loads [(1*sizeof_int)] from num_nucs as stride(0), vector
+           loads [(22*sizeof_double)] from unionized_energy as stride(0), vector
+           loads [(55.383*sizeof_int)] from mats as stride(0), vector
+           loads [(55.383*sizeof_double)] from concs as stride(0), vector
+           loads [(55.383*sizeof_int)] from index_grid as stride(0), vector
+           loads [(110.766*sizeof_nuclidegrid)] from nuclide_grid as stride(sparse), vector
+           stores [(1*sizeof_int)] to verification as stride(0), vector
+       }
+   }
+}

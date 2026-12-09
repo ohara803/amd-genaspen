@@ -1,0 +1,68 @@
+We need to translate JSON to ASPEN DSL following rules.
+
+JSON:
+
+{
+ "kernel_name":"reduce_partial",
+ "cuda_logical_threads":"(n+7)/8",
+ "arrays":["input","output"],
+ "execute_blocks":[
+   {
+     "execution_count":"(n+7)/8",
+     "flops":8,
+     "memory_operations":{
+        "input":{"loads":8,"stores":0,"data_type":"vector","access_type":"stride(0)"}
+     },
+     "calls":[]
+   },
+   {
+     "execution_count":"(n+7)/8",
+     "flops":0,
+     "memory_operations":{
+        "output":{"loads":0,"stores":1,"data_type":"vector","access_type":"stride(0)"}
+     },
+     "calls":[]
+   }
+ ]
+}
+
+We need to produce model reduce_partial.
+
+Parameters: sizeof_double=8, n=$SIZE, cuda_logical_threads = (n+7)/8
+
+Data arrays: input and output. Both are vectors per memory_operations data_type vector. No stencil(3) etc. So both as Array(n, sizeof_double).
+
+Kernel main with two execute blocks in order.
+
+First block execution_count "(n+7)/8". flops 8 >0 => include flops line.
+
+Memory ops: input loads=8 >0 => loads [(8*sizeof_double)] from input as stride(0), vector. No stores for input (stores 0). No calls.
+
+Second block execution_count same. flops 0 -> omit flops line. Memory ops: output stores=1 >0 => stores [(1*sizeof_double)] to output as stride(0), vector. Loads 0 omitted. No calls.
+
+Ordering inside each execute: flops then loads then stores. For second block, no flops, so start with loads (none) then stores.
+
+We also need to include calls lines if any; none.
+
+Thus final ASPEN DSL:
+
+model reduce_partial {
+    param sizeof_double = 8
+    param n = $SIZE
+    param cuda_logical_threads = (n+7)/8
+    data input as Array(n, sizeof_double)
+    data output as Array(n, sizeof_double)
+    kernel main {
+        execute [(n+7)/8] {
+            flops [8] as dp
+            loads [(8*sizeof_double)] from input as stride(0), vector
+        }
+        execute [(n+7)/8] {
+            stores [(1*sizeof_double)] to output as stride(0), vector
+        }
+    }
+}
+
+Check syntax: execution_count inside brackets should be the expression without extra parentheses? In example they used "execute [n]" where n is variable. For expression "(n+7)/8", we can keep same expression, maybe no outer parentheses needed but it's okay.
+
+Thus final answer.

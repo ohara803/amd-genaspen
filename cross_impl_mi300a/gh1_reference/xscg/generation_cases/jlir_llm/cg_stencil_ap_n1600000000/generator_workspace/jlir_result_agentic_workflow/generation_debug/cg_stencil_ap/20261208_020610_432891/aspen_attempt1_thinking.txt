@@ -1,0 +1,53 @@
+We need to translate JSON to ASPEN DSL following rules.
+
+First, model name: cg_stencil_ap
+
+Params:
+sizeof_double = 8
+n = $SIZE
+cuda_logical_threads = n (copied)
+
+Arrays list: ["p","ap"]
+
+Need to determine data_type for each array from memory_operations. Both are vector in all blocks. No stencil(3) so no 3-D companion fields.
+
+Thus both arrays declared as Array(n, sizeof_double).
+
+Now kernel main with three execute blocks preserving order.
+
+First block execution_count "1", flops 2, memory ops: p loads 2 stores0, access_type stencil(1), data_type vector. ap loads0 stores1 stride(0) vector.
+
+Second block same as first.
+
+Third block execution_count "n-2", flops 3, memory ops: p loads 3 stores0 stencil(1) vector; ap loads0 stores1 stride(0) vector.
+
+Calls arrays empty.
+
+Ordering inside each execute: flops then loads then stores. For loads we list per array order as appears in JSON memory_operations object. The JSON objects preserve order? In given JSON, "p" first then "ap". So loads for p only (since ap loads 0). Then stores for ap (since p stores 0). Also note that there is no store for p.
+
+Thus each block:
+
+execute [1] {
+    flops [2] as dp
+    loads [(2*sizeof_double)] from p as stencil(1), vector
+    stores [(1*sizeof_double)] to ap as stride(0), vector
+}
+
+Second same.
+
+Third:
+
+execute [n-2] {
+    flops [3] as dp
+    loads [(3*sizeof_double)] from p as stencil(1), vector
+    stores [(1*sizeof_double)] to ap as stride(0), vector
+}
+
+No calls lines.
+
+Now assemble model.
+
+Check syntax: data declarations before kernel main. Use correct spacing and braces.
+
+Final answer should be the ASPEN DSL only.
+

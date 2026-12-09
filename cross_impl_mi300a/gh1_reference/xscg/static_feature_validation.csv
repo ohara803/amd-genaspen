@@ -1,0 +1,199 @@
+kernel,problem_n,effective_n,phase,feature,reference_value,predicted_value,absolute_error,relative_error_percent,reference_method
+XSBENCH_lookup,1048576,1048576,train,flops,1628149121.0239999,1628440000,290878.97600007057,0.01786562251847832,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,1048576,1048576,train,loads,6692951556.0959997,6692950000,1556.0959997177124,2.324977234147775e-05,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,1048576,1048576,train,stores,4194304,4194300,4,9.5367431640625e-05,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,4194304,4194304,train,flops,6512596484.0959997,6513750000,1153515.9040002823,0.017712073929610266,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,4194304,4194304,train,loads,26771806224.383999,26771800000,6224.3839988708496,2.324977234147775e-05,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,4194304,4194304,train,stores,16777216,16777200,16,9.5367431640625e-05,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,16777216,16777216,train,flops,26050385936.383999,26055000000,4614063.6160011292,0.017712073929610266,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,16777216,16777216,train,loads,107087224897.536,107087000000,224897.5359954834,0.00021001341309448589,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,16777216,16777216,train,stores,67108864,67108900,36,5.3644180297851562e-05,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,67108864,67108864,train,flops,104201543745.536,104220000000,18456254.464004517,0.017712073929610266,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,67108864,67108864,train,loads,428348899590.14398,428349000000,100409.85601806641,2.3441137846774283e-05,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,67108864,67108864,train,stores,268435456,268435000,456,0.00016987323760986328,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,268435456,268435456,train,flops,416806174982.14398,416880000000,73825017.856018066,0.017712073929610266,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,268435456,268435456,train,loads,1713395598360.5759,1713400000000,4401639.4240722656,0.00025689568878803446,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,268435456,268435456,train,stores,1073741824,1073740000,1824,0.00016987323760986328,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,536870912,536870912,train,flops,833612349964.28796,833761000000,148650035.71203613,0.017832033764663434,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,536870912,536870912,train,loads,3426791196721.1519,3426790000000,1196721.1518554688,3.492249988854076e-05,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,536870912,536870912,train,stores,2147483648,2147480000,3648,0.00016987323760986328,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,1073741824,1073741824,train,flops,1667224699928.5759,1667520000000,295300071.42407227,0.017712073929610266,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,1073741824,1073741824,train,loads,6853582393442.3037,6853580000000,2393442.3037109375,3.492249988854076e-05,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,1073741824,1073741824,train,stores,4294967296,4294970000,2704,6.2957406044006348e-05,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,1600000000,1600000000,train,flops,2484358400000,2484800000000,441600000,0.017775213109348473,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,1600000000,1600000000,train,loads,10212633600000,10212600000000,33600000,0.00032900426389526006,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,1600000000,1600000000,train,stores,6400000000,6400000000,0,0,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,270000000,270000000,target,flops,419235480000,419310000000,74520000,0.017775213109348473,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,270000000,270000000,target,loads,1723381920000,1723380000000,1920000,0.00011140885126611981,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,270000000,270000000,target,stores,1080000000,1080000000,0,0,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,1000000000,1000000000,target,flops,1552724000000,1553000000000,276000000,0.017775213109348473,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,1000000000,1000000000,target,loads,6382896000000,6382900000000,4000000,6.2667478837192392e-05,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,1000000000,1000000000,target,stores,4000000000,4000000000,0,0,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,1400000000,1400000000,target,flops,2173813600000,2174200000000,386400000,0.017775213109348473,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,1400000000,1400000000,target,loads,8936054400000,8936050000000,4400000,4.9238733372079738e-05,compiler-aware XSBench context averages scaled from validated n=1000000
+XSBENCH_lookup,1400000000,1400000000,target,stores,5600000000,5600000000,0,0,compiler-aware XSBench context averages scaled from validated n=1000000
+CG_stencil_ap,1048576,1048576,train,flops,3145726,3145730,4,0.00012715665636485823,exact Julia source formula
+CG_stencil_ap,1048576,1048576,train,loads,25165808,25165800,8,3.1789164091214558e-05,exact Julia source formula
+CG_stencil_ap,1048576,1048576,train,stores,8388608,8388610,2,2.384185791015625e-05,exact Julia source formula
+CG_dot_partial,1048576,1048576,train,flops,2097152,2097170,18,0.000858306884765625,exact Julia source formula
+CG_dot_partial,1048576,1048576,train,loads,16777216,16777300,84,0.00050067901611328125,exact Julia source formula
+CG_dot_partial,1048576,1048576,train,stores,1048576,1048580,4,0.0003814697265625,exact Julia source formula
+CG_reduce_partial,1048576,131072,train,flops,131072,131072,0,0,exact Julia source formula
+CG_reduce_partial,1048576,131072,train,loads,1048576,1048580,4,0.0003814697265625,exact Julia source formula
+CG_reduce_partial,1048576,131072,train,stores,131072,131079,7,0.005340576171875,exact Julia source formula
+CG_update_x_r_z,1048576,1048576,train,flops,5242880,5242880,0,0,exact Julia source formula
+CG_update_x_r_z,1048576,1048576,train,loads,41943040,41943000,40,9.5367431640625e-05,exact Julia source formula
+CG_update_x_r_z,1048576,1048576,train,stores,25165824,25165800,24,9.5367431640625e-05,exact Julia source formula
+CG_update_p,1048576,1048576,train,flops,2097152,2097150,2,9.5367431640625e-05,exact Julia source formula
+CG_update_p,1048576,1048576,train,loads,16777216,16777200,16,9.5367431640625e-05,exact Julia source formula
+CG_update_p,1048576,1048576,train,stores,8388608,8388610,2,2.384185791015625e-05,exact Julia source formula
+CG_stencil_ap,4194304,4194304,train,flops,12582910,12582900,10,7.9472872332393699e-05,exact Julia source formula
+CG_stencil_ap,4194304,4194304,train,loads,100663280,100663000,280,0.00027815505316337792,exact Julia source formula
+CG_stencil_ap,4194304,4194304,train,stores,33554432,33554400,32,9.5367431640625e-05,exact Julia source formula
+CG_dot_partial,4194304,4194304,train,flops,8388608,8388620,12,0.0001430511474609375,exact Julia source formula
+CG_dot_partial,4194304,4194304,train,loads,67108864,67109000,136,0.00020265579223632812,exact Julia source formula
+CG_dot_partial,4194304,4194304,train,stores,4194304,4194310,6,0.0001430511474609375,exact Julia source formula
+CG_reduce_partial,4194304,524288,train,flops,524288,524288,0,0,exact Julia source formula
+CG_reduce_partial,4194304,524288,train,loads,4194304,4194300,4,9.5367431640625e-05,exact Julia source formula
+CG_reduce_partial,4194304,524288,train,stores,524288,524295,7,0.00133514404296875,exact Julia source formula
+CG_update_x_r_z,4194304,4194304,train,flops,20971520,20971500,20,9.5367431640625e-05,exact Julia source formula
+CG_update_x_r_z,4194304,4194304,train,loads,167772160,167772000,160,9.5367431640625e-05,exact Julia source formula
+CG_update_x_r_z,4194304,4194304,train,stores,100663296,100663000,296,0.00029404958089192707,exact Julia source formula
+CG_update_p,4194304,4194304,train,flops,8388608,8388610,2,2.384185791015625e-05,exact Julia source formula
+CG_update_p,4194304,4194304,train,loads,67108864,67108900,36,5.3644180297851562e-05,exact Julia source formula
+CG_update_p,4194304,4194304,train,stores,33554432,33554400,32,9.5367431640625e-05,exact Julia source formula
+CG_stencil_ap,16777216,16777216,train,flops,50331646,50331600,46,9.1393792287261972e-05,exact Julia source formula
+CG_stencil_ap,16777216,16777216,train,loads,402653168,402653000,168,4.1723253000706553e-05,exact Julia source formula
+CG_stencil_ap,16777216,16777216,train,stores,134217728,134218000,272,0.00020265579223632812,exact Julia source formula
+CG_dot_partial,16777216,16777216,train,flops,33554432,33554400,32,9.5367431640625e-05,exact Julia source formula
+CG_dot_partial,16777216,16777216,train,loads,268435456,268436000,544,0.00020265579223632812,exact Julia source formula
+CG_dot_partial,16777216,16777216,train,stores,16777216,16777200,16,9.5367431640625e-05,exact Julia source formula
+CG_reduce_partial,16777216,2097152,train,flops,2097152,2097150,2,9.5367431640625e-05,exact Julia source formula
+CG_reduce_partial,16777216,2097152,train,loads,16777216,16777200,16,9.5367431640625e-05,exact Julia source formula
+CG_reduce_partial,16777216,2097152,train,stores,2097152,2097160,8,0.0003814697265625,exact Julia source formula
+CG_update_x_r_z,16777216,16777216,train,flops,83886080,83886100,20,2.384185791015625e-05,exact Julia source formula
+CG_update_x_r_z,16777216,16777216,train,loads,671088640,671089000,360,5.3644180297851562e-05,exact Julia source formula
+CG_update_x_r_z,16777216,16777216,train,stores,402653184,402653000,184,4.5696894327799477e-05,exact Julia source formula
+CG_update_p,16777216,16777216,train,flops,33554432,33554400,32,9.5367431640625e-05,exact Julia source formula
+CG_update_p,16777216,16777216,train,loads,268435456,268435000,456,0.00016987323760986328,exact Julia source formula
+CG_update_p,16777216,16777216,train,stores,134217728,134218000,272,0.00020265579223632812,exact Julia source formula
+CG_stencil_ap,67108864,67108864,train,flops,201326590,201327000,410,0.00020364920500565771,exact Julia source formula
+CG_stencil_ap,67108864,67108864,train,loads,1610612720,1610610000,2720,0.00016887982854127713,exact Julia source formula
+CG_stencil_ap,67108864,67108864,train,stores,536870912,536871000,88,1.6391277313232422e-05,exact Julia source formula
+CG_dot_partial,67108864,67108864,train,flops,134217728,134218000,272,0.00020265579223632812,exact Julia source formula
+CG_dot_partial,67108864,67108864,train,loads,1073741824,1073740000,1824,0.00016987323760986328,exact Julia source formula
+CG_dot_partial,67108864,67108864,train,stores,67108864,67108900,36,5.3644180297851562e-05,exact Julia source formula
+CG_reduce_partial,67108864,8388608,train,flops,8388608,8388610,2,2.384185791015625e-05,exact Julia source formula
+CG_reduce_partial,67108864,8388608,train,loads,67108864,67108900,36,5.3644180297851562e-05,exact Julia source formula
+CG_reduce_partial,67108864,8388608,train,stores,8388608,8388620,12,0.0001430511474609375,exact Julia source formula
+CG_update_x_r_z,67108864,67108864,train,flops,335544320,335544000,320,9.5367431640625e-05,exact Julia source formula
+CG_update_x_r_z,67108864,67108864,train,loads,2684354560,2684350000,4560,0.00016987323760986328,exact Julia source formula
+CG_update_x_r_z,67108864,67108864,train,stores,1610612736,1610610000,2736,0.00016987323760986328,exact Julia source formula
+CG_update_p,67108864,67108864,train,flops,134217728,134218000,272,0.00020265579223632812,exact Julia source formula
+CG_update_p,67108864,67108864,train,loads,1073741824,1073740000,1824,0.00016987323760986328,exact Julia source formula
+CG_update_p,67108864,67108864,train,stores,536870912,536871000,88,1.6391277313232422e-05,exact Julia source formula
+CG_stencil_ap,268435456,268435456,train,flops,805306366,805306000,366,4.5448541754108028e-05,exact Julia source formula
+CG_stencil_ap,268435456,268435456,train,loads,6442450928,6442450000,928,1.4404455856493254e-05,exact Julia source formula
+CG_stencil_ap,268435456,268435456,train,stores,2147483648,2147480000,3648,0.00016987323760986328,exact Julia source formula
+CG_dot_partial,268435456,268435456,train,flops,536870912,536871000,88,1.6391277313232422e-05,exact Julia source formula
+CG_dot_partial,268435456,268435456,train,loads,4294967296,4294970000,2704,6.2957406044006348e-05,exact Julia source formula
+CG_dot_partial,268435456,268435456,train,stores,268435456,268435000,456,0.00016987323760986328,exact Julia source formula
+CG_reduce_partial,268435456,33554432,train,flops,33554432,33554400,32,9.5367431640625e-05,exact Julia source formula
+CG_reduce_partial,268435456,33554432,train,loads,268435456,268435000,456,0.00016987323760986328,exact Julia source formula
+CG_reduce_partial,268435456,33554432,train,stores,33554432,33554400,32,9.5367431640625e-05,exact Julia source formula
+CG_update_x_r_z,268435456,268435456,train,flops,1342177280,1342180000,2720,0.00020265579223632812,exact Julia source formula
+CG_update_x_r_z,268435456,268435456,train,loads,10737418240,10737400000,18240,0.00016987323760986328,exact Julia source formula
+CG_update_x_r_z,268435456,268435456,train,stores,6442450944,6442450000,944,1.4652808507283529e-05,exact Julia source formula
+CG_update_p,268435456,268435456,train,flops,536870912,536871000,88,1.6391277313232422e-05,exact Julia source formula
+CG_update_p,268435456,268435456,train,loads,4294967296,4294970000,2704,6.2957406044006348e-05,exact Julia source formula
+CG_update_p,268435456,268435456,train,stores,2147483648,2147480000,3648,0.00016987323760986328,exact Julia source formula
+CG_stencil_ap,536870912,536870912,train,flops,1610612734,1610610000,2734,0.00016974906147736938,exact Julia source formula
+CG_stencil_ap,536870912,536870912,train,loads,12884901872,12884900000,1872,1.4528632182042589e-05,exact Julia source formula
+CG_stencil_ap,536870912,536870912,train,stores,4294967296,4294970000,2704,6.2957406044006348e-05,exact Julia source formula
+CG_dot_partial,536870912,536870912,train,flops,1073741824,1073740000,1824,0.00016987323760986328,exact Julia source formula
+CG_dot_partial,536870912,536870912,train,loads,8589934592,8589930000,4592,5.3457915782928467e-05,exact Julia source formula
+CG_dot_partial,536870912,536870912,train,stores,536870912,536871000,88,1.6391277313232422e-05,exact Julia source formula
+CG_reduce_partial,536870912,67108864,train,flops,67108864,67108900,36,5.3644180297851562e-05,exact Julia source formula
+CG_reduce_partial,536870912,67108864,train,loads,536870912,536871000,88,1.6391277313232422e-05,exact Julia source formula
+CG_reduce_partial,536870912,67108864,train,stores,67108864,67108900,36,5.3644180297851562e-05,exact Julia source formula
+CG_update_x_r_z,536870912,536870912,train,flops,2684354560,2684350000,4560,0.00016987323760986328,exact Julia source formula
+CG_update_x_r_z,536870912,536870912,train,loads,21474836480,21474800000,36480,0.00016987323760986328,exact Julia source formula
+CG_update_x_r_z,536870912,536870912,train,stores,12884901888,12884900000,1888,1.4652808507283529e-05,exact Julia source formula
+CG_update_p,536870912,536870912,train,flops,1073741824,1073740000,1824,0.00016987323760986328,exact Julia source formula
+CG_update_p,536870912,536870912,train,loads,8589934592,8589930000,4592,5.3457915782928467e-05,exact Julia source formula
+CG_update_p,536870912,536870912,train,stores,4294967296,4294970000,2704,6.2957406044006348e-05,exact Julia source formula
+CG_stencil_ap,1073741824,1073741824,train,flops,3221225470,3221230000,4530,0.00014062970885425166,exact Julia source formula
+CG_stencil_ap,1073741824,1073741824,train,loads,25769803760,25769800000,3760,1.4590720344701608e-05,exact Julia source formula
+CG_stencil_ap,1073741824,1073741824,train,stores,8589934592,8589930000,4592,5.3457915782928467e-05,exact Julia source formula
+CG_dot_partial,1073741824,1073741824,train,flops,2147483648,2147480000,3648,0.00016987323760986328,exact Julia source formula
+CG_dot_partial,1073741824,1073741824,train,loads,17179869184,17179900000,30816,0.00017937272787094116,exact Julia source formula
+CG_dot_partial,1073741824,1073741824,train,stores,1073741824,1073740000,1824,0.00016987323760986328,exact Julia source formula
+CG_reduce_partial,1073741824,134217728,train,flops,134217728,134218000,272,0.00020265579223632812,exact Julia source formula
+CG_reduce_partial,1073741824,134217728,train,loads,1073741824,1073740000,1824,0.00016987323760986328,exact Julia source formula
+CG_reduce_partial,1073741824,134217728,train,stores,134217728,134218000,272,0.00020265579223632812,exact Julia source formula
+CG_update_x_r_z,1073741824,1073741824,train,flops,5368709120,5368710000,880,1.6391277313232422e-05,exact Julia source formula
+CG_update_x_r_z,1073741824,1073741824,train,loads,42949672960,42949700000,27040,6.2957406044006348e-05,exact Julia source formula
+CG_update_x_r_z,1073741824,1073741824,train,stores,25769803776,25769800000,3776,1.4652808507283529e-05,exact Julia source formula
+CG_update_p,1073741824,1073741824,train,flops,2147483648,2147480000,3648,0.00016987323760986328,exact Julia source formula
+CG_update_p,1073741824,1073741824,train,loads,17179869184,17179900000,30816,0.00017937272787094116,exact Julia source formula
+CG_update_p,1073741824,1073741824,train,stores,8589934592,8589930000,4592,5.3457915782928467e-05,exact Julia source formula
+CG_stencil_ap,1800000000,1800000000,train,flops,5399999998,5400000000,2,3.7037037050754457e-08,exact Julia source formula
+CG_stencil_ap,1800000000,1800000000,train,loads,43199999984,43200000000,16,3.7037037050754457e-08,exact Julia source formula
+CG_stencil_ap,1800000000,1800000000,train,stores,14400000000,14400000000,0,0,exact Julia source formula
+CG_dot_partial,1800000000,1800000000,train,flops,3600000000,3600000000,0,0,exact Julia source formula
+CG_dot_partial,1800000000,1800000000,train,loads,28800000000,28800000000,0,0,exact Julia source formula
+CG_dot_partial,1800000000,1800000000,train,stores,1800000000,1800000000,0,0,exact Julia source formula
+CG_reduce_partial,1800000000,225000000,train,flops,225000000,225000000,0,0,exact Julia source formula
+CG_reduce_partial,1800000000,225000000,train,loads,1800000000,1800000000,0,0,exact Julia source formula
+CG_reduce_partial,1800000000,225000000,train,stores,225000000,225000000,0,0,exact Julia source formula
+CG_update_x_r_z,1800000000,1800000000,train,flops,9000000000,9000000000,0,0,exact Julia source formula
+CG_update_x_r_z,1800000000,1800000000,train,loads,72000000000,72000000000,0,0,exact Julia source formula
+CG_update_x_r_z,1800000000,1800000000,train,stores,43200000000,43200000000,0,0,exact Julia source formula
+CG_update_p,1800000000,1800000000,train,flops,3600000000,3600000000,0,0,exact Julia source formula
+CG_update_p,1800000000,1800000000,train,loads,28800000000,28800000000,0,0,exact Julia source formula
+CG_update_p,1800000000,1800000000,train,stores,14400000000,14400000000,0,0,exact Julia source formula
+CG_stencil_ap,270000000,270000000,target,flops,809999998,810000000,2,2.4691358085657673e-07,exact Julia source formula
+CG_stencil_ap,270000000,270000000,target,loads,6479999984,6480000000,16,2.4691358085657673e-07,exact Julia source formula
+CG_stencil_ap,270000000,270000000,target,stores,2160000000,2160000000,0,0,exact Julia source formula
+CG_dot_partial,270000000,270000000,target,flops,540000000,540000000,0,0,exact Julia source formula
+CG_dot_partial,270000000,270000000,target,loads,4320000000,4320000000,0,0,exact Julia source formula
+CG_dot_partial,270000000,270000000,target,stores,270000000,270000000,0,0,exact Julia source formula
+CG_reduce_partial,270000000,33750000,target,flops,33750000,33750000,0,0,exact Julia source formula
+CG_reduce_partial,270000000,33750000,target,loads,270000000,270000000,0,0,exact Julia source formula
+CG_reduce_partial,270000000,33750000,target,stores,33750000,33750000,0,0,exact Julia source formula
+CG_update_x_r_z,270000000,270000000,target,flops,1350000000,1350000000,0,0,exact Julia source formula
+CG_update_x_r_z,270000000,270000000,target,loads,10800000000,10800000000,0,0,exact Julia source formula
+CG_update_x_r_z,270000000,270000000,target,stores,6480000000,6480000000,0,0,exact Julia source formula
+CG_update_p,270000000,270000000,target,flops,540000000,540000000,0,0,exact Julia source formula
+CG_update_p,270000000,270000000,target,loads,4320000000,4320000000,0,0,exact Julia source formula
+CG_update_p,270000000,270000000,target,stores,2160000000,2160000000,0,0,exact Julia source formula
+CG_stencil_ap,1000000000,1000000000,target,flops,2999999998,3000000000,2,6.6666666711111109e-08,exact Julia source formula
+CG_stencil_ap,1000000000,1000000000,target,loads,23999999984,24000000000,16,6.6666666711111109e-08,exact Julia source formula
+CG_stencil_ap,1000000000,1000000000,target,stores,8000000000,8000000000,0,0,exact Julia source formula
+CG_dot_partial,1000000000,1000000000,target,flops,2000000000,2000000000,0,0,exact Julia source formula
+CG_dot_partial,1000000000,1000000000,target,loads,16000000000,16000000000,0,0,exact Julia source formula
+CG_dot_partial,1000000000,1000000000,target,stores,1000000000,1000000000,0,0,exact Julia source formula
+CG_reduce_partial,1000000000,125000000,target,flops,125000000,125000000,0,0,exact Julia source formula
+CG_reduce_partial,1000000000,125000000,target,loads,1000000000,1000000000,0,0,exact Julia source formula
+CG_reduce_partial,1000000000,125000000,target,stores,125000000,125000000,0,0,exact Julia source formula
+CG_update_x_r_z,1000000000,1000000000,target,flops,5000000000,5000000000,0,0,exact Julia source formula
+CG_update_x_r_z,1000000000,1000000000,target,loads,40000000000,40000000000,0,0,exact Julia source formula
+CG_update_x_r_z,1000000000,1000000000,target,stores,24000000000,24000000000,0,0,exact Julia source formula
+CG_update_p,1000000000,1000000000,target,flops,2000000000,2000000000,0,0,exact Julia source formula
+CG_update_p,1000000000,1000000000,target,loads,16000000000,16000000000,0,0,exact Julia source formula
+CG_update_p,1000000000,1000000000,target,stores,8000000000,8000000000,0,0,exact Julia source formula
+CG_stencil_ap,1600000000,1600000000,target,flops,4799999998,4800000000,2,4.1666666684027781e-08,exact Julia source formula
+CG_stencil_ap,1600000000,1600000000,target,loads,38399999984,38400000000,16,4.1666666684027781e-08,exact Julia source formula
+CG_stencil_ap,1600000000,1600000000,target,stores,12800000000,12800000000,0,0,exact Julia source formula
+CG_dot_partial,1600000000,1600000000,target,flops,3200000000,3200000000,0,0,exact Julia source formula
+CG_dot_partial,1600000000,1600000000,target,loads,25600000000,25600000000,0,0,exact Julia source formula
+CG_dot_partial,1600000000,1600000000,target,stores,1600000000,1600000000,0,0,exact Julia source formula
+CG_reduce_partial,1600000000,200000000,target,flops,200000000,200000000,0,0,exact Julia source formula
+CG_reduce_partial,1600000000,200000000,target,loads,1600000000,1600000000,0,0,exact Julia source formula
+CG_reduce_partial,1600000000,200000000,target,stores,200000000,200000000,0,0,exact Julia source formula
+CG_update_x_r_z,1600000000,1600000000,target,flops,8000000000,8000000000,0,0,exact Julia source formula
+CG_update_x_r_z,1600000000,1600000000,target,loads,64000000000,64000000000,0,0,exact Julia source formula
+CG_update_x_r_z,1600000000,1600000000,target,stores,38400000000,38400000000,0,0,exact Julia source formula
+CG_update_p,1600000000,1600000000,target,flops,3200000000,3200000000,0,0,exact Julia source formula
+CG_update_p,1600000000,1600000000,target,loads,25600000000,25600000000,0,0,exact Julia source formula
+CG_update_p,1600000000,1600000000,target,stores,12800000000,12800000000,0,0,exact Julia source formula

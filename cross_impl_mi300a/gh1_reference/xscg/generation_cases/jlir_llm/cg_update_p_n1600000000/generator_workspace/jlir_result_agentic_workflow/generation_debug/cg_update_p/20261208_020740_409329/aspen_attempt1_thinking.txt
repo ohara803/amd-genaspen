@@ -1,0 +1,31 @@
+We need to translate JSON to ASPEN DSL following rules.
+
+Given kernel_name "cg_update_p". cuda_logical_threads "n". arrays ["z","p"].
+
+execute_blocks: one block, execution_count "n", flops 2, memory_operations for z and p both vector stride(0). loads: z 1 load, no store. p 1 load, 1 store. calls empty.
+
+No stencil etc, so data declarations: both vectors => Array(n, sizeof_double).
+
+Now produce model:
+
+model cg_update_p {
+    param sizeof_double = 8
+    param n = $SIZE
+    param cuda_logical_threads = n
+    data z as Array(n, sizeof_double)
+    data p as Array(n, sizeof_double)
+    kernel main {
+        execute [n] {
+            flops [2] as dp
+            loads [(1*sizeof_double)] from z as stride(0), vector
+            loads [(1*sizeof_double)] from p as stride(0), vector
+            stores [(1*sizeof_double)] to p as stride(0), vector
+        }
+    }
+}
+
+Note ordering: loads then stores. Calls none, so no call lines.
+
+Make sure formatting matches example: indent 4 spaces inside model? Example uses 4 spaces for inner lines. We'll follow similar.
+
+Return only the ASPEN code.

@@ -1,0 +1,15 @@
+model cg_update_p {
+    param sizeof_double = 8
+    param n = 270000000
+    param cuda_logical_threads = n
+    data z as Array(n, sizeof_double)
+    data p as Array(n, sizeof_double)
+    kernel main {
+        execute [n] {
+            flops [2] as dp
+            loads [(1*sizeof_double)] from z as stride(0), vector
+            loads [(1*sizeof_double)] from p as stride(0), vector
+            stores [(1*sizeof_double)] to p as stride(0), vector
+        }
+    }
+}

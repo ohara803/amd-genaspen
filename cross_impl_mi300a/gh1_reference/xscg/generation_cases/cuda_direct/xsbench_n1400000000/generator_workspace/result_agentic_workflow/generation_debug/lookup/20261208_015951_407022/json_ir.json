@@ -1,0 +1,64 @@
+{
+  "kernel_name": "lookup",
+  "cuda_logical_threads": "n",
+  "arrays": [
+    "num_nucs",
+    "concentrations",
+    "materials",
+    "nuclide_grid",
+    "verification",
+    "unionized_energy",
+    "index_grid"
+  ],
+  "execute_blocks": [
+    {
+      "execution_count": "n",
+      "flops": 1553,
+      "memory_operations": {
+        "num_nucs": {
+          "loads": 1,
+          "stores": 0,
+          "data_type": "vector",
+          "access_type": "stride(0)"
+        },
+        "concentrations": {
+          "loads": 55.383,
+          "stores": 0,
+          "data_type": "vector",
+          "access_type": "stride(0)"
+        },
+        "materials": {
+          "loads": 55.383,
+          "stores": 0,
+          "data_type": "vector",
+          "access_type": "stride(0)"
+        },
+        "unionized_energy": {
+          "loads": 22,
+          "stores": 0,
+          "data_type": "vector",
+          "access_type": "stride(0)"
+        },
+        "index_grid": {
+          "loads": 55.383,
+          "stores": 0,
+          "data_type": "vector",
+          "access_type": "stride(sparse)"
+        },
+        "nuclide_grid": {
+          "loads": 886.128,
+          "stores": 0,
+          "data_type": "vector",
+          "access_type": "stride(sparse)"
+        },
+        "verification": {
+          "loads": 0,
+          "stores": 1,
+          "data_type": "vector",
+          "access_type": "stride(0)"
+        }
+      },
+      "calls": []
+    }
+  ]
+}

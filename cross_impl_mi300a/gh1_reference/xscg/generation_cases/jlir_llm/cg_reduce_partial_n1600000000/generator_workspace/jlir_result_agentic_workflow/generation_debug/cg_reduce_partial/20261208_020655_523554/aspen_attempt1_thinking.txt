@@ -1,0 +1,65 @@
+We need to translate JSON to ASPEN DSL following rules.
+
+JSON:
+
+{
+ "kernel_name":"cg_reduce_partial",
+ "cuda_logical_threads":"n",
+ "arrays":["input","output"],
+ "execute_blocks":[
+   {
+     "execution_count":"n",
+     "flops":1,
+     "memory_operations":{
+        "input":{"loads":1,"stores":0,"data_type":"vector","access_type":"stride(0)"}
+     },
+     "calls":[]
+   },
+   {
+     "execution_count":"n/8",
+     "flops":0,
+     "memory_operations":{
+        "output":{"loads":0,"stores":1,"data_type":"vector","access_type":"stride(0)"}
+     },
+     "calls":[]
+   }
+ ],
+ "notes":"..."
+}
+
+We need to produce model cg_reduce_partial { ... }
+
+Parameters: sizeof_double=8, n=$SIZE, cuda_logical_threads = n
+
+Data arrays: input and output. Both are vectors (data_type vector). No stencil(3) etc. So both as Array(n, sizeof_double).
+
+Kernel main with two execute blocks.
+
+First block execution_count "n". flops 1 -> include flops line. memory_operations: input loads 1 => loads [(1*sizeof_double)] from input as stride(0), vector. No stores. calls empty (no call lines). So just flops and load.
+
+Second block execution_count "n/8". flops 0, so no flops line. memory_operations: output stores 1 => stores [(1*sizeof_double)] to output as stride(0), vector. No loads. Calls empty.
+
+Ordering: within execute block: flops then loads then stores. So second block will have only store line.
+
+Now produce final ASPEN DSL:
+
+model cg_reduce_partial {
+    param sizeof_double = 8
+    param n = $SIZE
+    param cuda_logical_threads = n
+    data input as Array(n, sizeof_double)
+    data output as Array(n, sizeof_double)
+    kernel main {
+        execute [n] {
+            flops [1] as dp
+            loads [(1*sizeof_double)] from input as stride(0), vector
+        }
+        execute [n/8] {
+            stores [(1*sizeof_double)] to output as stride(0), vector
+        }
+    }
+}
+
+Check indentation and formatting. Ensure no extra spaces.
+
+Return only the model.

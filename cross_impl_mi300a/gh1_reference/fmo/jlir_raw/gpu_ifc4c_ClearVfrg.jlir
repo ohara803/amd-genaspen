@@ -1,0 +1,49 @@
+module {
+  func @gpu_ifc4c_ClearVfrg!(%nao: any, %V: any) {
+    %cast = cast %nao to i64
+    %nao_2 = assign %cast
+    %_call = call @blockIdx()
+    %_call_x = get %_call.x
+    %cast_2 = cast %_call_x to i64
+    %_c = const 1 : i32
+    %_r = sub %cast_2, %_c
+    %_call_2 = call @blockDim()
+    %_call_x_2 = get %_call_2.x
+    %_r_2 = mul %_r, %_call_x_2
+    %_call_3 = call @threadIdx()
+    %_call_x_3 = get %_call_3.x
+    %_r_3 = add %_r_2, %_call_x_3
+    %_c_2 = const 1 : i32
+    %_r_4 = sub %_r_3, %_c_2
+    %t0 = assign %_r_4
+    %_call_4 = call @gridDim()
+    %_call_x_4 = get %_call_4.x
+    %cast_3 = cast %_call_x_4 to i64
+    %_call_5 = call @blockDim()
+    %_call_x_5 = get %_call_5.x
+    %_r_5 = mul %cast_3, %_call_x_5
+    %nt = assign %_r_5
+    %_r_6 = mul %nao_2, %nao_2
+    %_r_7 = add %_r_6, %nao_2
+    %_c_3 = const 2 : i32
+    %_call_6 = call @div(%_r_7, %_c_3)
+    %ntri = assign %_call_6
+    %CUDA = const @CUDA : any
+    %CUDA_threadfence = get %CUDA.threadfence
+    %_call_7 = call %CUDA_threadfence()
+    %_c_4 = const 1 : i32
+    %_r_8 = sub %ntri, %_c_4
+    for %i = %t0 to %_r_8 step %nt {
+      %_c_5 = const 0.0 : f64
+      %_call_8 = call @set0!(%V, %i, %_c_5)
+    }
+    %CUDA_2 = const @CUDA : any
+    %CUDA_sync_threads = get %CUDA_2.sync_threads
+    %_call_9 = call %CUDA_sync_threads()
+    %CUDA_3 = const @CUDA : any
+    %CUDA_threadfence_2 = get %CUDA_3.threadfence
+    %_call_10 = call %CUDA_threadfence_2()
+    %nothing = const @nothing : any
+    return %nothing
+  }
+}

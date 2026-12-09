@@ -1,0 +1,42 @@
+We need to produce JSON per rules.
+
+Kernel name: update_p
+
+Arrays: p, z. Beta is scalar.
+
+Thread indexing: 1D grid; logical threads = n (since each thread writes one element). Execution count: n (threads that satisfy i < n). No internal loops.
+
+Operations per execution:
+
+p[i] = z[i] + beta * p[i];
+
+We have loads: read z[i], read p[i]; store to p[i]. That's 2 loads, 1 store. Data types: both vectors. Access pattern: stride(0) for both (since index i). For p load and store same array; still count as load+store.
+
+FLOPs: beta * p[i] is multiplication (1), then addition with z[i] (1). So total 2 FLOPs.
+
+No calls.
+
+Thus JSON:
+
+{
+"kernel_name":"update_p",
+"cuda_logical_threads":"n",
+"arrays":["p","z"],
+"execute_blocks":[
+{
+"execution_count":"n",
+"flops":2,
+"memory_operations":{
+"p":{"loads":1,"stores":1,"data_type":"vector","access_type":"stride(0)"},
+"z":{"loads":1,"stores":0,"data_type":"vector","access_type":"stride(0)"}
+},
+"calls":[]
+}
+]
+}
+
+Check: memory_operations includes both arrays. For p we have load and store. Good.
+
+Make sure no extra fields.
+
+Return JSON only, no markdown.

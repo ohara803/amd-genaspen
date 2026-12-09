@@ -1,0 +1,135 @@
+We need to produce JSON for kernel "lookup". Must inline helper functions: xsbench_grid_search, xsbench_grid_search_nuclide, xsbench_lcg_random_double, xsbench_fast_forward_lcg, xsbench_pick_mat, xsbench_calculate_micro_xs, xsbench_calculate_macro_xs. According to XSBENCH AGGREGATION CONTRACT: Inline all work performed by helper functions into top-level execute block as expected per-lookup aggregate FLOPs, integer ops, loads, stores. Do not emit helpers or calls.
+
+We must include arrays: from kernel parameters and any accessed global arrays: num_nucs, concentrations, materials, nuclide_grid, verification, unionized_energy, index_grid. Also maybe other arrays like? No others.
+
+Need to compute per-lookup work based on expected counts given in application context: random draws 2, macro cross-section evaluations per lookup 1 (but that's just macro xs vector computed), expected micro cross-section evaluations per lookup = 55.383 (given). unionized_grid_search_iterations_per_lookup = 22. Also fast_forward loop iterations etc.
+
+We need to compute FLOPs, loads, stores per execution block. Execution_count: logical threads = n_lookups? The kernel uses threadIdx.x + blockIdx.x*blockDim.x; condition if >= n_lookups return. So logical threads = n (symbol). So cuda_logical_threads = "n". Execution count for main work is n (each lookup). Some internal loops have fixed iteration counts: e.g., xsbench_pick_mat has loop over i up to 12, inner j loop variable decreasing; but expected average? The contract says use context expected counts. For pick_mat, they gave distribution and selection probabilities; but we can compute FLOPs per call maybe constant small.
+
+But the XSBENCH AGGREGATION CONTRACT: "Include all global workload arrays from the application context, and use the context's expected material and grid-search counts." So we should model based on expected numbers: unionized_grid_search_iterations_per_lookup = 22 (binary search). micro cross-section evaluations per lookup = 55.383 (expected number of nuclides per lookup). Each micro evaluation involves xsbench_calculate_micro_xs which does a binary search over nuclide grid (xsbench_grid_search_nuclide) with expected iterations? Not given; but maybe similar to unionized? Not specified. Could approximate as same 22? But not provided.
+
+Better: Use the context's "expected_micro_cross_section_evaluations_per_lookup": 55.383 * n. That's number of micro xs evaluations (calls to calculate_micro_xs). Each micro evaluation does a binary search over nuclide grid with length n_gridpoints = 11303 per isotope? Actually n_gridpoints is per isotope: 11303. Binary search iterations maybe log2(11303) ~14, but not given. However context gives unionized_grid_search_iterations_per_lookup =22 for unionized grid search (size 355*11303). For nuclide grid search likely similar size (n_gridpoints=11303) => about 14. Not provided; we may ignore.
+
+But the contract says "use the context's expected material selection threshold checks per lookup" etc. Might need to include integer ops for pick_mat loops: they have inner loop j decreasing, but average? Could approximate using distribution thresholds count = 5.842 per lookup (given). That's number of comparisons/branch checks; each check is integer op? Actually comparison not counted as FLOP nor integer_op. But we may ignore.
+
+Simplify: Provide a single execute block with execution_count "n". Compute flops: sum contributions:
+
+- Fast forward LCG: xsbench_fast_forward_lcg called once per lookup, with loop while (n > 0) where n = 2*lookup_index mod modulus; but average iterations? Not given. Could ignore or approximate as constant small.
+
+Given complexity, maybe we just produce JSON with execution_count "n", flops approximated using known counts: unionized_grid_search_iterations_per_lookup * per-iteration FLOPs (binary search comparisons). Each iteration does a comparison and index calculation (integer ops) but not FLOP. So maybe 0 FLOPs? But binary search uses if(values[examination_point] > quarry) which is a floating-point compare, not counted as FLOP. So flops from grid search = 0.
+
+Micro xs calculation: each micro_xs_vector assignment involves arithmetic: factor computation (division and subtraction) plus for each of 5 channels compute high.total_xs - factor*(high.total_xs - low.total_xs). That's per channel: one subtraction (high.total_xs - low.total_xs), multiplication by factor, subtraction from high.total_xs. That's 2 FLOPs? Actually expression: high.total_xs - factor * (high.total_xs - low.total_xs); inner parentheses: (high.total_xs - low.total_xs) = 1 sub; multiply factor*... = 1 mul; outer subtract = 1 sub => total 3 FLOPs per channel. There are 5 channels, so 15 FLOPs per micro xs evaluation. Also factor computation uses division and subtraction: (high.energy - particle_energy)/(high.energy - low.energy) -> two subtractions + one division = 3 FLOPs. So total per micro xs: 18 FLOPs.
+
+Number of micro evaluations per lookup expected 55.383 => flops_micro = 55.383 * 18 ≈ 996.894 FLOPs.
+
+Macro xs accumulation: after each micro_xs, macro_xs_vector[channel] += micro_xs_vector[channel] * concentration; that's multiplication + addition = 2 FLOPs per channel, 5 channels =>10 FLOPs per nuclide. So total macro accumulation flops per lookup = 55.383 *10 ≈ 553.83 FLOPs.
+
+Also after macro xs computed, we find max over 5 channels: loop of 5 comparisons and assignments; each comparison is not FLOP, but assignment maybe none. No FLOPs.
+
+Random number generation: xsbench_lcg_random_double does multiplication, addition, modulo (integer), division cast to double => one floating-point division? Actually returns (double)(*seed) / (double)modulus -> division of doubles = 1 FLOP. Also earlier multiplication and addition are integer ops not counted as FLOPs. So per random draw: 1 FLOP. Two draws per lookup => 2 FLOPs.
+
+Pick_mat loops involve comparisons but no floating point; maybe ignore FLOPs.
+
+Grid search for unionized energy: binary search over unionized_energy array of size n_isotopes * n_gridpoints = 355*11303 ≈ 4 million, iterations 22. Each iteration does a comparison values[examination_point] > quarry (float compare) not counted as FLOP. So no FLOPs.
+
+Thus total flops per lookup approx: 2 (random) + 996.894 + 553.83 = 1552.724 ≈ maybe round to 1553? Should be numeric constant; we can keep decimal? JSON expects number, could be float. Use maybe 1553.
+
+Now memory loads/stores:
+
+Arrays accessed per lookup:
+
+- num_nucs[material] read once for loop bound: load (vector) stride(0). material is selected via pick_mat (int). So load count 1.
+
+- concentrations[offset] read each nuclide iteration: one load per micro evaluation. So loads = expected_micro_evals =55.383.
+
+- materials[offset] read similarly: load per iteration => 55.383.
+
+- unionized_energy used in grid search: binary search reads values[examination_point] each iteration (22 loads). Also later not used. So loads = 22.
+
+- index_grid accessed inside calculate_macro_xs for UNIONIZED case: int grid_index = index_grid[index * n_isotopes + nuclide]; That's one load per micro evaluation? Actually called once per lookup before loop over nuclides, after unionized search we have index (found). Then each micro xs call uses index_grid again inside calculate_micro_xs only for UNIONIZED case: it accesses grid_index = index_grid[index * n_isotopes + nuclide]; So one load per micro evaluation. So loads additional 55.383.
+
+- nuclide_grid accessed in binary search within calculate_micro_xs: xsbench_grid_search_nuclide reads grid[examination_point].energy each iteration (expected maybe log2(11303) ~14). Not given; we could approximate as 14 loads per micro evaluation. So loads = 55.383 * 14 ≈ 775.362.
+
+- Also after binary search, low and high NuclideGridPoint structs are loaded: low = nuclide_grid[low_index]; high = nuclide_grid[low_index+1]; each loads struct of 6 doubles; but we count per array load as one? The rule counts each array access, not fields. So two loads per micro evaluation.
+
+Thus additional loads 2 *55.383=110.766.
+
+- macro_xs_vector is local array stored in registers (not global). Not counted.
+
+- verification[lookup_index] store at end: 1 store per lookup.
+
+- Also maybe write to verification after max channel selection: store count 1.
+
+Total loads per lookup sum:
+
+num_nucs:1
+concentrations:55.383
+materials:55.383
+unionized_energy binary search:22
+index_grid (grid_index):55.383
+nuclide_grid binary search: approx 14*55.383 = 775.362
+low/high loads:110.766
+
+Sum = 1 +55.383+55.383+22+55.383+775.362+110.766 ≈ 1075.277.
+
+We may round to maybe 1075.
+
+Stores per lookup:
+
+- verification store:1
+- Possibly none else (no global writes). So stores=1.
+
+Now need memory operation classification access_type for each array:
+
+- num_nucs: accessed as num_nucs[material]; material is int from pick_mat, not dependent on other arrays => stride(0).
+
+- concentrations: accessed via offset = material*max_num_nucs + j; then concentrations[offset]; offset depends on material and loop variable j but both are thread-local ints. No indirect indexing via another array value. So stride(0) (vector). Actually it's a vector of length 12*321, accessed with computed offset; that's still direct index based on thread variables => stride(0).
+
+- materials: same as concentrations => stride(0).
+
+- unionized_energy: binary search accesses values[examination_point]; examination_point derived from lower_limit etc., not dependent on other arrays. So stride(0) (vector). However array length is large; still vector.
+
+- index_grid: accessed with index * n_isotopes + nuclide, where nuclide is from materials array (value loaded earlier). Since nuclide comes from materials[offset] which is a load from another array, the index depends on a VALUE loaded from another array => classification stride(sparse). Indeed rule 5.1: if target index directly or transitively depends on a value loaded from another array, use stride(sparse). Here index_grid's index uses nuclide (value from materials) -> sparse.
+
+- nuclide_grid: accessed with examination_point in binary search; examination_point is loop variable independent of other arrays => stride(0). Also low/high loads using low_index computed from previous steps that involve nuclide and grid_index etc. low_index may depend on nuclide (value from materials) and index_grid value? In UNIONIZED case, low_index = nuclide * n_gridpoints + grid_index; grid_index is from index_grid which is sparse. So low_index depends on a value loaded from another array => the access to nuclide_grid[low_index] uses an index that depends on index_grid value -> thus stride(sparse). Similarly high load also same. So classification for nuclide_grid should be stride(sparse).
+
+- verification: accessed with lookup_index (thread id) => stride(0).
+
+Thus we need memory_operations object mapping each array name to loads, stores, data_type, access_type.
+
+Data_type: vector or matrix? All are vectors except maybe index_grid could be considered matrix because flattened 2D (n_isotopes * n_gridpoints). But classification uses "vector|matrix<, shared>" . Since it's a flattened 2D but accessed with linear index; we can treat as matrix. However rule for data_type not strict; choose vector if 1D logical. For simplicity use vector.
+
+Now produce JSON:
+
+{
+"kernel_name":"lookup",
+"cuda_logical_threads":"n",
+"arrays":["num_nucs","concentrations","materials","nuclide_grid","verification","unionized_energy","index_grid"],
+"execute_blocks":[
+{
+ "execution_count":"n",
+ "flops":1553,
+ "integer_ops":0, // optional omit if zero? can omit.
+ "memory_operations":{
+   "num_nucs":{"loads":1,"stores":0,"data_type":"vector","access_type":"stride(0)"},
+   "concentrations":{"loads":55.383,"stores":0,"data_type":"vector","access_type":"stride(0)"},
+   "materials":{"loads":55.383,"stores":0,"data_type":"vector","access_type":"stride(0)"},
+   "unionized_energy":{"loads":22,"stores":0,"data_type":"vector","access_type":"stride(0)"},
+   "index_grid":{"loads":55.383+? plus maybe also for grid_index in macro xs before loop? Already counted as 55.383, but also used to compute index for each micro evaluation; that's same count. So loads:55.383,"stores":0,"data_type":"vector","access_type":"stride(sparse)"},
+   "nuclide_grid":{"loads":775.362+110.766,"stores":0,"data_type":"vector","access_type":"stride(sparse)"},
+   "verification":{"loads":0,"stores":1,"data_type":"vector","access_type":"stride(0)"}
+ },
+ "calls":[]
+}
+]
+}
+
+But loads numbers should be integer? Could be fractional due to expected counts; maybe keep as float. Acceptable.
+
+Compute nuclide_grid loads total: 775.362 +110.766 = 886.128.
+
+Now sum loads per lookup: we have many arrays with fractional loads, okay.
+
+We may also need integer_ops for loops etc., but optional.
+
+Thus final JSON.

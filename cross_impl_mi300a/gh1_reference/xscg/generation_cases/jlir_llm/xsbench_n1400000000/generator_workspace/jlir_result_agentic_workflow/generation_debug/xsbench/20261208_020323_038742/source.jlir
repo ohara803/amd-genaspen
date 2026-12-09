@@ -1,0 +1,613 @@
+module {
+  func @xs_lcg_random(%seed: any) {
+    %_c = const 2806196910506780709 : i64
+    %cast = cast %_c to u64
+    %_r = mul %cast, %seed
+    %_c_2 = const 1 : i32
+    %cast_2 = cast %_c_2 to u64
+    %_r_2 = add %_r, %cast_2
+    %_c_3 = const 1 : i32
+    %cast_3 = cast %_c_3 to u64
+    %_c_4 = const 63 : i32
+    %_r_3 = shl %cast_3, %_c_4
+    %_c_5 = const 1 : i32
+    %cast_4 = cast %_c_5 to u64
+    %_r_4 = sub %_r_3, %cast_4
+    %_r_5 = and %_r_2, %_r_4
+    %next_seed = assign %_r_5
+    %cast_5 = cast %next_seed to f64
+    %_c_6 = const 9.223372036854776e18 : f64
+    %_r_6 = div %cast_5, %_c_6
+    return (%next_seed, %_r_6)
+  }
+  func @xs_fast_forward(%seed: any, %n: any) {
+    %_c = const 2806196910506780709 : i64
+    %cast = cast %_c to u64
+    %a = assign %cast
+    %_c_2 = const 1 : i32
+    %cast_2 = cast %_c_2 to u64
+    %c = assign %cast_2
+    %_c_3 = const 1 : i32
+    %cast_3 = cast %_c_3 to u64
+    %a_new = assign %cast_3
+    %_c_4 = const 0 : i32
+    %cast_4 = cast %_c_4 to u64
+    %c_new = assign %cast_4
+    %a_2, %a_new_2, %c_2, %c_new_2, %n_2 = while {
+      %_c_5 = const 0 : i32
+      %cast_5 = cast %_c_5 to u64
+      %_cond = cmp isgt %n, %cast_5
+      yield %_cond
+    } do {
+      %_c_6 = const 1 : i32
+      %cast_6 = cast %_c_6 to u64
+      %_r = and %n, %cast_6
+      %_c_7 = const 0 : i32
+      %cast_7 = cast %_c_7 to u64
+      %_cond_2 = cmp ine %_r, %cast_7
+      %a_new_3, %c_new_3 = if %_cond_2 {
+        %_r_2 = mul %a_new, %a
+        %a_new_4 = assign %_r_2
+        %_r_3 = mul %c_new, %a
+        %_r_4 = add %_r_3, %c
+        %c_new_4 = assign %_r_4
+        yield (%a_new_4, %c_new_4)
+      } else {
+        yield (%a_new, %c_new)
+      }
+      %_c_8 = const 1 : i32
+      %cast_8 = cast %_c_8 to u64
+      %_r_5 = add %a, %cast_8
+      %_r_6 = mul %c, %_r_5
+      %c_3 = assign %_r_6
+      %_r_7 = mul %a, %a
+      %a_3 = assign %_r_7
+      %_c_9 = const 1 : i32
+      %_r_8 = shr %n, %_c_9
+      %n_3 = assign %_r_8
+      yield (%a_3, %a_new_3, %c_3, %c_new_3, %n_3)
+    }
+    %_r_9 = mul %a_new_2, %seed
+    %_r_10 = add %_r_9, %c_new_2
+    %_c_10 = const 1 : i32
+    %cast_9 = cast %_c_10 to u64
+    %_c_11 = const 63 : i32
+    %_r_11 = shl %cast_9, %_c_11
+    %_c_12 = const 1 : i32
+    %cast_10 = cast %_c_12 to u64
+    %_r_12 = sub %_r_11, %cast_10
+    %_r_13 = and %_r_10, %_r_12
+    return %_r_13
+  }
+  func @xs_pick_mat(%roll: f64) {
+    %_c = const 0.052 : f64
+    %_cond = cmp folt %roll, %_c
+    if %_cond {
+      %_c_2 = const 1 : i32
+      return %_c_2
+    }
+    %_c_3 = const 0.275 : f64
+    %_c_4 = const 0.052 : f64
+    %_r = add %_c_3, %_c_4
+    %_cond_2 = cmp folt %roll, %_r
+    if %_cond_2 {
+      %_c_5 = const 2 : i32
+      return %_c_5
+    }
+    %_c_6 = const 0.134 : f64
+    %_c_7 = const 0.275 : f64
+    %_c_8 = const 0.052 : f64
+    %_call = call @+(%_c_6, %_c_7, %_c_8)
+    %_cond_3 = cmp folt %roll, %_call
+    if %_cond_3 {
+      %_c_9 = const 3 : i32
+      return %_c_9
+    }
+    %_c_10 = const 0.154 : f64
+    %_c_11 = const 0.134 : f64
+    %_c_12 = const 0.275 : f64
+    %_c_13 = const 0.052 : f64
+    %_call_2 = call @+(%_c_10, %_c_11, %_c_12, %_c_13)
+    %_cond_4 = cmp folt %roll, %_call_2
+    if %_cond_4 {
+      %_c_14 = const 4 : i32
+      return %_c_14
+    }
+    %_c_15 = const 0.064 : f64
+    %_c_16 = const 0.154 : f64
+    %_c_17 = const 0.134 : f64
+    %_c_18 = const 0.275 : f64
+    %_c_19 = const 0.052 : f64
+    %_call_3 = call @+(%_c_15, %_c_16, %_c_17, %_c_18, %_c_19)
+    %_cond_5 = cmp folt %roll, %_call_3
+    if %_cond_5 {
+      %_c_20 = const 5 : i32
+      return %_c_20
+    }
+    %_c_21 = const 0.066 : f64
+    %_c_22 = const 0.064 : f64
+    %_c_23 = const 0.154 : f64
+    %_c_24 = const 0.134 : f64
+    %_c_25 = const 0.275 : f64
+    %_c_26 = const 0.052 : f64
+    %_call_4 = call @+(%_c_21, %_c_22, %_c_23, %_c_24, %_c_25, %_c_26)
+    %_cond_6 = cmp folt %roll, %_call_4
+    if %_cond_6 {
+      %_c_27 = const 6 : i32
+      return %_c_27
+    }
+    %_c_28 = const 0.055 : f64
+    %_c_29 = const 0.066 : f64
+    %_c_30 = const 0.064 : f64
+    %_c_31 = const 0.154 : f64
+    %_c_32 = const 0.134 : f64
+    %_c_33 = const 0.275 : f64
+    %_c_34 = const 0.052 : f64
+    %_call_5 = call @+(%_c_28, %_c_29, %_c_30, %_c_31, %_c_32, %_c_33, %_c_34)
+    %_cond_7 = cmp folt %roll, %_call_5
+    if %_cond_7 {
+      %_c_35 = const 7 : i32
+      return %_c_35
+    }
+    %_c_36 = const 0.008 : f64
+    %_c_37 = const 0.055 : f64
+    %_c_38 = const 0.066 : f64
+    %_c_39 = const 0.064 : f64
+    %_c_40 = const 0.154 : f64
+    %_c_41 = const 0.134 : f64
+    %_c_42 = const 0.275 : f64
+    %_c_43 = const 0.052 : f64
+    %_call_6 = call @+(%_c_36, %_c_37, %_c_38, %_c_39, %_c_40, %_c_41, %_c_42, %_c_43)
+    %_cond_8 = cmp folt %roll, %_call_6
+    if %_cond_8 {
+      %_c_44 = const 8 : i32
+      return %_c_44
+    }
+    %_c_45 = const 0.015 : f64
+    %_c_46 = const 0.008 : f64
+    %_c_47 = const 0.055 : f64
+    %_c_48 = const 0.066 : f64
+    %_c_49 = const 0.064 : f64
+    %_c_50 = const 0.154 : f64
+    %_c_51 = const 0.134 : f64
+    %_c_52 = const 0.275 : f64
+    %_c_53 = const 0.052 : f64
+    %_call_7 = call @+(%_c_45, %_c_46, %_c_47, %_c_48, %_c_49, %_c_50, %_c_51, %_c_52, %_c_53)
+    %_cond_9 = cmp folt %roll, %_call_7
+    if %_cond_9 {
+      %_c_54 = const 9 : i32
+      return %_c_54
+    }
+    %_c_55 = const 0.025 : f64
+    %_c_56 = const 0.015 : f64
+    %_c_57 = const 0.008 : f64
+    %_c_58 = const 0.055 : f64
+    %_c_59 = const 0.066 : f64
+    %_c_60 = const 0.064 : f64
+    %_c_61 = const 0.154 : f64
+    %_c_62 = const 0.134 : f64
+    %_c_63 = const 0.275 : f64
+    %_c_64 = const 0.052 : f64
+    %_call_8 = call @+(%_c_55, %_c_56, %_c_57, %_c_58, %_c_59, %_c_60, %_c_61, %_c_62, %_c_63, %_c_64)
+    %_cond_10 = cmp folt %roll, %_call_8
+    if %_cond_10 {
+      %_c_65 = const 10 : i32
+      return %_c_65
+    }
+    %_c_66 = const 0.013 : f64
+    %_c_67 = const 0.025 : f64
+    %_c_68 = const 0.015 : f64
+    %_c_69 = const 0.008 : f64
+    %_c_70 = const 0.055 : f64
+    %_c_71 = const 0.066 : f64
+    %_c_72 = const 0.064 : f64
+    %_c_73 = const 0.154 : f64
+    %_c_74 = const 0.134 : f64
+    %_c_75 = const 0.275 : f64
+    %_c_76 = const 0.052 : f64
+    %_call_9 = call @+(%_c_66, %_c_67, %_c_68, %_c_69, %_c_70, %_c_71, %_c_72, %_c_73, %_c_74, %_c_75, %_c_76)
+    %_cond_11 = cmp folt %roll, %_call_9
+    if %_cond_11 {
+      %_c_77 = const 11 : i32
+      return %_c_77
+    }
+    %_c_78 = const 0 : i32
+    return %_c_78
+  }
+  func @xs_grid_search(%n: i64, %quarry: f64, %values: any) {
+    %_c = const 0 : i32
+    %lower = assign %_c
+    %_c_2 = const 1 : i32
+    %_r = sub %n, %_c_2
+    %upper = assign %_r
+    %_r_2 = sub %upper, %lower
+    %length = assign %_r_2
+    %length_2, %lower_2, %upper_2 = while {
+      %_c_3 = const 1 : i32
+      %_cond = cmp isgt %length, %_c_3
+      yield %_cond
+    } do {
+      %_c_4 = const 2 : i32
+      %_call = call @÷(%length, %_c_4)
+      %_r_3 = add %lower, %_call
+      %point = assign %_r_3
+      %_c_5 = const 1 : i32
+      %_r_4 = add %point, %_c_5
+      %_load = load %values[%_r_4]
+      %_cond_2 = cmp fogt %_load, %quarry
+      %lower_3, %upper_3 = if %_cond_2 {
+        %upper_4 = assign %point
+        yield (%lower, %upper_4)
+      } else {
+        %lower_4 = assign %point
+        yield (%lower_4, %upper)
+      }
+      %_r_5 = sub %upper_3, %lower_3
+      %length_3 = assign %_r_5
+      yield (%length_3, %lower_3, %upper_3)
+    }
+    return %lower_2
+  }
+  func @xs_grid_search_nuclide(%quarry: f64, %grid: any, %low: i64, %high: i64) {
+    %lower = assign %low
+    %upper = assign %high
+    %_r = sub %upper, %lower
+    %length = assign %_r
+    %length_2, %lower_2, %upper_2 = while {
+      %_c = const 1 : i32
+      %_cond = cmp isgt %length, %_c
+      yield %_cond
+    } do {
+      %_c_2 = const 2 : i32
+      %_call = call @÷(%length, %_c_2)
+      %_r_2 = add %lower, %_call
+      %point = assign %_r_2
+      %_c_3 = const 1 : i32
+      %_r_3 = add %point, %_c_3
+      %_load = load %grid[%_r_3]
+      %_load_energy = get %_load.energy
+      %_cond_2 = cmp fogt %_load_energy, %quarry
+      %lower_3, %upper_3 = if %_cond_2 {
+        %upper_4 = assign %point
+        yield (%lower, %upper_4)
+      } else {
+        %lower_4 = assign %point
+        yield (%lower_4, %upper)
+      }
+      %_r_4 = sub %upper_3, %lower_3
+      %length_3 = assign %_r_4
+      yield (%length_3, %lower_3, %upper_3)
+    }
+    return %lower_2
+  }
+  func @xs_micro_xs(%p_energy: f64, %nuc: i64, %n_isotopes: i64, %n_gridpoints: i64, %unionized_energy: any, %index_grid: any, %nuclide_grid: any, %idx: i64, %grid_type: i32, %hash_bins: i64) {
+    %_c = const 0 : i32
+    %low_idx = assign %_c
+    %_c_2 = const 1 : i32
+    %_cond = cmp ieq %grid_type, %_c_2
+    %low_idx_2 = if %_cond {
+      %_r = mul %nuc, %n_gridpoints
+      %offset = assign %_r
+      %_r_2 = add %offset, %n_gridpoints
+      %_c_3 = const 1 : i32
+      %_r_3 = sub %_r_2, %_c_3
+      %_call = call @xs_grid_search_nuclide(%p_energy, %nuclide_grid, %offset, %_r_3)
+      %found = assign %_call
+      %_c_4 = const 1 : i32
+      %_r_4 = sub %n_gridpoints, %_c_4
+      %_cond_2 = cmp ieq %found, %_r_4
+      %_ifval = if %_cond_2 {
+        %_c_5 = const 1 : i32
+        %_r_5 = sub %found, %_c_5
+        yield %_r_5
+      } else {
+        yield %found
+      }
+      %low_idx_3 = assign %_ifval
+      yield %low_idx_3
+    } else {
+      %_c_6 = const 0 : i32
+      %_cond_3 = cmp ieq %grid_type, %_c_6
+      %low_idx_4 = if %_cond_3 {
+        %_r_6 = mul %idx, %n_isotopes
+        %_c_7 = const 1 : i32
+        %_call_2 = call @+(%_r_6, %nuc, %_c_7)
+        %_load = load %index_grid[%_call_2]
+        %cast = cast %_load to i64
+        %grid_idx = assign %cast
+        %_c_8 = const 1 : i32
+        %_r_7 = sub %n_gridpoints, %_c_8
+        %_cond_4 = cmp ieq %grid_idx, %_r_7
+        %_ifval_2 = if %_cond_4 {
+          %_r_8 = mul %nuc, %n_gridpoints
+          %_r_9 = add %_r_8, %grid_idx
+          %_c_9 = const 1 : i32
+          %_r_10 = sub %_r_9, %_c_9
+          yield %_r_10
+        } else {
+          %_r_11 = mul %nuc, %n_gridpoints
+          %_r_12 = add %_r_11, %grid_idx
+          yield %_r_12
+        }
+        %low_idx_5 = assign %_ifval_2
+        yield %low_idx_5
+      } else {
+        %_r_13 = mul %idx, %n_isotopes
+        %_c_10 = const 1 : i32
+        %_call_3 = call @+(%_r_13, %nuc, %_c_10)
+        %_load_2 = load %index_grid[%_call_3]
+        %cast_2 = cast %_load_2 to i64
+        %u_low = assign %cast_2
+        %_c_11 = const 1 : i32
+        %_r_14 = sub %hash_bins, %_c_11
+        %_cond_5 = cmp ieq %idx, %_r_14
+        %_ifval_3 = if %_cond_5 {
+          %_c_12 = const 1 : i32
+          %_r_15 = sub %n_gridpoints, %_c_12
+          yield %_r_15
+        } else {
+          %_c_13 = const 1 : i32
+          %_r_16 = add %idx, %_c_13
+          %_r_17 = mul %_r_16, %n_isotopes
+          %_c_14 = const 1 : i32
+          %_call_4 = call @+(%_r_17, %nuc, %_c_14)
+          %_load_3 = load %index_grid[%_call_4]
+          %cast_3 = cast %_load_3 to i64
+          %_c_15 = const 1 : i32
+          %_r_18 = add %cast_3, %_c_15
+          yield %_r_18
+        }
+        %u_high = assign %_ifval_3
+        %_r_19 = mul %nuc, %n_gridpoints
+        %_c_16 = const 1 : i32
+        %_call_5 = call @+(%_r_19, %u_low, %_c_16)
+        %_load_4 = load %nuclide_grid[%_call_5]
+        %_load_energy = get %_load_4.energy
+        %e_low = assign %_load_energy
+        %_r_20 = mul %nuc, %n_gridpoints
+        %_c_17 = const 1 : i32
+        %_call_6 = call @+(%_r_20, %u_high, %_c_17)
+        %_load_5 = load %nuclide_grid[%_call_6]
+        %_load_energy_2 = get %_load_5.energy
+        %e_high = assign %_load_energy_2
+        %_cond_6 = cmp fole %p_energy, %e_low
+        %_ifval_4 = if %_cond_6 {
+          %_r_21 = mul %nuc, %n_gridpoints
+          yield %_r_21
+        } else {
+          %_cond_7 = cmp foge %p_energy, %e_high
+          %_ifval_5 = if %_cond_7 {
+            %_r_22 = mul %nuc, %n_gridpoints
+            %_r_23 = add %_r_22, %n_gridpoints
+            %_c_18 = const 1 : i32
+            %_r_24 = sub %_r_23, %_c_18
+            yield %_r_24
+          } else {
+            %_expr = const :(offset = nuc * n_gridpoints) : any
+            %offset_2 = const @offset : any
+            %_r_25 = add %offset_2, %u_low
+            %offset_3 = const @offset : any
+            %_r_26 = add %offset_3, %u_high
+            %_call_7 = call @xs_grid_search_nuclide(%p_energy, %nuclide_grid, %_r_25, %_r_26)
+            yield %_call_7
+          }
+          yield %_ifval_5
+        }
+        %lower = assign %_ifval_4
+        %_r_27 = rem %lower, %n_gridpoints
+        %_c_19 = const 1 : i32
+        %_r_28 = sub %n_gridpoints, %_c_19
+        %_cond_8 = cmp ieq %_r_27, %_r_28
+        %_ifval_6 = if %_cond_8 {
+          %_c_20 = const 1 : i32
+          %_r_29 = sub %lower, %_c_20
+          yield %_r_29
+        } else {
+          yield %lower
+        }
+        %low_idx_6 = assign %_ifval_6
+        yield %low_idx_6
+      }
+      yield %low_idx_4
+    }
+    %_c_21 = const 1 : i32
+    %_r_30 = add %low_idx_2, %_c_21
+    %_load_6 = load %nuclide_grid[%_r_30]
+    %low = assign %_load_6
+    %_c_22 = const 2 : i32
+    %_r_31 = add %low_idx_2, %_c_22
+    %_load_7 = load %nuclide_grid[%_r_31]
+    %high = assign %_load_7
+    %high_energy = get %high.energy
+    %_r_32 = sub %high_energy, %p_energy
+    %high_energy_2 = get %high.energy
+    %low_energy = get %low.energy
+    %_r_33 = sub %high_energy_2, %low_energy
+    %_r_34 = div %_r_32, %_r_33
+    %f = assign %_r_34
+    %high_total_xs = get %high.total_xs
+    %high_total_xs_2 = get %high.total_xs
+    %low_total_xs = get %low.total_xs
+    %_r_35 = sub %high_total_xs_2, %low_total_xs
+    %_r_36 = mul %f, %_r_35
+    %_r_37 = sub %high_total_xs, %_r_36
+    %high_elastic_xs = get %high.elastic_xs
+    %high_elastic_xs_2 = get %high.elastic_xs
+    %low_elastic_xs = get %low.elastic_xs
+    %_r_38 = sub %high_elastic_xs_2, %low_elastic_xs
+    %_r_39 = mul %f, %_r_38
+    %_r_40 = sub %high_elastic_xs, %_r_39
+    %high_absorbtion_xs = get %high.absorbtion_xs
+    %high_absorbtion_xs_2 = get %high.absorbtion_xs
+    %low_absorbtion_xs = get %low.absorbtion_xs
+    %_r_41 = sub %high_absorbtion_xs_2, %low_absorbtion_xs
+    %_r_42 = mul %f, %_r_41
+    %_r_43 = sub %high_absorbtion_xs, %_r_42
+    %high_fission_xs = get %high.fission_xs
+    %high_fission_xs_2 = get %high.fission_xs
+    %low_fission_xs = get %low.fission_xs
+    %_r_44 = sub %high_fission_xs_2, %low_fission_xs
+    %_r_45 = mul %f, %_r_44
+    %_r_46 = sub %high_fission_xs, %_r_45
+    %high_nu_fission_xs = get %high.nu_fission_xs
+    %high_nu_fission_xs_2 = get %high.nu_fission_xs
+    %low_nu_fission_xs = get %low.nu_fission_xs
+    %_r_47 = sub %high_nu_fission_xs_2, %low_nu_fission_xs
+    %_r_48 = mul %f, %_r_47
+    %_r_49 = sub %high_nu_fission_xs, %_r_48
+    return (%_r_37, %_r_40, %_r_43, %_r_46, %_r_49)
+  }
+  func @xs_macro_xs(%p_energy: f64, %mat: i64, %n_isotopes: i64, %n_gridpoints: i64, %num_nucs: any, %concs: any, %unionized_energy: any, %index_grid: any, %nuclide_grid: any, %mats: any, %grid_type: i32, %hash_bins: i64, %max_num_nucs: i64) {
+    %_c = const 0 : i32
+    %_cond = cmp ieq %grid_type, %_c
+    %_ifval = if %_cond {
+      %_r = mul %n_isotopes, %n_gridpoints
+      %_call = call @xs_grid_search(%_r, %p_energy, %unionized_energy)
+      yield %_call
+    } else {
+      %_c_2 = const 2 : i32
+      %_cond_2 = cmp ieq %grid_type, %_c_2
+      %_ifval_2 = if %_cond_2 {
+        %Int = const @Int : any
+        %cast = cast %hash_bins to f64
+        %_r_2 = mul %p_energy, %cast
+        %_call_2 = call @trunc(%Int, %_r_2)
+        yield %_call_2
+      } else {
+        %_c_3 = const -1 : i32
+        yield %_c_3
+      }
+      yield %_ifval_2
+    }
+    %idx = assign %_ifval
+    %_c_4 = const 0.0 : f64
+    %macro_1 = assign %_c_4
+    %_c_5 = const 0.0 : f64
+    %macro_2 = assign %_c_5
+    %_c_6 = const 0.0 : f64
+    %macro_3 = assign %_c_6
+    %_c_7 = const 0.0 : f64
+    %macro_4 = assign %_c_7
+    %_c_8 = const 0.0 : f64
+    %macro_5 = assign %_c_8
+    %_c_9 = const 1 : i32
+    %_r_3 = add %mat, %_c_9
+    %_load = load %num_nucs[%_r_3]
+    %cast_2 = cast %_load to i64
+    %count = assign %cast_2
+    %_c_10 = const 0 : i32
+    %_c_11 = const 1 : i32
+    %_r_4 = sub %count, %_c_11
+    %_c_12 = const 1 : index
+    for %j = %_c_10 to %_r_4 step %_c_12 iter_args(%macro_1_2 = %macro_1, %macro_2_2 = %macro_2, %macro_3_2 = %macro_3, %macro_4_2 = %macro_4, %macro_5_2 = %macro_5) {
+      %_r_5 = mul %mat, %max_num_nucs
+      %_c_13 = const 1 : i32
+      %_call_3 = call @+(%_r_5, %j, %_c_13)
+      %offset = assign %_call_3
+      %_load_2 = load %mats[%offset]
+      %cast_3 = cast %_load_2 to i64
+      %nuc = assign %cast_3
+      %_load_3 = load %concs[%offset]
+      %concentration = assign %_load_3
+      %_call_4 = call @xs_micro_xs(%p_energy, %nuc, %n_isotopes, %n_gridpoints, %unionized_energy, %index_grid, %nuclide_grid, %idx, %grid_type, %hash_bins)
+      %micro = assign %_call_4
+      %_c_14 = const 1 : i32
+      %_load_4 = load %micro[%_c_14]
+      %_r_6 = mul %_load_4, %concentration
+      %_r_7 = add %macro_1_2, %_r_6
+      %macro_1_3 = assign %_r_7
+      %_c_15 = const 2 : i32
+      %_load_5 = load %micro[%_c_15]
+      %_r_8 = mul %_load_5, %concentration
+      %_r_9 = add %macro_2_2, %_r_8
+      %macro_2_3 = assign %_r_9
+      %_c_16 = const 3 : i32
+      %_load_6 = load %micro[%_c_16]
+      %_r_10 = mul %_load_6, %concentration
+      %_r_11 = add %macro_3_2, %_r_10
+      %macro_3_3 = assign %_r_11
+      %_c_17 = const 4 : i32
+      %_load_7 = load %micro[%_c_17]
+      %_r_12 = mul %_load_7, %concentration
+      %_r_13 = add %macro_4_2, %_r_12
+      %macro_4_3 = assign %_r_13
+      %_c_18 = const 5 : i32
+      %_load_8 = load %micro[%_c_18]
+      %_r_14 = mul %_load_8, %concentration
+      %_r_15 = add %macro_5_2, %_r_14
+      %macro_5_3 = assign %_r_15
+      yield (%macro_1_3, %macro_2_3, %macro_3_3, %macro_4_3, %macro_5_3)
+    } -> %macro_1_4, %macro_2_4, %macro_3_4, %macro_4_4, %macro_5_4
+    return (%macro_1_4, %macro_2_4, %macro_3_4, %macro_4_4, %macro_5_4)
+  }
+  func @xsbench_lookup_kernel!(%num_nucs: any, %concs: any, %mats: any, %nuclide_grid: any, %verification: any, %unionized_energy: any, %index_grid: any, %n_lookups: i64, %n_isotopes: i64, %n_gridpoints: i64, %grid_type: i32, %hash_bins: i64, %max_num_nucs: i64) {
+    %_call = call @blockIdx()
+    %_call_x = get %_call.x
+    %_c = const 1 : i32
+    %_r = sub %_call_x, %_c
+    %_call_2 = call @blockDim()
+    %_call_x_2 = get %_call_2.x
+    %_r_2 = mul %_r, %_call_x_2
+    %_call_3 = call @threadIdx()
+    %_call_x_3 = get %_call_3.x
+    %_r_3 = add %_r_2, %_call_x_3
+    %_c_2 = const 1 : i32
+    %_r_4 = sub %_r_3, %_c_2
+    %lookup_index = assign %_r_4
+    %_cond = cmp islt %lookup_index, %n_lookups
+    if %_cond {
+      %_c_3 = const 1070 : i32
+      %cast = cast %_c_3 to u64
+      %_c_4 = const 2 : i32
+      %cast_2 = cast %_c_4 to u64
+      %cast_3 = cast %lookup_index to u64
+      %_r_5 = mul %cast_2, %cast_3
+      %_call_4 = call @xs_fast_forward(%cast, %_r_5)
+      %seed = assign %_call_4
+      %_call_5 = call @xs_lcg_random(%seed)
+      %_c_5 = const 1 : i64
+      %seed_2 = call @getindex(%_call_5, %_c_5)
+      %_c_6 = const 2 : i64
+      %p_energy = call @getindex(%_call_5, %_c_6)
+      %_call_6 = call @xs_lcg_random(%seed_2)
+      %_c_7 = const 1 : i64
+      %seed_3 = call @getindex(%_call_6, %_c_7)
+      %_c_8 = const 2 : i64
+      %material_roll = call @getindex(%_call_6, %_c_8)
+      %_call_7 = call @xs_pick_mat(%material_roll)
+      %mat = assign %_call_7
+      %_call_8 = call @xs_macro_xs(%p_energy, %mat, %n_isotopes, %n_gridpoints, %num_nucs, %concs, %unionized_energy, %index_grid, %nuclide_grid, %mats, %grid_type, %hash_bins, %max_num_nucs)
+      %macro_xs = assign %_call_8
+      %_c_9 = const -1.0 : f64
+      %max_value = assign %_c_9
+      %_c_10 = const 0 : i32
+      %max_index = assign %_c_10
+      %_c_11 = const 1 : i32
+      %_c_12 = const 5 : i32
+      %_c_13 = const 1 : index
+      for %channel = %_c_11 to %_c_12 step %_c_13 iter_args(%max_index_2 = %max_index, %max_value_2 = %max_value) {
+        %_load = load %macro_xs[%channel]
+        %_cond_2 = cmp fogt %_load, %max_value_2
+        %max_index_3, %max_value_3 = if %_cond_2 {
+          %_load_2 = load %macro_xs[%channel]
+          %max_value_4 = assign %_load_2
+          %_c_14 = const 1 : i32
+          %_r_6 = sub %channel, %_c_14
+          %max_index_4 = assign %_r_6
+          yield (%max_index_4, %max_value_4)
+        } else {
+          yield (%max_index_2, %max_value_2)
+        }
+        yield (%max_index_3, %max_value_3)
+      } -> %max_index_5, %max_value_5
+      %_c_15 = const 1 : i32
+      %_r_7 = add %lookup_index, %_c_15
+      %_c_16 = const 1 : i32
+      %_r_8 = add %max_index_5, %_c_16
+      store %_r_8, %verification[%_r_7]
+      yield
+    }
+    %nothing = const @nothing : any
+    return %nothing
+  }
+}

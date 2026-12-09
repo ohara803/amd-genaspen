@@ -1,0 +1,12 @@
+{
+  "method": "jlir_llm",
+  "group": "cg",
+  "kernel": "cg_reduce_partial",
+  "problem_n": 1600000000,
+  "model_n": 200000000,
+  "reduction_n_rule": "ceil(problem_n/8)",
+  "generator_script": "/home/k43012/genaspen/src/agenticGenASPEN/tmp/agenticGenASPEN_cot_jlir.py",
+  "config": "/home/k43012/20260630_genaspen/0_julia/20261208_xsbench_cg_generation_time_tokens/cases/jlir_llm/cg_reduce_partial_n1600000000/config/inputs_cg_jlir.json",
+  "expected_model_path": "/home/k43012/20260630_genaspen/0_julia/20261208_xsbench_cg_generation_time_tokens/cases/jlir_llm/cg_reduce_partial_n1600000000/models/app.aspen",
+  "generated_app_model": "/home/k43012/20260630_genaspen/0_julia/20261208_xsbench_cg_generation_time_tokens/cases/jlir_llm/cg_reduce_partial_n1600000000/models/generated/cg_reduce_partial.aspen"
+}

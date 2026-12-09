@@ -1,0 +1,23 @@
+model update_x_r_z_kernel {
+    param sizeof_double = 8
+    param n = $SIZE
+    param cuda_logical_threads = n
+    data x as Array(n, sizeof_double)
+    data r as Array(n, sizeof_double)
+    data z as Array(n, sizeof_double)
+    data p as Array(n, sizeof_double)
+    data ap as Array(n, sizeof_double)
+    kernel main {
+        execute [n] {
+            flops [5] as dp
+            loads [(1*sizeof_double)] from x as stride(0), vector
+            loads [(2*sizeof_double)] from r as stride(0), vector
+            loads [(1*sizeof_double)] from z as stride(0), vector
+            loads [(1*sizeof_double)] from p as stride(0), vector
+            loads [(1*sizeof_double)] from ap as stride(0), vector
+            stores [(1*sizeof_double)] to x as stride(0), vector
+            stores [(1*sizeof_double)] to r as stride(0), vector
+            stores [(1*sizeof_double)] to z as stride(0), vector
+        }
+    }
+}

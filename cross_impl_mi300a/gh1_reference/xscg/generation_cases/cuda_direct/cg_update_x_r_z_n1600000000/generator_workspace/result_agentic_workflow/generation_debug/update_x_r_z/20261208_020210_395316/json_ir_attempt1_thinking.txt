@@ -1,0 +1,76 @@
+We need to produce JSON per rules.
+
+Kernel name: update_x_r_z
+
+Arrays: x, r, z, p, ap (const double*). Also maybe alpha is scalar not array.
+
+Determine logical threads: The kernel processes each i from 0..n-1. So cuda_logical_threads = n.
+
+Execution count: Each thread does three statements; no internal loops. Execution count per block? All operations happen for each active thread, so execution_count = n (since each operation executed once per thread). However there are three separate logical groups? They all have same frequency, can be combined into one execute block with loads/stores for all arrays.
+
+But note that z[i] uses r[i] after it was updated earlier in the same thread. The read of r[i] for computing z is a load from array r (since it's an array access). However we already loaded r[i] for the subtraction? Actually r[i] -= alpha * ap[i]; This reads r[i] and writes back. Then later z[i] = 0.5 * r[i]; That loads r[i] again (after update). So per thread, there are:
+
+- For x[i] += alpha * p[i];
+   - Loads: x[i] (read), p[i]
+   - Stores: x[i] (write)
+   - FLOPs: multiplication (alpha * p[i]) = 1 mul, addition (x + ...) = 1 add => 2 FLOPs.
+
+- For r[i] -= alpha * ap[i];
+   - Loads: r[i], ap[i]
+   - Stores: r[i]
+   - FLOPs: 1 mul, 1 sub => 2 FLOPs.
+
+- For z[i] = 0.5 * r[i];
+   - Load: r[i] (after update)
+   - Store: z[i]
+   - FLOPs: multiplication by constant 0.5 -> 1 mul (or could be considered multiply) => 1 FLOP.
+
+Total per thread: loads = x + p + r + ap + r (again) = 5 loads? Wait r is loaded twice, count each load occurrence as separate because they are distinct array accesses; even though same index, they happen at different statements. So yes 2 loads of r[i] counted separately => total loads = 5.
+
+Stores: x, r, z = 3 stores.
+
+FLOPs per thread = 2 + 2 + 1 = 5 FLOPs.
+
+Access patterns:
+
+- x[i]: stride(0) (contiguous)
+- p[i]: stride(0)
+- r[i] accesses: both are stride(0)
+- ap[i]: stride(0)
+- z[i]: stride(0)
+
+Data type: all vectors.
+
+Thus memory_operations object should have entries for each array with loads, stores, data_type "vector", access_type "stride(0)". For arrays that have both loads and stores (x,r), we list loads and stores accordingly.
+
+Now execution_count = n. Since there is a guard if(i>=n)return; So only threads i<n execute. So execution count = n.
+
+We could also separate into three blocks but not needed as same frequency. The rule: separate when different frequencies or scalar accumulation etc. Not needed.
+
+Thus JSON:
+
+{
+ "kernel_name": "update_x_r_z",
+ "cuda_logical_threads": "n",
+ "arrays": ["x","r","z","p","ap"],
+ "execute_blocks": [
+   {
+     "execution_count": "n",
+     "flops": 5,
+     "memory_operations": {
+        "x": {"loads":1,"stores":1,"data_type":"vector","access_type":"stride(0)"},
+        "p": {"loads":1,"stores":0,"data_type":"vector","access_type":"stride(0)"},
+        "r": {"loads":2,"stores":1,"data_type":"vector","access_type":"stride(0)"},
+        "ap": {"loads":1,"stores":0,"data_type":"vector","access_type":"stride(0)"},
+        "z": {"loads":0,"stores":1,"data_type":"vector","access_type":"stride(0)"}
+     },
+     "calls": []
+   }
+ ]
+}
+
+Check loads for z: none. Good.
+
+Make sure numeric values are integers not strings.
+
+Return JSON only.

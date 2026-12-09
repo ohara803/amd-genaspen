@@ -1,0 +1,35 @@
+We need to translate JSON to ASPEN DSL following rules.
+
+First, kernel_name = "stencil_ap". cuda_logical_threads = "n". arrays: ["p", "ap"].
+
+We must determine data declarations. Need to inspect memory_operations for each array across execute blocks to get data_type and any 3-D companion field detection (stencil(3) etc). Here we have stencil(1) only, not stencil(3), so no 3-D companion fields. Both arrays are vectors per memory ops.
+
+Thus both declared as Array(n, sizeof_double).
+
+Now model:
+
+model stencil_ap {
+    param sizeof_double = 8
+    param n = $SIZE
+    param cuda_logical_threads = n
+    data p as Array(n, sizeof_double)
+    data ap as Array(n, sizeof_double)
+    kernel main {
+        execute [2] {
+            flops [2] as dp
+            loads [(2*sizeof_double)] from p as stride(0), vector
+            stores [(1*sizeof_double)] to ap as stride(0), vector
+        }
+        execute [n-2] {
+            flops [3] as dp
+            loads [(3*sizeof_double)] from p as stencil(1), vector
+            stores [(1*sizeof_double)] to ap as stride(0), vector
+        }
+    }
+}
+
+Check ordering: within each block, flops then loads then stores. No calls.
+
+Make sure we include both load and store lines only if >0. Yes.
+
+Now final answer just the ASPEN code.

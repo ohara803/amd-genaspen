@@ -1,0 +1,19 @@
+model gpu_ifc4c_PsumVfrg {
+    param openfmo_power_model_type = 10
+    param n = 990
+    param openfmo_runtime_model_type = 8
+    param cuda_logical_threads = 128
+    param sizeof_double = 8
+
+    data V as Array(990, sizeof_double)
+    data VP as Array(990, sizeof_double)
+    kernel main {
+        execute [n] {
+            flops [1] as dp
+            loads [(1*sizeof_double)] from V as stride(0), vector
+            loads [(1*sizeof_double)] from VP as stride(0), vector
+            stores [(1*sizeof_double)] to V as stride(0), vector
+            stores [(1*sizeof_double)] to VP as stride(0), vector
+        }
+    }
+}

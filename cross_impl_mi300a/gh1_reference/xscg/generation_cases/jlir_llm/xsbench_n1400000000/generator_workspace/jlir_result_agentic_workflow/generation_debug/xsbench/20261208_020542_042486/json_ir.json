@@ -1,0 +1,64 @@
+{
+  "kernel_name": "xsbench",
+  "cuda_logical_threads": "n",
+  "arrays": [
+    "verification",
+    "num_nucs",
+    "unionized_energy",
+    "mats",
+    "concs",
+    "index_grid",
+    "nuclide_grid"
+  ],
+  "execute_blocks": [
+    {
+      "execution_count": "n",
+      "flops": 1607.724,
+      "memory_operations": {
+        "verification": {
+          "loads": 0,
+          "stores": 1,
+          "data_type": "vector",
+          "access_type": "stride(0)"
+        },
+        "num_nucs": {
+          "loads": 1,
+          "stores": 0,
+          "data_type": "vector",
+          "access_type": "stride(0)"
+        },
+        "unionized_energy": {
+          "loads": 22,
+          "stores": 0,
+          "data_type": "vector",
+          "access_type": "stride(0)"
+        },
+        "mats": {
+          "loads": 55.383,
+          "stores": 0,
+          "data_type": "vector",
+          "access_type": "stride(0)"
+        },
+        "concs": {
+          "loads": 55.383,
+          "stores": 0,
+          "data_type": "vector",
+          "access_type": "stride(0)"
+        },
+        "index_grid": {
+          "loads": 55.383,
+          "stores": 0,
+          "data_type": "vector",
+          "access_type": "stride(0)"
+        },
+        "nuclide_grid": {
+          "loads": 110.766,
+          "stores": 0,
+          "data_type": "vector",
+          "access_type": "stride(sparse)"
+        }
+      },
+      "calls": []
+    }
+  ]
+}

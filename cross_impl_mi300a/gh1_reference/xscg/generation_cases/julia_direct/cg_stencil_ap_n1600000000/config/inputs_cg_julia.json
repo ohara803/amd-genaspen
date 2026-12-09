@@ -1,0 +1,16 @@
+{
+  "cg_stencil_ap": {
+    "kernel_file": "/home/k43012/20260630_genaspen/0_julia/julia_kernel_only/cg_julia/stencil_ap.jl",
+    "app_output_path": "/home/k43012/20260630_genaspen/0_julia/20261208_xsbench_cg_generation_time_tokens/cases/julia_direct/cg_stencil_ap_n1600000000/models/app.aspen",
+    "prompt_profile": "generic",
+    "use_shared_machine_model": true,
+    "device": "nvidia_h100_julia",
+    "metrics": [
+      "flops",
+      "loads",
+      "stores",
+      "runtime"
+    ],
+    "n": 1600000000
+  }
+}

@@ -1,0 +1,48 @@
+We need to translate JSON to ASPEN DSL following rules.
+
+JSON:
+
+{
+ "kernel_name":"update_p_kernel",
+ "cuda_logical_threads":"n",
+ "arrays":["p","z"],
+ "execute_blocks":[
+   {
+     "execution_count":"n",
+     "flops":2,
+     "memory_operations":{
+        "p":{"loads":1,"stores":1,"data_type":"vector","access_type":"stride(0)"},
+        "z":{"loads":1,"stores":0,"data_type":"vector","access_type":"stride(0)"}
+     },
+     "calls":[]
+   }
+ ]
+}
+
+No stencil, so no 3-D companion fields. Both arrays are vectors.
+
+Thus data declarations: p as Array(n, sizeof_double), z same.
+
+Now produce model:
+
+model update_p_kernel {
+    param sizeof_double = 8
+    param n = $SIZE
+    param cuda_logical_threads = n
+    data p as Array(n, sizeof_double)
+    data z as Array(n, sizeof_double)
+    kernel main {
+        execute [n] {
+            flops [2] as dp
+            loads [(1*sizeof_double)] from p as stride(0), vector
+            loads [(1*sizeof_double)] from z as stride(0), vector
+            stores [(1*sizeof_double)] to p as stride(0), vector
+        }
+    }
+}
+
+Calls list empty, so no call lines.
+
+Check ordering: flops then loads (p then z) then stores (p). Good.
+
+Return only the ASPEN model.

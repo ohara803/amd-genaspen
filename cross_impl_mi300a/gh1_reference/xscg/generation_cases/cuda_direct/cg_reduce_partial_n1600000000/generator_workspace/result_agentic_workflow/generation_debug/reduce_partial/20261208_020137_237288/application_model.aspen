@@ -1,0 +1,16 @@
+model reduce_partial {
+    param sizeof_double = 8
+    param n = $SIZE
+    param cuda_logical_threads = (n+7)/8
+    data input as Array(n, sizeof_double)
+    data output as Array(n, sizeof_double)
+    kernel main {
+        execute [(n+7)/8] {
+            flops [8] as dp
+            loads [(8*sizeof_double)] from input as stride(0), vector
+        }
+        execute [(n+7)/8] {
+            stores [(1*sizeof_double)] to output as stride(0), vector
+        }
+    }
+}

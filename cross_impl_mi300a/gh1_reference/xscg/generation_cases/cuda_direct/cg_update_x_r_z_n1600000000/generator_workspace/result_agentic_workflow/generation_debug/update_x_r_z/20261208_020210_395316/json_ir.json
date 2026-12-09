@@ -1,0 +1,50 @@
+{
+  "kernel_name": "update_x_r_z",
+  "cuda_logical_threads": "n",
+  "arrays": [
+    "x",
+    "r",
+    "z",
+    "p",
+    "ap"
+  ],
+  "execute_blocks": [
+    {
+      "execution_count": "n",
+      "flops": 5,
+      "memory_operations": {
+        "x": {
+          "loads": 1,
+          "stores": 1,
+          "data_type": "vector",
+          "access_type": "stride(0)"
+        },
+        "p": {
+          "loads": 1,
+          "stores": 0,
+          "data_type": "vector",
+          "access_type": "stride(0)"
+        },
+        "r": {
+          "loads": 2,
+          "stores": 1,
+          "data_type": "vector",
+          "access_type": "stride(0)"
+        },
+        "ap": {
+          "loads": 1,
+          "stores": 0,
+          "data_type": "vector",
+          "access_type": "stride(0)"
+        },
+        "z": {
+          "loads": 0,
+          "stores": 1,
+          "data_type": "vector",
+          "access_type": "stride(0)"
+        }
+      },
+      "calls": []
+    }
+  ]
+}

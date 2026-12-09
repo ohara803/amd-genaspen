@@ -1,0 +1,37 @@
+We need to produce JSON per rules.
+
+Kernel name: dot_partial
+
+Arrays: a, b, partial. Also maybe none else.
+
+Determine problem size symbol normalization: n is used (size_t n). So use n.
+
+Thread mapping: launch ceil(n/8) logical threads. Each thread computes up to 8 elements. So cuda_logical_threads = output_count = ceil(n/8) = "(n+7)/8". But per rule, cuda_logical_threads should be expression for independent CUDA-thread coordinates (output domain). Indeed each thread corresponds to one partial sum element. So logical threads = (n+7)/8.
+
+Execution count: total executions of the main loop body? We have two execute blocks: inner loop compute sum with FLOPs and loads; then store partial after loop.
+
+We need separate block for loop body (per iteration) or per thread? The rule: For loops inside kernel, we can combine execution_count = logical_threads * 8 (or less due to boundary). But they say "execution_count" is number of times the block executes. Since inner loop runs up to 8 iterations per thread, but some threads may have fewer if n not multiple of 8. However we can approximate as logical_threads*8 with condition i<n inside loop; but loads only when i < n. The rule: For memory ops inside conditional, count per execution? Usually they count per iteration regardless of boundary? In examples, they treat loops with bound n and condition i<n inside loop (like gemv) they set execution_count = n*n (threads * inner loop). They didn't adjust for boundary because loop runs exactly n iterations. Here loop runs 8 fixed iterations but may early exit due to if(i < n). For threads where output_index near end, some iterations skip. But we can approximate as logical_threads*8 with loads only when i<n; but they might count loads per iteration regardless? In similar patterns, they'd treat conditional inside loop as still load counted per execution because the condition is evaluated each iteration but load only if passes. The rule: "If a value is accumulated in a scalar local variable inside a loop and written to an array only after the loop, the scalar accumulation creates no array load/store for the output array inside the loop; model the final array write in a separate execute block." That's what we will do.
+
+Thus first execute block: inner loop body (sum += a[i] * b[i];) per iteration. FLOPs: 2 per iteration (multiply + add). Loads: a[i], b[i] each load = 1 each, total loads=2 per iteration. No stores. Access pattern: a and b accessed with index i = output_index + k*output_count. Since threads have neighboring output_index values; for fixed k, i varies across threads by stride of output_count (which is ceil(n/8)). That's not contiguous; it's strided access with stride equal to output_count. So classification: stride(1) or stride(n)? The pattern is like a[threadIdx.x + blockIdx.x*blockDim.x + k*output_count]. Since output_count may be ~n/8, which is O(n). It's a constant stride relative to thread index? It depends on n but it's not 1. According to rule: Stride(1) when adjacent threads skip elements (like column access). Here they skip output_count elements between successive threads for same k. That's a general stride; we can label as "stride(1)"? The definition of stride(1) is column/strided access where adjacent threads skip elements in memory, typical pattern A[i*cols + j] with i varying across threads and j inner loop. Here index = threadIdx + k*output_count, which is like base + threadIdx (contiguous). Wait: For fixed k, i = output_index + k*output_count. Since output_index varies by 1 across threads, the offset between adjacent threads is 1. So actually it's contiguous! Because adding k*output_count is constant per iteration across all threads. So for each iteration k, each thread accesses a[i] where i = base_k + output_index. Base_k = k*output_count. So threads access consecutive elements (stride(0)). Indeed because output_index increments by 1 per thread. So it's stride(0). Good.
+
+Thus data_type: vector. Access_type: "stride(0)". For both a and b.
+
+Now execution count for this block: total number of loop iterations across all threads that actually execute the body (including those where i>=n? The if prevents sum update; but we can still count as iteration with zero loads? But they said memory ops only when condition passes. To be safe, set execution_count = "(n+7)/8*8". That's equal to "n + ((n+7)%8?)" Actually (n+7)/8 * 8 >= n, maybe up to n+7. But we can just express as "(n+7)/8*8". Or simplify: "((n+7)/8)*8". Use parentheses.
+
+But they might want expression using n only; that's fine.
+
+Second execute block: store partial[output_index] = sum; per thread that passes guard (output_index < output_count). So execution count = "(n+7)/8". FLOPs 0. Loads 0, Stores 1 for partial. Access pattern stride(0) as each thread writes its own element.
+
+Now cuda_logical_threads: "(n+7)/8".
+
+Arrays list includes a,b,partial.
+
+Add calls empty.
+
+Construct JSON.
+
+Check schema: "execute_blocks": [ { ... }, { ... } ]
+
+Each block must have memory_operations object with entries for arrays used in that block. For second block only partial.
+
+Now produce final JSON.

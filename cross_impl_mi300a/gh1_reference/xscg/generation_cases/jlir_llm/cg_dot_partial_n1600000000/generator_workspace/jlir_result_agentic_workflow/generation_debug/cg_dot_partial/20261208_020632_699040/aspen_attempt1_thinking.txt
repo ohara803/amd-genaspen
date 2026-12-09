@@ -1,0 +1,70 @@
+We need to translate JSON to ASPEN DSL following rules.
+
+First, identify kernel_name: cg_dot_partial
+
+cuda_logical_threads: n
+
+arrays: ["a","b","partial"]
+
+Now we must determine data_type for each array from memory_operations across execute blocks. In first block, a and b are vector. partial appears in second block as vector.
+
+No matrix arrays, no stencil(3). So all vectors => 1-D arrays size n.
+
+Thus data declarations:
+
+data a as Array(n, sizeof_double)
+data b as Array(n, sizeof_double)
+data partial as Array(n, sizeof_double)
+
+Now execute blocks:
+
+Block1: execution_count "n". flops 2. memory_operations for a and b loads each 1, stores 0. So we write flops line then loads lines.
+
+No calls.
+
+Block2: execution_count "n/8". flops 0 (skip). memory_operations partial stores 1 load 0. So only store line.
+
+Now ordering: params first, data declarations in order of arrays list.
+
+Parameters:
+
+param sizeof_double = 8
+param n = $SIZE
+param cuda_logical_threads = n
+
+Now produce model.
+
+Check syntax for loads/stores: loads [(<loads_count>*sizeof_double)] from <array_name> as <access_type>, <data_type>
+
+So for a: loads [(1*sizeof_double)] from a as stride(0), vector
+
+Similarly b.
+
+Store for partial: stores [(1*sizeof_double)] to partial as stride(0), vector
+
+Now final ASPEN DSL:
+
+model cg_dot_partial {
+    param sizeof_double = 8
+    param n = $SIZE
+    param cuda_logical_threads = n
+    data a as Array(n, sizeof_double)
+    data b as Array(n, sizeof_double)
+    data partial as Array(n, sizeof_double)
+    kernel main {
+        execute [n] {
+            flops [2] as dp
+            loads [(1*sizeof_double)] from a as stride(0), vector
+            loads [(1*sizeof_double)] from b as stride(0), vector
+        }
+        execute [n/8] {
+            stores [(1*sizeof_double)] to partial as stride(0), vector
+        }
+    }
+}
+
+Check ordering: Within each execute block, flops then loads then stores. In second block only store.
+
+No calls lines needed.
+
+Return exactly this.

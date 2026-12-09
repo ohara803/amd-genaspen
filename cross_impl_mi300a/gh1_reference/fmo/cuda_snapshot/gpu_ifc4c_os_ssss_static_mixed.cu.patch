@@ -1,0 +1,27 @@
+--- /home/k43012/20260630_genaspen/0_julia/20261207_openfmo_cuda_static_mixed_runtime/before/cuda/gpu_ifc4c_os_ssss_static_mixed.cu
++++ /home/k43012/20260630_genaspen/0_julia/openfmo_genaspen/cuda/static_mixed/gpu_ifc4c_os_ssss_static_mixed.cu
+@@ -1,9 +1,9 @@
+ #include "static_mixed.cuh"
+ 
+ __global__ void gpu_ifc4c_os_ssss_static_mixed(
+-    StaticMixedIFCData d, StaticMixedIFCWork w, int32_t nquartets) {
+-    const int32_t q =
+-        (int32_t)(blockIdx.x * blockDim.x + threadIdx.x);
++    StaticMixedIFCData d, StaticMixedIFCWork w, int64_t nquartets) {
++    const int64_t q =
++        (int64_t)blockIdx.x * blockDim.x + threadIdx.x;
+     if (q >= nquartets) return;
+ 
+     const int32_t ijcs = w.ijcs[q];
+@@ -52,9 +52,8 @@
+         d.fmt_table, d.fmt_step, d.fmt_inv_step, d.fmt_max_m1);
+ 
+     const double coefficient = (kao == lao) ? 1.0 : 2.0;
+-    const int32_t kl = packed0(kao, lao);
+-    const int32_t ij = packed0(iao, jao);
++    const int64_t kl = packed0(kao, lao);
++    const int64_t ij = packed0(iao, jao);
+     const double contribution = coefficient * d.D_mon[kl] * ssss;
+     atomicAdd(&d.V_frg[ij], contribution);
+ }
+-

@@ -1,0 +1,22 @@
+We need to classify each target with access_type and data_type.
+
+We have source:
+
+function update_p_kernel!(p, z, beta, n)
+    i = (blockIdx().x - 1) * blockDim().x + threadIdx().x
+    if i <= n
+        p[i] = z[i] + beta * p[i]
+    end
+    return nothing
+end
+
+So within the if body, we have reads: z[i], p[i]; writes: p[i].
+
+Target m0: array "z", reads index ["i"], parallel ["i"]; no writes. Access pattern: direct vector access with index i (unit stride). No indirect indexing; i is loop variable but it's a GPU thread index, considered parallel coordinate. According to rule 3: regular direct unit-coefficient vector accesses x[i] are stride(0). So access_type = "stride(0)". Data type: z is a 1-D array (vector). So data_type = "vector".
+
+Target m1: array "p", reads and writes at index i. Both read and write same pattern. Direct unit-coefficient vector access, also stride(0). Data type vector.
+
+Thus both are ["stride(0)","vector"].
+
+Return JSON mapping each id to list.
+

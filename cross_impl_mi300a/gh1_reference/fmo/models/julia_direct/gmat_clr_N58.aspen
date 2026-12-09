@@ -1,0 +1,14 @@
+model gpu_Gmat_clr {
+    param n = 1464616
+    param openfmo_runtime_model_type = 8
+    param openfmo_power_model_type = 10
+    param cuda_logical_threads = 187470848
+   param sizeof_double = 8
+
+   data G_b as Array(n*3364, sizeof_double)
+   kernel main {
+       execute [n*3364] {
+           stores [(1*sizeof_double)] to G_b as stride(0), vector
+       }
+   }
+}

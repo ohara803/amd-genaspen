@@ -1,0 +1,14 @@
+model ifc_clear_N58 {
+    param n = 1711
+    param openfmo_runtime_model_type = 8
+    param openfmo_power_model_type = 10
+   param sizeof_double = 8
+
+   param cuda_logical_threads = 128
+   data V as Array(1711, sizeof_double)
+   kernel main {
+       execute [1711] {
+           stores [(1*sizeof_double)] to V as stride(0), vector
+       }
+   }
+}

@@ -1,0 +1,87 @@
+We need to produce JSON for this Julia kernel.
+
+First, identify kernel name: function stencil_ap_kernel! => remove trailing ! => "stencil_ap_kernel". So kernel_name = "stencil_ap_kernel".
+
+Arrays: parameters p, ap. Both are arrays (likely vectors). No other arrays.
+
+Determine logical threads: The code uses i = (blockIdx().x - 1) * blockDim().x + threadIdx().x . In Julia CUDA.jl indexing is 1-based for blockIdx and threadIdx. So i ranges from 1 to total number of threads launched. There's guard if i <= n, so logical domain size is n. No other dimensions. So cuda_logical_threads = "n". (Because independent GPU axis count equals n.)
+
+Now execution blocks: There are three branches based on i value: i == 1, i == n, else interior.
+
+All have same per-execution FLOPs and memory ops? Let's compute.
+
+Inside each branch:
+
+ap[i] = 2.0 * p[i] - p[i +/- 1] (depending). For interior: ap[i] = 2.0*p[i] - p[i-1] - p[i+1].
+
+Operations count per execution:
+
+Compute 2.0 * p[i]: one multiply (float) => 1 FLOP.
+
+Then subtraction(s): interior has two subtractions? Actually expression: 2.0 * p[i] - p[i-1] - p[i+1]. That's ((2.0*p[i]) - p[i-1]) - p[i+1]; that's two subtract operations, each counts as one FLOP => total 2 FLOPs.
+
+So interior total FLOPs = 1 (multiply) + 2 (subtractions) = 3 FLOPs.
+
+For i==1 case: ap[1] = 2.0 * p[1] - p[2]; that's multiply + subtraction => 2 FLOPs.
+
+Similarly for i==n: same 2 FLOPs.
+
+Thus we have two different FLOP counts per branch. So need separate execute blocks for interior vs boundaries? The rule: Branch that executes a different set of FLOPs over subset of threads requires separate block. Yes.
+
+We also need memory operations:
+
+Loads: each case loads p[i] (always), plus maybe p[i-1] or p[i+1].
+
+Stores: ap[i] store always 1.
+
+So for interior: loads = 3? Actually loads p[i], p[i-1], p[i+1] => three loads. Store 1.
+
+For boundaries: loads = 2 (p[i] and neighbor). Store 1.
+
+Access patterns:
+
+All are vector accesses with stride(0) because index is i (logical thread coordinate) for ap[i]; also p[i] uses same i; p[i-1] or p[i+1] are neighboring offsets, but since there are multiple offsets within same operation, that qualifies as stencil? The rule: If same array has multiple neighboring offsets in the same operation scope => stencil. For interior case, p accessed at three offsets (i-1,i,i+1) -> that's a stencil(1). So access_type for p should be "stencil(1)" (dimension 1). For boundary cases, only two offsets (i and i+1 or i-1) still multiple offsets => also stencil(1). Since there are at least two distinct offsets. So classify as stencil.
+
+But note rule: Stencil pattern is when same array accessed with multiple neighboring offsets in the same operation scope. Yes.
+
+Thus for p, access_type = "stencil(1)". For ap, only one offset (i), so stride(0).
+
+Data type: vector for both.
+
+Now execution counts:
+
+Total logical threads n. Among them, i==1 is 1 thread if n>=1. i==n is also 1 thread (could be same as i==1 when n=1). Edge case n=1 where both conditions coincide; but we can treat separately? Usually for n>1 they are distinct. For simplicity, we can count boundary threads = 2 (if n>=2) else maybe 1. But typical modeling: two boundary points. Use execution_count for interior as n-2 (assuming n>=2). For boundaries combine both cases into one block with execution_count = "2" (or "n==1"?). Better to separate i==1 and i==n? Could combine them because same FLOPs and memory ops. So we can have a boundary block with execution_count = "2". However if n=1, then there is only one thread which would execute both branches? Actually code: if i == 1 then first branch; else if i == n (also true) but it's elseif, so only first matches. So for n=1, only the first branch runs. Our model with execution_count = "2" overcounts when n=1. But typical modeling assume n large, ignore edge case. Use expression: "n-2" interior, and "2" boundaries (if n>2). Could also express as "max(0,n-2)" but not allowed.
+
+Probably acceptable to use "n-2" for interior and "2" for boundary. The spec didn't forbid using literals with n. So we can do that.
+
+Thus JSON:
+
+{
+  "kernel_name": "stencil_ap_kernel",
+  "cuda_logical_threads": "n",
+  "arrays": ["p", "ap"],
+  "execute_blocks": [
+    {
+      "execution_count": "n-2",
+      "flops": 3,
+      "memory_operations": {
+        "p": {"loads": 3, "stores": 0, "data_type": "vector", "access_type": "stencil(1)"},
+        "ap": {"loads": 0, "stores": 1, "data_type": "vector", "access_type": "stride(0)"}
+      },
+      "calls": []
+    },
+    {
+      "execution_count": "2",
+      "flops": 2,
+      "memory_operations": {
+        "p": {"loads": 2, "stores": 0, "data_type": "vector", "access_type": "stencil(1)"},
+        "ap": {"loads": 0, "stores": 1, "data_type": "vector", "access_type": "stride(0)"}
+      },
+      "calls": []
+    }
+  ]
+}
+
+Check if need calls field for each block; can include empty list.
+
+All good.

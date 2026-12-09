@@ -1,0 +1,176 @@
+{
+  "application": "XSBench",
+  "benchmark_case": {
+    "name": "H-M Large, event-based lookup with a unionized energy grid",
+    "description": "Model n independent macroscopic cross-section lookups using the XSBench H-M Large nuclear-data configuration. This context describes the benchmark workload and data layout independently of the implementation language."
+  },
+  "problem_size": {
+    "symbol": "n",
+    "meaning": "Number of independent particle cross-section lookups",
+    "value_source": "The n field in the selected inputs_*.json kernel configuration",
+    "reference_value": 1000000
+  },
+  "runtime_configuration": {
+    "simulation_method": "event-based",
+    "benchmark_size": "large",
+    "n_lookups": "n",
+    "n_isotopes": 355,
+    "n_gridpoints_per_isotope": 11303,
+    "grid_type": {
+      "name": "UNIONIZED",
+      "value": 0,
+      "meaning": "Use the unionized energy grid and its isotope index table"
+    },
+    "hash_bins": 10000,
+    "num_materials": 12,
+    "max_num_nuclides_per_material": 321,
+    "starting_seed": 1070
+  },
+  "derived_sizes": {
+    "nuclide_grid_points": "355*11303",
+    "unionized_energy_points": "355*11303",
+    "unionized_index_entries": "355*11303*355",
+    "material_table_entries": "12*321"
+  },
+  "array_layouts": [
+    {
+      "role": "number of nuclides in each material",
+      "names": [
+        "num_nucs"
+      ],
+      "length": "12",
+      "element_type": "Int_t"
+    },
+    {
+      "role": "nuclide concentrations for each material",
+      "names": [
+        "concentrations",
+        "concs"
+      ],
+      "length": "12*321",
+      "element_type": "Real_t"
+    },
+    {
+      "role": "nuclide indices for each material",
+      "names": [
+        "materials",
+        "mats"
+      ],
+      "length": "12*321",
+      "element_type": "Index_t"
+    },
+    {
+      "role": "energy and five cross-section values for every nuclide grid point",
+      "names": [
+        "nuclide_grid"
+      ],
+      "length": "355*11303",
+      "element_type": "NuclideGridPoint"
+    },
+    {
+      "role": "one verification result per lookup",
+      "names": [
+        "verification"
+      ],
+      "length": "n",
+      "element_type": "Int_t"
+    },
+    {
+      "role": "sorted unionized energy grid",
+      "names": [
+        "unionized_energy"
+      ],
+      "length": "355*11303",
+      "element_type": "Real_t"
+    },
+    {
+      "role": "unionized-grid entry to per-isotope grid-index mapping",
+      "names": [
+        "index_grid"
+      ],
+      "length": "355*11303*355",
+      "element_type": "Index_t"
+    }
+  ],
+  "data_types": {
+    "Real_t": "64-bit floating-point value, 8 bytes",
+    "Index_t": "32-bit signed integer index, 4 bytes",
+    "Int_t": "32-bit signed integer value, 4 bytes",
+    "NuclideGridPoint": "Record containing six consecutive 64-bit floating-point values (energy and five cross sections), 48 bytes"
+  },
+  "material_model": {
+    "num_nuclides_by_material": [
+      321,
+      5,
+      4,
+      4,
+      27,
+      21,
+      21,
+      21,
+      21,
+      21,
+      9,
+      9
+    ],
+    "selection_probabilities": [
+      0.139,
+      0.052,
+      0.275,
+      0.134,
+      0.154,
+      0.064,
+      0.066,
+      0.055,
+      0.008,
+      0.015,
+      0.025,
+      0.013
+    ],
+    "selection_semantics": "Materials 1 through 11 are selected by cumulative thresholds in order; material 0 receives the remaining probability.",
+    "expected_num_nuclides_per_lookup": 55.383,
+    "expected_micro_cross_section_evaluations": "55.383*n"
+  },
+  "execution_model": {
+    "counting_policy": "Expected work for random material selection at the reference problem size. Model only the active UNIONIZED grid path; exclude inactive NUCLIDE and HASH path work.",
+    "lookup_evaluations": "n",
+    "random_draws_per_lookup": 2,
+    "macro_cross_section_evaluations_per_lookup": 1,
+    "expected_micro_cross_section_evaluations_per_lookup": 55.383,
+    "unionized_grid_search_iterations_per_lookup": 22,
+    "fast_forward_reference_n": 1000000,
+    "fast_forward_total_loop_iterations_at_reference_n": 19951424,
+    "fast_forward_average_loop_iterations_per_lookup": 19.951424,
+    "fast_forward_total_taken_bit_branches_at_reference_n": 9884992,
+    "fast_forward_average_taken_bit_branches_per_lookup": 9.884992,
+    "material_selection_expected_threshold_checks_per_lookup": 5.842,
+    "final_channel_scan_iterations_per_lookup": 5
+  },
+  "algorithm_structure": {
+    "per_lookup_stages": [
+      "Advance the deterministic random-number stream to the lookup-specific position.",
+      "Draw one random value for particle energy and one for material selection.",
+      "Select a material using the stated cumulative probability distribution.",
+      "Locate the particle energy in the active unionized grid.",
+      "Evaluate and accumulate microscopic cross sections for every nuclide in the selected material.",
+      "Scan the five macroscopic cross-section channels and store one verification value."
+    ],
+    "modeling_requirements": [
+      "Derive implementation-specific function calls and arithmetic operations from the source being analyzed.",
+      "Use this context only for workload constants, data layouts, active configuration, and data-dependent expected counts.",
+      "Do not assume that helper-function boundaries or random-number calls occur in the same source function across implementations.",
+      "Do not count thread-local tuples, small fixed vectors, or scalar temporaries as global arrays."
+    ]
+  },
+  "branch_assumptions": {
+    "grid_type": "UNIONIZED is fixed, so only unionized-grid branches are active.",
+    "binary_search": "Use 22 iterations per unionized-grid search as the conservative fixed count for 355*11303 entries.",
+    "unionized_last_gridpoint": "The last-gridpoint boundary case is data dependent. Use the ordinary non-boundary path for the expected-work model unless measured branch frequencies are supplied."
+  },
+  "limitations": {
+    "random_control_flow": "Exact material counts depend on the deterministic random-number stream. The model uses the stated probabilities and expected counts.",
+    "reference_size": "Fast-forward loop aggregates are exact only for n=1000000 and must be recomputed for another n.",
+    "grid_data_dependence": "Exact binary-search paths and the last-gridpoint boundary frequency depend on initialized nuclear data. Use measured frequencies for exact run-specific counts.",
+    "implementation_structure": "Function names, helper boundaries, local storage representation, and placement of random-number generation are intentionally not specified here and must be derived from each source implementation."
+  }
+}

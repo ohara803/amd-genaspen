@@ -1,0 +1,75 @@
+We need to translate JSON to ASPEN DSL following rules.
+
+JSON:
+
+{
+ "kernel_name":"reduce_partial_kernel",
+ "cuda_logical_threads":"(n+7)/8",
+ "arrays":["input","output"],
+ "execute_blocks":[
+   {
+     "execution_count":"n",
+     "flops":1,
+     "memory_operations":{
+        "input":{"loads":1,"stores":0,"data_type":"vector","access_type":"stride(0)"}
+     },
+     "calls":[]
+   },
+   {
+     "execution_count":"(n+7)/8",
+     "flops":0,
+     "memory_operations":{
+        "output":{"loads":0,"stores":1,"data_type":"vector","access_type":"stride(0)"}
+     },
+     "calls":[]
+   }
+ ]
+}
+
+We need to declare data arrays. Determine data_type for each array from memory_operations across blocks.
+
+Array input: appears in first block, data_type vector => not matrix, so use Array(n, sizeof_double).
+
+Array output: appears in second block, data_type vector => same.
+
+No stencil(3) etc.
+
+Thus:
+
+data input as Array(n, sizeof_double)
+data output as Array(n, sizeof_double)
+
+Now kernel main with two execute blocks.
+
+First block execution_count "n". flops 1 >0. memory_operations only input loads=1 stores=0. So include loads line: loads [(1*sizeof_double)] from input as stride(0), vector
+
+No stores. No calls (calls empty). Should we still write call lines? none.
+
+Second block execution_count "(n+7)/8". flops 0 => skip flops line. memory_operations output stores=1 loads=0. So include stores line: stores [(1*sizeof_double)] to output as stride(0), vector
+
+No loads, no calls.
+
+Ordering: within execute block: flops then loads then stores. For second block, only store.
+
+Now produce final ASPEN DSL:
+
+model reduce_partial_kernel {
+    param sizeof_double = 8
+    param n = $SIZE
+    param cuda_logical_threads = (n+7)/8
+    data input as Array(n, sizeof_double)
+    data output as Array(n, sizeof_double)
+    kernel main {
+        execute [n] {
+            flops [1] as dp
+            loads [(1*sizeof_double)] from input as stride(0), vector
+        }
+        execute [(n+7)/8] {
+            stores [(1*sizeof_double)] to output as stride(0), vector
+        }
+    }
+}
+
+Check formatting: ensure spaces correct. Use same indentation as example.
+
+Return only model.

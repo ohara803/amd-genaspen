@@ -1,0 +1,178 @@
+module {
+  func @get0(%a: any, %i: any) {
+    %cast = cast %i to i64
+    %_c = const 1 : i32
+    %_r = add %cast, %_c
+    %_load = load %a[%_r]
+    return %_load
+  }
+  func @set0!(%a: any, %i: any, %x: any) {
+    %cast = cast %i to i64
+    %_c = const 1 : i32
+    %_r = add %cast, %_c
+    store %x, %a[%_r]
+    %nothing = const @nothing : any
+    return %nothing
+  }
+  func @add0!(%a: any, %i: any, %x: any) {
+    %cast = cast %i to i64
+    %_c = const 1 : i32
+    %_r = add %cast, %_c
+    %_load = load %a[%_r]
+    %_r_2 = add %_load, %x
+    store %_r_2, %a[%_r]
+    %nothing = const @nothing : any
+    return %nothing
+  }
+  func @packed0(%i: any, %j: any) {
+    %cast = cast %i to i64
+    %cast_2 = cast %j to i64
+    %tup = call @tuple(%cast, %cast_2)
+    %_c = const 1 : i64
+    %i_2 = call @getindex(%tup, %_c)
+    %_c_2 = const 2 : i64
+    %j_2 = call @getindex(%tup, %_c_2)
+    %_r = mul %i_2, %i_2
+    %_r_2 = add %_r, %i_2
+    %_c_3 = const 2 : i32
+    %_call = call @div(%_r_2, %_c_3)
+    %_r_3 = add %_call, %j_2
+    return %_r_3
+  }
+  func @flat0(%i: any, %j: any, %n: any) {
+    %cast = cast %i to i64
+    %cast_2 = cast %n to i64
+    %_r = mul %cast, %cast_2
+    %cast_3 = cast %j to i64
+    %_r_2 = add %_r, %cast_3
+    return %_r_2
+  }
+  func @gpu_boys0_mixed(%fmt_table: any, %step: any, %inv_step: any, %max_m1: any, %t: any, %coefficient: any) {
+    %Int = const @Int : any
+    %_c = const 0.5 : f64
+    %_r = mul %t, %inv_step
+    %_r_2 = add %_c, %_r
+    %_call = call @trunc(%Int, %_r_2)
+    %ts = assign %_call
+    %cast = cast %ts to f64
+    %_r_3 = mul %cast, %step
+    %_r_4 = sub %_r_3, %t
+    %d = assign %_r_4
+    %cast_2 = cast %max_m1 to i64
+    %_r_5 = mul %ts, %cast_2
+    %pos = assign %_r_5
+    %_call_2 = call @get0(%fmt_table, %pos)
+    %f0 = assign %_call_2
+    %_c_2 = const 1 : i32
+    %_r_6 = add %pos, %_c_2
+    %_call_3 = call @get0(%fmt_table, %_r_6)
+    %f1 = assign %_call_3
+    %_c_3 = const 2 : i32
+    %_r_7 = add %pos, %_c_3
+    %_call_4 = call @get0(%fmt_table, %_r_7)
+    %f2 = assign %_call_4
+    %_c_4 = const 3 : i32
+    %_r_8 = add %pos, %_c_4
+    %_call_5 = call @get0(%fmt_table, %_r_8)
+    %f3 = assign %_call_5
+    %_c_5 = const 1.0 : f64
+    %_c_6 = const 6.0 : f64
+    %_r_9 = div %_c_5, %_c_6
+    %_call_6 = call @*(%f3, %_r_9, %d)
+    %_c_7 = const 0.5 : f64
+    %_r_10 = mul %f2, %_c_7
+    %_r_11 = add %_call_6, %_r_10
+    %_r_12 = mul %_r_11, %d
+    %_r_13 = add %_r_12, %f1
+    %_r_14 = mul %_r_13, %d
+    %_r_15 = add %_r_14, %f0
+    %_r_16 = mul %coefficient, %_r_15
+    return %_r_16
+  }
+  func @gpu_twoint_core_ssss_static_mixed(%nijps: any, %ijps0: any, %zeta_ab: any, %dkab: any, %xiza_ab: any, %bax: any, %bay: any, %baz: any, %nklps: any, %klps0: any, %eta_cd: any, %dkcd: any, %xizc_cd: any, %dcx: any, %dcy: any, %dcz: any, %acx: any, %acy: any, %acz: any, %fmt_table: any, %fmt_step: any, %fmt_inv_step: any, %fmt_max_m1: any) {
+    %cast = cast %nijps to i64
+    %cast_2 = cast %ijps0 to i64
+    %tup = call @tuple(%cast, %cast_2)
+    %_c = const 1 : i64
+    %nijps_2 = call @getindex(%tup, %_c)
+    %_c_2 = const 2 : i64
+    %ijps0_2 = call @getindex(%tup, %_c_2)
+    %cast_3 = cast %nklps to i64
+    %cast_4 = cast %klps0 to i64
+    %tup_2 = call @tuple(%cast_3, %cast_4)
+    %_c_3 = const 1 : i64
+    %nklps_2 = call @getindex(%tup_2, %_c_3)
+    %_c_4 = const 2 : i64
+    %klps0_2 = call @getindex(%tup_2, %_c_4)
+    %_c_5 = const 0.0 : f64
+    %ssss = assign %_c_5
+    %_c_6 = const 0 : i32
+    %_c_7 = const 1 : i32
+    %_r = sub %nijps_2, %_c_7
+    %_c_8 = const 1 : index
+    for %ijps = %_c_6 to %_r step %_c_8 iter_args(%ssss_2 = %ssss) {
+      %_r_2 = add %ijps0_2, %ijps
+      %ab = assign %_r_2
+      %_call = call @get0(%zeta_ab, %ab)
+      %zeta = assign %_call
+      %_call_2 = call @get0(%dkab, %ab)
+      %dkab_value = assign %_call_2
+      %_call_3 = call @get0(%xiza_ab, %ab)
+      %xiza = assign %_call_3
+      %_r_3 = mul %xiza, %bax
+      %_r_4 = add %acx, %_r_3
+      %pcx = assign %_r_4
+      %_r_5 = mul %xiza, %bay
+      %_r_6 = add %acy, %_r_5
+      %pcy = assign %_r_6
+      %_r_7 = mul %xiza, %baz
+      %_r_8 = add %acz, %_r_7
+      %pcz = assign %_r_8
+      %_c_9 = const 0 : i32
+      %_c_10 = const 1 : i32
+      %_r_9 = sub %nklps_2, %_c_10
+      %_c_11 = const 1 : index
+      for %klps = %_c_9 to %_r_9 step %_c_11 iter_args(%ssss_3 = %ssss_2) {
+        %_r_10 = add %klps0_2, %klps
+        %cd = assign %_r_10
+        %_call_4 = call @get0(%eta_cd, %cd)
+        %eta = assign %_call_4
+        %_call_5 = call @get0(%dkcd, %cd)
+        %_r_11 = mul %dkab_value, %_call_5
+        %dk = assign %_r_11
+        %_c_12 = const 1.0 : f64
+        %_r_12 = add %zeta, %eta
+        %_r_13 = div %_c_12, %_r_12
+        %_call_6 = call @sqrt(%_r_13)
+        %sqrho = assign %_call_6
+        %_r_14 = mul %sqrho, %dk
+        %coefficient = assign %_r_14
+        %_r_15 = mul %sqrho, %sqrho
+        %rho = assign %_r_15
+        %_call_7 = call @get0(%xizc_cd, %cd)
+        %xizc = assign %_call_7
+        %_r_16 = mul %xizc, %dcx
+        %_r_17 = sub %pcx, %_r_16
+        %pqx = assign %_r_17
+        %_r_18 = mul %xizc, %dcy
+        %_r_19 = sub %pcy, %_r_18
+        %pqy = assign %_r_19
+        %_r_20 = mul %xizc, %dcz
+        %_r_21 = sub %pcz, %_r_20
+        %pqz = assign %_r_21
+        %_r_22 = mul %pqx, %pqx
+        %_r_23 = mul %pqy, %pqy
+        %_r_24 = mul %pqz, %pqz
+        %_call_8 = call @+(%_r_22, %_r_23, %_r_24)
+        %_r_25 = mul %rho, %_call_8
+        %t = assign %_r_25
+        %_call_9 = call @gpu_boys0_mixed(%fmt_table, %fmt_step, %fmt_inv_step, %fmt_max_m1, %t, %coefficient)
+        %_r_26 = add %ssss_3, %_call_9
+        %ssss_4 = assign %_r_26
+        yield %ssss_4
+      } -> %ssss_5
+      yield %ssss_5
+    } -> %ssss_6
+    return %ssss_6
+  }
+}

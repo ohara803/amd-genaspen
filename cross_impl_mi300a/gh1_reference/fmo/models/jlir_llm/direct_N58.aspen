@@ -1,0 +1,57 @@
+model direct_N58 {
+    param n = 1464616
+    param openfmo_runtime_model_type = 8
+    param openfmo_power_model_type = 10
+    param sizeof_double = 8
+    param sizeof_int = 4
+
+    param cuda_logical_threads = 1464616
+    data ijcs as Array(1464616, sizeof_int)
+    data klcs as Array(1464616, sizeof_int)
+    data csp_leading_ps_pair as Array(1712, sizeof_int)
+    data csp_ics as Array(1711, sizeof_int)
+    data csp_jcs as Array(1711, sizeof_int)
+    data shel_atm as Array(58, sizeof_int)
+    data shel_ini as Array(58, sizeof_int)
+    data atom_x as Array(58, sizeof_double)
+    data atom_y as Array(58, sizeof_double)
+    data atom_z as Array(58, sizeof_double)
+    data psp_zeta as Array(15399, sizeof_double)
+    data psp_dkps as Array(15399, sizeof_double)
+    data psp_xiza as Array(15399, sizeof_double)
+    data fmt_table as Array(401422, sizeof_double)
+    data Ds as Array(3364, sizeof_double)
+    data G_b as Array(4926968224, sizeof_double)
+
+    kernel main {
+        execute [n] {
+            flops [2752] as dp
+            loads [(1*sizeof_int)] from ijcs as stride(0), vector
+            loads [(1*sizeof_int)] from klcs as stride(0), vector
+            loads [(4*sizeof_int)] from csp_leading_ps_pair as stride(0), vector
+            loads [(2*sizeof_int)] from csp_ics as stride(0), vector
+            loads [(2*sizeof_int)] from csp_jcs as stride(0), vector
+            loads [(4*sizeof_int)] from shel_atm as stride(0), vector
+            loads [(4*sizeof_int)] from shel_ini as stride(0), vector
+            loads [(4*sizeof_double)] from atom_x as stride(0), vector
+            loads [(4*sizeof_double)] from atom_y as stride(0), vector
+            loads [(4*sizeof_double)] from atom_z as stride(0), vector
+            loads [(90*sizeof_double)] from psp_zeta as stride(0), vector
+            loads [(90*sizeof_double)] from psp_dkps as stride(0), vector
+            loads [(90*sizeof_double)] from psp_xiza as stride(0), vector
+            loads [(324*sizeof_double)] from fmt_table as stride(0), vector
+            loads [(6*sizeof_double)] from Ds as stride(0), vector
+            loads [(6*sizeof_double)] from G_b as stride(0), vector
+            stores [(6*sizeof_double)] to G_b as stride(0), vector
+        }
+        execute [n] {
+            flops [1] as dp
+        }
+        execute [n] {
+            flops [1] as dp
+        }
+        execute [n] {
+            flops [1] as dp
+        }
+    }
+}

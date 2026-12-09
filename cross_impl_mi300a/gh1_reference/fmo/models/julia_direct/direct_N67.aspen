@@ -1,0 +1,39 @@
+model gpu_twoint_direct_ssss_static_mixed {
+    param n = 2595781
+    param openfmo_runtime_model_type = 8
+    param openfmo_power_model_type = 10
+    param cuda_logical_threads = 2595781
+   param sizeof_double = 8
+   param sizeof_int = 4
+
+   data d_csp_ics as Array(2278, sizeof_int)
+   data d_csp_jcs as Array(2278, sizeof_int)
+   data d_csp_leading_ps_pair as Array(2279, sizeof_int)
+   data d_Ds as Array(4489, sizeof_double)
+   data d_G_b as Array(11652460909, sizeof_double)
+   data d_atom_x as Array(67, sizeof_double)
+   data d_atom_y as Array(67, sizeof_double)
+   data d_atom_z as Array(67, sizeof_double)
+   data d_shel_atm as Array(67, sizeof_int)
+   data d_shel_ini as Array(67, sizeof_int)
+   data w_ijcs as Array(2595781, sizeof_int)
+   data w_klcs as Array(2595781, sizeof_int)
+   kernel main {
+       execute [n] {
+           flops [33] as dp
+           loads [(1*sizeof_int)] from w_ijcs as stride(0), vector
+           loads [(1*sizeof_int)] from w_klcs as stride(0), vector
+           loads [(4*sizeof_int)] from d_csp_leading_ps_pair as stride(sparse), vector
+           loads [(2*sizeof_int)] from d_csp_ics as stride(sparse), vector
+           loads [(2*sizeof_int)] from d_csp_jcs as stride(sparse), vector
+           loads [(4*sizeof_int)] from d_shel_atm as stride(sparse), vector
+           loads [(4*sizeof_int)] from d_shel_ini as stride(sparse), vector
+           loads [(4*sizeof_double)] from d_atom_x as stride(sparse), vector
+           loads [(4*sizeof_double)] from d_atom_y as stride(sparse), vector
+           loads [(4*sizeof_double)] from d_atom_z as stride(sparse), vector
+           loads [(6*sizeof_double)] from d_Ds as stride(sparse), vector
+           loads [(6*sizeof_double)] from d_G_b as stride(sparse), vector
+           stores [(6*sizeof_double)] to d_G_b as stride(sparse), vector
+       }
+   }
+}

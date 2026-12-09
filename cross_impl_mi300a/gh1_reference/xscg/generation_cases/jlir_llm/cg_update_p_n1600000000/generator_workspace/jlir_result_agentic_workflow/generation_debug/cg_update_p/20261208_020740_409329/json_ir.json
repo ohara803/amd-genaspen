@@ -1,0 +1,29 @@
+{
+  "kernel_name": "cg_update_p",
+  "cuda_logical_threads": "n",
+  "arrays": [
+    "z",
+    "p"
+  ],
+  "execute_blocks": [
+    {
+      "execution_count": "n",
+      "flops": 2,
+      "memory_operations": {
+        "z": {
+          "loads": 1,
+          "stores": 0,
+          "data_type": "vector",
+          "access_type": "stride(0)"
+        },
+        "p": {
+          "loads": 1,
+          "stores": 1,
+          "data_type": "vector",
+          "access_type": "stride(0)"
+        }
+      },
+      "calls": []
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+We need to produce JSON describing kernel reduce_partial.
+
+First, identify arrays: input, output. Both double*.
+
+Kernel name: reduce_partial
+
+Problem size symbol normalized to n. Here original parameter is size_t n; we rename to n.
+
+Thread mapping: each thread computes one output element (partial sum). Output count = ceil(n/8) = (n+7)/8. So logical threads? The kernel writes output array of length output_count, which depends on n. Each thread corresponds to an output index. So cuda_logical_threads = output_count? But per spec: "cuda_logical_threads" is number of independent CUDA threads responsible for logical output coordinates in one kernel launch. Here each thread produces a distinct output element (partial sum). So logical threads = output_count = (n+7)/8. However they want expression using n, not with constant 7? Use "(n+7)/8". That's fine.
+
+But typical examples use "n" for simple mapping; but we can keep expression.
+
+Execution count: number of thread executions that actually run the body (i.e., those where output_index < output_count). So execution_count = output_count = (n+7)/8. Since each thread runs loop over k=0..7, internal sequential loop of 8 iterations. So total FLOPs per thread: inside loop we have a conditional and addition if i<n. The addition sum += input[i]; that's one load from input and one add (FLOP). However the conditional may skip some loads for out-of-range indices; but worst-case assume each iteration does load+add? Actually when i>=n, no operation. For simplicity we count per execution of loop body: there are up to 8 iterations, each with a potential load and addition. The spec says "If a value is accumulated in a scalar local variable inside a loop and written to an array only after the loop, the scalar accumulation creates no array load/store for the output array inside the loop; model the final array write in a separate execute block." So we need two blocks: one for the loop (loads from input, adds) repeated 8 times per thread, and second for storing sum into output[output_index] after loop.
+
+But note that loads are conditional; but we can count as up to 8 loads. Usually they count per iteration regardless of boundary? In examples they counted loads per iteration even if condition may skip some. We'll assume each iteration does a load (if i<n). For simplicity, treat loads = 1 per iteration, flops = 1 add per iteration (the multiplication not present). So per thread loop: execution_count = output_count * 8? Wait we separate block for loop body executed per iteration of k. The loop runs 8 times per thread regardless; but inside may early exit due to i<n condition false, still check condition and maybe skip load/add. But the loop executes 8 iterations always (k from 0..7). So we can model execution_count = output_count * 8. However spec says "execution_count" is number of times block executed. If we separate block for loop body per iteration, then execution count includes internal loop factor. That's okay.
+
+Alternatively we could keep a single execute block with flops=8 (per thread) and loads=8, execution_count = output_count. That matches rule: flops counts per execution of block; if block includes the whole loop, flops should be per thread total across 8 iterations. So we can have one block for loop body aggregated: flops = 8 (adds), loads = up to 8. Then separate store block with execution_count = output_count, flops=0, stores=1.
+
+Which is better? The spec says "If a scalar accumulator is updated inside a loop and an output array is written only after the loop, put the loop computation and the final array store in separate execute blocks." So we need two blocks: one for loop (computations) and second for store. For loop block, execution_count should be number of times the loop body executes across all threads = output_count * 8? Actually each thread runs loop 8 iterations; so total executions = output_count * 8. But they might want to keep execution_count as per-thread count (i.e., output_count) and flops=8, loads=8. Both are acceptable because flops is per-execution. The spec says "flops is the number of floating-point operations performed in one execution of the execute block." So if we set execution_count = output_count, then flops should be total across 8 iterations: 8 adds => 8 FLOPs. That's fine.
+
+Thus:
+
+Execute block 1 (loop):
+- execution_count: "(n+7)/8"
+- flops: 8 (adds)
+- memory_operations:
+   input: loads per thread = up to 8, stores 0.
+   data_type: vector
+   access_type: stride(0) because each thread accesses indices spaced by output_count (which is not contiguous across threads). Wait pattern: i = output_index + k * output_count. For a given thread, the accesses are at positions separated by output_count. Across threads, each thread's first iteration accesses index = output_index (i.e., stride(0) across threads). The second iteration accesses output_index + output_count which is offset of block size; that's not contiguous across threads but still each thread accesses its own sequence with stride equal to output_count. However classification per array: we need access_type for input. Since the index depends on both thread variable (output_index) and loop variable k multiplied by output_count (which is constant w.r.t thread). This pattern is strided with stride = output_count, which is not a compile-time constant but still considered stride(1)? The rule: Stride(0) when adjacent threads access adjacent memory locations. Here adjacent threads have indices offset 1 for the first iteration; that's stride(0). For later iterations, they also have offset 1 between threads (since each thread's i = output_index + k*output_count, so difference between thread t and t+1 is 1). So overall it's still stride(0) because index linear in output_index with constant offset. So we classify as stride(0).
+
+Thus input: loads 8, data_type vector, access_type "stride(0)".
+
+Execute block 2 (store):
+- execution_count "(n+7)/8"
+- flops 0
+- memory_operations:
+   output: stores 1 per thread, loads 0. Data_type vector, access_type stride(0).
+
+Now cuda_logical_threads = "(n+7)/8". Execution count for both blocks same.
+
+Check if any calls: none.
+
+Make sure arrays list includes "input", "output".
+
+JSON format:
+
+{
+"kernel_name": "reduce_partial",
+"cuda_logical_threads": "(n+7)/8",
+"arrays": ["input","output"],
+"execute_blocks": [
+   {
+     "execution_count": "(n+7)/8",
+     "flops": 8,
+     "memory_operations": {
+        "input": {"loads": 8, "stores": 0, "data_type": "vector", "access_type": "stride(0)"}
+     },
+     "calls": []
+   },
+   {
+     "execution_count": "(n+7)/8",
+     "flops": 0,
+     "memory_operations": {
+        "output": {"loads": 0, "stores": 1, "data_type": "vector", "access_type": "stride(0)"}
+     },
+     "calls": []
+   }
+ ]
+}
+
+Make sure each execute block includes calls field (optional). Not required but okay.
+
+Return JSON only.

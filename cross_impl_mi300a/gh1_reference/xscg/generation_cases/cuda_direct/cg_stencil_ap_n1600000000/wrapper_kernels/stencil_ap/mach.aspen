@@ -1,0 +1,8 @@
+    include ../../../../../../../../genaspen/aspen/models/machine/sockets/nvidia_h100.aspen
+    machine Machine{
+        node [1] Node
+    }
+    node Node{
+        socket [1] nvidia_h100
+    }
+    

@@ -1,0 +1,19 @@
+model gpu_Gmat_add {
+    param openfmo_power_model_type = 10
+    param n = 1936
+    param openfmo_runtime_model_type = 8
+    param cuda_logical_threads = 1936
+   param sizeof_double = 8
+
+   data G_d as Array(1936, sizeof_double)
+   data G_b as Array(949695120, sizeof_double)
+   kernel main {
+       execute [n*490545] {
+           flops [1] as dp
+           loads [(1*sizeof_double)] from G_b as stride(n), matrix
+       }
+       execute [n] {
+           stores [(1*sizeof_double)] to G_d as stride(0), vector
+       }
+   }
+}

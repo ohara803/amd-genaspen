@@ -1,0 +1,26 @@
+{
+  "kernel_name": "update_p_kernel",
+  "cuda_logical_threads": "n",
+  "arrays": ["p", "z"],
+  "execute_blocks": [
+    {
+      "execution_count": "n",
+      "flops": 2,
+      "memory_operations": {
+        "p": {
+          "loads": 1,
+          "stores": 1,
+          "data_type": "vector",
+          "access_type": "stride(0)"
+        },
+        "z": {
+          "loads": 1,
+          "stores": 0,
+          "data_type": "vector",
+          "access_type": "stride(0)"
+        }
+      },
+      "calls": []
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+We need to produce JSON for this Julia kernel. Follow Section 2.7.
+
+First, identify kernel name: function dot_partial_kernel! => remove trailing ! => "dot_partial_kernel".
+
+Arrays: a, b, partial. All are likely vectors (1D). No other arrays.
+
+Determine logical threads: The GPU coordinate is output_index computed from blockIdx().x etc. That's standard 1D grid mapping. In Julia CUDA.jl indexing, blockIdx().x and threadIdx().x are 1-based. The expression:
+
+output_index = (blockIdx().x - 1) * blockDim().x + threadIdx().x
+
+This yields values from 1 to total threads launched. So logical threads count equals total number of threads launched. However there is a guard: if output_index <= output_count where output_count = cld(n,8). So only first output_count threads are active.
+
+Thus cuda_logical_threads should be the total logical thread domain before guard? According to rules: "cuda_logical_threads" derived from independent CUDA-thread coordinates; it does not consider guards that limit work. So we need expression for total threads launched. Usually it's gridDim.x * blockDim.x, but unknown. In typical mapping, they launch enough threads to cover output_count maybe exactly output_count? But we cannot assume. The guard indicates logical domain is output_index <= output_count; but the coordinate space still is whatever number of threads launched. However spec says "cuda_logical_threads" derived from independent CUDA-thread coordinates and boundary conditions. If there is a guard that restricts active threads, should we reflect that in execution count not logical threads? The rule: "If boundary threads perform no work, count only the interior points in the execute block." And "Keep cuda_logical_threads equal to the total logical threads launched for the output domain; branch-specific execution_count values describe which subset performs each operation."
+
+Thus we need to decide what is total logical threads launched. Usually they launch exactly output_count threads (maybe more). But not given. We could set cuda_logical_threads = "n/8"?? Actually output_count = cld(n,8) = ceil(n/8). That's the number of partial results.
+
+If they launch exactly that many threads, then logical threads equals output_count = ceil(n/8). However we cannot guarantee; but typical pattern is to launch enough threads for each partial sum. So likely grid size * blockDim.x = cld(n,8). So cuda_logical_threads = "ceil(n/8)"? But expression must be using n and integer arithmetic: "cld(n,8)" is ceil division. In JSON we can use "ceil(n/8)" or "((n+7) div 8)"? The spec uses expressions like "(n-2)*(n-2)*(n-2)". So we can write "ceil(n/8)" maybe acceptable. But they used integer arithmetic earlier: e.g., "cld" not present. Use "ceil(n/8)" or "(n+7)/8"? Since n is integer, (n+7)/8 yields rational but okay.
+
+Better to use "((n+7) div 8)"? Not defined. We'll use "ceil(n/8)" as expression.
+
+But they said normalize problem-size variable to n; keep numeric literals. So we can write "cld(n,8)" maybe accepted as function. But earlier examples used "(n-2)*(n-2)*(n-2)". They didn't use functions like ceil. Might be okay.
+
+I'll set cuda_logical_threads = "ceil(n/8)". Execution count: The active threads that execute the body (including loop). That's same as logical threads because guard ensures only those <= output_count do work; if we assume launch exactly output_count, then execution_count equals same. But to follow rule, we can have execution_count = "ceil(n/8)" for the main block.
+
+Now inside each active thread: there is a loop k=0:7 (8 iterations). Inside loop, compute i = output_index + k * output_count; guard if i <= n then sum += a[i] * b[i].
+
+Thus per thread execution count includes inner loop sequential of 8 iterations. However the conditional may skip some iterations when i > n for last partial block. For simplicity we treat worst-case: each iteration does work maybe not all. But we need exact counts? The guard ensures that for some threads near end, fewer than 8 contributions. However execution_count should reflect number of times the inner loop body (including conditional) executes per thread? Usually we count per execution of block (the outer if). Inside that block, there is a loop of fixed 8 iterations; each iteration includes a conditional and possibly FLOPs.
+
+We need separate execute blocks for operations with different frequencies: The sum accumulation inside loop has conditional. Could treat as one block where each iteration may or may not do work. But we can approximate by assuming all 8 iterations have the same pattern, but some may skip due to i>n. However we could split into two blocks: one for inner loop body when condition true (i <= n) and maybe another for when false (no FLOPs). The false case has zero FLOPs and no memory ops; can be omitted.
+
+Thus we need to count loads/stores per iteration where condition passes. For each active thread, number of i values that are <= n equals at most 8 but possibly less for last partial thread. However overall total across all threads equals n (since each element is processed exactly once). Indeed the kernel computes partial sums over chunks of size up to 8; each element a[i]*b[i] appears in exactly one thread's sum. So total number of multiply-add operations = n. Each iteration that passes does one multiplication and one addition (sum += product). That's 2 FLOPs per element? Actually sum += a[i] * b[i]; that's one multiply, one add => 2 FLOPs.
+
+Thus total FLOPs across all threads = 2*n. Since execution_count is number of thread executions times loop iterations? But we need flops per execute block (per execution). For the block representing inner loop body when condition true, flops per execution = 2 (multiply+add). Execution count for that block should be total number of times condition true across all threads: that's n. So we can set execution_count = "n". That matches total element operations.
+
+Now memory loads: each true iteration loads a[i] and b[i]; two loads. No stores inside loop. So per execution loads = 2 (both vectors). Store to partial array occurs after loop, once per thread that executed outer if. That's one store per active thread (output_index). Number of such threads equals output_count = ceil(n/8). Execution count for store block = "ceil(n/8)". Loads/stores: load none? Actually sum variable is scalar; no loads from partial. So store count 1.
+
+Thus we need two execute blocks:
+
+Block 1: inner multiplication loop body (when i <= n). execution_count = "n". flops = 2. memory_operations: a loads 1, b loads 1. data_type vector, access_type stride(0) because index i is derived from output_index + k*output_count; does that depend on sequential variable? Here i depends on output_index (parallel) and k (sequential). The index expression includes both parallel and sequential components. According to matrix rule: coefficient 1 for sequential variable leads to stride(1). But this is vector access, not matrix. For vector classification, we use rules: if direct index of coefficient 1? The rule for vectors: regular one-dimensional vector access with direct index of coefficient 1 => stride(0). However here i = output_index + k*output_count. That's like a linear combination of parallel and sequential variables. Does that affect stride classification? For vector, we only consider if index directly depends on another array (sparse) or multiple offsets (stencil). Not the case. So it's still stride(0) because each thread accesses distinct element; but adjacent threads may not be contiguous due to chunking pattern. However rule for stride(0) is "adjacent logical threads access adjacent memory locations". Here threads are spaced by output_count, which could be >1, so not adjacent. That would be stride(n?) Actually the index includes parallel variable output_index (which increments by 1 per thread). So thread t accesses i = t + k*output_count for each iteration k. For a given k, across threads, indices differ by 1 (since output_index differs by 1). So adjacent threads access adjacent elements for same k. So stride(0) holds.
+
+Thus classify as stride(0).
+
+Block 2: store to partial[output_index] = sum. execution_count = "ceil(n/8)" . flops = 0. memory_operations: partial stores 1, loads 0. data_type vector, access_type stride(0). Also maybe load of sum? No.
+
+Now cuda_logical_threads: total threads launched = output_count (since they likely launch exactly that many). We'll set "ceil(n/8)". Could also be "n/8" but need integer ceil. Use "ceil(n/8)".
+
+Arrays list: ["a","b","partial"].
+
+Calls: none.
+
+Now produce JSON.
+
+Check flops numeric per execution: For block 1, each execution does multiply+add = 2 FLOPs. Good.
+
+Memory loads per execution: a and b each load once => loads=1 each.
+
+Store block: partial stores 1.
+
+All good.
+
+Now final JSON.

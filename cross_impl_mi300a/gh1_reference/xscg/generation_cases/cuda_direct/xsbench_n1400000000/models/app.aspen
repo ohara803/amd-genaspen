@@ -1,0 +1,27 @@
+model lookup {
+   param sizeof_double = 8
+   param sizeof_int = 4
+   param sizeof_nuclidegridpoint = 48
+   param n = 1400000000
+   param cuda_logical_threads = n
+   data num_nucs as Array(12, sizeof_int)
+   data concentrations as Array(12*321, sizeof_double)
+   data materials as Array(12*321, sizeof_int)
+   data nuclide_grid as Array(355*11303, sizeof_nuclidegridpoint)
+   data verification as Array(n, sizeof_int)
+   data unionized_energy as Array(355*11303, sizeof_double)
+   data index_grid as Array(355*11303*355, sizeof_int)
+
+   kernel main {
+       execute [n] {
+           flops [1553] as dp
+           loads [(1*sizeof_int)] from num_nucs as stride(0), vector
+           loads [(55.383*sizeof_double)] from concentrations as stride(0), vector
+           loads [(55.383*sizeof_int)] from materials as stride(0), vector
+           loads [(22*sizeof_double)] from unionized_energy as stride(0), vector
+           loads [(55.383*sizeof_int)] from index_grid as stride(sparse), vector
+           loads [(886.128*sizeof_nuclidegridpoint)] from nuclide_grid as stride(sparse), vector
+           stores [(1*sizeof_int)] to verification as stride(0), vector
+       }
+   }
+}

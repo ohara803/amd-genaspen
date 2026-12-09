@@ -1,0 +1,93 @@
+--- /home/k43012/20260630_genaspen/0_julia/20261207_openfmo_cuda_static_mixed_runtime/before/cuda/static_mixed.cuh
++++ /home/k43012/20260630_genaspen/0_julia/openfmo_genaspen/cuda/static_mixed/static_mixed.cuh
+@@ -9,7 +9,7 @@
+ };
+ 
+ struct StaticMixedDirectData {
+-    int32_t nao;
++    int64_t nao;
+     double x_coef;
+     const int32_t *csp_leading_ps_pair;
+     const int32_t *csp_ics;
+@@ -25,7 +25,7 @@
+     const double *fmt_table;
+     double fmt_step;
+     double fmt_inv_step;
+-    int32_t fmt_max_m1;
++    int64_t fmt_max_m1;
+     const double *Ds;
+     double *G_b;
+ };
+@@ -65,14 +65,15 @@
+     const double *fmt_table;
+     double fmt_step;
+     double fmt_inv_step;
+-    int32_t fmt_max_m1;
++    int64_t fmt_max_m1;
+ };
+ 
+-__device__ __forceinline__ int32_t packed0(int32_t i, int32_t j) {
++// Match Julia Int address arithmetic; metadata arrays remain int32_t.
++__device__ __forceinline__ int64_t packed0(int64_t i, int64_t j) {
+     return ((i * i + i) >> 1) + j;
+ }
+ 
+-__device__ __forceinline__ int32_t flat0(int32_t i, int32_t j, int32_t n) {
++__device__ __forceinline__ int64_t flat0(int64_t i, int64_t j, int64_t n) {
+     return i * n + j;
+ }
+ 
+@@ -81,11 +82,11 @@
+ //   const double t_inv = 0.5 / t;
+ //   return coefficient * sqrt((M_PI * 0.5) * t_inv);
+ __device__ __forceinline__ double gpu_boys0_static_mixed(
+-    const double *fmt_table, double step, double inv_step, int32_t max_m1,
++    const double *fmt_table, double step, double inv_step, int64_t max_m1,
+     double t, double coefficient) {
+-    const int32_t ts = (int32_t)trunc(0.5 + t * inv_step);
++    const int64_t ts = (int64_t)trunc(0.5 + t * inv_step);
+     const double d = (double)ts * step - t;
+-    const int32_t pos = ts * max_m1;
++    const int64_t pos = ts * max_m1;
+     const double f0 = fmt_table[pos];
+     const double f1 = fmt_table[pos + 1];
+     const double f2 = fmt_table[pos + 2];
+@@ -95,17 +96,17 @@
+ }
+ 
+ __device__ __forceinline__ double gpu_twoint_core_ssss_static_mixed(
+-    int32_t nijps, int32_t ijps0, const double *zeta_ab,
++    int64_t nijps, int64_t ijps0, const double *zeta_ab,
+     const double *dkab, const double *xiza_ab,
+     double bax, double bay, double baz,
+-    int32_t nklps, int32_t klps0, const double *eta_cd,
++    int64_t nklps, int64_t klps0, const double *eta_cd,
+     const double *dkcd, const double *xizc_cd,
+     double dcx, double dcy, double dcz,
+     double acx, double acy, double acz, const double *fmt_table,
+-    double fmt_step, double fmt_inv_step, int32_t fmt_max_m1) {
++    double fmt_step, double fmt_inv_step, int64_t fmt_max_m1) {
+     double ssss = 0.0;
+-    for (int32_t ijps = 0; ijps < nijps; ++ijps) {
+-        const int32_t ab = ijps0 + ijps;
++    for (int64_t ijps = 0; ijps < nijps; ++ijps) {
++        const int64_t ab = ijps0 + ijps;
+         const double zeta = zeta_ab[ab];
+         const double dkab_value = dkab[ab];
+         const double xiza = xiza_ab[ab];
+@@ -113,8 +114,8 @@
+         const double pcy = acy + xiza * bay;
+         const double pcz = acz + xiza * baz;
+ 
+-        for (int32_t klps = 0; klps < nklps; ++klps) {
+-            const int32_t cd = klps0 + klps;
++        for (int64_t klps = 0; klps < nklps; ++klps) {
++            const int64_t cd = klps0 + klps;
+             const double eta = eta_cd[cd];
+             const double dk = dkab_value * dkcd[cd];
+             const double sqrho = sqrt(1.0 / (zeta + eta));
+@@ -133,4 +134,3 @@
+     }
+     return ssss;
+ }
+-

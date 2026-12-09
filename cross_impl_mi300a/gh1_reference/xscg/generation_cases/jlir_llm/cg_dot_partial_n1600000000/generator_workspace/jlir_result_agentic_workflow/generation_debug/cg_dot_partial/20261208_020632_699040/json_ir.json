@@ -1,0 +1,44 @@
+{
+  "kernel_name": "cg_dot_partial",
+  "cuda_logical_threads": "n",
+  "arrays": [
+    "a",
+    "b",
+    "partial"
+  ],
+  "execute_blocks": [
+    {
+      "execution_count": "n",
+      "flops": 2,
+      "memory_operations": {
+        "a": {
+          "loads": 1,
+          "stores": 0,
+          "data_type": "vector",
+          "access_type": "stride(0)"
+        },
+        "b": {
+          "loads": 1,
+          "stores": 0,
+          "data_type": "vector",
+          "access_type": "stride(0)"
+        }
+      },
+      "calls": []
+    },
+    {
+      "execution_count": "n/8",
+      "flops": 0,
+      "memory_operations": {
+        "partial": {
+          "loads": 0,
+          "stores": 1,
+          "data_type": "vector",
+          "access_type": "stride(0)"
+        }
+      },
+      "calls": []
+    }
+  ],
+  "notes": "Data-dependent or complement branch conditions are modeled with the enclosing execution domain as a conservative upper bound."
+}

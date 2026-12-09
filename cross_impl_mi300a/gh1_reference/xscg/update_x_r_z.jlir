@@ -1,0 +1,35 @@
+module {
+  func @update_x_r_z_kernel!(%x: any, %r: any, %z: any, %p: any, %ap: any, %alpha: any, %n: any) {
+    %_call = call @blockIdx()
+    %_call_x = get %_call.x
+    %_c = const 1 : i32
+    %_r = sub %_call_x, %_c
+    %_call_2 = call @blockDim()
+    %_call_x_2 = get %_call_2.x
+    %_r_2 = mul %_r, %_call_x_2
+    %_call_3 = call @threadIdx()
+    %_call_x_3 = get %_call_3.x
+    %_r_3 = add %_r_2, %_call_x_3
+    %i = assign %_r_3
+    %_cond = cmp isle %i, %n
+    if %_cond {
+      %_load = load %x[%i]
+      %_load_2 = load %p[%i]
+      %_r_4 = mul %alpha, %_load_2
+      %_r_5 = add %_load, %_r_4
+      store %_r_5, %x[%i]
+      %_load_3 = load %r[%i]
+      %_load_4 = load %ap[%i]
+      %_r_6 = mul %alpha, %_load_4
+      %_r_7 = sub %_load_3, %_r_6
+      store %_r_7, %r[%i]
+      %_c_2 = const 0.5 : f64
+      %_load_5 = load %r[%i]
+      %_r_8 = mul %_c_2, %_load_5
+      store %_r_8, %z[%i]
+      yield
+    }
+    %nothing = const @nothing : any
+    return %nothing
+  }
+}

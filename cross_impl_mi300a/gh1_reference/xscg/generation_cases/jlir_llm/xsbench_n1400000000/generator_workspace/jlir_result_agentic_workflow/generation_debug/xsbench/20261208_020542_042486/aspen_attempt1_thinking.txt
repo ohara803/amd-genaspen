@@ -1,0 +1,118 @@
+We need to produce ASPEN DSL for given JSON with helpers? No helpers array present. So single kernel main.
+
+Need to use Application Context for array lengths and element sizes.
+
+Arrays list: ["verification","num_nucs","unionized_energy","mats","concs","index_grid","nuclide_grid"]
+
+From array_layouts we have:
+
+- verification: length "n", element_type Int_t (4 bytes)
+- num_nucs: length "12", element_type Int_t (4 bytes) but in JSON memory_operations data_type is vector. We'll treat as vector? Data type for declaration: based on element_type size.
+
+- unionized_energy: length "355*11303", element_type Real_t (8 bytes)
+
+- mats: length "12*321", element_type Index_t (4 bytes)
+
+- concs: same length "12*321", element_type Real_t (8 bytes) note name concs matches concentrations.
+
+- index_grid: length "355*11303*355", element_type Index_t (4 bytes)
+
+- nuclide_grid: length "355*11303", element_type NuclideGridPoint (48 bytes). Data type vector? In JSON data_type is vector. But we need size for loads: each load count * sizeof_element. For NuclideGridPoint, size 48 bytes.
+
+We must declare param sizeof_double =8 and also maybe sizeof_int=4? Not required unless used. Use element sizes accordingly in loads/stores byte expressions.
+
+Memory operations counts include fractional numbers (e.g., 55.383). Should we keep as is? In ASPEN loads expression expects count * sizeof_type. If count is non-integer, we can still write e.g., (55.383*sizeof_double). That's okay.
+
+For each array, need to decide data_type for declaration: vector vs matrix? All are vectors per JSON. So use Array(length_expr, element_size). For length expressions, use those from context.
+
+Thus:
+
+data verification as Array(n, sizeof_int) maybe we need param sizeof_int =4. Not required but used in loads expression. We can define param sizeof_int = 4.
+
+Similarly for other arrays: num_nucs length 12 -> Array(12, sizeof_int). concs length 12*321 -> Array(12*321, sizeof_double). mats length 12*321 -> Array(12*321, sizeof_int) (since Index_t is int). index_grid length 355*11303*355 -> Array(355*11303*355, sizeof_int). unionized_energy length 355*11303 -> Array(355*11303, sizeof_double). nuclide_grid length 355*11303 -> Array(355*11303, sizeof_nuclidegrid?) we need param for size: maybe define param sizeof_nuclidegrid = 48.
+
+Define params:
+
+param sizeof_double = 8
+param sizeof_int = 4
+param sizeof_nuclidegrid = 48
+
+Now kernel main execute block execution_count "n". Inside:
+
+flops 1607.724 as dp (non-integer fine)
+
+Loads and stores per array:
+
+verification: loads 0, stores 1, data_type vector, access stride(0). So store count 1 * sizeof_int.
+
+num_nucs: loads 1, stores 0, size int.
+
+unionized_energy: loads 22, stores 0, size double.
+
+mats: loads 55.383, stores 0, size int (Index_t) but JSON says data_type vector; we treat as int size.
+
+concs: loads 55.383, size double.
+
+index_grid: loads 55.383, size int.
+
+nuclide_grid: loads 110.766, access stride(sparse), element size 48 bytes.
+
+Thus produce loads lines in order of appearance in memory_operations JSON (order given). For each with loads>0 produce loads line; for stores >0 produce store line.
+
+Note that verification has only store.
+
+Now format:
+
+loads [(<count>*sizeof_int)] from num_nucs as stride(0), vector
+
+But we need to include data_type after comma: vector. The spec says "as <access_type>, <data_type>". So keep vector.
+
+Similarly for others.
+
+For nuclide_grid loads use sizeof_nuclidegrid.
+
+Now produce ASPEN model:
+
+model xsbench {
+   param sizeof_double = 8
+   param sizeof_int = 4
+   param sizeof_nuclidegrid = 48
+   param n = $SIZE
+   param cuda_logical_threads = n
+   data verification as Array(n, sizeof_int)
+   data num_nucs as Array(12, sizeof_int)
+   data unionized_energy as Array(355*11303, sizeof_double)
+   data mats as Array(12*321, sizeof_int)
+   data concs as Array(12*321, sizeof_double)
+   data index_grid as Array(355*11303*355, sizeof_int)
+   data nuclide_grid as Array(355*11303, sizeof_nuclidegrid)
+   kernel main {
+       execute [n] {
+           flops [1607.724] as dp
+           stores [(1*sizeof_int)] to verification as stride(0), vector
+           loads [(1*sizeof_int)] from num_nucs as stride(0), vector
+           loads [(22*sizeof_double)] from unionized_energy as stride(0), vector
+           loads [(55.383*sizeof_int)] from mats as stride(0), vector
+           loads [(55.383*sizeof_double)] from concs as stride(0), vector
+           loads [(55.383*sizeof_int)] from index_grid as stride(0), vector
+           loads [(110.766*sizeof_nuclidegrid)] from nuclide_grid as stride(sparse), vector
+       }
+   }
+}
+
+Check ordering: stores before loads? spec says order inside execute block: flops, iops, loads, stores. So store should be after loads. Actually they said loads then stores. So we need to place stores after loads. So reorder: first loads lines, then stores line.
+
+Thus:
+
+execute [n] {
+   flops [...]
+   loads ... (num_nucs)
+   loads ... unionized_energy
+   loads ... mats
+   loads ... concs
+   loads ... index_grid
+   loads ... nuclide_grid
+   stores [(1*sizeof_int)] to verification ...
+}
+
+Now final answer.

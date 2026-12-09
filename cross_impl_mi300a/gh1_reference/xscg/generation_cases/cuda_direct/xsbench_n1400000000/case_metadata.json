@@ -1,0 +1,12 @@
+{
+  "method": "cuda_direct",
+  "group": "xsbench",
+  "kernel": "xsbench",
+  "problem_n": 1400000000,
+  "model_n": 1400000000,
+  "reduction_n_rule": "problem_n",
+  "generator_script": "/home/k43012/20260630_genaspen/0_julia/20261203_agentic_xsbench_cg_cuda_actual_validation/scripts/agenticGenASPEN_cot_cuda_time_tokens_validation.py",
+  "config": "/home/k43012/20260630_genaspen/0_julia/20261208_xsbench_cg_generation_time_tokens/cases/cuda_direct/xsbench_n1400000000/config/inputs_xsbench_cuda.json",
+  "expected_model_path": "/home/k43012/20260630_genaspen/0_julia/20261208_xsbench_cg_generation_time_tokens/cases/cuda_direct/xsbench_n1400000000/models/app.aspen",
+  "generated_app_model": "/home/k43012/20260630_genaspen/0_julia/20261208_xsbench_cg_generation_time_tokens/cases/cuda_direct/xsbench_n1400000000/models/app.aspen"
+}

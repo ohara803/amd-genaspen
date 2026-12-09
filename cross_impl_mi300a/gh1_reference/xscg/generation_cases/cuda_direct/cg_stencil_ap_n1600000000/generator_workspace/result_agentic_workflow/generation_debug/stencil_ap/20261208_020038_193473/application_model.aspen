@@ -1,0 +1,19 @@
+model stencil_ap {
+    param sizeof_double = 8
+    param n = $SIZE
+    param cuda_logical_threads = n
+    data p as Array(n, sizeof_double)
+    data ap as Array(n, sizeof_double)
+    kernel main {
+        execute [2] {
+            flops [2] as dp
+            loads [(2*sizeof_double)] from p as stride(0), vector
+            stores [(1*sizeof_double)] to ap as stride(0), vector
+        }
+        execute [n-2] {
+            flops [3] as dp
+            loads [(3*sizeof_double)] from p as stencil(1), vector
+            stores [(1*sizeof_double)] to ap as stride(0), vector
+        }
+    }
+}
