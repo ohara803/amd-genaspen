@@ -63,7 +63,8 @@ for n in 96 112 128 144 160 176 192; do
     done
 done
 
-cp repo/julia_amd/lulesh_component_campaign.jl "$result/input_snapshot/"
+cp repo/julia_amd/lulesh_component_campaign.jl \
+   repo/julia_amd/lulesh_campaign_entry.jl "$result/input_snapshot/"
 cp "$main_split" "$result/input_snapshot/main_split.gh1.original.jl"
 sha256sum "$main_split" \
     "$original_root/julia_kernel_only/lulesh_julia/lulesh_julia_15kernels/driver_15kernels.jl" \
@@ -74,7 +75,7 @@ sha256sum "$main_split" \
 started="$(date +%s)"
 set +e
 "$julia_bin" --project="$PBSWRAP_WORK/julia_project" \
-    repo/julia_amd/lulesh_component_campaign.jl "$main_split" "$plan" \
+    repo/julia_amd/lulesh_campaign_entry.jl "$main_split" "$plan" \
     "$PBSWRAP_WORK/amdsmi_power_sampler" "$result/measurement/raw" \
     "$result/measurement/measurements.csv" \
     2>&1 | tee "$result/logs/measurement.log"

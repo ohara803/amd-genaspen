@@ -156,4 +156,6 @@ function run_lulesh_campaign(args=ARGS)
     return Base.invokelatest(run_lulesh_campaign_loaded, args)
 end
 
-exit(run_lulesh_campaign())
+if abspath(PROGRAM_FILE) == @__FILE__
+    exit(run_lulesh_campaign())
+end
