@@ -112,7 +112,7 @@ done
 
 # Overlay models from strict, single-kernel retries.  These jobs verified that
 # both Julia-only and JLIR+LLM outputs exist before reporting SUCCESS.
-for group in retry_fill retry_ints retry_hgc retry_bc retry_vel retry_pos \
+for group in retry_fill retry_ints retry_bc retry_vel retry_pos \
              retry_kin retry_relu retry_st1; do
     id="${retry_model_jobs[$group]}"
     archive="$PBSWRAP_DATA/runs/${id}.pbs/work/summary/julia_phase2_models_${group}_${id}.tar.gz"
