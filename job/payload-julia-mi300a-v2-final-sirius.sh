@@ -5,7 +5,7 @@ set -euo pipefail
 
 REPO_URL="https://github.com/ohara803/amd-genaspen.git"
 STAGE_NAME="pbswrap_stage_type0_20261125"
-: "${V2_MODEL_JOBS:?set V2_MODEL_JOBS to comma-separated successful model job IDs}"
+: "${V2_MODEL_JOBS:?set V2_MODEL_JOBS to colon- or comma-separated model job IDs}"
 
 cd "$PBSWRAP_WORK"
 stage_root="$PBSWRAP_SRC/$STAGE_NAME"
@@ -44,7 +44,17 @@ IFS=',' read -r -a v2_model_jobs <<< "$v2_model_job_list"
     echo "expected at least four v2 model jobs, got: $V2_MODEL_JOBS" >&2
     exit 1
 }
-for id in "${v2_model_jobs[@]}"; do check_success "$id"; done
+printf 'job_id\tjob_status\n' > "$result/input_snapshot/v2_upstream_status.tsv"
+for id in "${v2_model_jobs[@]}"; do
+    status_path="$PBSWRAP_DATA/runs/${id}.pbs/work/summary/JOB_STATUS.txt"
+    [[ -f "$status_path" ]] || {
+        echo "missing JOB_STATUS for model job $id" >&2
+        exit 1
+    }
+    upstream_status="$(tr -d '\r\n' < "$status_path")"
+    printf '%s\t%s\n' "$id" "$upstream_status" \
+        >> "$result/input_snapshot/v2_upstream_status.tsv"
+done
 
 git clone --depth 1 --branch main --single-branch "$REPO_URL" repo
 repo_root="$PBSWRAP_WORK/repo"
@@ -81,10 +91,12 @@ for id in "${v2_model_jobs[@]}"; do
     tar -xzf "$archive" -C "$model_stage"
     base="$(basename "$archive" .tar.gz)"
     source="$model_stage/$base"
-    "$python_dist/bin/python3.13" - "$source" "$result" <<'PY'
+    "$python_dist/bin/python3.13" - "$source" "$result" "$id" <<'PY'
 import pathlib, shutil, sys
-source, result = map(pathlib.Path, sys.argv[1:])
+source, result = map(pathlib.Path, sys.argv[1:3])
+job_id = sys.argv[3]
 kernels = (source / "input_snapshot/kernels.txt").read_text().split()
+records = []
 for method in ("julia", "jlir_llm"):
     source_root = source / "models" / method
     target_root = result / "models" / method
@@ -95,8 +107,10 @@ for method in ("julia", "jlir_llm"):
             f"{bare}_kernel.aspen", f"{kernel}_kernel.aspen",
         )))
         found = [source_root / name for name in names if (source_root / name).is_file()]
-        if len(found) != 1:
-            raise SystemExit(f"{method} {kernel}: expected one v2 model, found {found}")
+        if len(found) > 1:
+            raise SystemExit(f"{method} {kernel}: ambiguous v2 models: {found}")
+        if not found:
+            continue
         for name in names:
             path = target_root / name
             if path.is_file():
@@ -106,45 +120,52 @@ for method in ("julia", "jlir_llm"):
         else:
             destination = target_root / f"{bare}.aspen"
         shutil.copy2(found[0], destination)
+        records.append((method, kernel, job_id, found[0].name))
+with (result / "input_snapshot/v2_overlay_models.tsv").open("a") as stream:
+    for record in records:
+        stream.write("\t".join(record) + "\n")
 PY
-    cat "$source/input_snapshot/kernels.txt" \
-        >> "$result/input_snapshot/v2_overlay_kernels.txt"
     cp "$source/timings/commands.jsonl" "$result/generation/${id}_commands.jsonl"
     cp -a "$source/logs" "$result/generation/${id}_logs"
     cp -a "$source/input_snapshot/instructions" "$result/generation/${id}_instructions"
 done
 
-"$python_dist/bin/python3.13" - "$result/input_snapshot/v2_overlay_kernels.txt" <<'PY'
-import pathlib, sys
-observed = set(pathlib.Path(sys.argv[1]).read_text().split())
-expected = {
+"$python_dist/bin/python3.13" - "$result/input_snapshot/v2_overlay_models.tsv" \
+    "$result/input_snapshot/model_provenance.csv" <<'PY'
+import collections, csv, pathlib, sys
+manifest, output = map(pathlib.Path, sys.argv[1:])
+kernels = {
     "gelu", "spmv", "spmm", "lulesh_fill_sig", "lulesh_integrateStress",
     "lulesh_hgc", "lulesh_applyAccelerationBoundaryConditionsForNodes",
     "lulesh_calcVelocityForNodes", "lulesh_calcPositionForNodes",
     "lulesh_calcKinematicsForElems", "lulesh_fb",
     "lulesh_calcMonotonicQGradientsForElems",
 }
-if not expected.issubset(observed):
-    raise SystemExit(f"missing v2 overlays: {sorted(expected - observed)}")
-PY
-
-"$python_dist/bin/python3.13" - "$result/input_snapshot/model_provenance.csv" \
-    "$V2_MODEL_JOBS" <<'PY'
-import csv, pathlib, sys
-output = pathlib.Path(sys.argv[1])
-jobs = sys.argv[2]
-targets = [
-    "gelu", "spmv", "spmm", "lulesh_fill_sig", "lulesh_integrateStress",
-    "lulesh_hgc", "lulesh_applyAccelerationBoundaryConditionsForNodes",
-    "lulesh_calcVelocityForNodes", "lulesh_calcPositionForNodes",
-    "lulesh_calcKinematicsForElems", "lulesh_fb",
-    "lulesh_calcMonotonicQGradientsForElems",
-]
+expected = {(method, kernel) for method in ("julia", "jlir_llm") for kernel in kernels}
+rows = []
+for line in manifest.read_text().splitlines():
+    if line.strip():
+        method, kernel, job_id, filename = line.split("\t")
+        rows.append((method, kernel, job_id, filename))
+counts = collections.Counter((method, kernel) for method, kernel, _, _ in rows)
+duplicates = sorted(key for key, count in counts.items() if count != 1)
+missing = sorted(expected - set(counts))
+extra = sorted(set(counts) - expected)
+if missing or extra or duplicates:
+    raise SystemExit(
+        f"invalid v2 overlay coverage missing={missing} extra={extra} duplicates={duplicates}"
+    )
+by_kernel = {kernel: {} for kernel in kernels}
+for method, kernel, job_id, filename in rows:
+    by_kernel[kernel][method] = f"job={job_id};file={filename}"
 with output.open("w", newline="") as stream:
     writer = csv.writer(stream)
     writer.writerow(["kernel", "julia_model", "jlir_llm_model", "source_jobs"])
-    writer.writerows((kernel, "MI300A general regenerated", "MI300A general regenerated", jobs)
-                     for kernel in targets)
+    for kernel in sorted(kernels):
+        julia = by_kernel[kernel]["julia"]
+        jlir = by_kernel[kernel]["jlir_llm"]
+        jobs = ",".join(sorted({julia.split(";", 1)[0], jlir.split(";", 1)[0]}))
+        writer.writerow([kernel, julia, jlir, jobs])
 PY
 
 julia_count="$(find "$result/models/julia" -type f -name '*.aspen' | wc -l)"
