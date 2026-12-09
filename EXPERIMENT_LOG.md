@@ -1290,3 +1290,44 @@ GH1 CUDA direct（N=67）は99.128%/94.155%、GH1 JLIR+LLM（3点平均）は約
 - 生成監査: `results/cross_impl_mi300a_53651/generation/status.csv`
 - 性能MAPE: `results/cross_impl_mi300a_53651/evaluation/performance_mape_by_kernel.csv`
 - 静的MAPE: `results/cross_impl_mi300a_53651/evaluation/static_generation_mape.csv`
+
+## 2026-12-09 FMO direct / XSBench application-context・instruction最小修正
+
+- 最終成功ジョブ: `53687.pbs`、実行commit: `19ba06a8272380a026b3441c00a01e959a599a55`
+- 実行時間379秒、生成4件すべてでapplication context読込、新instruction使用、command成功、
+  model回収、具体サイズ代入後のAspen parse成功を確認した。
+- 直前のSirius再生成ではXSBench contextファイルをコピーしたが、config名が`amd_*.json`で
+  loaderの`inputs_*.json`条件を満たさず、実際にはcontextを使っていなかった。FMOにはcontextが
+  存在しなかった。今回は言語別directoryの`inputs_fmo_direct.json`と`inputs_xsbench.json`から
+  HIP/Julia両方でcontextを読み込ませ、FMO direct用contextを新設した。
+- 元promptは変更せず、新しいprompt copyへ
+  `cross_impl_mi300a/fmo_xsbench_instruction_amd_v2.md`だけを追記した。修正内容はhelperの再帰展開、
+  JSON `calls=[]`、Aspen `call`禁止、global memoryのみ計上、XSBench active UNIONIZED pathの
+  3 execute blockと2 NuclideGridPoint load、FMO context集計の使用、`param n`必須である。
+- HIP生成器の既存Ollama接続先`127.0.0.1:11435`をjob-local copyだけ`11434`へ修正した。
+- 失敗監査: `53678`はOllama初回load待ち、`53683`はHIP port不一致とJuliaの`param n`欠落、
+  `53686`はHIP templateの`$SIZE`未置換監査とHIP XSBenchのlocal `distribution`誤計上を検出した。
+
+### AMD再生成モデルの静的MAPE
+
+| language | target | FLOP | MOP bytes |
+|---|---|---:|---:|
+| HIP | FMO direct | 0.002679% | 0.000163% |
+| HIP | XSBench | 0.000046% | 0.000122% |
+| Julia | FMO direct | 0.002679% | 0.000163% |
+| Julia | XSBench | 0.000046% | 0.000122% |
+
+### 再calibration後の予測MAPE
+
+| language | target | runtime | power | energy |
+|---|---|---:|---:|---:|
+| HIP | FMO direct | 9.843331% | 9.385367% | 8.970864% |
+| HIP | XSBench | 25.909480% | 11.907609% | 27.349041% |
+| Julia | FMO direct | 10.511173% | 4.538832% | 5.585910% |
+| Julia | XSBench | 28.184337% | 7.347679% | 27.143768% |
+
+- prompt/completion tokens: 79,771 / 24,611
+- LLM metadata elapsed: 232.426秒、4生成command合計: 330.684秒
+- archive: `results/fmo_xsbench_instruction_retry_53687.tar.gz`
+- 展開結果: `results/fmo_xsbench_instruction_retry_53687/`
+- archive SHA-256: `7a8ea380791ba9c212660b54d3d6961addec2cf4354add932880455b9c5f96db`
