@@ -38,7 +38,13 @@ declare -A model_jobs=(
   [g02a]=53603 [g02b]=53604
   [l02]=53591 [g01]=53592 [l01]=53593
 )
+declare -A retry_model_jobs=(
+  [retry_fill]=53660 [retry_ints]=53661 [retry_hgc]=53663
+  [retry_bc]=53667 [retry_vel]=53668 [retry_pos]=53669
+  [retry_kin]=53670 [retry_relu]=53673 [retry_st1]=53674
+)
 lulesh_measure_job=53652
+fallback_model_job=53679
 
 check_success() {
     local id="$1" path="$PBSWRAP_DATA/runs/${1}.pbs/work/summary/JOB_STATUS.txt"
@@ -48,7 +54,9 @@ check_success() {
     }
 }
 check_success 53508
-for id in "${measurement_jobs[@]}" "$lulesh_measure_job" "${model_jobs[@]}"; do
+check_success "$fallback_model_job"
+for id in "${measurement_jobs[@]}" "$lulesh_measure_job" \
+          "${model_jobs[@]}" "${retry_model_jobs[@]}"; do
     check_success "$id"
 done
 
@@ -101,6 +109,44 @@ for group in g06 g04 l03 l04 g05 g03a g03b g02a g02b l02 g01 l01; do
     cp "$source/timings/commands.jsonl" "$result/generation/${id}_${group}_commands.jsonl"
     cp -a "$source/logs" "$result/generation/${id}_${group}_logs"
 done
+
+# Overlay models from strict, single-kernel retries.  These jobs verified that
+# both Julia-only and JLIR+LLM outputs exist before reporting SUCCESS.
+for group in retry_fill retry_ints retry_hgc retry_bc retry_vel retry_pos \
+             retry_kin retry_relu retry_st1; do
+    id="${retry_model_jobs[$group]}"
+    archive="$PBSWRAP_DATA/runs/${id}.pbs/work/summary/julia_phase2_models_${group}_${id}.tar.gz"
+    [[ -s "$archive" ]] || { echo "missing retry model archive: $archive" >&2; exit 1; }
+    tar -xzf "$archive" -C "$model_stage"
+    source="$model_stage/julia_phase2_models_${group}_${id}"
+    cp -a "$source/models/julia/." "$result/models/julia/"
+    cp -a "$source/models/jlir_llm/." "$result/models/jlir_llm/"
+    cp "$source/timings/commands.jsonl" "$result/generation/${id}_${group}_commands.jsonl"
+    cp -a "$source/logs" "$result/generation/${id}_${group}_logs"
+done
+
+# Six LULESH components remained invalid after strict AMD retries.  Use the
+# parse-valid GH1 reference models only for those components and retain an
+# explicit per-kernel provenance manifest in the result archive.
+fallback_archive="$PBSWRAP_DATA/runs/${fallback_model_job}.pbs/work/summary/julia_phase2_gh1_fallback_20261209.tar.gz"
+[[ -s "$fallback_archive" ]] || { echo "missing private fallback archive" >&2; exit 1; }
+fallback_root="$model_stage/private_gh1_fallback"
+mkdir -p "$fallback_root"
+tar -xzf "$fallback_archive" -C "$fallback_root"
+direct_fallback="$fallback_root/20261208_qwen4_julia_validation/models/apps"
+jlir_fallback="$fallback_root/20261209_gemma_nemotron_julia_jlir_validation/think_false_full_campaign_20261209/gemma_jlir_llm/runs"
+fallback_components=(
+  acc_final_force fb collect_final_force accelerationForNode
+  calcStrainRates calcMonotonicQGradientsForElems
+)
+for component in "${fallback_components[@]}"; do
+    cp "$direct_fallback/${component}.aspen" \
+       "$result/models/julia/${component}.aspen"
+    cp "$jlir_fallback/lulesh_${component}/app.aspen" \
+       "$result/models/jlir_llm/${component}.aspen"
+done
+cp "$repo_root/julia_amd/model_provenance_20261209.csv" \
+   "$result/input_snapshot/model_provenance.csv"
 
 julia_count="$(find "$result/models/julia" -type f -name '*.aspen' | wc -l)"
 jlir_count="$(find "$result/models/jlir_llm" -type f -name '*.aspen' | wc -l)"

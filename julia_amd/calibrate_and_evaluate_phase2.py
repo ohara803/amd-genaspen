@@ -366,7 +366,8 @@ def main() -> int:
     for method in scripts:
         selected = [r for r in static_rows if r["method"] == method]
         static_summary.append({
-            "system": "sirius_mi300a", "variant": f"gpt_oss_120b_{method}",
+            "system": "sirius_mi300a",
+            "variant": f"amd_gpt_oss_120b_plus_gh1_fallback_{method}",
             "exact": sum(r["status"] == "EXACT" for r in selected),
             "mismatch": sum(r["status"] == "MISMATCH" for r in selected),
             "error": 0,
