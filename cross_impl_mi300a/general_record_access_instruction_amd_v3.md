@@ -24,8 +24,11 @@ prompt.
 4. Infer an Aspen access pattern from the dynamic address relation in the
    source, not merely from the declared rank or flattened storage size. An
    address selected through an index array is an indirect sparse gather or
-   scatter. Reserve matrix access for source computations that actually
-   traverse matrix rows, columns, or tiles.
+   scatter and must use vector data type even when the underlying allocation
+   represents a flattened multidimensional object. Reserve matrix data type
+   for dense source computations that actually traverse rows, columns, or
+   tiles through affine indices; do not combine matrix data type with a
+   data-dependent sparse access.
 5. Count only global-memory traffic. Do not model registers, scalar temporaries,
    thread-local tuples, or small fixed local arrays as global arrays.
 6. When application context supplies an active path or a source-derived

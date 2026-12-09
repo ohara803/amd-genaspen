@@ -44,7 +44,10 @@ def main() -> int:
         '            "execute_blocks[].calls list empty. Derive all counts from source "\n'
         '            "semantics and application context; do not invent or copy expected "\n'
         '            "totals. Every active global-array role in application context "\n'
-        '            "must be represented by a source-derived memory operation.\\n"\n'
+        '            "must be represented by a source-derived memory operation. A "\n'
+        '            "data-dependent sparse gather or scatter uses vector data type, "\n'
+        '            "regardless of the logical rank of flattened storage; matrix data "\n'
+        '            "type is reserved for dense affine row, column, or tile traversal.\\n"\n'
         "        )\n"
         "        json_ir_rules += (\n",
         "general flattened prompt override",
@@ -67,6 +70,19 @@ def main() -> int:
         "                    raise ValueError(\n"
         "                        \"General flattened contract requires every calls list \"\n"
         "                        f\"to be empty after recursive inlining; blocks={nonempty_calls}.\"\n"
+        "                    )\n"
+        "                sparse_matrix_accesses = [\n"
+        "                    (block_index, name)\n"
+        "                    for block_index, block in enumerate(parsed[\"execute_blocks\"])\n"
+        "                    for name, access in block.get(\"memory_operations\", {}).items()\n"
+        "                    if access.get(\"access_type\") == \"stride(sparse)\"\n"
+        "                    and access.get(\"data_type\") == \"matrix\"\n"
+        "                ]\n"
+        "                if sparse_matrix_accesses:\n"
+        "                    raise ValueError(\n"
+        "                        \"Data-dependent sparse gathers/scatters require vector \"\n"
+        "                        \"data type; matrix is reserved for dense affine row, \"\n"
+        "                        f\"column, or tile traversal: {sparse_matrix_accesses}.\"\n"
         "                    )\n"
         "                modeled_arrays = {\n"
         "                    name\n"
