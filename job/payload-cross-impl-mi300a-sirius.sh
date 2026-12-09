@@ -275,16 +275,16 @@ fmo_pairs = fmo_size * (fmo_size + 1) // 2
 fmo_direct_trip_count = fmo_pairs * (fmo_pairs + 1) // 2
 hip = {
  "direct": {"kernel_file":str(ports/'hip/fmo/gpu_twoint_direct_ssss_static_mixed.cu'), "app_output_path":str(generated/'hip_direct.aspen'), "n":fmo_direct_trip_count, "prompt_profile":"generic", "use_shared_machine_model":True, **common},
- "xsbench": {"kernel_file":str(ports/'hip/xsbench/xsbench_kernel.cu'), "app_output_path":str(generated/'hip_xsbench.aspen'), "n":134217728, "prompt_profile":"generic", "use_shared_machine_model":True, **common},
+ "xsbench": {"kernel_file":str(ref/'xscg/generation_sources/xsbench_kernel.cu'), "app_output_path":str(generated/'hip_xsbench.aspen'), "n":134217728, "prompt_profile":"generic", "use_shared_machine_model":True, **common},
 }
 julia = {
- "direct": {"kernel_file":str(ports/'julia/fmo/gpu_twoint_direct_ssss_static_mixed.jl'), "app_output_path":str(generated/'julia_direct.aspen'), "n":fmo_direct_trip_count, "prompt_profile":"generic", "use_shared_machine_model":True, **common},
+ "direct": {"kernel_file":str(ports/'julia/fmo/gpu_twoint_direct_ssss_static_mixed_kernel.jl'), "app_output_path":str(generated/'julia_direct.aspen'), "n":fmo_direct_trip_count, "prompt_profile":"generic", "use_shared_machine_model":True, **common},
  "xsbench": {"kernel_file":str(ports/'julia/xscg/kernel_only/xsbench_kernel.jl'), "app_output_path":str(generated/'julia_xsbench.aspen'), "n":134217728, "prompt_profile":"generic", "use_shared_machine_model":True, **common},
 }
 jlir = {
- "direct": {"kernel_file":julia['direct']['kernel_file'],
+ "direct": {"kernel_file":str(ports/'julia/fmo/gpu_twoint_direct_ssss_static_mixed.jl'),
    "jlir_file":str(ref/'fmo/jlir_raw/gpu_twoint_direct_ssss_static_mixed.jlir'),
-   "julia_file":julia['direct']['kernel_file'], "entry_function":"gpu_twoint_direct_ssss_static_mixed!",
+   "julia_file":str(ports/'julia/fmo/gpu_twoint_direct_ssss_static_mixed.jl'), "entry_function":"gpu_twoint_direct_ssss_static_mixed!",
    "app_output_path":str(generated/'jlir_direct.aspen'), "n":fmo_direct_trip_count, "prompt_profile":"generic", "use_shared_machine_model":True, **common},
  "xsbench": {"kernel_file":julia['xsbench']['kernel_file'],
    "jlir_file":str(ref/'xscg/xsbench_kernel.jlir'),
@@ -332,6 +332,8 @@ destination.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(found[-1],des
 PY
 }
 
+generation_status="$result/generation/status.csv"
+printf 'method,kernel,command_returncode,model_copied,model_parser_valid\n' > "$generation_status"
 for key in direct xsbench; do
     for method in cuda_direct julia_direct jlir_llm; do
         case "$method" in
@@ -339,16 +341,38 @@ for key in direct xsbench; do
           julia_direct) script=agenticGenASPEN_cot_julia.py; config=amd_julia.json ;;
           jlir_llm) script='agenticGenASPEN_cot_jlir+llm.py'; config=amd_jlir.json ;;
         esac
+        set +e
         "$python_bin" "$repo_root/type0/run_logged_command.py" \
             --stage "amd_generate_${method}_${key}" --timing-jsonl "$result/timings/generation.jsonl" \
             --stdout "$result/logs/generate_${method}_${key}.stdout" \
             --stderr "$result/logs/generate_${method}_${key}.stderr" --cwd "$genaspen_work" -- \
             "$uv_bin" run --no-sync "src/agenticGenASPEN/$script" --ollama --kernel "$key" --config "examples/$config"
+        command_status=$?
         if [[ "$key" == direct ]]; then destination="$result/generation/models/$method/fmo_direct.aspen";
         else destination="$result/generation/models/$method/xscg_XSBENCH_lookup.aspen"; fi
+        rm -f "$destination"
         copy_generated "$method" "$key" "$destination"
+        copy_status=$?
+        parser_valid=0
+        if [[ "$copy_status" -eq 0 ]]; then
+            validation_log="$result/logs/validate_${method}_${key}.log"
+            "$genaspen_work/aspen/tools/prediction/flop_prediction" "$destination" > "$validation_log" 2>&1 && \
+            "$genaspen_work/aspen/tools/prediction/load_prediction" "$destination" >> "$validation_log" 2>&1 && \
+            "$genaspen_work/aspen/tools/prediction/store_prediction" "$destination" >> "$validation_log" 2>&1
+            [[ "$?" -eq 0 ]] && parser_valid=1
+        fi
+        set -e
+        printf '%s,%s,%d,%d,%d\n' "$method" "$key" "$command_status" \
+            "$(( copy_status == 0 ))" "$parser_valid" >> "$generation_status"
     done
 done
+mkdir -p "$result/generation/debug"
+cp -a "$genaspen_work/result_agentic_workflow/generation_debug" \
+    "$result/generation/debug/result_agentic_workflow" 2>/dev/null || true
+cp -a "$genaspen_work/jlir_result_agentic_workflow/generation_debug" \
+    "$result/generation/debug/jlir_result_agentic_workflow" 2>/dev/null || true
+cp -a "$genaspen_work/julia_aspen" "$result/generation/debug/julia_aspen" 2>/dev/null || true
+cp -a "$genaspen_work/jlir_aspen" "$result/generation/debug/jlir_aspen" 2>/dev/null || true
 kill "$ollama_pid" 2>/dev/null || true; wait "$ollama_pid" 2>/dev/null || true; ollama_pid=""
 printf '{"stage":"amd_model_generation","elapsed_seconds":%d}\n' "$(( $(date +%s)-stage_started ))" \
     >> "$result/timings/stages.jsonl"
@@ -359,6 +383,18 @@ stage_started="$(date +%s)"
     --measurements "$measurements" --reference "$reference" \
     --amd-models "$result/generation/models" --genaspen "$genaspen_work" \
     --output "$result/evaluation" 2>&1 | tee "$result/logs/calibrate_compare.log"
+"$python_bin" - "$result" <<'PY'
+import csv, pathlib, sys
+root = pathlib.Path(sys.argv[1])
+performance = list(csv.DictReader((root/'evaluation/performance_per_size.csv').open()))
+static = list(csv.DictReader((root/'evaluation/static_generation_per_size.csv').open()))
+status = list(csv.DictReader((root/'generation/status.csv').open()))
+if len(performance) < 90 or len(static) != 4 * len(performance):
+    raise SystemExit(f'incomplete evaluation: performance={len(performance)} static={len(static)}')
+if len(status) != 6:
+    raise SystemExit(f'incomplete AMD generation audit: {len(status)}')
+print(f'FINAL_AUDIT_OK performance={len(performance)} static={len(static)} generation_attempts=6')
+PY
 printf '{"stage":"calibration_and_evaluation","elapsed_seconds":%d}\n' "$(( $(date +%s)-stage_started ))" \
     >> "$result/timings/stages.jsonl"
 
@@ -378,9 +414,11 @@ path=root/'timings/generation.jsonl'
 if path.exists():
     for line in path.read_text().splitlines():
         if line.strip(): commands.append(json.loads(line))
+generation_status=list(csv.DictReader((root/'generation/status.csv').open()))
 summary={
  "models_attempted":6,
  "models_saved":len(list((root/'generation/models').glob('*/*.aspen'))),
+ "models_parser_valid":sum(int(x['model_parser_valid']) for x in generation_status),
  "prompt_tokens":sum(int(x.get('prompt_eval_count') or x.get('prompt_tokens') or 0) for x in metadata),
  "completion_tokens":sum(int(x.get('eval_count') or x.get('completion_tokens') or 0) for x in metadata),
  "llm_metadata_elapsed_seconds":sum(
@@ -396,7 +434,8 @@ lines=[
  f'- PBS job: {job_id}', f'- Repository commit: {commit}',
  f'- Status: SUCCESS', f'- Total elapsed seconds: {int(time.time())-started}',
  f'- Measurement rows: {len(measurements)}',
- f'- AMD representative models saved: {summary["models_saved"]}/6',
+ f'- AMD representative raw models saved: {summary["models_saved"]}/6',
+ f'- AMD representative parser-valid models: {summary["models_parser_valid"]}/6',
  f'- LLM prompt/completion tokens: {summary["prompt_tokens"]}/{summary["completion_tokens"]}',
  '', '## Measurement grids','',
  '- FMO train N: 24, 32, 48, 60; target N: 44, 58, 67.',
@@ -405,7 +444,8 @@ lines=[
  '- XSBench train N: 67,108,864; same three target sizes as CG.',
  '', '## Model generation','',
  '- All GH1 models are hash-audited, read-only snapshots.',
- '- Sirius regenerated direct (FMO) and XSBench lookup from HIP, AMDGPU.jl, and JLIR.',
+ '- Sirius attempted direct (FMO) and XSBench lookup generation from HIP, AMDGPU.jl, and JLIR.',
+ '- generation/status.csv distinguishes command completion, raw-model capture, and parser validity.',
  '- Full-panel FLOP/load/store/MOP and runtime/power/energy tables are under evaluation/.',
  '', '## Stage elapsed times','',
 ]

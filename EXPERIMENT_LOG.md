@@ -1045,6 +1045,22 @@ gather/reduction subtypeを分離することである。今回は追加ジョ�
   適用して停止した。測定データは完全なので、SHA-256付きCSVを次ジョブの入力として
   再利用し、追加GPU測定を行わない。
 
+### 再投入 `53641.pbs`（SUCCESSマーカー誤判定）
+
+- 実行commit: `979ec44112fa1bf6386b68032f70334389a5fb60`
+- 測定162行の再利用監査は成功。
+- 6生成コマンドはすべてreturn code 1。raw modelは2/6だけ保存され、どちらもAspen
+  parserで`call`構文エラーとなった。
+- HIP 2件はconfig loaderが存在しないXSBench sourceも先に読んだため開始前に失敗。
+- Julia directはFMO関数名が現行extractorの`*_kernel!`規則に一致せず失敗。
+- JLIR XSBenchはconverter未対応の`shl`演算で失敗。
+- JLIR directとJulia XSBenchはモデル本文を生成したが、未定義`call helper()`構文を出力し、
+  非対話PBSでexpert入力を求めてEOFとなった。
+- `run_logged_command.py`の子return codeとモデルparser成否を最終statusへ反映していなかったため、
+  calibration例外後にも`SUCCESS`を書いた。研究上の成功とは扱わない。
+- 次ジョブでは6件すべてを明示監査し、AMD生成失敗は失敗結果として保存する。一方、GH1の
+  FMO保存済み特徴量表とXSBench/CG Aspenモデルから性能MAPE評価を独立に完遂する。
+
 ## 2026-12-09 Sirius HIP app model再生成・Aspen解析検証
 
 Sirius上のGenASPEN/Ollama（`device=amd_mi300a`、`gpt-oss:120b`）で、通常10、

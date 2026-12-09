@@ -198,6 +198,23 @@ def extract(source: Path, n: int | None, tools: Path, cwd: Path, temp: Path) -> 
                                        ("stores", "store_prediction"))}
 
 
+def saved_fmo_features(reference: Path) -> dict[tuple[str, str, int], dict[str, float]]:
+    """Load the audited GH1 FMO feature results, including incomplete panels."""
+    result: dict[tuple[str, str, int], dict[str, float]] = defaultdict(dict)
+    metric_names = {
+        "flops": "flops",
+        "loads_bytes": "loads",
+        "stores_bytes": "stores",
+    }
+    for row in read_csv(reference / "fmo/kernel_size_model_generation.csv"):
+        metric = metric_names.get(row["metric"])
+        generated = row.get("generated", "").strip()
+        if metric is None or not generated:
+            continue
+        result[(row["method"], row["kernel"], int(row["N"]))][metric] = float(generated)
+    return result
+
+
 def summarize(rows: list[dict], keys: tuple[str, ...], metrics: tuple[str, ...]) -> list[dict]:
     grouped = defaultdict(list)
     for row in rows: grouped[tuple(row[key] for key in keys)].append(row)
@@ -241,7 +258,8 @@ def main() -> int:
     (args.output / "calibration.json").write_text(json.dumps(serial, indent=2) + "\n")
 
     tools = args.genaspen / "aspen/tools/prediction"
-    static_rows, performance = [], []
+    static_rows, performance, failures = [], [], []
+    fmo_features = saved_fmo_features(args.reference)
     temp_root = args.output / "evaluated_models"
     target_rows = [row for row in parsed if row["phase"] == "target"]
     for source_label in ("gh1", "amd"):
@@ -250,16 +268,34 @@ def main() -> int:
             for actual in target_rows:
                 if actual["implementation"] != implementation: continue
                 family, kernel, n = actual["family"], actual["kernel"], actual["n"]
-                if source_label == "gh1":
+                if source_label == "gh1" and family == "fmo":
+                    generated = fmo_features.get((method, kernel, n))
+                    if generated is None or set(generated) != {"flops", "loads", "stores"}:
+                        continue
+                elif source_label == "gh1":
                     source = gh1_model(args.reference, family, method, kernel, n)
+                    if source is None: continue
+                    destination = temp_root / source_label / method / f"{family}_{kernel}_n{n}.aspen"
+                    try:
+                        generated = extract(source, model_n(family, kernel, n),
+                                            tools, args.genaspen, destination)
+                    except Exception as error:
+                        failures.append({"model_source": source_label, "method": method,
+                            "family": family, "kernel": kernel, "n": n,
+                            "error": str(error).replace("\n", " ")[:1000]})
+                        continue
                 else:
                     source = args.amd_models / method / f"{family}_{kernel}.aspen"
-                    if not source.is_file(): source = None
-                if source is None: continue
-                destination = temp_root / source_label / method / f"{family}_{kernel}_n{n}.aspen"
-                parameter_n = (None if source_label == "gh1" and family == "fmo"
-                               else model_n(family, kernel, n))
-                generated = extract(source, parameter_n, tools, args.genaspen, destination)
+                    if not source.is_file(): continue
+                    destination = temp_root / source_label / method / f"{family}_{kernel}_n{n}.aspen"
+                    try:
+                        generated = extract(source, model_n(family, kernel, n),
+                                            tools, args.genaspen, destination)
+                    except Exception as error:
+                        failures.append({"model_source": source_label, "method": method,
+                            "family": family, "kernel": kernel, "n": n,
+                            "error": str(error).replace("\n", " ")[:1000]})
+                        continue
                 generated["threads"] = actual["features"]["threads"]
                 model = calibrations[(implementation, family)]
                 runtime = max(predict(model["runtime"], generated, False,
@@ -304,6 +340,8 @@ def main() -> int:
             "metric": key[3], "points": len(values),
             "MAPE_percent": sum(float(row["APE_percent"]) for row in values) / len(values)})
     write_csv(args.output / "static_generation_mape.csv", static_summary)
+    if failures:
+        write_csv(args.output / "model_evaluation_failures.csv", failures)
     print(f"CALIBRATION_COMPARE_SUCCESS performance_rows={len(performance)} static_rows={len(static_rows)}")
     return 0
 

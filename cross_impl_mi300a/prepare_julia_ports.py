@@ -54,6 +54,24 @@ def port_fmo(source: Path, destination: Path) -> None:
         text = text.replace("AMDGPU.AMDGPU.synchronize()", "AMDGPU.synchronize()")
         path.write_text(text, encoding="utf-8")
 
+    # The current Julia generator recognizes @kernel functions and plain
+    # functions whose names end in `_kernel`.  Keep the executable port
+    # unchanged and create a model-generation-only spelling for FMO direct.
+    direct = destination / "gpu_twoint_direct_ssss_static_mixed.jl"
+    model_direct = destination / "gpu_twoint_direct_ssss_static_mixed_kernel.jl"
+    text = direct.read_text(encoding="utf-8")
+    old = "function gpu_twoint_direct_ssss_static_mixed!("
+    if text.count(old) != 1:
+        raise RuntimeError("unexpected FMO direct kernel declaration")
+    model_direct.write_text(
+        text.replace(
+            old,
+            "function gpu_twoint_direct_ssss_static_mixed_kernel!(",
+            1,
+        ),
+        encoding="utf-8",
+    )
+
 
 def port_xscg(reference: Path, destination: Path) -> None:
     destination.mkdir(parents=True, exist_ok=True)
