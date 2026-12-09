@@ -34,7 +34,9 @@ declare -A measurement_jobs=(
 )
 declare -A model_jobs=(
   [g06]=53579 [g04]=53580 [l03]=53581 [l04]=53583 [g05]=53585
-  [g03]=53586 [g02]=53588 [l02]=53591 [g01]=53592 [l01]=53593
+  [g03a]=53605 [g03b]=53606
+  [g02a]=53603 [g02b]=53604
+  [l02]=53591 [g01]=53592 [l01]=53593
 )
 lulesh_measure_job=53584
 
@@ -72,7 +74,7 @@ cp "$PBSWRAP_DATA/runs/53508.pbs/work/genaspen_work/jlir_aspen/axpy.aspen" \
 cp "$PBSWRAP_DATA/runs/53508.pbs/work/julia_jlir_axpy_53508/timings/commands.jsonl" \
     "$result/generation/53508_axpy_commands.jsonl"
 
-for group in g06 g04 l03 l04 g05 g03 g02 l02 g01 l01; do
+for group in g06 g04 l03 l04 g05 g03a g03b g02a g02b l02 g01 l01; do
     id="${model_jobs[$group]}"
     source="$PBSWRAP_DATA/runs/${id}.pbs/work/julia_phase2_models_${group}_${id}"
     cp -a "$source/models/julia/." "$result/models/julia/"
