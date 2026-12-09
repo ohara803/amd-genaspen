@@ -1378,3 +1378,35 @@ GH1 CUDA direct（N=67）は99.128%/94.155%、GH1 JLIR+LLM（3点平均）は約
 - archive SHA-256: `d3318bb5116d20921633d949d11edf06c2135d5aae12eaabfa6d266639684754`
 - archive内manifestはjob-local絶対パスをローカル相対パスへ対応付け、
   manifest自身を除く72ファイルでSHA-256不一致0件を確認した。
+
+## 2026-12-09 MI300A Julia/JLIR instruction v2・再キャリブレーション
+
+- 対象: `gelu`, `spmv`, `spmm` と、静的監査で誤差の大きかったLULESH 9成分の
+  計12カーネル。予測対象40点は係数学習に使用していない。
+- 現行instructionを `julia_amd/instructions/mi300a_v2/` へ複製し、AMDの
+  launch domain、4-byte index、atomic RMW、完全ソース集計値だけを追加した。
+- モデル生成成功ジョブ: `53691`, `53692`, `53693`, `53701`, `53705`,
+  `53706`, `53707`, `53710`。`53710`は改善したJLIR+LLMモデルだけを採用した。
+- 初回最終評価`53703`はoverlay重複と負runtimeで失敗。`53708`ではLULESHの
+  sparse traitがType6へ先行分岐する問題を検出し、結果を不採用とした。
+- runtimeは `intercept_ms + per_thread_ms * cuda_logical_threads` の非負2係数を
+  GELU/LULESH成分ごとに4学習点でLP学習した。powerはType7 9特徴Ridgeを維持した。
+- 最終ジョブ: `53711.pbs`、状態`SUCCESS`、commit `54b6378`。
+
+| method | runtime baseline→v2 | power baseline→v2 | energy baseline→v2 |
+|---|---:|---:|---:|
+| Julia direct | 61.057747% → 2.268171% | 12.183903% → 2.329834% | 60.293315% → 3.588213% |
+| JLIR+LLM | 77.576870% → 2.268171% | 10.727420% → 2.330000% | 83.699614% → 3.588354% |
+
+| method | FLOP baseline→v2 | MOP baseline→v2 |
+|---|---:|---:|
+| Julia direct | 51.282451% → 0.000096% | 59.941362% → 0.000059% |
+| JLIR+LLM | 0.102763% → 0.010527% | 7.521551% → 0.000059% |
+
+- archive: `results/julia_mi300a_v2_final_53711.tar.gz`
+- 展開結果: `results/julia_mi300a_v2_final_53711/`
+- 生成記録: 36 command、benchmark input/output token
+  `279,224 / 78,397`、LLM call 126、失敗record 0。生成command合計
+  5,701.712秒、benchmark metadata合計2,704.210秒、最終calibration/evaluation 61秒。
+- archive SHA-256:
+  `1bf40fda08ac598dd8c71e084cea94ecbf602c95088b60a80dab8a85cfa21729`
