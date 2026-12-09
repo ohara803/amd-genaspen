@@ -47,7 +47,11 @@ def main() -> int:
         '            "must be represented by a source-derived memory operation. A "\n'
         '            "data-dependent sparse gather or scatter uses vector data type, "\n'
         '            "regardless of the logical rank of flattened storage; matrix data "\n'
-        '            "type is reserved for dense affine row, column, or tile traversal.\\n"\n'
+        '            "type is reserved for dense affine row, column, or tile traversal. "\n'
+        '            "For aggregate records, k whole-record source loads mean k record "\n'
+        '            "elements at the record byte size, never k times the field count "\n'
+        '            "at that same record byte size; field expansion must instead use "\n'
+        '            "each field scalar byte size.\\n"\n'
         "        )\n"
         "        json_ir_rules += (\n",
         "general flattened prompt override",

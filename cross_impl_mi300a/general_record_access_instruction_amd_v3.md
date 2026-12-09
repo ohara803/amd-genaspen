@@ -20,7 +20,11 @@ prompt.
    aggregate values. Either count one record element with the record byte size,
    or count the actual independently loaded fields with their scalar byte
    sizes. Never multiply a field count by the whole-record byte size, and never
-   add both representations of the same source access.
+   add both representations of the same source access. In particular, if `k`
+   source expressions each load one whole record, emit `k` record-element
+   loads—not `k` times the number of scalar fields. Field expansion is valid
+   only when each field is modeled with its scalar byte size instead of the
+   record byte size.
 4. Infer an Aspen access pattern from the dynamic address relation in the
    source, not merely from the declared rank or flattened storage size. An
    address selected through an index array is an indirect sparse gather or
