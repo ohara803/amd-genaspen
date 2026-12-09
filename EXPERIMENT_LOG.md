@@ -1331,3 +1331,17 @@ GH1 CUDA direct（N=67）は99.128%/94.155%、GH1 JLIR+LLM（3点平均）は約
 - archive: `results/fmo_xsbench_instruction_retry_53687.tar.gz`
 - 展開結果: `results/fmo_xsbench_instruction_retry_53687/`
 - archive SHA-256: `7a8ea380791ba9c212660b54d3d6961addec2cf4354add932880455b9c5f96db`
+
+## 2026-12-09 GH1モデルの専用4係数・最小FMO補正（実行準備）
+
+- 対象は元のGH1生成モデル比較。直前のAMD instruction v2再生成結果とは分離する。
+- Runtimeは既存係数を固定する。PowerはFMOとXSBenchだけを
+  `wavefronts/s, FLOPs/s, load bytes/s, store bytes/s` の専用4係数Ridgeへ変更し、
+  CGは既存係数を固定する。
+- XSBenchは既存訓練点N=67,108,864に、GH1と同じ未測定7訓練サイズを追加する。
+  3つの予測対象サイズは学習へ使用しない。
+- CUDA direct FMOのMOP補正は1規則だけとする。`ifc_clear`の`n`は既に三角数の
+  総trip countなので、再度三角数へ展開せず`execute[n]`として扱う。他カーネルは補正しない。
+- 実行payload: `job/payload-cross-impl-dedicated4-sirius.sh`
+- calibration/evaluation: `cross_impl_mi300a/dedicated4_compare.py`
+- PBS job、commit、結果、所要時間は実行完了後に追記する。
