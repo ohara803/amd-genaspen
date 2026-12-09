@@ -94,6 +94,70 @@ def machine_wrapper() -> str:
             "node Node { socket [1] amd_mi300a }\n")
 
 
+GENERATION_SIZES = {
+    "axpy": 759250125,
+    "copy": 2147483648, "dot": 2147483648,
+    "softmax": 2147483648, "gelu": 2147483648, "relu": 2147483648,
+    "stencil_1d": 2147483648,
+    "gemv": 14336, "syr": 14336, "trmv": 14336,
+    "gemm": 3072, "symm": 3072, "trmm": 3072,
+    "stencil_2d": 24576, "laplace": 24576, "stencil_3d": 700,
+    "spmv": 16000000, "spmm": 16000000,
+}
+
+
+def static_truth(kernel: str, n: int) -> tuple[int, int, int]:
+    """Source-derived FLOP/load/store bytes, matching the GH1 audit."""
+    tri = n * (n + 1) // 2
+    if kernel == "axpy": return 2*n, 16*n, 8*n
+    if kernel == "copy": return 0, 8*n, 8*n
+    if kernel == "dot": return n, 16*n, 8*n
+    if kernel == "gemv": return 2*n*n, 16*n*n, 8*n
+    if kernel == "syr": return 2*tri, 24*tri, 8*tri
+    if kernel == "trmv": return 2*tri, 16*tri, 8*n
+    if kernel in {"gemm", "symm"}: return 2*n**3, 16*n**3, 8*n*n
+    if kernel == "trmm": return 2*n*tri, 16*n*tri, 8*n*n
+    if kernel == "softmax": return 3*n, 8*n, 8*n
+    if kernel == "gelu": return 9*n, 8*n, 8*n
+    if kernel == "relu": return 0, 8*n, 8*n
+    if kernel == "stencil_1d": return 5*(n-2), 24*(n-2), 8*(n-2)
+    if kernel == "stencil_2d": return 12*(n-2)**2, 72*(n-2)**2, 8*(n-2)**2
+    if kernel == "stencil_3d": return 10*(n-2)**3, 56*(n-2)**3, 8*(n-2)**3
+    if kernel == "laplace": return 9*(n-2)**2, 40*(n-2)**2, 8*(n-2)**2
+    if kernel in {"spmv", "spmm"}:
+        q = n * (1024 if kernel == "spmm" else 1)
+        return 2*q, 32*q, 8*q
+
+    component = kernel.removeprefix("lulesh_")
+    ne = n**3
+    nn = (n+1)**3
+    face = (n+1)**2
+    lulesh = {
+        "fill_sig": (2*ne, 16*ne, 24*ne),
+        "integrateStress": (401*ne, 416*ne, 200*ne),
+        "acc_final_force": (24*ne, 224*ne + 8*nn, 24*nn),
+        "hgc": (593*ne, 240*ne, 392*ne),
+        "fb": (798*ne, 632*ne, 192*ne),
+        "collect_final_force": (24*ne + 3*nn, 224*ne + 32*nn, 24*nn),
+        "accelerationForNode": (4*nn, 32*nn, 24*nn),
+        "applyAccelerationBoundaryConditionsForNodes": (0, 12*face, 24*face),
+        "calcVelocityForNodes": (9*nn, 48*nn, 24*nn),
+        "calcPositionForNodes": (6*nn, 48*nn, 24*nn),
+        "calcKinematicsForElems": (542*ne, 432*ne, 48*ne),
+        "calcStrainRates": (6*ne, 48*ne, 32*ne),
+        "calcMonotonicQGradientsForElems": (216*ne, 432*ne, 48*ne),
+    }
+    if component not in lulesh:
+        raise KeyError(kernel)
+    return lulesh[component]
+
+
+def static_ape(predicted: float, expected: float) -> float:
+    if expected == 0:
+        return 0.0 if predicted == 0 else float("inf")
+    return abs(predicted - expected) / abs(expected) * 100.0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--repo", type=Path, required=True)
@@ -104,6 +168,7 @@ def main() -> int:
     parser.add_argument("--measurement", type=Path, action="append", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--uv", required=True)
+    parser.add_argument("--gh1-static-summary", type=Path, required=True)
     args = parser.parse_args()
     repo = args.repo.resolve(); genaspen = args.genaspen.resolve()
     output = args.output.resolve(); output.mkdir(parents=True, exist_ok=True)
@@ -257,6 +322,63 @@ def main() -> int:
     write_csv(output / "predictions/predictions.csv", predictions)
     write_csv(output / "timings/prediction_commands.csv", timing_rows)
 
+    # GH1 audits one generated model per kernel at the generation size.  Run
+    # the same audit through the native prediction path on MI300A so this also
+    # verifies that every generated model parses and evaluates on AMD.
+    static_rows = []
+    for method, script in scripts.items():
+        for kernel in sorted(required):
+            n = 192 if kernel.startswith("lulesh_") else GENERATION_SIZES[kernel]
+            expected_flops, expected_loads, expected_stores = static_truth(kernel, n)
+            started = time.perf_counter()
+            completed = run([
+                args.uv, "run", "--no-sync", script, "--aspen", "--reuse",
+                "-f", "-l", "-s", "-r", "-p", "--kernel", kernel,
+                "-n", str(n), "-mach", "amd_mi300a",
+            ], genaspen)
+            elapsed = time.perf_counter() - started
+            metrics = parse_prediction(completed.stdout)
+            flop_ape = static_ape(metrics["flops"], expected_flops)
+            predicted_mop = metrics["loads"] + metrics["stores"]
+            expected_mop = expected_loads + expected_stores
+            mop_ape = static_ape(predicted_mop, expected_mop)
+            static_rows.append({
+                "method": method, "kernel": kernel, "n": n,
+                "status": "EXACT" if flop_ape == 0 and mop_ape == 0 else "MISMATCH",
+                "predicted_flops": metrics["flops"], "expected_flops": expected_flops,
+                "flop_ape_percent": flop_ape,
+                "predicted_loads": metrics["loads"], "expected_loads": expected_loads,
+                "predicted_stores": metrics["stores"], "expected_stores": expected_stores,
+                "predicted_mop": predicted_mop, "expected_mop": expected_mop,
+                "mop_ape_percent": mop_ape,
+            })
+            timing_rows.append({"stage": "static_audit", "method": method,
+                                "kernel": kernel, "n": n,
+                                "elapsed_seconds": elapsed})
+            raw = output / "static_audit/raw"
+            raw.mkdir(parents=True, exist_ok=True)
+            stem = f"{method}_{kernel}_n{n}"
+            (raw / f"{stem}.stdout.txt").write_text(completed.stdout, encoding="utf-8")
+            (raw / f"{stem}.stderr.txt").write_text(completed.stderr, encoding="utf-8")
+    write_csv(output / "static_audit/per_model.csv", static_rows)
+    write_csv(output / "timings/prediction_commands.csv", timing_rows)
+    static_summary = []
+    for method in scripts:
+        selected = [r for r in static_rows if r["method"] == method]
+        static_summary.append({
+            "system": "sirius_mi300a", "variant": method,
+            "exact": sum(r["status"] == "EXACT" for r in selected),
+            "mismatch": sum(r["status"] == "MISMATCH" for r in selected),
+            "error": 0,
+            "flop_mape_percent_valid": np.mean([r["flop_ape_percent"] for r in selected]),
+            "mop_mape_percent_valid": np.mean([r["mop_ape_percent"] for r in selected]),
+        })
+    write_csv(output / "static_audit/amd_summary.csv", static_summary)
+    with args.gh1_static_summary.open(newline="", encoding="utf-8") as stream:
+        gh1_summary = list(csv.DictReader(stream))
+    comparison = static_summary + gh1_summary
+    write_csv(output / "static_audit/amd_vs_gh1_summary.csv", comparison)
+
     truth = {(r["kernel"], r["n"]): r for r in target}
     comparisons = []
     for pred in predictions:
@@ -284,7 +406,8 @@ def main() -> int:
                 "energy_mape_percent": np.mean([r["energy_ape_percent"] for r in selected]),
             })
     write_csv(output / "evaluation/mape_summary.csv", summary)
-    print(json.dumps({"status": "SUCCESS", "mape": summary}, indent=2))
+    print(json.dumps({"status": "SUCCESS", "mape": summary,
+                      "static_mape": static_summary}, indent=2))
     return 0
 
 

@@ -129,6 +129,7 @@ started="$(date +%s)"
     --base-machine "$result/input_snapshot/amd_mi300a.base.aspen" \
     --julia-models "$genaspen_work/julia_aspen" \
     --jlir-models "$genaspen_work/jlir_aspen" \
+    --gh1-static-summary "$repo_root/julia_amd/gh1_static_audit_summary_20261209.csv" \
     "${measurement_args[@]}" --output "$result" --uv "$uv_bin" \
     2>&1 | tee "$result/logs/calibration_and_evaluation.log"
 ended="$(date +%s)"
@@ -158,6 +159,7 @@ output.write_text(json.dumps(summary,indent=2)+"\n")
 PY
 
 test -s "$result/evaluation/mape_summary.csv"
+test -s "$result/static_audit/amd_vs_gh1_summary.csv"
 find "$result" -type f -exec sha256sum {} + > "$result/SHA256SUMS.txt"
 status=SUCCESS
 echo JULIA_PHASE2_FINAL_SUCCESS

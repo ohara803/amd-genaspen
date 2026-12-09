@@ -1,0 +1,5 @@
+system,variant,exact,mismatch,error,flop_mape_percent_valid,mop_mape_percent_valid
+gh1_gh200,gemma_julia,17,13,1,11.78261547916895,3.519480519480519
+gh1_gh200,gemma_jlir_llm,27,4,0,0.0397523984941523,1.2903225806451613
+gh1_gh200,nemotron_julia,8,20,3,inf,2861.9831880720194
+gh1_gh200,nemotron_jlir_llm,19,9,3,0.04401158404709719,25.385236183024947
