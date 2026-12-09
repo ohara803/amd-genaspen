@@ -17,6 +17,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
+from scipy.optimize import linprog
 
 
 def load_module(name: str, path: Path):
@@ -88,42 +89,106 @@ def parse_prediction(text: str) -> dict[str, float]:
     return result
 
 
-def install_lulesh_runtime_multiplier(
-    text: str, multiplier: float | None
-) -> str:
-    """Route one LULESH app through positive Type0 time plus a fitted scale."""
-    text = re.sub(
-        r"(?m)^\s*param\s+runtime_model_type\s*=\s*7\s*$",
-        "   param lulesh_regular_model = 1",
-        text,
+def logical_threads(kernel: str, n: int) -> float:
+    bare = kernel.removeprefix("lulesh_")
+    if bare == "applyAccelerationBoundaryConditionsForNodes":
+        return float((n + 1) ** 2)
+    if bare in {
+        "acc_final_force", "collect_final_force", "accelerationForNode",
+        "calcVelocityForNodes", "calcPositionForNodes",
+    }:
+        return float((n + 1) ** 3)
+    if kernel.startswith("lulesh_") or bare in {
+        "fill_sig", "integrateStress", "hgc", "fb",
+        "calcKinematicsForElems", "calcStrainRates",
+        "calcMonotonicQGradientsForElems",
+    }:
+        return float(n ** 3)
+    return float(n)
+
+
+def fit_positive_affine_runtime(rows: list[dict]) -> tuple[dict, list[dict]]:
+    """Fit nonnegative overhead + per-work-item time by mean training APE."""
+    if not rows:
+        raise ValueError("empty affine runtime training set")
+    work = np.asarray(
+        [logical_threads(row["kernel"], row["n"]) for row in rows],
+        dtype=float,
     )
-    text = re.sub(
-        r"(?m)^\s*param\s+lulesh_kernel_multiplier\s*=.*\n?",
-        "",
-        text,
+    actual = np.asarray([row["actual_runtime_ms"] for row in rows], dtype=float)
+    scale = float(work.max())
+    normalized = work / scale
+    count = len(rows)
+    objective = np.concatenate((np.zeros(2), np.ones(count) / count))
+    constraints, limits = [], []
+    for index, (x_value, y_value) in enumerate(zip(normalized, actual)):
+        upper = np.zeros(2 + count)
+        upper[:2] = (1.0 / y_value, x_value / y_value)
+        upper[2 + index] = -1.0
+        constraints.append(upper); limits.append(1.0)
+        lower = np.zeros(2 + count)
+        lower[:2] = (-1.0 / y_value, -x_value / y_value)
+        lower[2 + index] = -1.0
+        constraints.append(lower); limits.append(-1.0)
+    result = linprog(
+        objective,
+        A_ub=np.asarray(constraints),
+        b_ub=np.asarray(limits),
+        bounds=[(0.0, None), (0.0, None)] + [(0.0, None)] * count,
+        method="highs",
     )
-    if "lulesh_regular_model" not in text:
-        marker = re.search(
-            r"(?m)^\s*param\s+cuda_logical_threads\s*=.*$", text
+    if not result.success:
+        raise RuntimeError(f"affine runtime fit failed: {result.message}")
+    intercept_ms = float(result.x[0])
+    per_thread_ms = float(result.x[1] / scale)
+    predicted = intercept_ms + per_thread_ms * work
+    fitted_rows = []
+    for row, work_items, value in zip(rows, work, predicted):
+        fitted_rows.append({
+            "kernel": row["kernel"], "n": row["n"],
+            "logical_threads": int(work_items),
+            "actual_runtime_ms": row["actual_runtime_ms"],
+            "fitted_runtime_ms": float(value),
+            "runtime_ape_percent": float(
+                abs(value / row["actual_runtime_ms"] - 1.0) * 100.0
+            ),
+        })
+    return ({
+        "structure": "runtime_ms=intercept_ms+per_thread_ms*cuda_logical_threads",
+        "method": "nonnegative mean-training-APE linear program",
+        "intercept_ms": intercept_ms,
+        "per_thread_ms": per_thread_ms,
+        "training_mape_percent": float(np.mean([
+            row["runtime_ape_percent"] for row in fitted_rows
+        ])),
+    }, fitted_rows)
+
+
+def install_affine_runtime(text: str, fitted: dict, *, lulesh: bool) -> str:
+    """Install an app-local affine runtime route before sparse auto-routing."""
+    names = (
+        "runtime_model_type", "runtime_affine_model", "runtime_intercept_ms",
+        "runtime_per_thread_ms", "lulesh_regular_model",
+        "lulesh_kernel_multiplier",
+    )
+    for name in names:
+        text = re.sub(
+            rf"(?m)^[ \t]*param[ \t]+{name}[ \t]*=.*(?:\n|$)", "", text
         )
-        if marker is None:
-            raise ValueError("cuda_logical_threads missing in LULESH app")
-        text = (
-            text[:marker.end()]
-            + "\n   param lulesh_regular_model = 1"
-            + text[marker.end():]
-        )
-    if multiplier is not None:
-        marker = re.search(
-            r"(?m)^\s*param\s+lulesh_regular_model\s*=.*$", text
-        )
-        assert marker is not None
-        text = (
-            text[:marker.end()]
-            + f"\n   param lulesh_kernel_multiplier = {multiplier:.17g}"
-            + text[marker.end():]
-        )
-    return text
+    marker = re.search(
+        r"(?m)^[ \t]*param[ \t]+cuda_logical_threads[ \t]*=.*$", text
+    )
+    if marker is None:
+        raise ValueError("cuda_logical_threads missing in affine runtime app")
+    params = []
+    if lulesh:
+        params.append("   param lulesh_regular_model = 1")
+    params.extend((
+        "   param runtime_affine_model = 1",
+        f"   param runtime_intercept_ms = {fitted['intercept_ms']:.17g}",
+        f"   param runtime_per_thread_ms = {fitted['per_thread_ms']:.17g}",
+    ))
+    return text[:marker.end()] + "\n" + "\n".join(params) + text[marker.end():]
 
 
 def machine_wrapper() -> str:
@@ -256,6 +321,14 @@ def main() -> int:
     write_json(output / "calibration/type0_power.json", power0)
     write_csv(output / "calibration/type0_runtime_fitted.csv", runtime0_fit)
     write_csv(output / "calibration/type0_power_fitted.csv", power0_fit)
+    gelu_runtime, gelu_runtime_fit = fit_positive_affine_runtime(
+        [row for row in train0 if row["kernel"] == "gelu"]
+    )
+    write_json(output / "calibration/gelu_affine_runtime.json", gelu_runtime)
+    write_csv(
+        output / "calibration/gelu_affine_runtime_fitted.csv",
+        gelu_runtime_fit,
+    )
 
     rows15 = [dict(r) for r in measurements if r["kernel"] in type15_names]
     train15 = [r for r in rows15 if r["phase"] == "train"]
@@ -296,45 +369,33 @@ def main() -> int:
     runtime6 = t67.fit_balanced_ridge(rows6, "actual_runtime_ms", power=False)
     # A single 9-feature Type7 ridge can become negative after correcting the
     # source models because LULESH kernels span very different geometries.
-    # Keep a harmless, unused Type7 block in the machine model and fit one
-    # positive scalar against the native Type0 expression for each component.
+    # Keep a harmless, unused Type7 block in the machine model and fit a
+    # nonnegative fixed overhead plus per-work-item time for each component.
     runtime7 = {
         "intercept": 1.0,
         "coefficients": [0.0] * 9,
-        "selection": "unused; per-kernel positive LULESH multipliers",
+        "selection": "unused; per-kernel nonnegative affine runtime",
     }
     zero = {"intercept": 1.0, "coefficients": [0.0] * 9}
     placeholder, _ = t67.build_machine(model15, zero, zero, zero, zero, 1.0)
-    _, placeholder_mach = t67.prepare_machine(
+    t67.prepare_machine(
         genaspen, "amd_mi300a", placeholder, apps)
-    for kernel in t67.LULESH:
-        path = apps[kernel]
-        path.write_text(
-            install_lulesh_runtime_multiplier(
-                path.read_text(encoding="utf-8"), None
-            ),
-            encoding="utf-8",
-        )
     per_kernel_runtime = {}
     regular_fit = []
-    runtime_tool = genaspen / "aspen/tools/prediction/gpu_runtime_prediction"
     for kernel in t67.LULESH:
         kernel_rows = [r for r in train67 if r["kernel"] == kernel]
-        fitted, fitted_rows = t67.fit_regular_multiplier(
-            kernel_rows, apps, runtime_tool, placeholder_mach[kernel], genaspen
-        )
+        fitted, fitted_rows = fit_positive_affine_runtime(kernel_rows)
         per_kernel_runtime[kernel] = fitted
         regular_fit.extend(fitted_rows)
         path = apps[kernel]
         path.write_text(
-            install_lulesh_runtime_multiplier(
-                path.read_text(encoding="utf-8"), fitted["multiplier"]
+            install_affine_runtime(
+                path.read_text(encoding="utf-8"), fitted, lulesh=True
             ),
             encoding="utf-8",
         )
     regular = {
-        "multiplier": 1.0,
-        "mode": "per-application positive LULESH multiplier",
+        "mode": "per-application nonnegative affine runtime",
         "per_kernel": per_kernel_runtime,
     }
     power6 = t67.fit_balanced_ridge(rows6, "actual_power_W", power=True)
@@ -347,7 +408,7 @@ def main() -> int:
     write_csv(output / "calibration/lulesh_regular_runtime_fitted.csv", regular_fit)
 
     final_machine, block67 = t67.build_machine(
-        model15, runtime6, runtime7, power6, power7, regular["multiplier"])
+        model15, runtime6, runtime7, power6, power7, 1.0)
     machine_path = genaspen / "aspen/models/machine/sockets/amd_mi300a.aspen"
     machine_path.write_text(final_machine, encoding="utf-8")
     (output / "machine_model").mkdir(parents=True, exist_ok=True)
@@ -365,10 +426,18 @@ def main() -> int:
             if "power_model_type" not in text:
                 text = t67.tag_model(text, internal)
             if internal in t67.LULESH:
-                text = install_lulesh_runtime_multiplier(
-                    text, per_kernel_runtime[internal]["multiplier"]
+                text = install_affine_runtime(
+                    text, per_kernel_runtime[internal], lulesh=True
                 )
             path.write_text(text, encoding="utf-8")
+    for model_root in (args.julia_models, args.jlir_models):
+        path = resolve_model(model_root, "gelu")
+        path.write_text(
+            install_affine_runtime(
+                path.read_text(encoding="utf-8"), gelu_runtime, lulesh=False
+            ),
+            encoding="utf-8",
+        )
 
     predictions = []
     timing_rows = []

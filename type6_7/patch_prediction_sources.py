@@ -83,6 +83,29 @@ def patch_runtime(path: Path) -> None:
         "        get_sparse_runtime_access_info(app);\n"
         "    const int explicit_model_type =\n"
         "        (int)get_application_param(app, \"runtime_model_type\");\n\n"
+        "    if (get_application_param(app, \"runtime_affine_model\") > 0.0)\n"
+        "    {\n"
+        "        const double logical_threads =\n"
+        "            get_application_param(app, \"cuda_logical_threads\");\n"
+        "        const double intercept_ms =\n"
+        "            get_application_param(app, \"runtime_intercept_ms\");\n"
+        "        const double per_thread_ms =\n"
+        "            get_application_param(app, \"runtime_per_thread_ms\");\n"
+        "        const double affine_runtime_ms =\n"
+        "            intercept_ms + per_thread_ms * logical_threads;\n"
+        "        if (logical_threads <= 0.0 || intercept_ms < 0.0 ||\n"
+        "            per_thread_ms < 0.0 || !std::isfinite(affine_runtime_ms) ||\n"
+        "            affine_runtime_ms <= 0.0)\n"
+        "        {\n"
+        "            std::cerr << \"Invalid calibrated affine runtime\"\n"
+        "                      << std::endl;\n"
+        "            return -1.0;\n"
+        "        }\n"
+        "        std::cout << \"Calibrated affine runtime model\" << std::endl;\n"
+        "        std::cout << \" Affine runtime [ms] : \"\n"
+        "                  << affine_runtime_ms << std::endl;\n"
+        "        return affine_runtime_ms;\n"
+        "    }\n\n"
         "    if ((explicit_model_type == 6 || explicit_model_type == 7) ||\n"
         "        (sparse_info.has_sparse &&\n"
         "         !sparse_info.has_matrix &&\n"
@@ -93,31 +116,6 @@ def patch_runtime(path: Path) -> None:
         "        const double sparse_runtime_ms =\n"
         "            predict_sparse_ridge_runtime(app, mach, socket, model_type);",
         "runtime routing",
-    )
-    text = replace_once(
-        text,
-        "    // std::cout << \" Total memory access: \" << total_memory_access << \"\\n\";\n"
-        "    return total_memory_access;\n}",
-        "    // std::cout << \" Total memory access: \" << total_memory_access << \"\\n\";\n"
-        "    if (get_application_param(app, \"lulesh_regular_model\") > 0.0)\n"
-        "    {\n"
-        "        double multiplier =\n"
-        "            get_application_param(app, \"lulesh_kernel_multiplier\");\n"
-        "        if (multiplier <= 0.0)\n"
-        "            multiplier = get_any_machine_property(\n"
-        "                mach, socket, \"memory\", \"lulesh_regular_multiplier\");\n"
-        "        if (multiplier <= 0.0)\n"
-        "        {\n"
-        "            std::cerr << \"Invalid LULESH regular runtime multiplier\"\n"
-        "                      << std::endl;\n"
-        "            return -1.0;\n"
-        "        }\n"
-        "        total_memory_access *= multiplier;\n"
-        "        std::cout << \"LULESH calibrated Type0 multiplier : \"\n"
-        "                  << multiplier << std::endl;\n"
-        "    }\n"
-        "    return total_memory_access;\n}",
-        "regular multiplier",
     )
     path.write_text(text, encoding="utf-8")
 
