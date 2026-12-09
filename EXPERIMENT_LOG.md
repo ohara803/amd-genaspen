@@ -1345,3 +1345,11 @@ GH1 CUDA direct（N=67）は99.128%/94.155%、GH1 JLIR+LLM（3点平均）は約
 - 実行payload: `job/payload-cross-impl-dedicated4-sirius.sh`
 - calibration/evaluation: `cross_impl_mi300a/dedicated4_compare.py`
 - PBS job、commit、結果、所要時間は実行完了後に追記する。
+
+### 初回ジョブ53696.pbs
+
+- 実行commit: `7856069d621d77ee3ee82413c3905ad45d32b684`
+- 追加XSBench測定14行は完了し、7サイズ×2実装、最小power sample数22を監査した。
+- 評価開始時、staged GenASPENに存在しない`.venv/bin/python`を参照して失敗した。
+- 測定値は`results/dedicated4_minimal_53696/measurement/xsbench_extra_train.csv`へ保全した。
+- retryではGPU測定を繰り返さず、この14行をSHA-256付きで再利用する。

@@ -156,6 +156,13 @@ stage_started="$(date +%s)"
 genaspen_work="$PBSWRAP_WORK/genaspen_work"
 mkdir -p "$genaspen_work"
 cp -a "$genaspen_source/aspen" "$genaspen_work/"
+mkdir -p "$genaspen_work/.venv/bin"
+ln -s "$python_dist/bin/python3.13" "$genaspen_work/.venv/bin/python"
+ln -s python "$genaspen_work/.venv/bin/python3"
+ln -s python "$genaspen_work/.venv/bin/python3.13"
+ln -s "$genaspen_source/.venv/lib" "$genaspen_work/.venv/lib"
+cp "$genaspen_source/.venv/pyvenv.cfg" "$genaspen_work/.venv/pyvenv.cfg"
+sed -i "s#^home =.*#home = $python_dist/bin#" "$genaspen_work/.venv/pyvenv.cfg"
 make -C "$genaspen_work/aspen/tools/prediction" TOPDIR="$genaspen_work/aspen" -B \
     flop_prediction load_prediction store_prediction \
     > "$result/compile/aspen_tools.log" 2>&1
@@ -164,7 +171,7 @@ printf '{"stage":"aspen_tools","elapsed_seconds":%d}\n' \
 
 echo '=== Fit dedicated4 for FMO/XSBench; preserve existing CG coefficients ==='
 stage_started="$(date +%s)"
-python_bin="$genaspen_source/.venv/bin/python"
+python_bin="$genaspen_work/.venv/bin/python"
 "$python_bin" "$repo_root/cross_impl_mi300a/dedicated4_compare.py" \
     --base-measurements "$base_measurements" \
     --extra-xsbench-measurements "$extra_measurements" \
