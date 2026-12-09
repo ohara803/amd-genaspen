@@ -1,0 +1,226 @@
+#!/bin/bash
+set -euo pipefail
+
+#PBSWRAP MODULE rocm/7.2.0
+
+REPO_URL="https://github.com/ohara803/amd-genaspen.git"
+STAGE_NAME="pbswrap_stage_type0_20261125"
+JULIA_STAGE_NAME="julia_stage_20261209"
+: "${MODEL_GROUP:?set MODEL_GROUP}"
+
+cd "$PBSWRAP_WORK"
+stage_root="$PBSWRAP_SRC/$STAGE_NAME"
+genaspen_source="$stage_root/genaspen"
+ollama_source="$stage_root/ollama-v0321"
+ollama_models="$stage_root/ollama-models"
+uv_bin="$stage_root/bin/uv"
+python_dist="$stage_root/python"
+original_root="$PBSWRAP_DATA/$JULIA_STAGE_NAME/gh1_original"
+job_number="${PBS_JOBID%%.*}"
+result="$PBSWRAP_WORK/julia_mi300a_v2_models_${MODEL_GROUP}_${job_number}"
+genaspen_work="$PBSWRAP_WORK/genaspen_work"
+summary="$PBSWRAP_WORK/summary"
+mkdir -p "$result"/{input_snapshot,logs,timings,models/julia,models/jlir_llm} "$summary"
+exec > >(tee "$summary/run.log") 2>&1
+
+status=FAILED
+ollama_pid=""
+cleanup() {
+    set +e
+    [[ -n "$ollama_pid" ]] && kill "$ollama_pid" 2>/dev/null
+    [[ -n "$ollama_pid" ]] && wait "$ollama_pid" 2>/dev/null
+    printf '%s\n' "$status" > "$summary/JOB_STATUS.txt"
+    cp "$summary/run.log" "$result/logs/job.log" 2>/dev/null
+    tar -C "$PBSWRAP_WORK" -czf \
+        "$summary/julia_mi300a_v2_models_${MODEL_GROUP}_${job_number}.tar.gz" \
+        "$(basename "$result")"
+}
+trap cleanup EXIT
+
+for required in "$genaspen_source" "$ollama_source/bin/ollama" \
+    "$ollama_models" "$uv_bin" "$python_dist/bin/python3.13" \
+    "$original_root/julia_kernel_only" "$original_root/JLIR"; do
+    [[ -e "$required" ]] || { echo "missing input: $required" >&2; exit 1; }
+done
+
+if [[ -n "${MODEL_KERNELS:-}" ]]; then
+IFS=',' read -r -a kernels <<< "$MODEL_KERNELS"
+else
+case "$MODEL_GROUP" in
+v2g) kernels=(gelu spmv spmm) ;;
+v2l1) kernels=(lulesh_fill_sig lulesh_integrateStress lulesh_hgc) ;;
+v2l2) kernels=(lulesh_applyAccelerationBoundaryConditionsForNodes lulesh_calcVelocityForNodes lulesh_calcPositionForNodes) ;;
+v2l3) kernels=(lulesh_calcKinematicsForElems lulesh_fb lulesh_calcMonotonicQGradientsForElems) ;;
+*) echo "unknown MODEL_GROUP=$MODEL_GROUP" >&2; exit 2 ;;
+esac
+fi
+printf '%s\n' "${kernels[@]}" | tee "$result/input_snapshot/kernels.txt"
+
+git clone --depth 1 --branch main --single-branch "$REPO_URL" repo
+repo_root="$PBSWRAP_WORK/repo"
+git -C "$repo_root" rev-parse HEAD | tee "$result/input_snapshot/repo_commit.txt"
+
+mkdir -p "$genaspen_work"
+for item in aspen src llm_assistants examples cache paper; do
+    cp -a "$genaspen_source/$item" "$genaspen_work/"
+done
+cp "$genaspen_source/config.py" "$genaspen_source/pyproject.toml" \
+    "$genaspen_source/uv.lock" "$genaspen_work/"
+mkdir -p "$genaspen_work/.venv/bin"
+ln -s "$python_dist/bin/python3.13" "$genaspen_work/.venv/bin/python"
+ln -s python "$genaspen_work/.venv/bin/python3"
+ln -s python "$genaspen_work/.venv/bin/python3.13"
+ln -s "$genaspen_source/.venv/lib" "$genaspen_work/.venv/lib"
+cp "$genaspen_source/.venv/pyvenv.cfg" "$genaspen_work/.venv/pyvenv.cfg"
+sed -i "s#^home =.*#home = $python_dist/bin#" "$genaspen_work/.venv/pyvenv.cfg"
+python_bin="$genaspen_work/.venv/bin/python"
+
+mkdir -p "$genaspen_work/julia_aspen" "$genaspen_work/jlir_aspen"
+instruction_root="$repo_root/julia_amd/instructions/mi300a_v2"
+mkdir -p "$result/input_snapshot/instructions"/{original,mi300a_v2,diff}
+for prompt in json_ir_kernel_rules_julia.md \
+              json_ir_kernel_rules_julia_lulesh.md \
+              aspen_rules.md aspen_rules_lulesh.md \
+              julia_memory_access_rules.md \
+              julia_memory_access_rules_lulesh.md; do
+    [[ -s "$instruction_root/$prompt" ]] || {
+        echo "missing duplicated instruction: $instruction_root/$prompt" >&2
+        exit 1
+    }
+    cp "$genaspen_work/src/prompts/$prompt" \
+       "$result/input_snapshot/instructions/original/$prompt"
+    cp "$instruction_root/$prompt" \
+       "$result/input_snapshot/instructions/mi300a_v2/$prompt"
+    diff -u "$genaspen_work/src/prompts/$prompt" "$instruction_root/$prompt" \
+        > "$result/input_snapshot/instructions/diff/$prompt.diff" || true
+    cp "$instruction_root/$prompt" "$genaspen_work/src/prompts/$prompt"
+done
+cp "$instruction_root/application_context.json" "$result/input_snapshot/"
+if ! grep -q "MI300A v2" "$genaspen_work/src/prompts/json_ir_kernel_rules_julia_lulesh.md"; then
+    echo "MI300A v2 instruction was not installed" >&2
+    exit 1
+fi
+sed -i "s#/home/k43012/20260630_genaspen/0_julia/julia_aspen#$genaspen_work/julia_aspen#g" \
+    "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_julia.py"
+sed -i "s#/home/k43012/20260630_genaspen/0_julia/jlir_aspen#$genaspen_work/jlir_aspen#g" \
+    "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_jlir+llm.py"
+"$python_bin" "$repo_root/type0/instrument_genaspen.py" \
+    "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_julia.py"
+"$python_bin" "$repo_root/type0/instrument_genaspen.py" \
+    "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_jlir+llm.py"
+
+"$python_bin" - "$original_root" "$genaspen_work/examples" \
+    "$instruction_root/application_context.json" "${kernels[@]}" <<'PY'
+import json, pathlib, shutil, sys
+root = pathlib.Path(sys.argv[1])
+out = pathlib.Path(sys.argv[2])
+context_source = pathlib.Path(sys.argv[3])
+kernels = sys.argv[4:]
+max_n = {
+    "copy": 2147483648, "dot": 2147483648, "softmax": 2147483648,
+    "gelu": 2147483648, "relu": 2147483648, "stencil_1d": 2147483648,
+    "gemv": 14336, "syr": 14336, "trmv": 14336,
+    "gemm": 3072, "symm": 3072, "trmm": 3072,
+    "stencil_2d": 24576, "laplace": 24576, "stencil_3d": 700,
+    "spmv": 16000000, "spmm": 16000000,
+}
+generic_julia, generic_jlir = {}, {}
+context_julia, context_jlir = {}, {}
+for key in kernels:
+    if key.startswith("lulesh_"):
+        component = key.removeprefix("lulesh_")
+        julia_file = root / "julia_kernel_only" / "lulesh_julia" / f"{component}.jl"
+        jlir_file = root / "JLIR" / "lulesh_jlir" / f"{component}.jlir"
+        n = 192
+    else:
+        julia_file = root / "julia_kernel_only" / f"{key}_kernel.jl"
+        jlir_file = root / "JLIR" / f"{key}_kernel.jlir"
+        n = max_n[key]
+    if not julia_file.is_file() or not jlir_file.is_file():
+        raise SystemExit(f"missing input for {key}: {julia_file} {jlir_file}")
+    common = {"device": "amd_mi300a", "metrics": ["flops", "loads", "stores", "runtime"], "n": n}
+    direct = {"kernel_file": str(julia_file), **common}
+    lowered = {"kernel_file": str(jlir_file), "julia_file": str(julia_file), **common}
+    if key == "gelu":
+        generic_julia[key] = direct
+        generic_jlir[key] = lowered
+    else:
+        context_julia[key] = direct
+        context_jlir[key] = lowered
+
+(out / "mi300a_v2_generic_julia.json").write_text(
+    json.dumps(generic_julia, indent=2) + "\n")
+(out / "mi300a_v2_generic_jlir.json").write_text(
+    json.dumps(generic_jlir, indent=2) + "\n")
+(out / "inputs_mi300a_v2_context_julia.json").write_text(
+    json.dumps(context_julia, indent=2) + "\n")
+(out / "inputs_mi300a_v2_context_jlir.json").write_text(
+    json.dumps(context_jlir, indent=2) + "\n")
+context_dir = out / "application_context"
+context_dir.mkdir(parents=True, exist_ok=True)
+shutil.copy2(context_source, context_dir / "mi300a_v2_context.json")
+PY
+cp "$genaspen_work/examples/"*mi300a_v2*.json "$result/input_snapshot/"
+cp -a "$genaspen_work/examples/application_context" "$result/input_snapshot/"
+
+export PATH="$stage_root/bin:$ollama_source/bin:$PATH"
+export PYTHONPATH="$genaspen_work:$genaspen_work/src"
+export PYTHONDONTWRITEBYTECODE=1 UV_PYTHON_DOWNLOADS=never
+export OLLAMA_MODELS="$ollama_models" OLLAMA_HOST=127.0.0.1:11434
+export OLLAMA_IGPU_ENABLE=1 OLLAMA_CONTEXT_LENGTH=32768 OLLAMA_KEEP_ALIVE=-1
+export NO_PROXY=localhost,127.0.0.1,::1 no_proxy=localhost,127.0.0.1,::1
+export GENASPEN_JLIR_DIR="$original_root/JLIR"
+
+ollama serve > "$result/logs/ollama.log" 2>&1 & ollama_pid=$!
+ready=0
+for _ in $(seq 1 90); do
+    if curl --noproxy '*' -fsS http://127.0.0.1:11434/api/version \
+        > "$result/input_snapshot/ollama_version.json" 2>/dev/null; then ready=1; break; fi
+    kill -0 "$ollama_pid" 2>/dev/null || exit 1
+    sleep 2
+done
+[[ "$ready" == 1 ]] || { echo "Ollama startup timeout" >&2; exit 1; }
+
+for kernel in "${kernels[@]}"; do
+    if [[ "$kernel" == gelu ]]; then
+        julia_config=examples/mi300a_v2_generic_julia.json
+        jlir_config=examples/mi300a_v2_generic_jlir.json
+    else
+        julia_config=examples/inputs_mi300a_v2_context_julia.json
+        jlir_config=examples/inputs_mi300a_v2_context_jlir.json
+    fi
+    "$python_bin" "$repo_root/type0/run_logged_command.py" \
+        --stage "generate_julia_${kernel}" \
+        --timing-jsonl "$result/timings/commands.jsonl" \
+        --stdout "$result/logs/generate_julia_${kernel}.stdout.txt" \
+        --stderr "$result/logs/generate_julia_${kernel}.stderr.txt" \
+        --cwd "$genaspen_work" -- \
+        "$uv_bin" run --no-sync src/agenticGenASPEN/agenticGenASPEN_cot_julia.py \
+        --ollama --kernel "$kernel" --config "$julia_config"
+    "$python_bin" "$repo_root/type0/run_logged_command.py" \
+        --stage "generate_jlir_llm_${kernel}" \
+        --timing-jsonl "$result/timings/commands.jsonl" \
+        --stdout "$result/logs/generate_jlir_llm_${kernel}.stdout.txt" \
+        --stderr "$result/logs/generate_jlir_llm_${kernel}.stderr.txt" \
+        --cwd "$genaspen_work" -- \
+        "$uv_bin" run --no-sync 'src/agenticGenASPEN/agenticGenASPEN_cot_jlir+llm.py' \
+        --ollama --kernel "$kernel" --config "$jlir_config"
+done
+
+kill "$ollama_pid" 2>/dev/null || true
+wait "$ollama_pid" 2>/dev/null || true
+ollama_pid=""
+find "$genaspen_work/julia_aspen" -maxdepth 1 -type f -name '*.aspen' \
+    -exec cp {} "$result/models/julia/" \;
+find "$genaspen_work/jlir_aspen" -maxdepth 1 -type f -name '*.aspen' \
+    -exec cp {} "$result/models/jlir_llm/" \;
+julia_count="$(find "$result/models/julia" -type f -name '*.aspen' | wc -l)"
+jlir_count="$(find "$result/models/jlir_llm" -type f -name '*.aspen' | wc -l)"
+expected="${#kernels[@]}"
+if [[ "$julia_count" -ne "$expected" || "$jlir_count" -ne "$expected" ]]; then
+    echo "model generation count mismatch expected=$expected julia=$julia_count jlir=$jlir_count" >&2
+    exit 1
+fi
+find "$result" -type f -exec sha256sum {} + > "$result/SHA256SUMS.txt"
+status=SUCCESS
+echo "JULIA_MI300A_V2_MODELS_SUCCESS group=$MODEL_GROUP julia=$julia_count jlir=$jlir_count"

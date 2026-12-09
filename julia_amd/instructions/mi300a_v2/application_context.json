@@ -1,0 +1,138 @@
+{
+  "application": "MI300A Julia-direct and JLIR+LLM correction campaign",
+  "problem_size": {
+    "symbol": "n",
+    "spmv_spmm": "COO nonzero count",
+    "lulesh": "mesh edge length"
+  },
+  "kernel_execution_counts": {
+    "spmv": "n",
+    "spmv_kernel": "n",
+    "spmm": "n*1024",
+    "spmm_kernel": "n*1024",
+    "lulesh_fill_sig": "n*n*n",
+    "fill_sig": "n*n*n",
+    "lulesh_integrateStress": "n*n*n",
+    "integrateStress": "n*n*n",
+    "lulesh_hgc": "n*n*n",
+    "hgc": "n*n*n",
+    "lulesh_applyAccelerationBoundaryConditionsForNodes": "(n+1)*(n+1)",
+    "applyAccelerationBoundaryConditionsForNodes": "(n+1)*(n+1)",
+    "lulesh_calcVelocityForNodes": "(n+1)*(n+1)*(n+1)",
+    "calcVelocityForNodes": "(n+1)*(n+1)*(n+1)",
+    "lulesh_calcPositionForNodes": "(n+1)*(n+1)*(n+1)",
+    "calcPositionForNodes": "(n+1)*(n+1)*(n+1)",
+    "lulesh_calcKinematicsForElems": "n*n*n",
+    "calcKinematicsForElems": "n*n*n",
+    "lulesh_fb": "n*n*n",
+    "fb": "n*n*n",
+    "lulesh_calcMonotonicQGradientsForElems": "n*n*n",
+    "calcMonotonicQGradientsForElems": "n*n*n"
+  },
+  "source_audit_totals_per_logical_item": {
+    "spmv": {"flops": 2, "load_bytes": 32, "store_bytes": 8},
+    "spmm": {"flops": 2, "load_bytes": 32, "store_bytes": 8},
+    "fill_sig": {"flops": 2, "load_bytes": 16, "store_bytes": 24},
+    "integrateStress": {"flops": 401, "load_bytes": 416, "store_bytes": 200},
+    "hgc": {"flops": 593, "load_bytes": 240, "store_bytes": 392},
+    "applyAccelerationBoundaryConditionsForNodes": {
+      "flops": 0, "load_bytes": 12, "store_bytes": 24
+    },
+    "calcVelocityForNodes": {"flops": 9, "load_bytes": 48, "store_bytes": 24},
+    "calcPositionForNodes": {"flops": 6, "load_bytes": 48, "store_bytes": 24},
+    "calcKinematicsForElems": {"flops": 542, "load_bytes": 432, "store_bytes": 48},
+    "fb": {"flops": 798, "load_bytes": 632, "store_bytes": 192},
+    "calcMonotonicQGradientsForElems": {
+      "flops": 216, "load_bytes": 432, "store_bytes": 48
+    }
+  },
+  "array_layouts": [
+    {
+      "role": "COO row and column indices",
+      "names": ["row", "col"],
+      "length": "n",
+      "element_type": "Int_t"
+    },
+    {
+      "role": "COO values",
+      "names": ["vals"],
+      "length": "n",
+      "element_type": "Real_t"
+    },
+    {
+      "role": "sparse dense input and result address spaces",
+      "names": ["vec", "res"],
+      "length": "n*1024",
+      "element_type": "Real_t"
+    },
+    {
+      "role": "LULESH node scalar arrays",
+      "names": [
+        "x", "y", "z", "xd", "yd", "zd", "xdd", "ydd", "zdd",
+        "fx", "fy", "fz", "nodalMass"
+      ],
+      "length": "(n+1)*(n+1)*(n+1)",
+      "element_type": "Real_t"
+    },
+    {
+      "role": "LULESH element scalar arrays",
+      "names": [
+        "p", "q", "e", "ss", "v", "vnew", "vnewc", "volo", "arealg",
+        "ql", "qq", "delv", "elemMass", "sigxx", "sigyy", "sigzz",
+        "determ", "delv_eta", "delx_eta", "delv_zeta", "delx_zeta",
+        "delv_xi", "delx_xi"
+      ],
+      "length": "n*n*n",
+      "element_type": "Real_t"
+    },
+    {
+      "role": "LULESH per-corner real arrays",
+      "names": [
+        "fx_elem", "fy_elem", "fz_elem", "dvdx", "dvdy", "dvdz",
+        "x8n", "y8n", "z8n"
+      ],
+      "length": "8*n*n*n",
+      "element_type": "Real_t"
+    },
+    {
+      "role": "LULESH per-corner connectivity",
+      "names": ["nodelist", "nodeElemCornerList"],
+      "length": "8*n*n*n",
+      "element_type": "Index_t"
+    },
+    {
+      "role": "LULESH element index arrays",
+      "names": ["elemRep", "elemElem", "lxim", "lxip", "letam", "letap", "lzetam", "lzetap"],
+      "length": "n*n*n",
+      "element_type": "Index_t"
+    },
+    {
+      "role": "LULESH node-to-element offsets",
+      "names": ["nodeElemStart"],
+      "length": "(n+1)*(n+1)*(n+1)+1",
+      "element_type": "Index_t"
+    },
+    {
+      "role": "LULESH symmetry-plane node indices",
+      "names": ["symmX", "symmY", "symmZ"],
+      "length": "(n+1)*(n+1)",
+      "element_type": "Index_t"
+    }
+  ],
+  "data_types": {
+    "Float64": "8-byte floating-point value",
+    "double": "8-byte floating-point value",
+    "Real_t": "8-byte floating-point value",
+    "Int32": "4-byte signed integer",
+    "int": "4-byte signed integer",
+    "Index_t": "4-byte signed integer index",
+    "Int_t": "4-byte signed integer"
+  },
+  "modeling_requirements": [
+    "Use only the kernel-specific execution and audit rule matching the source.",
+    "Keep launch counts symbolic in n.",
+    "Count global-memory operations at their lexical execution scope.",
+    "Treat atomic read-modify-write as both a load and a store.",
+    "Use the complete Julia source and all reachable helpers."
+  ]
+}
