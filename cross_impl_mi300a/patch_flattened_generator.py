@@ -54,6 +54,18 @@ def main() -> int:
     )
     source = replace_once(
         source,
+        "        for attempt in (1, 2):",
+        "        for attempt in (1, 2, 3, 4):",
+        "general JSON retry budget",
+    )
+    source = replace_once(
+        source,
+        '                "Both generate-only JSON attempts failed: "',
+        '                "All generate-only JSON attempts failed: "',
+        "general JSON retry failure message",
+    )
+    source = replace_once(
+        source,
         "                validate_json_ir_structure(parsed)\n"
         "                json_ir_object = parsed\n",
         "                validate_json_ir_structure(parsed)\n"
@@ -83,6 +95,27 @@ def main() -> int:
         "                        \"Data-dependent sparse gathers/scatters require vector \"\n"
         "                        \"data type; matrix is reserved for dense affine row, \"\n"
         "                        f\"column, or tile traversal: {sparse_matrix_accesses}.\"\n"
+        "                    )\n"
+        "                sparse_accesses = [\n"
+        "                    (block_index, name)\n"
+        "                    for block_index, block in enumerate(parsed[\"execute_blocks\"])\n"
+        "                    for name, access in block.get(\"memory_operations\", {}).items()\n"
+        "                    if access.get(\"access_type\") == \"stride(sparse)\"\n"
+        "                ]\n"
+        "                context_text = (\n"
+        "                    json.dumps(application_context, ensure_ascii=False).lower()\n"
+        "                    if application_context else \"\"\n"
+        "                )\n"
+        "                context_requires_sparse = (\n"
+        "                    \"data-dependent\" in context_text\n"
+        "                    and (\"mapping\" in context_text or \"index table\" in context_text)\n"
+        "                )\n"
+        "                if context_requires_sparse and not sparse_accesses:\n"
+        "                    raise ValueError(\n"
+        "                        \"Application context describes data-dependent indexed \"\n"
+        "                        \"mapping, but the IR contains no sparse access. Preserve \"\n"
+        "                        \"source-derived non-affine addresses as stride(sparse); \"\n"
+        "                        \"do not relabel them as dense stride(1) or broadcast.\"\n"
         "                    )\n"
         "                modeled_arrays = {\n"
         "                    name\n"

@@ -28,7 +28,12 @@ prompt.
    represents a flattened multidimensional object. Reserve matrix data type
    for dense source computations that actually traverse rows, columns, or
    tiles through affine indices; do not combine matrix data type with a
-   data-dependent sparse access.
+   data-dependent sparse access. Use `stride(1)` only when the dynamic address
+   is a unit-stride affine function of the logical thread coordinate, and use
+   `stride(0)` only for a broadcast address shared by the active threads.
+   Addresses involving array-loaded indices, search results, random choices,
+   or other non-affine data-dependent values must remain `stride(sparse)`; do
+   not relabel them as dense merely to satisfy another validation rule.
 5. Count only global-memory traffic. Do not model registers, scalar temporaries,
    thread-local tuples, or small fixed local arrays as global arrays.
 6. When application context supplies an active path or a source-derived
