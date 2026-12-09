@@ -29,8 +29,8 @@ cleanup() {
 trap cleanup EXIT
 
 declare -A measurement_jobs=(
-  [blas2]=53572 [blas3]=53578 [stencils]=53582 [type0b]=53587
-  [sparse]=53589 [type0a]=53590
+  [blas2]=53616 [blas3]=53617 [stencils]=53618 [type0b]=53619
+  [sparse]=53620 [type0a]=53621
 )
 declare -A model_jobs=(
   [g06]=53579 [g04]=53580 [l03]=53581 [l04]=53583 [g05]=53585
@@ -38,7 +38,7 @@ declare -A model_jobs=(
   [g02a]=53603 [g02b]=53604
   [l02]=53591 [g01]=53592 [l01]=53593
 )
-lulesh_measure_job=53584
+lulesh_measure_job=53622
 
 check_success() {
     local id="$1" path="$PBSWRAP_DATA/runs/${1}.pbs/work/summary/JOB_STATUS.txt"
@@ -58,14 +58,25 @@ git -C "$repo_root" rev-parse HEAD | tee "$result/input_snapshot/repo_commit.txt
 
 measurement_args=()
 axpy="$PBSWRAP_DATA/runs/53508.pbs/work/julia_jlir_axpy_53508/measurement/measurements.csv"
-test -s "$axpy"; measurement_args+=(--measurement "$axpy")
+[[ -s "$axpy" ]] || { echo "missing axpy measurement" >&2; exit 1; }
+measurement_args+=(--measurement "$axpy")
+measurement_stage="$PBSWRAP_WORK/measurement_inputs"
+mkdir -p "$measurement_stage"
 for group in blas2 blas3 stencils type0b sparse type0a; do
     id="${measurement_jobs[$group]}"
-    path="$PBSWRAP_DATA/runs/${id}.pbs/work/julia_phase2_measure_${group}_${id}/measurement/measurements.csv"
-    test -s "$path"; measurement_args+=(--measurement "$path")
+    archive="$PBSWRAP_DATA/runs/${id}.pbs/work/summary/julia_phase2_measure_${group}_${id}.tar.gz"
+    [[ -s "$archive" ]] || { echo "missing measurement archive: $archive" >&2; exit 1; }
+    tar -xzf "$archive" -C "$measurement_stage"
+    path="$measurement_stage/julia_phase2_measure_${group}_${id}/measurement/measurements.csv"
+    [[ -s "$path" ]] || { echo "missing extracted measurement: $path" >&2; exit 1; }
+    measurement_args+=(--measurement "$path")
 done
-lulesh="$PBSWRAP_DATA/runs/${lulesh_measure_job}.pbs/work/julia_phase2_lulesh_measure_${lulesh_measure_job}/measurement/measurements.csv"
-test -s "$lulesh"; measurement_args+=(--measurement "$lulesh")
+lulesh_archive="$PBSWRAP_DATA/runs/${lulesh_measure_job}.pbs/work/summary/julia_phase2_lulesh_measure_${lulesh_measure_job}.tar.gz"
+[[ -s "$lulesh_archive" ]] || { echo "missing LULESH measurement archive" >&2; exit 1; }
+tar -xzf "$lulesh_archive" -C "$measurement_stage"
+lulesh="$measurement_stage/julia_phase2_lulesh_measure_${lulesh_measure_job}/measurement/measurements.csv"
+[[ -s "$lulesh" ]] || { echo "missing extracted LULESH measurement" >&2; exit 1; }
+measurement_args+=(--measurement "$lulesh")
 
 cp "$PBSWRAP_DATA/runs/53508.pbs/work/genaspen_work/julia_aspen/axpy_kernel.aspen" \
     "$result/models/julia/"
@@ -85,8 +96,12 @@ for group in g06 g04 l03 l04 g05 g03a g03b g02a g02b l02 g01 l01; do
     [[ -d "$debug" ]] && cp -a "$debug" "$result/generation/${id}_${group}_generation_debug"
 done
 
-[[ "$(find "$result/models/julia" -type f -name '*.aspen' | wc -l)" -eq 31 ]]
-[[ "$(find "$result/models/jlir_llm" -type f -name '*.aspen' | wc -l)" -eq 31 ]]
+julia_count="$(find "$result/models/julia" -type f -name '*.aspen' | wc -l)"
+jlir_count="$(find "$result/models/jlir_llm" -type f -name '*.aspen' | wc -l)"
+if [[ "$julia_count" -ne 31 || "$jlir_count" -ne 31 ]]; then
+    echo "model count mismatch julia=$julia_count jlir=$jlir_count" >&2
+    exit 1
+fi
 
 mkdir -p "$genaspen_work/kernels"
 for item in aspen src llm_assistants examples cache paper; do
