@@ -4,6 +4,10 @@ This helper-capable prompt is application-independent. Translate the supplied
 JSON mechanically. Do not infer work from a kernel name, alter a count to match
 a reference, or add target-specific formulas. Return only ASPEN DSL.
 
+Emit no Markdown fence, language label, or prose. The model name must be a valid
+ASPEN identifier containing only letters, digits, and underscores and must not
+begin with a digit.
+
 ## Model skeleton
 
 ```aspen

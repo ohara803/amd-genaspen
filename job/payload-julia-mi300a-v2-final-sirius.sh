@@ -130,6 +130,13 @@ PY
     cp -a "$source/input_snapshot/instructions" "$result/generation/${id}_instructions"
 done
 
+sanitization_audit="$result/input_snapshot/model_sanitization.jsonl"
+find "$result/models/julia" "$result/models/jlir_llm" \
+    -type f -name '*.aspen' -exec \
+    "$python_dist/bin/python3.13" \
+    "$repo_root/julia_amd/sanitize_aspen_model.py" \
+    --audit "$sanitization_audit" {} +
+
 "$python_dist/bin/python3.13" - "$result/input_snapshot/v2_overlay_models.tsv" \
     "$result/input_snapshot/model_provenance.csv" <<'PY'
 import collections, csv, pathlib, sys

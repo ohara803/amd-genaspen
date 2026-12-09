@@ -18,6 +18,11 @@ and memory references must still be derived from the source.
 
 Return only valid JSON, without Markdown or commentary.
 
+`kernel_name` must be a valid downstream identifier containing only letters,
+digits, and underscores and must not begin with a digit. Remove source-language
+punctuation such as a Julia mutation suffix; punctuation is not part of the
+modeled computation.
+
 ## JSON schema
 
 ```json
