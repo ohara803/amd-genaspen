@@ -81,11 +81,10 @@ function prepare_lulesh(size)
     return d, backend, dt
 end
 
-function run_lulesh_campaign(args=ARGS)
+function run_lulesh_campaign_loaded(args)
     length(args) == 5 || error(
         "usage: lulesh_component_campaign.jl MAIN_SPLIT PLAN SAMPLER RAW_DIR OUTPUT_CSV")
     main_split, plan_path, sampler, raw_dir, output_csv = args
-    include(main_split)
     load_backend!("hip")
     AMDGPU.functional() || error("AMDGPU is not functional")
     rows = read_lulesh_plan(plan_path)
@@ -148,6 +147,13 @@ function run_lulesh_campaign(args=ARGS)
     end
     println("JULIA_LULESH_COMPONENT_CAMPAIGN_SUCCESS rows=$(length(rows))")
     return 0
+end
+
+function run_lulesh_campaign(args=ARGS)
+    length(args) == 5 || error(
+        "usage: lulesh_component_campaign.jl MAIN_SPLIT PLAN SAMPLER RAW_DIR OUTPUT_CSV")
+    include(args[1])
+    return Base.invokelatest(run_lulesh_campaign_loaded, args)
 end
 
 exit(run_lulesh_campaign())

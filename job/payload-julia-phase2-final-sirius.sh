@@ -15,7 +15,7 @@ job_number="${PBS_JOBID%%.*}"
 result="$PBSWRAP_WORK/julia_phase2_final_${job_number}"
 genaspen_work="$PBSWRAP_WORK/genaspen_work"
 summary="$PBSWRAP_WORK/summary"
-mkdir -p "$result"/{input_snapshot,generation,logs,models/julia,models/jlir_llm} "$summary"
+mkdir -p "$result"/{input_snapshot,generation,logs,models/julia,models/jlir_llm,timings} "$summary"
 exec > >(tee "$summary/run.log") 2>&1
 
 status=FAILED
@@ -125,6 +125,7 @@ export PATH="$(dirname "$uv_bin"):$PATH"
 export PYTHONPATH="$genaspen_work:$genaspen_work/src"
 export PYTHONDONTWRITEBYTECODE=1 UV_PYTHON_DOWNLOADS=never
 started="$(date +%s)"
+set +e
 "$genaspen_work/.venv/bin/python" \
     "$repo_root/julia_amd/calibrate_and_evaluate_phase2.py" \
     --repo "$repo_root" --genaspen "$genaspen_work" \
@@ -134,6 +135,12 @@ started="$(date +%s)"
     --gh1-static-summary "$repo_root/julia_amd/gh1_static_audit_summary_20261209.csv" \
     "${measurement_args[@]}" --output "$result" --uv "$uv_bin" \
     2>&1 | tee "$result/logs/calibration_and_evaluation.log"
+evaluation_rc="${PIPESTATUS[0]}"
+set -e
+if [[ "$evaluation_rc" -ne 0 ]]; then
+    echo "calibration/evaluation failed rc=$evaluation_rc" >&2
+    exit "$evaluation_rc"
+fi
 ended="$(date +%s)"
 printf '{"stage":"calibration_and_evaluation","elapsed_seconds":%d}\n' \
     "$((ended-started))" > "$result/timings/final_stage.jsonl"
@@ -160,8 +167,11 @@ summary={
 output.write_text(json.dumps(summary,indent=2)+"\n")
 PY
 
-test -s "$result/evaluation/mape_summary.csv"
-test -s "$result/static_audit/amd_vs_gh1_summary.csv"
+if [[ ! -s "$result/evaluation/mape_summary.csv" || \
+      ! -s "$result/static_audit/amd_vs_gh1_summary.csv" ]]; then
+    echo "required evaluation output missing" >&2
+    exit 1
+fi
 find "$result" -type f -exec sha256sum {} + > "$result/SHA256SUMS.txt"
 status=SUCCESS
 echo JULIA_PHASE2_FINAL_SUCCESS

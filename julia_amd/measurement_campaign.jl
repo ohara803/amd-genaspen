@@ -8,7 +8,8 @@ function read_plan(path)
     isempty(lines) && error("empty measurement plan")
     strip(lines[1]) == "kernel,phase,n,min_seconds" ||
         error("invalid plan header: $(lines[1])")
-    for (line_no, line) in enumerate(lines[2:end], 2)
+    for (offset, line) in enumerate(lines[2:end])
+        line_no = offset + 1
         isempty(strip(line)) && continue
         fields = split(strip(line), ',')
         length(fields) == 4 || error("invalid plan row $line_no")

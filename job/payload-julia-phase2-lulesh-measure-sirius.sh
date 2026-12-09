@@ -72,17 +72,31 @@ sha256sum "$main_split" \
     > "$result/input_snapshot/SHA256SUMS"
 
 started="$(date +%s)"
+set +e
 "$julia_bin" --project="$PBSWRAP_WORK/julia_project" \
     repo/julia_amd/lulesh_component_campaign.jl "$main_split" "$plan" \
     "$PBSWRAP_WORK/amdsmi_power_sampler" "$result/measurement/raw" \
     "$result/measurement/measurements.csv" \
     2>&1 | tee "$result/logs/measurement.log"
+measurement_rc="${PIPESTATUS[0]}"
+set -e
+if [[ "$measurement_rc" -ne 0 ]]; then
+    echo "LULESH measurement campaign failed rc=$measurement_rc" >&2
+    exit "$measurement_rc"
+fi
 ended="$(date +%s)"
 printf '{"stage":"measure_lulesh","elapsed_seconds":%d}\n' \
     "$((ended-started))" > "$result/timings/stages.jsonl"
 
+if [[ ! -s "$result/measurement/measurements.csv" ]]; then
+    echo "LULESH measurement CSV missing" >&2
+    exit 1
+fi
 expected_rows="$(($(wc -l < "$plan") - 1))"
 actual_rows="$(($(wc -l < "$result/measurement/measurements.csv") - 1))"
-[[ "$actual_rows" -eq "$expected_rows" ]]
+if [[ "$actual_rows" -ne "$expected_rows" ]]; then
+    echo "LULESH measurement row mismatch expected=$expected_rows actual=$actual_rows" >&2
+    exit 1
+fi
 status=SUCCESS
 echo "JULIA_PHASE2_LULESH_MEASUREMENT_SUCCESS rows=$actual_rows"
