@@ -137,6 +137,8 @@ PY
 
 "$python_bin" "$repo_root/type0/instrument_genaspen.py" \
     "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot.py"
+"$python_bin" "$repo_root/cross_impl_mi300a/patch_flattened_generator.py" \
+    "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot.py"
 sed -i 's#http://127.0.0.1:11435#http://127.0.0.1:11434#g' \
     "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot.py"
 "$python_bin" -m py_compile \
@@ -160,7 +162,7 @@ value = {
         "n": 1600000000,
         "app_output_path": str(output.parents[2] / "amd_generated/hip_xsbench_general_v3.aspen"),
         "device": "amd_mi300a",
-        "metrics": ["flops", "loads", "stores", "runtime"],
+        "metrics": ["flops", "loads", "stores"],
         "prompt_profile": "lulesh",
         "use_shared_machine_model": True,
     }
@@ -203,11 +205,18 @@ curl --noproxy '*' -fsS --max-time 300 -H 'Content-Type: application/json' \
 
 generation_stdout="$result/logs/generate_cuda_xsbench.stdout"
 generation_stderr="$result/logs/generate_cuda_xsbench.stderr"
+set +e
 "$python_bin" "$repo_root/type0/run_logged_command.py" \
     --stage generate_cuda_xsbench --timing-jsonl "$result/timings/generation.jsonl" \
     --stdout "$generation_stdout" --stderr "$generation_stderr" --cwd "$genaspen_work" -- \
     "$uv_bin" run --no-sync src/agenticGenASPEN/agenticGenASPEN_cot.py \
     --ollama --kernel xsbench --config examples/hip/inputs_xsbench_general_v3.json
+generation_status=$?
+set -e
+if [[ "$generation_status" -ne 0 ]]; then
+    echo "model generation failed with status $generation_status" >&2
+    exit "$generation_status"
+fi
 grep -q 'Loaded application context:' "$generation_stdout"
 
 generated_app="$result/generation/models/cuda_direct_xsbench.aspen"
@@ -224,8 +233,30 @@ print(source)
 PY
 cp -a "$genaspen_work/result_agentic_workflow/generation_debug/." "$result/generation/debug/"
 
+validation_model="$result/generation/models/cuda_direct_xsbench_n134217728.aspen"
+"$python_bin" - "$generated_app" "$validation_model" <<'PY'
+import pathlib, re, sys
+source, destination = map(pathlib.Path, sys.argv[1:])
+text, count = re.subn(
+    r"(?m)^(\s*param\s+n\s*=\s*)[^\n}]+",
+    lambda match: match.group(1) + "134217728",
+    source.read_text(), count=1,
+)
+if count != 1:
+    raise SystemExit("generated model has no param n")
+destination.write_text(text)
+PY
+for tool in flop_prediction load_prediction store_prediction; do
+    if ! "$genaspen_work/aspen/tools/prediction/$tool" "$validation_model" \
+        > "$result/logs/validate_${tool}.log" 2>&1; then
+        echo "generated model failed $tool parser validation" >&2
+        exit 1
+    fi
+done
+
 echo '=== Calibrate Type-6 with separate XSBench application model and evaluate ==='
 stage_started="$(date +%s)"
+set +e
 "$python_bin" "$repo_root/cross_impl_mi300a/calibrate_xsbench_type6.py" \
     --generated-app "$generated_app" \
     --base-measurements "$base_measurements" \
@@ -234,6 +265,12 @@ stage_started="$(date +%s)"
     --base-machine "$base_machine" \
     --genaspen "$genaspen_work" \
     --output "$result/evaluation" 2>&1 | tee "$result/logs/calibrate_xsbench_type6.log"
+calibration_status=${PIPESTATUS[0]}
+set -e
+if [[ "$calibration_status" -ne 0 ]]; then
+    echo "calibration/evaluation failed with status $calibration_status" >&2
+    exit "$calibration_status"
+fi
 printf '{"stage":"calibration_and_prediction","elapsed_seconds":%d}\n' \
     "$(( $(date +%s) - stage_started ))" >> "$result/timings/stages.jsonl"
 
@@ -293,8 +330,14 @@ PY
 
 cp "$repo_root/cross_impl_mi300a/calibrate_xsbench_type6.py" \
     "$repo_root/cross_impl_mi300a/general_record_access_instruction_amd_v3.md" \
+    "$repo_root/cross_impl_mi300a/patch_flattened_generator.py" \
     "$repo_root/job/payload-xsbench-cuda-type6-regenerate-sirius.sh" \
     "$result/input_snapshot/"
+( test -s "$result/EXECUTION_LOG.md" && test -s "$result/evaluation/mape_summary.csv" \
+    && test -s "$result/evaluation/routing_audit.csv" ) || {
+    echo 'required final result files are missing' >&2
+    exit 1
+}
 ( cd "$result" && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | \
     xargs -0 sha256sum > SHA256SUMS.txt )
 status=SUCCESS

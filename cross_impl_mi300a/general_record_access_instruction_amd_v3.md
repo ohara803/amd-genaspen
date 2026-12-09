@@ -2,11 +2,14 @@
 
 Apply these rules in addition to the existing JSON-IR and Aspen rules. They
 clarify source-semantic accounting and are independent of any one application.
+They take precedence over any optional helper/call representation in a base
+prompt.
 
 1. Recursively inspect every reachable device helper whose definition is
    present in the supplied source. Inline its arithmetic and global-memory
    effects into the caller while preserving the source control-flow and
-   execution-count expressions. Do not leave reachable helper calls unresolved.
+   execution-count expressions. Do not emit a top-level `helpers` array and do
+   not leave reachable helper calls unresolved.
 2. Count a global-memory operation when the source performs the memory access,
    not once for every later arithmetic use of the loaded value. Reuse of a
    previously loaded local value does not create another global-memory access.
