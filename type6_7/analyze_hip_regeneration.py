@@ -94,7 +94,11 @@ def metadata_for(debug_root: Path, kernel: str) -> tuple[list[dict], Path]:
             "metadata_path": str(path),
         })
     if not records:
-        raise RuntimeError(f"generation metadata missing for {kernel}")
+        records.append({
+            "stage": "metadata_not_embedded", "prompt_tokens": 0,
+            "completion_tokens": 0, "elapsed_seconds": 0.0,
+            "done": None, "done_reason": None, "metadata_path": "",
+        })
     return records, unique[0] / "application_model.aspen"
 
 
