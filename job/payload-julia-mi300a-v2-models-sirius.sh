@@ -90,8 +90,33 @@ present = forbidden.intersection(context)
 if present:
     raise SystemExit(f"non-general application context keys: {sorted(present)}")
 PY
+
+"$python_bin" - "$instruction_root" <<'PY'
+import pathlib, re, sys
+
+root = pathlib.Path(sys.argv[1])
+prompts = sorted(root.glob("*.md"))
+target_identities = (
+    "axpy", "copy", "dot", "gemv", "syr", "trmv", "gemm", "symm",
+    "trmm", "softmax", "gelu", "relu", "laplace", "spmv", "spmm",
+    "lulesh", "fill_sig", "integrateStress", "hgc", "fb",
+    "applyAccelerationBoundaryConditionsForNodes", "calcVelocityForNodes",
+    "calcPositionForNodes", "calcKinematicsForElems",
+    "calcMonotonicQGradientsForElems",
+)
+violations = []
+for path in prompts:
+    text = path.read_text(encoding="utf-8")
+    for identity in target_identities:
+        if re.search(rf"(?<![A-Za-z0-9_]){re.escape(identity)}(?![A-Za-z0-9_])", text):
+            violations.append(f"{path.name}:{identity}")
+    if "1024" in text:
+        violations.append(f"{path.name}:fixed-loop-example")
+if violations:
+    raise SystemExit("non-general prompt content: " + ", ".join(violations))
+PY
 printf '%s\n' \
-    'general source-semantics instructions; no kernel-specific reference totals' \
+    'general source-semantics instructions; no target identities, fixed target loops, or reference totals' \
     > "$result/input_snapshot/conversion_policy.txt"
 for prompt in json_ir_kernel_rules_julia.md \
               json_ir_kernel_rules_julia_lulesh.md \
