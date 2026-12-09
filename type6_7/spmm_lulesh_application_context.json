@@ -1,0 +1,93 @@
+{
+  "application": "MI300A SpMM and LULESH component campaign",
+  "problem_size": {
+    "symbol": "n",
+    "selection": "Use the rule matching the kernel name in the source"
+  },
+  "kernel_rules": {
+    "spmm": {
+      "n_meaning": "number of COO nonzeros (nnz)",
+      "NUM_VECS": 1024,
+      "logical_threads": "n",
+      "loop_iterations": "n*1024",
+      "atomic_semantics": "atomicAdd on result performs one 8-byte load and one 8-byte store per loop iteration"
+    },
+    "lulesh": {
+      "n_meaning": "mesh edge length",
+      "numElem": "n*n*n",
+      "numNode": "(n+1)*(n+1)*(n+1)",
+      "numNodeBC": "(n+1)*(n+1)",
+      "numCorners": "8*n*n*n",
+      "node_to_element_total_corner_visits": "8*n*n*n"
+    }
+  },
+  "array_layouts": [
+    {
+      "role": "SpMM COO row and column indices",
+      "names": ["row", "col"],
+      "length": "n",
+      "element_type": "Int_t"
+    },
+    {
+      "role": "SpMM COO values",
+      "names": ["vals"],
+      "length": "n",
+      "element_type": "Real_t"
+    },
+    {
+      "role": "SpMM dense input and output address spaces",
+      "names": ["matrix", "result"],
+      "length": "at least n*1024 addressable Real_t elements for this symbolic model",
+      "element_type": "Real_t"
+    },
+    {
+      "role": "LULESH node scalar arrays",
+      "names": ["x", "y", "z", "xd", "yd", "zd", "xdd", "ydd", "zdd", "fx", "fy", "fz", "nodalMass"],
+      "length": "(n+1)*(n+1)*(n+1)",
+      "element_type": "Real_t"
+    },
+    {
+      "role": "LULESH element scalar arrays",
+      "names": ["p", "q", "e", "ss", "v", "vnewc", "ql", "qq", "delv", "sigxx", "sigyy", "sigzz", "determ", "dvdx", "dvdy", "dvdz", "x8n", "y8n", "z8n"],
+      "length": "n*n*n",
+      "element_type": "Real_t"
+    },
+    {
+      "role": "LULESH element index arrays",
+      "names": ["elemRep", "elemElem", "lxim", "lxip", "letam", "letap", "lzetam", "lzetap"],
+      "length": "n*n*n",
+      "element_type": "Index_t"
+    },
+    {
+      "role": "LULESH per-corner arrays and connectivity",
+      "names": ["fx_elem", "fy_elem", "fz_elem", "nodelist", "nodeElemCornerList"],
+      "length": "8*n*n*n",
+      "element_type": "infer Real_t or Index_t from the source declaration"
+    },
+    {
+      "role": "LULESH node-to-element offsets",
+      "names": ["nodeElemStart"],
+      "length": "(n+1)*(n+1)*(n+1)+1",
+      "element_type": "Index_t"
+    },
+    {
+      "role": "LULESH symmetry-plane node indices",
+      "names": ["symmX", "symmY", "symmZ"],
+      "length": "(n+1)*(n+1)",
+      "element_type": "Index_t"
+    }
+  ],
+  "data_types": {
+    "double": "8-byte floating-point value",
+    "Real_t": "8-byte floating-point value",
+    "int": "4-byte signed integer",
+    "Index_t": "4-byte signed integer index",
+    "Int_t": "4-byte signed integer"
+  },
+  "modeling_requirements": [
+    "Use only the kernel-specific rule matching the source kernel.",
+    "Derive operations not covered here from the source.",
+    "Count global-memory operations at their lexical execution scope.",
+    "Treat atomic read-modify-write as both a load and a store."
+  ]
+}
