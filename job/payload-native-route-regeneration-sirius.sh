@@ -10,6 +10,8 @@ HIP_BASE_JOB="53759.pbs"
 JULIA_BASE_JOB="54102.pbs"
 : "${GEN_LANGUAGE:?set GEN_LANGUAGE=hip or julia}"
 : "${GEN_FAMILY:?set GEN_FAMILY=xscg or fmo}"
+: "${GEN_KEYS:=}"
+: "${GEN_REUSE_JOB:=}"
 case "$GEN_LANGUAGE:$GEN_FAMILY" in
     hip:xscg|hip:fmo|julia:xscg|julia:fmo) ;;
     *) echo "invalid generation panel: $GEN_LANGUAGE:$GEN_FAMILY" >&2; exit 2 ;;
@@ -200,6 +202,18 @@ PY
 fi
 cp -a "$prepared" "$result/input_snapshot/prepared_sources"
 
+if [[ -n "$GEN_REUSE_JOB" ]]; then
+    reuse_archive="$PBSWRAP_DATA/runs/${GEN_REUSE_JOB}.pbs/work/summary/native_route_${GEN_LANGUAGE}_${GEN_FAMILY}_${GEN_REUSE_JOB}.tar.gz"
+    [[ -s "$reuse_archive" ]] || { echo "missing reuse archive: $reuse_archive" >&2; exit 1; }
+    mkdir -p "$PBSWRAP_WORK/reuse_generation"
+    tar -C "$PBSWRAP_WORK/reuse_generation" -xzf "$reuse_archive"
+    reuse_root="$PBSWRAP_WORK/reuse_generation/native_route_${GEN_LANGUAGE}_${GEN_FAMILY}_${GEN_REUSE_JOB}"
+    cp -a "$reuse_root/generation/models/." "$result/generation/models/"
+    printf '%s\n' \
+        "Reused only Sirius AMD-generated application models from PBS job ${GEN_REUSE_JOB}; no GH1 Aspen model was used." \
+        > "$result/input_snapshot/reuse_generation_policy.txt"
+fi
+
 echo '=== Create one context-bound config per case ==='
 mkdir -p "$genaspen_work/examples/application_context" \
     "$genaspen_work/examples/hip/application_context" \
@@ -261,10 +275,18 @@ printf '%s\n' "$(( $(date +%s) - warmup_started ))" \
     > "$result/input_snapshot/ollama_warmup_seconds.txt"
 printf '%s\n' "$warmup_rc" > "$result/input_snapshot/ollama_warmup_returncode.txt"
 
-"$python_bin" - "$prepared/cases.json" <<'PY' > "$PBSWRAP_WORK/case_keys.txt"
+"$python_bin" - "$prepared/cases.json" "$GEN_KEYS" <<'PY' > "$PBSWRAP_WORK/case_keys.txt"
 import json, pathlib, sys
-for item in json.loads(pathlib.Path(sys.argv[1]).read_text()): print(item["key"])
+cases = json.loads(pathlib.Path(sys.argv[1]).read_text())
+available = [item["key"] for item in cases]
+requested = [value for value in sys.argv[2].split(",") if value]
+unknown = sorted(set(requested) - set(available))
+if unknown:
+    raise SystemExit(f"unknown GEN_KEYS: {unknown}")
+for key in requested or available:
+    print(key)
 PY
+cp "$PBSWRAP_WORK/case_keys.txt" "$result/input_snapshot/regenerated_keys.txt"
 generation_failures=0
 while IFS= read -r key; do
     echo "--- generate $GEN_LANGUAGE $GEN_FAMILY $key ---"
@@ -356,7 +378,7 @@ evaluation_rc=${PIPESTATUS[0]}
 set -e
 
 generated_count="$(find "$result/generation/models" -type f -name '*.aspen' | wc -l)"
-expected_count="$(wc -l < "$PBSWRAP_WORK/case_keys.txt")"
+expected_count="$("$python_bin" -c 'import json,sys; print(len(json.load(open(sys.argv[1]))))' "$prepared/cases.json")"
 "$python_bin" - "$result" "$repo_commit" "$PBS_JOBID" "$GEN_LANGUAGE" \
     "$GEN_FAMILY" "$generated_count" "$expected_count" "$generation_failures" \
     "$evaluation_rc" "$job_started" <<'PY'
