@@ -130,6 +130,7 @@ def main() -> int:
     parser.add_argument("--machine", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--uv", required=True)
+    parser.add_argument("--baseline-summary", type=Path)
     args = parser.parse_args()
 
     genaspen = args.genaspen.resolve()
@@ -247,14 +248,48 @@ def main() -> int:
     write_csv(output / "predictions/predictions.csv", predictions)
     write_csv(output / "evaluation/per_size.csv", comparisons)
     write_csv(output / "evaluation/mape_summary.csv", summary)
+    kernel_rows = [row for row in summary if row["kernel"] != "all"]
+    balance = []
+    for metric in ("runtime", "power", "energy"):
+        worst = max(kernel_rows, key=lambda row: row[f"{metric}_mape_percent"])
+        overall = next(row for row in summary if row["kernel"] == "all")
+        balance.append({
+            "metric": metric,
+            "overall_mape_percent": overall[f"{metric}_mape_percent"],
+            "max_kernel_mape_percent": worst[f"{metric}_mape_percent"],
+            "worst_kernel": worst["kernel"],
+        })
+    write_csv(output / "evaluation/balance_summary.csv", balance)
+    if args.baseline_summary:
+        with args.baseline_summary.open(newline="", encoding="utf-8") as stream:
+            baseline_rows = {
+                row["kernel"]: row for row in csv.DictReader(stream)
+            }
+        comparison = []
+        for current in summary:
+            old = baseline_rows[current["kernel"]]
+            item = {"kernel": current["kernel"], "points": current["points"]}
+            for metric in ("runtime", "power", "energy"):
+                before = float(old[f"{metric}_mape_percent"])
+                after = float(current[f"{metric}_mape_percent"])
+                item[f"baseline_{metric}_mape_percent"] = before
+                item[f"calibrated_{metric}_mape_percent"] = after
+                item[f"change_{metric}_mape_points"] = after - before
+            comparison.append(item)
+        write_csv(output / "evaluation/baseline_vs_calibrated.csv", comparison)
     write_csv(output / "static_audit/per_model.csv", static_rows)
     write_csv(output / "static_audit/summary.csv", static_summary)
     write_csv(output / "timings/prediction_commands.csv", timings)
     (output / "evaluation/summary.json").write_text(
-        json.dumps({"performance": summary, "static": static_summary}, indent=2) + "\n",
+        json.dumps({
+            "performance": summary, "balance": balance, "static": static_summary,
+        }, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(json.dumps({"status": "SUCCESS", "performance": summary, "static": static_summary}, indent=2))
+    print(json.dumps({
+        "status": "SUCCESS", "performance": summary,
+        "balance": balance, "static": static_summary,
+    }, indent=2))
     return 0
 
 
