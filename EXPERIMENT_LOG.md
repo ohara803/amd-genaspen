@@ -1941,3 +1941,28 @@ FLOP MAPE `0.395537%`、MOP MAPE `1.290403%`で、611ファイルのSHA-256は�
 - archive: `results/julia_type2_four_coefficient_54102.tar.gz`
 - archive SHA-256:
   `a8168df43c82c223c03679d4dda4630701f244a8f8422df4a0abd61fde7ece13`
+
+## 2026-12-11 XSBench：正しいapp model＋旧共通係数の凍結再予測
+
+- Sirius job: `54103.pbs`（`SUCCESS`、walltime 10分、実所要時間 8秒）
+- 実行コミット: `3f308feefe2d95f2bc9472e5b9869c086d2462a8`
+- app model: job 53759で再生成・検証したXSBenchモデルを無変更で使用（SHA-256 `0d922b69af0f08589d435cdd543ca3a0f90fd6391297ec718906408e9f5002af`、変更は問題サイズ `param n` の代入のみ）
+- runtime係数: job 53700の旧共通係数 `existing:hip:xscg` を凍結使用。XSBench向けType-6再学習なし
+- 実測値: job 53615の既存3点を再利用。新規GPU実測なし
+
+| Power係数 | Runtime MAPE | Power MAPE | Energy MAPE |
+| --- | ---: | ---: | ---: |
+| 旧共通 `hip:xscg` | 26.435684% | 11.907609% | 27.838406% |
+| XSBench専用4係数（比較用） | 26.435684% | 18.756318% | 12.251017% |
+
+Runtime APEは、N=`33,554,432`で`19.037603%`、N=`134,217,728`で`24.987619%`、N=`402,653,184`で`35.281829%`。静的モデル精度はFLOP MAPE `4.186162%`、MOP byte MAPE `0.000122%`。結果ファイルのSHA-256 manifestは全件一致。
+
+### 成果物
+
+- 結果: `results/xsbench_frozen_common_54103/`
+- MAPE: `results/xsbench_frozen_common_54103/evaluation/mape_summary.csv`
+- 問題サイズ別結果: `results/xsbench_frozen_common_54103/evaluation/target_predictions.csv`
+- provenance: `results/xsbench_frozen_common_54103/evaluation/model_provenance.json`
+- 実行ログ: `results/xsbench_frozen_common_54103/EXECUTION_LOG.md`
+- archive: `results/xsbench_frozen_common_54103.tar.gz`
+- archive SHA-256: `fd8cc8ae8b648b16edd032b60d00d1bdb0cd8fd43e7357bd2f58fe4bdbd2402f`
