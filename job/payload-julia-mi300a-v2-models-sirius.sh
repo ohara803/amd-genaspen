@@ -263,7 +263,8 @@ cp -a "$genaspen_work/examples/application_context" "$result/input_snapshot/"
 export PATH="$stage_root/bin:$ollama_source/bin:$PATH"
 export PYTHONPATH="$genaspen_work:$genaspen_work/src"
 export PYTHONDONTWRITEBYTECODE=1 UV_PYTHON_DOWNLOADS=never
-export OLLAMA_MODELS="$ollama_models" OLLAMA_HOST=127.0.0.1:11434
+ollama_port="$((12000 + job_number % 1000))"
+export OLLAMA_MODELS="$ollama_models" OLLAMA_HOST="127.0.0.1:$ollama_port"
 export OLLAMA_IGPU_ENABLE=1 OLLAMA_CONTEXT_LENGTH=32768 OLLAMA_KEEP_ALIVE=-1
 export NO_PROXY=localhost,127.0.0.1,::1 no_proxy=localhost,127.0.0.1,::1
 export GENASPEN_JLIR_DIR="$original_root/JLIR"
@@ -271,7 +272,7 @@ export GENASPEN_JLIR_DIR="$original_root/JLIR"
 ollama serve > "$result/logs/ollama.log" 2>&1 & ollama_pid=$!
 ready=0
 for _ in $(seq 1 90); do
-    if curl --noproxy '*' -fsS http://127.0.0.1:11434/api/version \
+    if curl --noproxy '*' -fsS "http://$OLLAMA_HOST/api/version" \
         > "$result/input_snapshot/ollama_version.json" 2>/dev/null; then ready=1; break; fi
     kill -0 "$ollama_pid" 2>/dev/null || exit 1
     sleep 2
