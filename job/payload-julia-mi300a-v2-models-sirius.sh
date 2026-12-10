@@ -17,6 +17,7 @@ uv_bin="$stage_root/bin/uv"
 python_dist="$stage_root/python"
 original_root="$PBSWRAP_DATA/$JULIA_STAGE_NAME/gh1_original"
 job_number="${PBS_JOBID%%.*}"
+ollama_port="$((12000 + job_number % 1000))"
 result="$PBSWRAP_WORK/julia_mi300a_v2_models_${MODEL_GROUP}_${job_number}"
 genaspen_work="$PBSWRAP_WORK/genaspen_work"
 summary="$PBSWRAP_WORK/summary"
@@ -167,6 +168,9 @@ sed -i "s#/home/k43012/20260630_genaspen/0_julia/julia_aspen#$genaspen_work/juli
     "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_julia.py"
 sed -i "s#/home/k43012/20260630_genaspen/0_julia/jlir_aspen#$genaspen_work/jlir_aspen#g" \
     "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_jlir+llm.py"
+sed -i "s#http://localhost:11434#http://127.0.0.1:$ollama_port#g" \
+    "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_julia.py" \
+    "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_jlir+llm.py"
 "$python_bin" "$repo_root/type0/instrument_genaspen.py" \
     --response-durations-only \
     "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_julia.py" || exit 1
@@ -263,7 +267,6 @@ cp -a "$genaspen_work/examples/application_context" "$result/input_snapshot/"
 export PATH="$stage_root/bin:$ollama_source/bin:$PATH"
 export PYTHONPATH="$genaspen_work:$genaspen_work/src"
 export PYTHONDONTWRITEBYTECODE=1 UV_PYTHON_DOWNLOADS=never
-ollama_port="$((12000 + job_number % 1000))"
 export OLLAMA_MODELS="$ollama_models" OLLAMA_HOST="127.0.0.1:$ollama_port"
 export OLLAMA_IGPU_ENABLE=1 OLLAMA_CONTEXT_LENGTH=32768 OLLAMA_KEEP_ALIVE=-1
 export NO_PROXY=localhost,127.0.0.1,::1 no_proxy=localhost,127.0.0.1,::1
