@@ -7,7 +7,7 @@ model softmax {
     kernel main {
         execute [n] {
             flops [3] as dp
-            loads [(2*sizeof_double)] from a as stride(0), vector
+            loads [(1*sizeof_double)] from a as stride(0), vector
             stores [(1*sizeof_double)] to b as stride(0), vector
         }
     }

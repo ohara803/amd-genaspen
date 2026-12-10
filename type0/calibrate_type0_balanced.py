@@ -43,7 +43,7 @@ PROFILES = {
     "axpy": (2.0, 16.0, 8.0),
     "copy": (0.0, 8.0, 8.0),
     "dot": (2.0, 16.0, 8.0),
-    "softmax": (3.0, 16.0, 8.0),
+    "softmax": (3.0, 8.0, 8.0),
     "gelu": (9.0, 8.0, 8.0),
     "relu": (0.0, 8.0, 8.0),
 }
@@ -481,9 +481,11 @@ def run_native_predictions(
             if not all(math.isclose(a, b, rel_tol=5e-6, abs_tol=1.0)
                        for a, b in zip(observed, expected)):
                 raise RuntimeError(f"static feature mismatch for {stem}: {observed} != {expected}")
-            runtime_direct = (values["loads"] + values["stores"]) / runtime[
-                "bandwidth_B_per_s"
-            ] * 1000.0
+            runtime_direct = (
+                (values["loads"] + values["stores"])
+                / runtime["bandwidth_B_per_s"]
+                + values["flops"] * runtime["flop_time_seconds_per_flop"]
+            ) * 1000.0
             runtime_s = values["runtime"] / 1000.0
             feature = np.asarray([
                 (n / 64.0) / runtime_s,

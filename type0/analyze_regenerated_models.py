@@ -29,7 +29,7 @@ NUMBER = r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?"
 
 # Counts are per logical element.  loads/stores are bytes, matching Aspen.
 SOURCE_PROFILES = {
-    "softmax": {"flops": 3.0, "loads": 16.0, "stores": 8.0},
+    "softmax": {"flops": 3.0, "loads": 8.0, "stores": 8.0},
     "gelu": {"flops": 8.0, "loads": 8.0, "stores": 8.0},
 }
 GELU_WITH_TRANSCENDENTAL = 9.0
@@ -88,8 +88,8 @@ def verify_source_assumptions(source_dir: Path) -> dict:
             "kernel": source_dir / "hip_kernels_only/softmax_kernel.hip",
             "benchmark": source_dir / "hip_kernels/softmax.hip",
             "required_kernel_fragments": (
-                "double max_val = a[0];",
                 "double ai = a[i];",
+                "double max_val = ai;",
                 "double sum = expf(ai - max_val);",
                 "sum /= sum;",
                 "b[i] = sum;",
@@ -99,7 +99,7 @@ def verify_source_assumptions(source_dir: Path) -> dict:
             ),
             "derivation": {
                 "flops_per_element": "subtract + expf-as-one + divide = 3",
-                "load_bytes_per_element": "a[0] + a[i] = 2 * sizeof(double) = 16",
+                "load_bytes_per_element": "a[i] = sizeof(double) = 8",
                 "store_bytes_per_element": "b[i] = sizeof(double) = 8",
             },
         },

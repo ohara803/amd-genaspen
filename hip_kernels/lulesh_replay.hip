@@ -242,6 +242,40 @@ void validate_sample(const Real_t* ptr) {
   CHECK_HIP(hipEventRecord(stop)); \
   CHECK_HIP(hipEventSynchronize(stop)); \
   power_sampler.stop(); \
+  float elapsed_ms_ = 0.0f; \
+  CHECK_HIP(hipEventElapsedTime(&elapsed_ms_, start, stop)); \
+  total_kernel_ms = elapsed_ms_; \
+} while (0)
+
+// GH1's restore_before_each_iteration mode reports kernel-only runtime while
+// its power trace covers the restore+kernel envelope.  The first loop obtains
+// kernel-only HIP-event time.  The second loop is the uninterrupted power run.
+#define TIME_LAUNCH_WITH_RESTORE(restore_call, kernel_call) do { \
+  for (int warmup_ = 0; warmup_ < 3; ++warmup_) { \
+    restore_call; \
+    kernel_call; \
+  } \
+  CHECK_HIP(hipGetLastError()); \
+  CHECK_HIP(hipDeviceSynchronize()); \
+  for (int iteration_ = 0; iteration_ < iterations; ++iteration_) { \
+    restore_call; \
+    CHECK_HIP(hipEventRecord(start)); \
+    kernel_call; \
+    CHECK_HIP(hipEventRecord(stop)); \
+    CHECK_HIP(hipEventSynchronize(stop)); \
+    float iteration_ms_ = 0.0f; \
+    CHECK_HIP(hipEventElapsedTime(&iteration_ms_, start, stop)); \
+    total_kernel_ms += iteration_ms_; \
+  } \
+  power_sampler.start(); \
+  for (int iteration_ = 0; iteration_ < iterations; ++iteration_) { \
+    restore_call; \
+    kernel_call; \
+  } \
+  CHECK_HIP(hipGetLastError()); \
+  CHECK_HIP(hipDeviceSynchronize()); \
+  power_sampler.stop(); \
+  power_interpretation = "ENVELOPE_INCLUDES_RESTORE"; \
 } while (0)
 
 int main(int argc, char** argv) {
@@ -276,6 +310,8 @@ int main(int argc, char** argv) {
   const dim3 plane_grid = grid_for(plane_count);
   const dim3 block(kThreads);
   Real_t* verified_output = nullptr;
+  double total_kernel_ms = 0.0;
+  const char* power_interpretation = "PURE_KERNEL";
   const std::string power_kernel_name = std::string("lulesh_") + kernel_name();
   Mi300aPowerSampler power_sampler(
       power_kernel_name.c_str(), static_cast<size_t>(side), iterations);
@@ -306,8 +342,13 @@ int main(int argc, char** argv) {
   TIME_LAUNCH(hipLaunchKernelGGL(acc_final_force, node_grid, block, 0, 0,
       fxe, fye, fze, fx, fy, fz, ne.starts, ne.corners, (Index_t)num_node));
 #else
-  TIME_LAUNCH(hipLaunchKernelGGL(collect_final_force, node_grid, block, 0, 0,
-      fxe, fye, fze, fx, fy, fz, ne.starts, ne.corners, (Index_t)num_node));
+  TIME_LAUNCH_WITH_RESTORE(
+      (hipMemsetAsync(fx, 0, num_node * sizeof(Real_t)),
+       hipMemsetAsync(fy, 0, num_node * sizeof(Real_t)),
+       hipMemsetAsync(fz, 0, num_node * sizeof(Real_t))),
+      hipLaunchKernelGGL(collect_final_force, node_grid, block, 0, 0,
+          fxe, fye, fze, fx, fy, fz, ne.starts, ne.corners,
+          (Index_t)num_node));
 #endif
   verified_output = fx;
 #elif REPLAY_ID == 3
@@ -353,9 +394,16 @@ int main(int argc, char** argv) {
   hipLaunchKernelGGL(init_symmetry, plane_grid, block, 0, 0, sz, plane_count, num_node);
   Real_t* xdd = real_array(num_node); Real_t* ydd = real_array(num_node);
   Real_t* zdd = real_array(num_node);
-  TIME_LAUNCH(hipLaunchKernelGGL(applyAccelerationBoundaryConditionsForNodes,
-      plane_grid, block, 0, 0, sx, sy, sz, xdd, ydd, zdd,
-      0, 0, 0, (Index_t)plane_count));
+  TIME_LAUNCH_WITH_RESTORE(
+      (hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
+                         xdd, num_node, Real_t(1.0)),
+       hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
+                         ydd, num_node, Real_t(1.0)),
+       hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
+                         zdd, num_node, Real_t(1.0))),
+      hipLaunchKernelGGL(applyAccelerationBoundaryConditionsForNodes,
+          plane_grid, block, 0, 0, sx, sy, sz, xdd, ydd, zdd,
+          0, 0, 0, (Index_t)plane_count));
   verified_output = xdd;
 #elif REPLAY_ID == 8
   Real_t* xd = real_array(num_node, Real_t(0.1));
@@ -364,17 +412,31 @@ int main(int argc, char** argv) {
   Real_t* xdd = real_array(num_node, Real_t(0.01));
   Real_t* ydd = real_array(num_node, Real_t(0.01));
   Real_t* zdd = real_array(num_node, Real_t(0.01));
-  TIME_LAUNCH(hipLaunchKernelGGL(calcVelocityForNodes, node_grid, block, 0, 0,
-      xd, yd, zd, xdd, ydd, zdd, Real_t(1.0e-4), Real_t(1.0e-20),
-      (Index_t)num_node));
+  TIME_LAUNCH_WITH_RESTORE(
+      (hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
+                         xd, num_node, Real_t(0.1)),
+       hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
+                         yd, num_node, Real_t(0.1)),
+       hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
+                         zd, num_node, Real_t(0.1))),
+      hipLaunchKernelGGL(calcVelocityForNodes, node_grid, block, 0, 0,
+          xd, yd, zd, xdd, ydd, zdd, Real_t(1.0e-4), Real_t(1.0e-20),
+          (Index_t)num_node));
   verified_output = xd;
 #elif REPLAY_ID == 9
   Real_t* x = real_array(num_node); Real_t* y = real_array(num_node);
   Real_t* z = real_array(num_node); Real_t* xd = real_array(num_node, Real_t(0.1));
   Real_t* yd = real_array(num_node, Real_t(0.1));
   Real_t* zd = real_array(num_node, Real_t(0.1));
-  TIME_LAUNCH(hipLaunchKernelGGL(calcPositionForNodes, node_grid, block, 0, 0,
-      x, y, z, xd, yd, zd, Real_t(1.0e-7), (Index_t)num_node));
+  TIME_LAUNCH_WITH_RESTORE(
+      (hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
+                         x, num_node, Real_t(1.0)),
+       hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
+                         y, num_node, Real_t(1.0)),
+       hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
+                         z, num_node, Real_t(1.0))),
+      hipLaunchKernelGGL(calcPositionForNodes, node_grid, block, 0, 0,
+          x, y, z, xd, yd, zd, Real_t(1.0e-7), (Index_t)num_node));
   verified_output = x;
 #elif REPLAY_ID == 10
   MeshArrays m = make_mesh(num_node, num_elem, side, true);
@@ -392,8 +454,18 @@ int main(int argc, char** argv) {
   Real_t* dzz = real_array(num_elem, Real_t(0.1));
   Real_t* vnew = real_array(num_elem); Real_t* vdov = real_array(num_elem, 0);
   int* error = device_alloc<int>(1); CHECK_HIP(hipMemset(error, 0xff, sizeof(int)));
-  TIME_LAUNCH(hipLaunchKernelGGL(calcStrainRates, elem_grid, block, 0, 0,
-      dxx, dyy, dzz, vnew, vdov, error, (Index_t)num_elem));
+  TIME_LAUNCH_WITH_RESTORE(
+      (hipLaunchKernelGGL(fill_real, elem_grid, block, 0, 0,
+                         dxx, num_elem, Real_t(0.3)),
+       hipLaunchKernelGGL(fill_real, elem_grid, block, 0, 0,
+                         dyy, num_elem, Real_t(0.2)),
+       hipLaunchKernelGGL(fill_real, elem_grid, block, 0, 0,
+                         dzz, num_elem, Real_t(0.1)),
+       hipLaunchKernelGGL(fill_real, elem_grid, block, 0, 0,
+                         vdov, num_elem, Real_t(0.0)),
+       hipMemsetAsync(error, 0xff, sizeof(int))),
+      hipLaunchKernelGGL(calcStrainRates, elem_grid, block, 0, 0,
+          dxx, dyy, dzz, vnew, vdov, error, (Index_t)num_elem));
   verified_output = vdov;
 #elif REPLAY_ID == 12
   MeshArrays m = make_mesh(num_node, num_elem, side, true);
@@ -407,11 +479,10 @@ int main(int argc, char** argv) {
   verified_output = dve;
 #endif
 
-  float elapsed_ms = 0;
-  CHECK_HIP(hipEventElapsedTime(&elapsed_ms, start, stop));
   validate_sample(verified_output);
-  const double total_s = elapsed_ms / 1000.0;
-  const double average_ms = elapsed_ms / iterations;
+  const double total_s = total_kernel_ms / 1000.0;
+  const double average_ms = total_kernel_ms / iterations;
+  std::printf("power_interpretation=%s\n", power_interpretation);
   std::printf("kernel,problem size,iterations,total kernel time [s],avg kernel time [ms],GFLOP/s,TFLOP/s\n");
   std::printf("%s,%d,%d,%.9f,%.9f,0,0\n", kernel_name(), side,
               iterations, total_s, average_ms);

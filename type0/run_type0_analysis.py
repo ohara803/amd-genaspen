@@ -306,23 +306,58 @@ def build_machine_model(base: str, runtime: dict, power: dict,
     )
     if count != 1:
         raise RuntimeError("unique 'param bw' was not found")
-    if "power_intercept_0" in updated or "power_warp_size" in updated:
-        raise RuntimeError("base MI300A model already contains Type0 power coefficients")
     values = dict(zip(POWER_COEFFICIENTS, power["coefficients"]))
+    parameter_values = {
+        "power_warp_size": wavefront_size,
+        "power_intercept_0": power["intercept"],
+        "power_warp_0": values["warp"],
+        "power_flop_0": values["flop"],
+        "power_load_0": values["load"],
+        "power_store_0": values["store"],
+    }
     block = "\n".join([
         "// Sirius MI300A Type0 calibration: axpy/copy/dot train rows only",
-        f"param power_warp_size = {wavefront_size}",
-        f"param power_intercept_0 = {power['intercept']:.17g}",
-        f"param power_warp_0 = {values['warp']:.17g}",
-        f"param power_flop_0 = {values['flop']:.17g}",
-        f"param power_load_0 = {values['load']:.17g}",
-        f"param power_store_0 = {values['store']:.17g}",
+        *(f"param {name} = {value:.17g}"
+          for name, value in parameter_values.items()),
     ])
     anchor = "socket amd_mi300a {"
     if updated.count(anchor) != 1:
         raise RuntimeError("unique MI300A socket anchor was not found")
-    updated = updated.replace(anchor, block + "\n\n" + anchor, 1)
-    return updated, block + "\n"
+    existing = [name for name in parameter_values
+                if re.search(rf"(?m)^param {name}\s*=", updated)]
+    if existing and len(existing) != len(parameter_values):
+        raise RuntimeError(
+            f"base MI300A model has incomplete Type0 power block: {existing}"
+        )
+    if existing:
+        for name, value in parameter_values.items():
+            updated, replaced = re.subn(
+                rf"(?m)^param {name}\s*=.*$",
+                f"param {name} = {value:.17g}", updated, count=1,
+            )
+            if replaced != 1:
+                raise RuntimeError(f"failed to replace {name}")
+    else:
+        updated = updated.replace(anchor, block + "\n\n" + anchor, 1)
+    flop_property = (
+        "  property type0_flop_seconds_per_flop "
+        f"[{runtime.get('flop_time_seconds_per_flop', 0.0):.17g}]"
+    )
+    memory_anchor = "memory mem {"
+    if updated.count(memory_anchor) != 1:
+        raise RuntimeError("unique MI300A memory anchor was not found")
+    if "property type0_flop_seconds_per_flop" in updated:
+        updated, replaced = re.subn(
+            r"(?m)^\s*property type0_flop_seconds_per_flop\s*\[.*$",
+            flop_property, updated, count=1,
+        )
+        if replaced != 1:
+            raise RuntimeError("failed to replace Type0 FLOP-time property")
+    else:
+        updated = updated.replace(
+            memory_anchor, memory_anchor + "\n" + flop_property, 1
+        )
+    return updated, block + "\n" + flop_property.strip() + "\n"
 
 
 def collect_generation_metrics(debug_root: Path, output_dir: Path) -> dict:
