@@ -21,6 +21,10 @@ Return exactly one JSON object with EVERY supplied ID and no extra keys:
 Each pair is [access_type,data_type]. No explanation or Markdown.
 Allowed access_type: stride(0), stride(1), stride(n), stride(sparse),
 stencil(1), stencil(2), stencil(3). Allowed data_type: vector, matrix.
+Before returning, validate each pair by exact string match against these lists:
+copy one access_type and one data_type verbatim, without synthesizing variants,
+numeric qualifiers, or multiple labels. Select stencil only when the supplied
+target contains at least two distinct neighboring load-index tuples.
 If source is insufficient, return null for that ID so validation requests a
 correction; do not invent a helper definition or substitute a default pattern.
 
