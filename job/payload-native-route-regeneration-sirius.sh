@@ -271,7 +271,7 @@ while IFS= read -r key; do
         --timing-jsonl "$result/timings/generation.jsonl" \
         --stdout "$stdout" --stderr "$stderr" --cwd "$genaspen_work" -- \
         "$uv_bin" run --no-sync "$generator" --ollama --kernel "$key" \
-        --config "examples/inputs_${key}_${GEN_LANGUAGE}.json"
+        --config "examples/inputs_${key}_${GEN_LANGUAGE}.json" </dev/null
     rc=$?
     set -e
     if [[ "$rc" -ne 0 ]]; then
