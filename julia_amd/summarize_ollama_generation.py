@@ -153,7 +153,8 @@ def main() -> int:
     write_csv(output / "generation_token_time_by_kernel.csv", stage_rows)
     summary = {
         "method": "julia",
-        "kernels": len(stage_rows),
+        "kernels": len({row["kernel"] for row in stage_rows}),
+        "generation_attempts": len(stage_rows),
         "llm_calls": len(call_rows),
         "prompt_tokens": sum(row["prompt_tokens"] for row in call_rows),
         "output_tokens": sum(row["output_tokens"] for row in call_rows),
@@ -161,8 +162,12 @@ def main() -> int:
         "llm_elapsed_seconds": sum(row["llm_elapsed_seconds"] for row in call_rows),
         "command_elapsed_seconds": sum(row["command_elapsed_seconds"] for row in stage_rows),
     }
+    payload = json.dumps(summary, indent=2) + "\n"
     (output / "generation_token_time_derived.json").write_text(
-        json.dumps(summary, indent=2) + "\n", encoding="utf-8"
+        payload, encoding="utf-8"
+    )
+    (output / "generation_token_time_summary.json").write_text(
+        payload, encoding="utf-8"
     )
     print(json.dumps(summary, indent=2))
     return 0

@@ -8,6 +8,7 @@ STAGE_NAME="pbswrap_stage_type0_20261125"
 SIX_MODEL_JOB=53982
 SIX_CALIBRATION_JOB=53990
 : "${REMAINING_MODEL_JOBS:?set REMAINING_MODEL_JOBS to colon-separated successful job IDs}"
+PARTIAL_MODEL_JOBS="${PARTIAL_MODEL_JOBS:-}"
 
 cd "$PBSWRAP_WORK"
 stage_root="$PBSWRAP_SRC/$STAGE_NAME"
@@ -48,7 +49,15 @@ check_success "$SIX_MODEL_JOB"
 check_success "$SIX_CALIBRATION_JOB"
 IFS=':' read -r -a model_jobs <<< "$REMAINING_MODEL_JOBS"
 [[ "${#model_jobs[@]}" -ge 1 ]] || { echo "empty model job list" >&2; exit 1; }
-for id in "${model_jobs[@]}"; do check_success "$id"; done
+IFS=':' read -r -a partial_model_jobs <<< "$PARTIAL_MODEL_JOBS"
+for id in "${model_jobs[@]}"; do
+    partial=0
+    for candidate in "${partial_model_jobs[@]}"; do
+        [[ -n "$candidate" && "$candidate" == "$id" ]] && partial=1
+    done
+    [[ "$partial" == 1 ]] && continue
+    check_success "$id"
+done
 
 git clone --depth 1 --branch main --single-branch "$REPO_URL" repo
 repo_root="$PBSWRAP_WORK/repo"
@@ -69,7 +78,8 @@ cp "$six_root/input_snapshot/combined_measurements.csv" "$result/input_snapshot/
 cp "$calibration_root/machine_model/amd_mi300a.general6_balanced.aspen" \
     "$result/input_snapshot/amd_mi300a.before_remaining_calibration.aspen"
 
-printf 'job_id\tgroup\tkernels\n' > "$result/input_snapshot/model_jobs.tsv"
+printf 'job_id\tgroup\tjob_status\tmodel_files\tkernels\n' \
+    > "$result/input_snapshot/model_jobs.tsv"
 for id in "${model_jobs[@]}"; do
     archives=("$PBSWRAP_DATA/runs/${id}.pbs/work/summary/"julia_mi300a_v2_models_*_${id}.tar.gz)
     [[ "${#archives[@]}" -eq 1 && -s "${archives[0]}" ]] || {
@@ -81,8 +91,13 @@ for id in "${model_jobs[@]}"; do
     source="$model_stage/$directory"
     group="${directory%_${id}}"
     group="${group#julia_mi300a_v2_models_}"
+    job_status="$(tr -d '\r\n' < \
+        "$PBSWRAP_DATA/runs/${id}.pbs/work/summary/JOB_STATUS.txt")"
+    model_files="$(find "$source/models/julia" -maxdepth 1 -type f \
+        -name '*.aspen' | wc -l)"
     kernels="$(paste -sd: "$source/input_snapshot/kernels.txt")"
-    printf '%s\t%s\t%s\n' "$id" "$group" "$kernels" \
+    printf '%s\t%s\t%s\t%s\t%s\n' \
+        "$id" "$group" "$job_status" "$model_files" "$kernels" \
         >> "$result/input_snapshot/model_jobs.tsv"
     cp -a "$source/models/julia/." "$result/models/julia/"
     mkdir -p "$result/generation/${id}_${group}"
