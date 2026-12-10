@@ -253,15 +253,16 @@ for key in kernels:
     json.dumps(generic_julia, indent=2) + "\n")
 (out / "mi300a_v2_generic_jlir.json").write_text(
     json.dumps(generic_jlir, indent=2) + "\n")
-(out / "inputs_mi300a_v2_context_julia.json").write_text(
+(out / "inputs_lulesh_julia.json").write_text(
     json.dumps(context_julia, indent=2) + "\n")
-(out / "inputs_mi300a_v2_context_jlir.json").write_text(
+(out / "inputs_lulesh_jlir.json").write_text(
     json.dumps(context_jlir, indent=2) + "\n")
 context_dir = out / "application_context"
 context_dir.mkdir(parents=True, exist_ok=True)
 shutil.copy2(context_source, context_dir / "mi300a_v2_context.json")
 PY
 cp "$genaspen_work/examples/"*mi300a_v2*.json "$result/input_snapshot/"
+cp "$genaspen_work/examples/"inputs_lulesh*.json "$result/input_snapshot/"
 cp -a "$genaspen_work/examples/application_context" "$result/input_snapshot/"
 
 export PATH="$stage_root/bin:$ollama_source/bin:$PATH"
@@ -287,8 +288,8 @@ for kernel in "${kernels[@]}"; do
         julia_config=examples/mi300a_v2_generic_julia.json
         jlir_config=examples/mi300a_v2_generic_jlir.json
     else
-        julia_config=examples/inputs_mi300a_v2_context_julia.json
-        jlir_config=examples/inputs_mi300a_v2_context_jlir.json
+        julia_config=examples/inputs_lulesh_julia.json
+        jlir_config=examples/inputs_lulesh_jlir.json
     fi
     if [[ "$run_julia" == 1 ]]; then
         "$python_bin" "$repo_root/type0/run_logged_command.py" \
