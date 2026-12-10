@@ -39,7 +39,7 @@ trap cleanup EXIT
 
 for required in "$genaspen_source" "$ollama_source/bin/ollama" \
     "$ollama_models" "$uv_bin" "$python_dist/bin/python3.13" \
-    "$original_root/julia_kernel_only" "$original_root/JLIR"; do
+    "$original_root/julia_kernel_only"; do
     [[ -e "$required" ]] || { echo "missing input: $required" >&2; exit 1; }
 done
 
@@ -64,6 +64,10 @@ run_jlir=0
 if [[ "$run_julia" == 0 && "$run_jlir" == 0 ]]; then
     echo "MODEL_METHODS must select julia and/or jlir_llm" >&2
     exit 2
+fi
+if [[ "$run_jlir" == 1 && ! -d "$original_root/JLIR" ]]; then
+    echo "missing JLIR input: $original_root/JLIR" >&2
+    exit 1
 fi
 printf '%s\n' "${MODEL_METHODS:-julia,jlir_llm}" \
     > "$result/input_snapshot/model_methods.txt"
@@ -111,22 +115,21 @@ import pathlib, re, sys
 
 root = pathlib.Path(sys.argv[1])
 prompts = sorted(root.glob("*.md"))
-target_identities = (
-    "axpy", "copy", "dot", "gemv", "syr", "trmv", "gemm", "symm",
-    "trmm", "softmax", "gelu", "relu", "laplace", "spmv", "spmm",
-    "lulesh", "fill_sig", "integrateStress", "hgc", "fb",
-    "applyAccelerationBoundaryConditionsForNodes", "calcVelocityForNodes",
-    "calcPositionForNodes", "calcKinematicsForElems",
-    "calcMonotonicQGradientsForElems",
+target_identities = "axpy|copy|dot|gemv|syr|trmv|gemm|symm|trmm|softmax|gelu|relu|laplace|spmv|spmm"
+identity_patterns = (
+    rf'"kernel_name"\s*:\s*"(?:{target_identities})"',
+    rf'\b(?:void|function|model)\s+(?:{target_identities})(?:_kernel)?!?\b',
 )
 violations = []
 for path in prompts:
     text = path.read_text(encoding="utf-8")
-    for identity in target_identities:
-        if re.search(rf"(?<![A-Za-z0-9_]){re.escape(identity)}(?![A-Za-z0-9_])", text):
-            violations.append(f"{path.name}:{identity}")
+    for pattern in identity_patterns:
+        if re.search(pattern, text, flags=re.IGNORECASE):
+            violations.append(f"{path.name}:target-specific-example")
     if "1024" in text:
         violations.append(f"{path.name}:fixed-loop-example")
+    if re.search(r"Expected FLOPs?\s*:", text, flags=re.IGNORECASE):
+        violations.append(f"{path.name}:reference-total")
 if violations:
     raise SystemExit("non-general prompt content: " + ", ".join(violations))
 PY
@@ -154,8 +157,9 @@ for prompt in json_ir_kernel_rules_julia.md \
     cp "$instruction_root/$prompt" "$genaspen_work/src/prompts/$prompt"
 done
 cp "$instruction_root/application_context.json" "$result/input_snapshot/"
-if ! grep -q "MI300A v2" "$genaspen_work/src/prompts/json_ir_kernel_rules_julia_lulesh.md"; then
-    echo "MI300A v2 instruction was not installed" >&2
+if ! grep -q "Source-derived checks for AMD/HIP targets" \
+    "$genaspen_work/src/prompts/json_ir_kernel_rules_julia.md"; then
+    echo "AMD/HIP source-derived instruction was not installed" >&2
     exit 1
 fi
 sed -i "s#/home/k43012/20260630_genaspen/0_julia/julia_aspen#$genaspen_work/julia_aspen#g" \
@@ -165,20 +169,24 @@ sed -i "s#/home/k43012/20260630_genaspen/0_julia/jlir_aspen#$genaspen_work/jlir_
 "$python_bin" "$repo_root/type0/instrument_genaspen.py" \
     --response-durations-only \
     "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_julia.py" || exit 1
-"$python_bin" "$repo_root/type0/instrument_genaspen.py" \
-    --response-durations-only \
-    "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_jlir+llm.py" || exit 1
+if [[ "$run_jlir" == 1 ]]; then
+    "$python_bin" "$repo_root/type0/instrument_genaspen.py" \
+        --response-durations-only \
+        "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_jlir+llm.py" || exit 1
+fi
 "$python_bin" "$repo_root/julia_amd/patch_general_symbol_normalization.py" \
     "$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_julia.py" || exit 1
 
 "$python_bin" - "$original_root" "$genaspen_work/examples" \
-    "$instruction_root/application_context.json" "${kernels[@]}" <<'PY'
+    "$instruction_root/application_context.json" "$run_jlir" "${kernels[@]}" <<'PY'
 import json, pathlib, shutil, sys
 root = pathlib.Path(sys.argv[1])
 out = pathlib.Path(sys.argv[2])
 context_source = pathlib.Path(sys.argv[3])
-kernels = sys.argv[4:]
+run_jlir = bool(int(sys.argv[4]))
+kernels = sys.argv[5:]
 max_n = {
+    "axpy": 759250125,
     "copy": 2147483648, "dot": 2147483648, "softmax": 2147483648,
     "gelu": 2147483648, "relu": 2147483648, "stencil_1d": 2147483648,
     "gemv": 14336, "syr": 14336, "trmv": 14336,
@@ -210,22 +218,27 @@ for key in kernels:
         julia_file = root / "julia_kernel_only" / f"{key}_kernel.jl"
         jlir_file = root / "JLIR" / f"{key}_kernel.jlir"
         n = max_n[key]
-    if not julia_file.is_file() or not jlir_file.is_file():
-        raise SystemExit(f"missing input for {key}: {julia_file} {jlir_file}")
+    if not julia_file.is_file():
+        raise SystemExit(f"missing Julia input for {key}: {julia_file}")
+    if run_jlir and not jlir_file.is_file():
+        raise SystemExit(f"missing JLIR input for {key}: {jlir_file}")
     common = {
         "device": "amd_mi300a",
         "metrics": ["flops", "loads", "stores", "runtime"],
         "n": n,
-        "execution_count": launch_extent[key],
     }
+    if key.startswith("lulesh_"):
+        common["execution_count"] = launch_extent[key]
     direct = {"kernel_file": str(julia_file), **common}
     lowered = {"kernel_file": str(jlir_file), "julia_file": str(julia_file), **common}
-    if key == "gelu":
+    if not key.startswith("lulesh_"):
         generic_julia[key] = direct
-        generic_jlir[key] = lowered
+        if run_jlir:
+            generic_jlir[key] = lowered
     else:
         context_julia[key] = direct
-        context_jlir[key] = lowered
+        if run_jlir:
+            context_jlir[key] = lowered
 
 (out / "mi300a_v2_generic_julia.json").write_text(
     json.dumps(generic_julia, indent=2) + "\n")
@@ -261,7 +274,7 @@ done
 [[ "$ready" == 1 ]] || { echo "Ollama startup timeout" >&2; exit 1; }
 
 for kernel in "${kernels[@]}"; do
-    if [[ "$kernel" == gelu ]]; then
+    if [[ "$kernel" != lulesh_* ]]; then
         julia_config=examples/mi300a_v2_generic_julia.json
         jlir_config=examples/mi300a_v2_generic_jlir.json
     else

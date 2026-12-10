@@ -55,7 +55,8 @@ Apply these classification rules in order:
 
 Classify data_type separately: one logical dimension is vector; multiple logical
 dimensions are matrix, including flattened layouts. Indirection does not erase
-dimensions: x[col[i]] is vector, x[(col[i]-1)*1024+j] is matrix. A 3-D field is
+dimensions: x[col[i]] is vector, x[(col[i]-1)*inner_width+j] is matrix when
+`inner_width` is the source-declared second dimension. A 3-D field is
 also matrix in this IR. Application context can clarify layout, but array length
 alone (for example n*n*n mesh nodes) does not make linear node indexing matrix.
 
@@ -63,3 +64,6 @@ The existing IR stores one aggregate label per scope/array, shared by its reads
 and writes. When a target contains mixed patterns, preserve that convention:
 sparse > stencil (highest dimension) > stride(n) > stride(1) > stride(0).
 Do not propagate a classification to other IDs just because the array is shared.
+
+MI300A/ROCm does not change these source-level classifications. Return only the
+requested access pattern and data shape; do not add FLOP, load/store, or byte counts.

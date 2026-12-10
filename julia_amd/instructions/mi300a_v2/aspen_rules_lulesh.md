@@ -192,7 +192,7 @@ iterate [K] {
 
 ```json
 {
-   "kernel_name": "axpy",
+   "kernel_name": "elementwise_update_example",
    "cuda_logical_threads": "n",
    "arrays": ["x", "y"],
    "execute_blocks": [
@@ -222,7 +222,7 @@ iterate [K] {
 **Output ASPEN DSL:**
 
 ```
-model axpy {
+model elementwise_update_example {
    param sizeof_double = 8
    param n = $SIZE
    param cuda_logical_threads = n
@@ -331,6 +331,13 @@ For each object in the `execute_blocks` array:
 8. **Optional helpers:** Only when `helpers` is present, generate additional helper kernels and defined calls; otherwise preserve the original single-main-kernel format.
 9. **Call syntax:** Use `call FunctionName` (without parentheses) inside `map` or `iterate`, never inside `execute`.
 
+## AMD/HIP portability checks
+
+- MI300A/ROCm changes machine parameters, not JSON-IR operation counts. Copy source-derived counts and execution domains without architecture-specific rescaling.
+- Use element widths from JSON or application context. Preserve distinct floating-point and integer widths; never infer a width from a kernel or array name.
+- Preserve read-modify-write operations as both a load and a store when they are present in JSON.
+- Sanitize only syntax that ASPEN cannot parse, such as a trailing Julia `!` in an identifier. Do not change model semantics while sanitizing names.
+
 ## Quick Reference Template
 
 ```
@@ -350,26 +357,26 @@ model <kernel_name> {
 }
 ```
 
-## Optional Device Function Example (LULESH hgc)
+## Optional Device Function Example
 
 Use this form **only** when the JSON has a nonempty `helpers` array. The example below shows the control structure; the actual output must also include the original global data declarations, loads, and stores:
 
 ```aspen
-model hgc {
+model helper_call_example {
     param sizeof_double = 8
     param n = $SIZE
     param cuda_logical_threads = n
     data x as Array(n, sizeof_double)
 
-    kernel VoluDer {
+    kernel LocalWork {
         execute [1] {
-            flops [72] as dp
+            flops [7] as dp
         }
     }
 
-    kernel CalcElemVolumeDerivative {
-        iterate [8] {
-            call VoluDer
+    kernel OuterHelper {
+        iterate [5] {
+            call LocalWork
         }
     }
 
@@ -379,7 +386,7 @@ model hgc {
         }
 
         map [n] {
-            call CalcElemVolumeDerivative
+            call OuterHelper
         }
 
         execute [n] {
@@ -389,7 +396,7 @@ model hgc {
 }
 ```
 
-For a complete model, declare `x` and all other arrays before the kernels and preserve their actual loads/stores. The example is about function structure only. Expected FLOPs: `577*n`, or `36,928,000,000` when `n = 64,000,000`.
+For a complete model, declare `x` and all other arrays before the kernels and preserve their actual loads/stores. The example illustrates function structure only; derive all counts from the supplied JSON rather than from this example.
 
 For ordinary kernels **without** `helpers`, use the original Quick Reference Template above with **only** `kernel main`.
 

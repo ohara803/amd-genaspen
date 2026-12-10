@@ -142,7 +142,7 @@ call FunctionName()
 
 ```json
 {
-    "kernel_name": "axpy",
+    "kernel_name": "elementwise_update_example",
     "cuda_logical_threads": "n",
     "arrays": ["x", "y"],
     "execute_blocks": [
@@ -172,7 +172,7 @@ call FunctionName()
 **Output ASPEN DSL:**
 
 ```
-model axpy {
+model elementwise_update_example {
     param sizeof_double = 8
     param n = $SIZE
     param cuda_logical_threads = n
@@ -273,6 +273,13 @@ For each object in the `execute_blocks` array:
    - Only write stores line if `stores` > 0
 6. **Exact copying:** Copy `cuda_logical_threads`, `execution_count`, `access_type`, and `data_type` exactly as they appear in JSON
 7. **Execute-block preservation:** Preserve every JSON execute block separately; do not merge blocks or multiply per-execution counts by `execution_count` again
+
+## AMD/HIP portability checks
+
+- MI300A/ROCm changes machine parameters, not JSON-IR operation counts. Copy source-derived counts and execution domains without architecture-specific rescaling.
+- Use an element width supplied by JSON or application context when available. Otherwise keep the documented default; never infer a width from a kernel or array name.
+- Preserve read-modify-write operations as both a load and a store when they are present in JSON.
+- Sanitize only syntax that ASPEN cannot parse, such as a trailing Julia `!` in an identifier. Do not change model semantics while sanitizing names.
 
 ## Quick Reference Template
 

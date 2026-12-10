@@ -64,24 +64,7 @@ You are an agent whose job is to describe the kernel characteristics of CUDA or 
   - Never substitute a numeric loop bound with the problem-size variable `n`, an element size, or an unrelated constant.
   - Multiply the logical CUDA thread count by the exact sequential loop iteration count.
   - Do not include sequential loop iterations in `cuda_logical_threads`.
-
-  Example:
-  `const NUM_VECS = 1024`
-  `if i <= nnz`
-  `    for j in 1:NUM_VECS`
-  `        ...`
-  `    end`
-  `end`
-
-  Correct:
-  - `"cuda_logical_threads": "n"`
-  - `"execution_count": "n*1024"`
-
-  Incorrect:
-  - `"execution_count": "n*n"`
-  - `"execution_count": "n*8"`
-  - `"execution_count": "n*NUM_VECS"`
-  - `"cuda_logical_threads": "n*1024"`
+  - Use only values present in the source or supplied application context. Never infer a fixed loop bound from the kernel name, benchmark identity, or a reference answer.
 
 ### 2.3 Special Patterns
 - **Triangular loop:** Use the exact count `"execution_count": "n*(n+1)/2"` when the loop bounds are known.
@@ -109,7 +92,7 @@ This value is the number of independent CUDA threads responsible for logical out
 
 Determine the expression from indices derived from `blockIdx` and `threadIdx`, together with their boundary conditions. Do not infer it from the kernel name or FLOP complexity. For the current ASPEN interface, normalize the problem-size symbol to `n`.
 
-For example, GEMM has `execution_count = n*n*n` because each thread contains a sequential `k` loop, but `cuda_logical_threads = n*n` because the independent CUDA-thread coordinates are only `(i, j)`.
+For example, a kernel with two independent GPU coordinates and one sequential loop of length `n` has `execution_count = n*n*n` but `cuda_logical_threads = n*n`.
 
 
 ### 2.6 Problem-Size Symbol Normalization
@@ -122,15 +105,15 @@ NEVER replace numeric literals or compile-time constants with `n`.
 
 Preserve fixed loop bounds exactly, including literals and compile-time constants whose values are provided in the source code.
 
-Resolve named compile-time constants to numeric literals before emitting JSON expressions. Do not leave names such as `NUM_VECS` in `execution_count`.
+Resolve named compile-time constants to numeric literals before emitting JSON expressions. Do not leave unresolved constant names in `execution_count`.
 
 Examples:
 - `nnz` -> `n`
 - `N` -> `n`
-- `for j in 1:1024` -> loop count `1024`
-- `const NUM_VECS = 1024` -> loop count `1024`
-- `for j in 1:NUM_VECS` -> loop count `1024`
-- `nnz * NUM_VECS` -> `n*1024`
+- `for j in 1:37` -> loop count `37`
+- `const INNER_WIDTH = 37` -> loop count `37`
+- `for j in 1:INNER_WIDTH` -> loop count `37`
+- `input_count * INNER_WIDTH` -> `n*37`
 - `nnz * nnz` -> `n*n`
 
 
@@ -234,6 +217,18 @@ Count each array access at the execution frequency of the source-code scope wher
 For stencil accesses, deduplicate repeated stencil offsets only when counting loads. This does not change the FLOP count. Classify a stencil destination store separately from its input loads.
 
 Expand Julia broadcast and `@.` as fused scalar work. Julia metadata such as `@inbounds`, `@simd`, `@threads`, `eachindex`, `axes`, `length`, `size`, type annotations, and `return` adds no computational work by itself.
+
+### 2.8 Source-derived checks for AMD/HIP targets
+
+The target GPU changes performance parameters, not the source-level operation semantics. Apply these checks without using a kernel name or expected aggregate total:
+
+- Derive logical GPU coordinates, active guards, and sequential loop trip counts independently. Put only independent GPU work in `cuda_logical_threads` and all repeated work in `execution_count`.
+- Keep operations that occur at different source scopes in separate execute blocks, especially an inner-loop accumulation followed by one output store.
+- Count the complete floating-point expression tree. A compound or atomic floating-point update includes the arithmetic operation and both a destination load and destination store.
+- Count array reads and writes at the scope where they occur. Reuse of a previously loaded local scalar is not another global load.
+- Infer vector/matrix shape and stride from the index expression and Julia column-major semantics, not from the array or kernel name.
+- Preserve source-declared element types. Integer index arrays and floating-point data arrays may have different byte widths; the MI300A target does not change them.
+- Resolve fixed bounds only from source declarations or supplied application context. If a value is absent, report the ambiguity instead of borrowing a benchmark-specific constant.
 
 
 ---
@@ -482,8 +477,8 @@ Apply these rules in order. Once a rule resolves the access, STOP and do not rec
 **Examples:**
 - `vec[col[i]]` → `vec` is `stride(sparse)`
 - `res[row[i]]` → `res` is `stride(sparse)`
-- `vec[(col[i] - 1) * num_vecs + j]` → `vec` is `stride(sparse)`
-- `res[(row[i] - 1) * num_vecs + j]` → `res` is `stride(sparse)`
+- `vec[(col[i] - 1) * inner_width + j]` → `vec` is `stride(sparse)`
+- `res[(row[i] - 1) * inner_width + j]` → `res` is `stride(sparse)`
 
 **Important distinction:**
 - `col[i]` itself is `stride(0)` when `i` is the CUDA thread index
@@ -526,15 +521,15 @@ array[index]
 A[i][j]                                  // matrix
 A[i*n + j]                               // matrix
 B[row*cols + col]                        // matrix
-vec[(col[i] - 1) * num_vecs + j]         // matrix
-res[(row[i] - 1) * num_vecs + j]         // matrix
+vec[(col[i] - 1) * inner_width + j]         // matrix
+res[(row[i] - 1) * inner_width + j]         // matrix
 ```
 
 **Important distinction:**
 - `vec[col[i]]` has one logical index -> `vector`
-- `vec[(col[i] - 1) * num_vecs + j]` has two logical indices flattened into one -> `matrix`
+- `vec[(col[i] - 1) * inner_width + j]` has two logical indices flattened into one -> `matrix`
 - `res[row[i]]` has one logical index -> `vector`
-- `res[(row[i] - 1) * num_vecs + j]` has two logical indices flattened into one -> `matrix`
+- `res[(row[i] - 1) * inner_width + j]` has two logical indices flattened into one -> `matrix`
 
 **Key principle:**
 Classify dimensionality from the logical indexing expression, not from the pointer declaration. A `double*` may represent either a vector or a flattened matrix.
@@ -730,7 +725,7 @@ __global__ void shared_fun(double a, double *x, double *y, int n) {
 ## Example 2: 
 **CUDA**: 
 ```
-__global__ void gemv(double* a, double* b, double* c, size_t n) {
+__global__ void row_accumulate_example(double* a, double* b, double* c, size_t n) {
     size_t i = blockIdx.x * blockDim.x + threadIdx.x;
     if (i < n) {
         double sum = 0.0;
@@ -744,7 +739,7 @@ __global__ void gemv(double* a, double* b, double* c, size_t n) {
 **JSON**:
 ```
 {
-"kernel_name": "gemv",
+"kernel_name": "row_accumulate_example",
 "cuda_logical_threads": "n",
 "arrays": ["a", "b", "c"],
 "execute_blocks": [
@@ -771,7 +766,7 @@ __global__ void gemv(double* a, double* b, double* c, size_t n) {
 ## Example 3: 
 **CUDA**:
 ```
-__global__ void gemm(double* a, double* b, double* c, size_t n) {
+__global__ void grid_accumulate_example(double* a, double* b, double* c, size_t n) {
     size_t i = blockIdx.x * blockDim.x + threadIdx.x;
     size_t j = blockIdx.y * blockDim.y + threadIdx.y;
     if (i < n && j < n) {
@@ -786,7 +781,7 @@ __global__ void gemm(double* a, double* b, double* c, size_t n) {
 **JSON**:
 ```
 {
-"kernel_name": "gemm",
+"kernel_name": "grid_accumulate_example",
 "cuda_logical_threads": "n*n",
 "arrays": ["a", "b", "c"],
 "execute_blocks": [
@@ -814,7 +809,7 @@ __global__ void gemm(double* a, double* b, double* c, size_t n) {
 
 **CUDA**:
 ```
-__global__ void stencil_3d(double* u, double* u_new, size_t n) {
+__global__ void neighbor_update_3d_example(double* u, double* u_new, size_t n) {
     size_t i = blockIdx.x * blockDim.x + threadIdx.x;
     size_t j = blockIdx.y * blockDim.y + threadIdx.y;
     size_t k = blockIdx.z * blockDim.z + threadIdx.z;
@@ -834,7 +829,7 @@ __global__ void stencil_3d(double* u, double* u_new, size_t n) {
 **JSON**:
 ```
 {
-"kernel_name": "stencil_3d",
+"kernel_name": "neighbor_update_3d_example",
 "cuda_logical_threads": "n*n*n",
 "arrays": ["u", "u_new"],
 "execute_blocks": [
@@ -864,7 +859,7 @@ __global__ void stencil_3d(double* u, double* u_new, size_t n) {
 **Julia**:
 
 ```julia
-function stencil_3d_kernel!(u, u_new, n)
+function neighbor_update_3d_example!(u, u_new, n)
     i = (blockIdx().x - 1) * blockDim().x + threadIdx().x + 1
     j = (blockIdx().y - 1) * blockDim().y + threadIdx().y + 1
     k = (blockIdx().z - 1) * blockDim().z + threadIdx().z + 1
@@ -885,7 +880,7 @@ end
 
 ```json
 {
-  "kernel_name": "stencil_3d_kernel",
+  "kernel_name": "neighbor_update_3d_example",
   "cuda_logical_threads": "n*n*n",
   "arrays": ["u", "u_new"],
   "execute_blocks": [
@@ -919,7 +914,7 @@ The boundary count is derived from the complete affine coordinate domain, not fr
 ## Example 5:
 **CUDA**:
 ```
-__global__ void spmv_coo(int* row, int* col, double* vals, int nnz, double* vec, double* res) {
+__global__ void indirect_update_example(int* row, int* col, double* vals, int nnz, double* vec, double* res) {
     size_t i = blockIdx.x * blockDim.x + threadIdx.x;
     if (i < nnz) {
     double tmp = vals[i] * vec[col[i] - 1];
@@ -930,7 +925,7 @@ __global__ void spmv_coo(int* row, int* col, double* vals, int nnz, double* vec,
 **JSON**:
 ```
 {
-"kernel_name": "spmv_coo",
+"kernel_name": "indirect_update_example",
 "cuda_logical_threads": "n",
 "arrays": ["row", "col", "vals", "vec", "res"],
 "execute_blocks": [
@@ -955,7 +950,7 @@ Apply the Section 2.7 row-wise mapping to this ordinary Julia loop structure. Ma
 **Julia**
 
 ```julia
-function syr_kernel!(a, b, n)
+function triangular_update_example!(a, b, n)
     for i in 1:n
         for j in 1:i
             a[(i-1)*n+j] += b[i]*b[j]
@@ -968,7 +963,7 @@ end
 
 ```json
 {
-  "kernel_name": "syr_kernel",
+  "kernel_name": "triangular_update_example",
   "cuda_logical_threads": "n",
   "arrays": ["a", "b"],
   "execute_blocks": [

@@ -58,3 +58,6 @@ One label is shared by reads/writes in each target. For mixed patterns use
 sparse > stencil (highest dimension) > stride(n) > stride(1) > stride(0).
 If a helper target has several global callers, combine their patterns by this
 same convention. Other target IDs remain independent.
+
+MI300A/ROCm does not change these source-level classifications. Return only the
+requested access pattern and data shape; do not add FLOP, load/store, or byte counts.
