@@ -81,7 +81,10 @@ julia --project=/home/k43012/jlir \
   -o OUTPUT.jlir \
   INPUT.jl
 
-Sirius uses the same options and ordering, with only archive/work paths substituted.
+Sirius keeps the same conversion options and ordering, with archive/work paths
+substituted. It additionally uses Julia's --compiled-modules=no loader option
+because the supplied archive intentionally contains no GH1 depot cache; this
+does not alter JLIR parsing or output options.
 EOF
 
 declare -A source_sha=(
@@ -121,6 +124,7 @@ for kernel in "${kernels[@]}"; do
 done
 
 export JULIA_DEPOT_PATH="$PBSWRAP_WORK/julia_depot"
+export JULIA_PKG_PRECOMPILE_AUTO=0
 mkdir -p "$JULIA_DEPOT_PATH"
 for kernel in "${kernels[@]}"; do
     source="$original_root/julia_kernel_only/${kernel}_kernel.jl"
@@ -131,7 +135,8 @@ for kernel in "${kernels[@]}"; do
         --stdout "$result/logs/generate_${kernel}.stdout.txt" \
         --stderr "$result/logs/generate_${kernel}.stderr.txt" \
         --cwd "$PBSWRAP_WORK" -- \
-        "$julia_stage/julia-1.12.7/bin/julia" --project="$jlir_root" \
+        "$julia_stage/julia-1.12.7/bin/julia" --compiled-modules=no \
+        --project="$jlir_root" \
         "$jlir_root/bin/jlir_opt.jl" --format jlir \
         -o "$generated" "$source"
     [[ -s "$generated" ]] || { echo "empty output for $kernel" >&2; exit 1; }
