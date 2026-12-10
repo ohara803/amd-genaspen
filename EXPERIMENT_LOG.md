@@ -1966,3 +1966,46 @@ Runtime APEは、N=`33,554,432`で`19.037603%`、N=`134,217,728`で`24.987619%`�
 - 実行ログ: `results/xsbench_frozen_common_54103/EXECUTION_LOG.md`
 - archive: `results/xsbench_frozen_common_54103.tar.gz`
 - archive SHA-256: `fd8cc8ae8b648b16edd032b60d00d1bdb0cd8fd43e7357bd2f58fe4bdbd2402f`
+
+## 2026-12-11 JLIR+LLM 3カーネル試行
+
+- Sirius job: `54104.pbs`（mcrp、walltime上限30分、`SUCCESS`）
+- 実行コミット: `78ab77b449e1d5e85f41065a9d8fdebab6e23998`
+- 対象: `axpy`、`gemv`、`gemm`
+- JLIR入力: GH1由来の正本をSiriusへ事前転送した
+  `julia_stage_20261209/gh1_original/JLIR/*_kernel.jlir`。ジョブ内でGH1記録値と
+  SHA-256を照合し、3件すべて一致した。Sirius上でのJLIR再生成は行っていない。
+- 変換: JLIRから実行回数・FLOP・load/store構造を決定論的に抽出し、LLMには
+  `julia_memory_access_rules.md`による一般的なメモリアクセス分類だけを依頼した。
+  ASPEN出力には一般的な`aspen_rules.md`を使用。カーネル固有の正解値は与えていない。
+- 比較条件: job `54102`のMI300A共有4係数machine modelをJulia直接版と
+  JLIR+LLM版へ共通適用し、方式別の再校正は行っていない。
+
+| method | kernel | 点数 | runtime MAPE | power MAPE | energy MAPE |
+|---|---|---:|---:|---:|---:|
+| Julia直接 | axpy | 4 | 11.108% | 1.796% | 10.086% |
+| Julia直接 | gemv | 3 | 2.737% | 5.118% | 7.716% |
+| Julia直接 | gemm | 3 | 4.603% | 4.866% | 9.735% |
+| Julia直接 | 全体 | 10 | 6.645% | 3.714% | 9.270% |
+| JLIR+LLM | axpy | 4 | 11.108% | 1.796% | 10.086% |
+| JLIR+LLM | gemv | 3 | 2.737% | 5.118% | 7.716% |
+| JLIR+LLM | gemm | 3 | 4.603% | 4.866% | 9.735% |
+| JLIR+LLM | 全体 | 10 | 6.645% | 3.714% | 9.270% |
+
+3カーネルとも、モデル名を正規化したJulia直接版とJLIR+LLM版のASPEN本文は
+SHA-256まで一致した。全10点の表示値に対するFLOP/load/store MAPEはそれぞれ
+`0.000066% / 0.000044% / 0.000055%`で、差は予測ツールの科学表記丸めによる。
+
+JLIR+LLMモデル生成は3試行・LLM 18 callで、prompt `18,147` token、output
+`4,701` token、合計`22,848` token。LLM処理時間は`59.667 s`、生成コマンドの
+合計経過時間は`374.573 s`。結果manifest 139件は全件SHA-256一致。
+
+### 成果物
+
+- 結果: `results/jlir_pilot_three_54104/`
+- MAPE: `results/jlir_pilot_three_54104/evaluation/mape_summary.csv`
+- モデル比較: `results/jlir_pilot_three_54104/evaluation/model_comparison.csv`
+- トークン・時間: `results/jlir_pilot_three_54104/generation_token_time_by_kernel.csv`
+- 実行ログ: `results/jlir_pilot_three_54104/logs/job.log`
+- archive: `results/jlir_pilot_three_54104.tar.gz`
+- archive SHA-256: `2a34cd9fdb8d017ed57ed415cd1f3514533c477c8fc9b8f7366678e63620825b`
