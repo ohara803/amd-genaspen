@@ -185,6 +185,7 @@ export PYTHONPATH="$genaspen_work:$genaspen_work/src"
 export PYTHONDONTWRITEBYTECODE=1 UV_PYTHON_DOWNLOADS=never
 export OLLAMA_MODELS="$ollama_models" OLLAMA_HOST="127.0.0.1:$ollama_port"
 export OLLAMA_IGPU_ENABLE=1 OLLAMA_CONTEXT_LENGTH=32768 OLLAMA_KEEP_ALIVE=-1
+export OLLAMA_LOAD_TIMEOUT=15m
 export NO_PROXY=localhost,127.0.0.1,::1 no_proxy=localhost,127.0.0.1,::1
 export GENASPEN_JLIR_DIR="$original_root/JLIR"
 
@@ -199,6 +200,15 @@ for _ in $(seq 1 90); do
     sleep 2
 done
 [[ "$ready" == 1 ]] || { echo "Ollama startup timeout" >&2; exit 1; }
+
+warmup_started="$(date +%s)"
+curl --noproxy '*' --max-time 900 -fsS "http://$OLLAMA_HOST/api/generate" \
+    -d '{"model":"gpt-oss:120b","prompt":"Reply only OK.","stream":false,"keep_alive":-1,"options":{"num_predict":1}}' \
+    > "$result/input_snapshot/ollama_warmup.json"
+printf '%s\n' "$(( $(date +%s) - warmup_started ))" \
+    > "$result/input_snapshot/ollama_warmup_seconds.txt"
+cp "$session/logs/ollama.log" "$result/input_snapshot/ollama_warmup.log"
+: > "$session/logs/ollama.log"
 
 for kernel in "${kernels[@]}"; do
     external="$kernel"
