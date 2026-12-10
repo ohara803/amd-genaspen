@@ -29,3 +29,7 @@ provide operation totals for any application.
    Never invent a FLOP, load, store, or Type total from an application name.
 9. Preserve the source-derived access traits in the final Aspen model.  Do not
    change a trait merely to select a desired downstream performance equation.
+10. Never serialize an empty Aspen `execute` block.  If a reachable helper has
+    no modeled FLOPs, global loads, global stores, or modeled child calls, omit
+    both that no-effect helper declaration and its no-effect call.  Do not add
+    dummy work merely to make an empty block parse.

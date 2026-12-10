@@ -72,7 +72,7 @@ def main() -> int:
     source = replace_once(
         source,
         "        for attempt in (1, 2):",
-        "        for attempt in (1, 2, 3, 4):",
+        "        for attempt in (1, 2, 3, 4, 5, 6):",
         "general JSON retry budget",
     )
     source = replace_once(

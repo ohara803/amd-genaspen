@@ -87,7 +87,7 @@ def patch_driver(path: Path) -> None:
         aspen_errors = []
         application_model = ""
         base_aspen_prompt = aspen_prompt
-        for aspen_attempt in (1, 2, 3):
+        for aspen_attempt in (1, 2, 3, 4, 5):
             attempt_prompt = base_aspen_prompt
             if aspen_errors:
                 attempt_prompt += (
