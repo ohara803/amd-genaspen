@@ -238,11 +238,16 @@ def static_counts(kernel: str, n: int) -> dict[str, float]:
     if kernel == "trmv":
         tri = d*(d+1)/2
         return {"threads": d, "flops": 2*tri, "loads": 16*tri, "stores": 8*d}
-    if kernel in {"gemm", "trmm"}:
+    if kernel == "gemm":
         return {"threads": d*d, "flops": 2*d**3, "loads": 16*d**3, "stores": 8*d*d}
     if kernel == "symm":
-        tri = d*d*(d+1)/2
-        return {"threads": d*d, "flops": 2*tri+d*d, "loads": 16*tri+8*d*d, "stores": 8*d*d}
+        return {"threads": d*d, "flops": 2*d**3, "loads": 16*d**3, "stores": 8*d*d}
+    if kernel == "trmm":
+        operations = d*d*(d+1)/2
+        return {
+            "threads": d*d, "flops": 2*operations,
+            "loads": 16*operations, "stores": 8*d*d,
+        }
     if kernel == "stencil_1d":
         interior = max(d-2, 0)
         return {"threads": d, "flops": 5*interior, "loads": 24*interior, "stores": 8*d}
@@ -301,11 +306,30 @@ def runtime_values(rows: list[dict], model: dict) -> np.ndarray:
                     seconds = elements*triangle*8/bw + n*8/bw
         elif access == 2:
             p = model["type2"]
-            if kernel in {"gemm", "trmm"}:
-                elements = (p["mm_xl1"]+p["mm_xln"])*n**3 + p["mm_xs"]*n*n
+            if kernel == "gemm":
+                stride1 = n**3
+                striden = n**3
+                extra_stream = 0.0
+            elif kernel == "trmm":
+                triangular = n*n*(n+1)/2
+                stride1 = triangular
+                striden = triangular
+                extra_stream = 0.0
             else:
-                tri_count = n*n*(n+1)/2
-                elements = (2*p["mm_xl1"]+p["mem_xstream"])*tri_count + p["mm_xs"]*n*n
+                lower = n*n*(n-1)/2
+                upper = n*n*(n+1)/2
+                stride1 = 2*lower + upper
+                striden = upper
+                # The first symmetric-matrix loop has two distinct stride-1
+                # load streams in the same execute block.  This is the native
+                # predictor's generic extra_stream_access bucket.
+                extra_stream = lower
+            elements = (
+                p["mm_xl1"]*stride1
+                + p["mm_xln"]*striden
+                + p["mm_xs"]*n*n
+                + p["mem_xstream"]*extra_stream
+            )
             seconds = elements*8/bw
         elif access == 3:
             interior = max(n-2, 0)
@@ -362,20 +386,21 @@ def fit_runtime(train: list[dict], bandwidth_bps: float) -> dict:
     def type2_objective(x):
         candidate = dict(model)
         candidate["type2"] = {
-            "mm_xl1": x[0]/2, "mm_xln": x[0]/2,
-            "mm_xs": x[1], "mem_xstream": 0.0,
+            "mm_xl1": x[0], "mm_xln": x[1],
+            "mm_xs": x[2], "mem_xstream": x[3],
         }
         return balanced_objective(type2, runtime_values(type2, candidate))
 
     fit2 = differential_evolution(
-        type2_objective, bounds=((0, 100), (0, 100_000)),
+        type2_objective,
+        bounds=((0, 100), (0, 100), (0, 100_000), (0, 100)),
         seed=804, tol=1e-11, polish=True, workers=1, updating="immediate",
     )
     if not fit2.success:
         raise RuntimeError(f"Type2 runtime fit failed: {fit2.message}")
     model["type2"] = {
-        "mm_xl1": float(fit2.x[0]/2), "mm_xln": float(fit2.x[0]/2),
-        "mm_xs": float(fit2.x[1]), "mem_xstream": 0.0,
+        "mm_xl1": float(fit2.x[0]), "mm_xln": float(fit2.x[1]),
+        "mm_xs": float(fit2.x[2]), "mem_xstream": float(fit2.x[3]),
         "objective": float(fit2.fun),
     }
 
