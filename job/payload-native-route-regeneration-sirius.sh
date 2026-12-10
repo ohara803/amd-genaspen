@@ -278,10 +278,10 @@ printf '%s\n' "$(( $(date +%s) - warmup_started ))" \
 printf '%s\n' "$warmup_rc" > "$result/input_snapshot/ollama_warmup_returncode.txt"
 
 "$python_bin" - "$prepared/cases.json" "$GEN_KEYS" <<'PY' > "$PBSWRAP_WORK/case_keys.txt"
-import json, pathlib, sys
+import json, pathlib, re, sys
 cases = json.loads(pathlib.Path(sys.argv[1]).read_text())
 available = [item["key"] for item in cases]
-requested = [value for value in sys.argv[2].split(",") if value]
+requested = [value for value in re.split(r"[:,]", sys.argv[2]) if value]
 unknown = sorted(set(requested) - set(available))
 if unknown:
     raise SystemExit(f"unknown GEN_KEYS: {unknown}")
