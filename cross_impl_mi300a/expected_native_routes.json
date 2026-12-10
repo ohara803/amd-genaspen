@@ -1,0 +1,74 @@
+{
+  "xsbench": {
+    "runtime_type": 6,
+    "power_type": 8,
+    "runtime_selection": "inferred from generated access semantics",
+    "power_selection": "explicit dedicated-model metadata, matching the GH1 prediction setup"
+  },
+  "cg_stencil_ap": {
+    "runtime_type": 3,
+    "power_type": 9,
+    "runtime_selection": "inferred from generated access semantics",
+    "power_selection": "explicit dedicated-model metadata, matching the GH1 prediction setup"
+  },
+  "cg_dot_partial": {
+    "runtime_type": 0,
+    "power_type": 9,
+    "runtime_selection": "inferred from generated access semantics",
+    "power_selection": "explicit dedicated-model metadata, matching the GH1 prediction setup"
+  },
+  "cg_reduce_partial": {
+    "runtime_type": 0,
+    "power_type": 9,
+    "runtime_selection": "inferred from generated access semantics",
+    "power_selection": "explicit dedicated-model metadata, matching the GH1 prediction setup"
+  },
+  "cg_update_x_r_z": {
+    "runtime_type": 0,
+    "power_type": 9,
+    "runtime_selection": "inferred from generated access semantics",
+    "power_selection": "explicit dedicated-model metadata, matching the GH1 prediction setup"
+  },
+  "cg_update_p": {
+    "runtime_type": 0,
+    "power_type": 9,
+    "runtime_selection": "inferred from generated access semantics",
+    "power_selection": "explicit dedicated-model metadata, matching the GH1 prediction setup"
+  },
+  "fmo_gmat_clr": {
+    "runtime_type": 8,
+    "power_type": 10,
+    "runtime_selection": "explicit OpenFMO metadata, matching the GH1 prediction setup",
+    "power_selection": "explicit OpenFMO metadata, matching the GH1 prediction setup"
+  },
+  "fmo_direct": {
+    "runtime_type": 8,
+    "power_type": 10,
+    "runtime_selection": "explicit OpenFMO metadata, matching the GH1 prediction setup",
+    "power_selection": "explicit OpenFMO metadata, matching the GH1 prediction setup"
+  },
+  "fmo_gmat_add": {
+    "runtime_type": 8,
+    "power_type": 10,
+    "runtime_selection": "explicit OpenFMO metadata, matching the GH1 prediction setup",
+    "power_selection": "explicit OpenFMO metadata, matching the GH1 prediction setup"
+  },
+  "fmo_ifc_clear": {
+    "runtime_type": 8,
+    "power_type": 10,
+    "runtime_selection": "explicit OpenFMO metadata, matching the GH1 prediction setup",
+    "power_selection": "explicit OpenFMO metadata, matching the GH1 prediction setup"
+  },
+  "fmo_ifc": {
+    "runtime_type": 8,
+    "power_type": 10,
+    "runtime_selection": "explicit OpenFMO metadata, matching the GH1 prediction setup",
+    "power_selection": "explicit OpenFMO metadata, matching the GH1 prediction setup"
+  },
+  "fmo_ifc_psum": {
+    "runtime_type": 8,
+    "power_type": 10,
+    "runtime_selection": "explicit OpenFMO metadata, matching the GH1 prediction setup",
+    "power_selection": "explicit OpenFMO metadata, matching the GH1 prediction setup"
+  }
+}

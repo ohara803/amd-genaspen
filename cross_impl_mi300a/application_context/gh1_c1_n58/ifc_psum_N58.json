@@ -1,0 +1,236 @@
+{
+  "array_layouts": [
+    {
+      "role": "quartet worklist indices",
+      "names": [
+        "ijcs",
+        "klcs",
+        "w_ijcs",
+        "w_klcs"
+      ],
+      "length": "1464616",
+      "element_type": "Int_t"
+    },
+    {
+      "role": "shell-pair primitive offsets",
+      "names": [
+        "csp_leading_ps_pair",
+        "csp_leading_ps_pair_frg",
+        "csp_leading_ps_pair_mon",
+        "d_csp_leading_ps_pair",
+        "d_csp_leading_ps_pair_frg",
+        "d_csp_leading_ps_pair_mon"
+      ],
+      "length": "1712",
+      "element_type": "Int_t"
+    },
+    {
+      "role": "contracted shell-pair shell indices",
+      "names": [
+        "csp_ics",
+        "csp_jcs",
+        "csp_ics_frg",
+        "csp_jcs_frg",
+        "csp_ics_mon",
+        "csp_jcs_mon",
+        "d_csp_ics",
+        "d_csp_jcs",
+        "d_csp_ics_frg",
+        "d_csp_jcs_frg",
+        "d_csp_ics_mon",
+        "d_csp_jcs_mon"
+      ],
+      "length": "1711",
+      "element_type": "Int_t"
+    },
+    {
+      "role": "shell-to-atom indices",
+      "names": [
+        "shel_atm",
+        "shel_atm_frg",
+        "shel_atm_mon",
+        "d_shel_atm",
+        "d_shel_atm_frg",
+        "d_shel_atm_mon"
+      ],
+      "length": "58",
+      "element_type": "Int_t"
+    },
+    {
+      "role": "shell-to-AO indices (no terminal entry in current caller)",
+      "names": [
+        "shel_ini",
+        "shel_ini_frg",
+        "shel_ini_mon",
+        "d_shel_ini",
+        "d_shel_ini_frg",
+        "d_shel_ini_mon"
+      ],
+      "length": "58",
+      "element_type": "Int_t"
+    },
+    {
+      "role": "atomic coordinates",
+      "names": [
+        "atom_x",
+        "atom_y",
+        "atom_z",
+        "atom_x_frg",
+        "atom_y_frg",
+        "atom_z_frg",
+        "atom_x_mon",
+        "atom_y_mon",
+        "atom_z_mon",
+        "d_atom_x",
+        "d_atom_y",
+        "d_atom_z",
+        "d_atom_x_frg",
+        "d_atom_y_frg",
+        "d_atom_z_frg",
+        "d_atom_x_mon",
+        "d_atom_y_mon",
+        "d_atom_z_mon"
+      ],
+      "length": "58",
+      "element_type": "Real_t"
+    },
+    {
+      "role": "primitive-pair parameters",
+      "names": [
+        "psp_zeta",
+        "psp_dkps",
+        "psp_xiza",
+        "psp_zeta_frg",
+        "psp_dkps_frg",
+        "psp_xiza_frg",
+        "psp_zeta_mon",
+        "psp_dkps_mon",
+        "psp_xiza_mon",
+        "d_psp_zeta",
+        "d_psp_dkps",
+        "d_psp_xiza",
+        "d_psp_zeta_frg",
+        "d_psp_dkps_frg",
+        "d_psp_xiza_frg",
+        "d_psp_zeta_mon",
+        "d_psp_dkps_mon",
+        "d_psp_xiza_mon"
+      ],
+      "length": "15399",
+      "element_type": "Real_t"
+    },
+    {
+      "role": "Boys interpolation table",
+      "names": [
+        "fmt_table",
+        "d_fmt_table"
+      ],
+      "length": "401422",
+      "element_type": "Real_t"
+    },
+    {
+      "role": "direct density and output matrices",
+      "names": [
+        "Ds",
+        "G_d",
+        "d_Ds"
+      ],
+      "length": "3364",
+      "element_type": "Real_t"
+    },
+    {
+      "role": "direct partial rows",
+      "names": [
+        "G_b",
+        "d_G_b"
+      ],
+      "length": "4926968224",
+      "element_type": "Real_t"
+    },
+    {
+      "role": "packed IFC arrays",
+      "names": [
+        "D_mon",
+        "V_frg",
+        "V",
+        "VP",
+        "d_D_mon",
+        "d_V_frg"
+      ],
+      "length": "1711",
+      "element_type": "Real_t"
+    },
+    {
+      "role": "unused output",
+      "names": [
+        "Gkl_b"
+      ],
+      "length": "0",
+      "element_type": "Real_t"
+    }
+  ],
+  "problem_size": {
+    "symbol": "n",
+    "meaning": "Selected kernel logical domain",
+    "value_source": "kernel launch and caller constants"
+  },
+  "derived_sizes": {
+    "nao_squared": "nao*nao",
+    "packed_nao_entries": "nao*(nao+1)/2",
+    "direct_partial_row_length": "nao*nao"
+  },
+  "data_types": {
+    "Real_t": "double, 8 bytes",
+    "Int_t": "int, 4 bytes",
+    "Size_t": "int64, 8 bytes; scalar sizes and address arithmetic only"
+  },
+  "runtime_configuration": {
+    "system": "non-batched all-s synthetic H/STO-3G",
+    "nao": 58,
+    "num_Gkl": 0,
+    "shell_pairs": 1711,
+    "direct_quartets": 1464616,
+    "ifc_quartets": 2927521,
+    "threads": 128,
+    "blocks": 1,
+    "fmt_step": 0.001953125,
+    "fmt_inv_step": 512,
+    "fmt_max_m1": 14,
+    "x_coef": 1,
+    "csp_leading_ps_pair_definition": "Int32[9*i for i in 0:shell_pairs]",
+    "coordinate_definition": "1.5*(Halton(i, bases=(2,3,5))-0.5)",
+    "screening": false,
+    "dynamic_load_balancing": false
+  },
+  "limitations": {
+    "scope": "Current non-batched low-only workload; C1 types/shapes/launch/caller/input constants only. No measured timing, branch counts, or feature totals.",
+    "source_specialization": "Primitive loop bounds follow the caller offset-array definition. No dynamic branch facts are supplied."
+  },
+  "scalar_types": {
+    "step": "Real_t",
+    "inv_step": "Real_t",
+    "t": "Real_t",
+    "coefficient": "Real_t",
+    "fmt_step": "Real_t",
+    "fmt_inv_step": "Real_t",
+    "x_coef": "Real_t",
+    "bax": "Real_t",
+    "bay": "Real_t",
+    "baz": "Real_t",
+    "dcx": "Real_t",
+    "dcy": "Real_t",
+    "dcz": "Real_t",
+    "acx": "Real_t",
+    "acy": "Real_t",
+    "acz": "Real_t",
+    "max_m1": "Int_t",
+    "fmt_max_m1": "Int_t",
+    "nijps": "Size_t",
+    "ijps0": "Size_t",
+    "nklps": "Size_t",
+    "klps0": "Size_t",
+    "nao": "Size_t",
+    "num_Gkl": "Size_t",
+    "nquartets": "Size_t"
+  }
+}

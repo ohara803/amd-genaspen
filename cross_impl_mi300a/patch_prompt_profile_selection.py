@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Select generic versus context-rich prompts from explicit context metadata.
+
+This restores the GH1 path distinction without inspecting application or
+kernel names.  The patch is applied only to a disposable generator copy.
+"""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+
+def replace_once(text: str, old: str, new: str, label: str) -> str:
+    count = text.count(old)
+    if count != 1:
+        raise RuntimeError(f"{label}: expected one match, found {count}")
+    return text.replace(old, new, 1)
+
+
+def patch_hip(path: Path) -> None:
+    text = path.read_text(encoding="utf-8")
+    text = replace_once(
+        text,
+        '        json_ir_rules = load_prompt_file('
+        '"json_ir_kernel_rules_lulesh_gh1_route_amd.md")',
+        '        prompt_profile = (info.get("application_context") or {}).get(\n'
+        '            "prompt_profile", "generic"\n'
+        '        )\n'
+        '        json_ir_prompt = (\n'
+        '            "json_ir_kernel_rules_lulesh_gh1_route_amd.md"\n'
+        '            if prompt_profile == "lulesh"\n'
+        '            else "json_ir_kernel_rules_gh1_route_amd.md"\n'
+        '        )\n'
+        '        json_ir_rules = load_prompt_file(json_ir_prompt)',
+        "HIP JSON prompt profile",
+    )
+    text = replace_once(
+        text,
+        '        aspen_rules = load_prompt_file('
+        '"aspen_rules_lulesh_gh1_route_amd.md")',
+        '        aspen_prompt_name = (\n'
+        '            "aspen_rules_lulesh_gh1_route_amd.md"\n'
+        '            if prompt_profile == "lulesh"\n'
+        '            else "aspen_rules_gh1_route_amd.md"\n'
+        '        )\n'
+        '        aspen_rules = load_prompt_file(aspen_prompt_name)',
+        "HIP Aspen prompt profile",
+    )
+    path.write_text(text, encoding="utf-8")
+
+
+def patch_julia(path: Path) -> None:
+    text = path.read_text(encoding="utf-8")
+    text = replace_once(
+        text,
+        '        if application_context:\n'
+        '            json_ir_rules = load_prompt_file('
+        '"json_ir_kernel_rules_julia_lulesh_gh1_route_amd.md")\n'
+        '        else:\n'
+        '            json_ir_rules = load_prompt_file('
+        '"json_ir_kernel_rules_julia_gh1_route_amd.md")',
+        '        prompt_profile = (application_context or {}).get(\n'
+        '            "prompt_profile", "generic"\n'
+        '        )\n'
+        '        json_ir_prompt = (\n'
+        '            "json_ir_kernel_rules_julia_lulesh_gh1_route_amd.md"\n'
+        '            if prompt_profile == "lulesh"\n'
+        '            else "json_ir_kernel_rules_julia_gh1_route_amd.md"\n'
+        '        )\n'
+        '        json_ir_rules = load_prompt_file(json_ir_prompt)',
+        "Julia JSON prompt profile",
+    )
+    text = replace_once(
+        text,
+        '        if application_context:\n'
+        '            aspen_rules = load_prompt_file('
+        '"aspen_rules_lulesh_gh1_route_amd.md")\n'
+        '        else:\n'
+        '            aspen_rules = load_prompt_file('
+        '"aspen_rules_gh1_route_amd.md")',
+        '        aspen_prompt_name = (\n'
+        '            "aspen_rules_lulesh_gh1_route_amd.md"\n'
+        '            if prompt_profile == "lulesh"\n'
+        '            else "aspen_rules_gh1_route_amd.md"\n'
+        '        )\n'
+        '        aspen_rules = load_prompt_file(aspen_prompt_name)',
+        "Julia Aspen prompt profile",
+    )
+    path.write_text(text, encoding="utf-8")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("genaspen_root", type=Path)
+    args = parser.parse_args()
+    root = args.genaspen_root.resolve()
+    if str(root).startswith("/work/CSPP/ohara_803/genaspen"):
+        raise RuntimeError("refusing to patch the canonical GenASPEN tree")
+    scripts = root / "src/agenticGenASPEN"
+    patch_hip(scripts / "agenticGenASPEN_cot.py")
+    patch_julia(scripts / "agenticGenASPEN_cot_julia.py")
+    print("installed general prompt-profile selection")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
