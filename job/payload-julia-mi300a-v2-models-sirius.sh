@@ -44,7 +44,8 @@ for required in "$genaspen_source" "$ollama_source/bin/ollama" \
 done
 
 if [[ -n "${MODEL_KERNELS:-}" ]]; then
-IFS=',' read -r -a kernels <<< "$MODEL_KERNELS"
+kernel_list="${MODEL_KERNELS//:/,}"
+IFS=',' read -r -a kernels <<< "$kernel_list"
 else
 case "$MODEL_GROUP" in
 v2g) kernels=(gelu spmv spmm) ;;
