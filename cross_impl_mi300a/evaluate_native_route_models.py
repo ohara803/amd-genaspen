@@ -258,6 +258,38 @@ def summarize(rows: list[dict]) -> list[dict]:
     return output
 
 
+def summarize_static(rows: list[dict]) -> list[dict]:
+    grouped: dict[str, list[dict]] = defaultdict(list)
+    for row in rows:
+        grouped[row["group"]].append(row)
+    output = []
+    for group, values in sorted(grouped.items()):
+        valid = [row for row in values if row["prediction_valid"]]
+        flop_rows = [row for row in valid if row["actual_flops"] > 0]
+        mop_rows = [
+            row for row in valid
+            if row["actual_loads"] + row["actual_stores"] > 0
+        ]
+        output.append({
+            "group": group,
+            "FLOP_points": len(flop_rows),
+            "FLOP_MAPE_percent": (
+                sum(abs(row["flops"] / row["actual_flops"] - 1.0)
+                    for row in flop_rows) / len(flop_rows) * 100.0
+                if flop_rows else math.nan
+            ),
+            "MOP_points": len(mop_rows),
+            "MOP_MAPE_percent": (
+                sum(abs(
+                    (row["loads"] + row["stores"])
+                    / (row["actual_loads"] + row["actual_stores"]) - 1.0
+                ) for row in mop_rows) / len(mop_rows) * 100.0
+                if mop_rows else math.nan
+            ),
+        })
+    return output
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--implementation", choices=("hip", "julia"), required=True)
@@ -337,6 +369,9 @@ def main() -> int:
                 )
                 power, power_route = parse_power(power_stdout)
                 observed_power_routes.add(power_route)
+                actual_features = reference_features(
+                    args.family, actual["kernel"], n,
+                )
                 valid = (
                     math.isfinite(runtime) and runtime > 0
                     and math.isfinite(power) and power > 0
@@ -349,6 +384,9 @@ def main() -> int:
                     "key": key, "kernel": actual["kernel"], "n": n,
                     "model_n": model_n, "flops": flops, "loads": loads,
                     "stores": stores,
+                    "actual_flops": actual_features["flops"],
+                    "actual_loads": actual_features["loads"],
+                    "actual_stores": actual_features["stores"],
                     "actual_runtime_ms": float(actual["runtime_ms"]),
                     "predicted_runtime_ms": runtime,
                     "actual_power_W": float(actual["power_W"]),
@@ -371,6 +409,10 @@ def main() -> int:
         })
     write_csv(args.output / "predictions.csv", predictions)
     write_csv(args.output / "mape_summary.csv", summarize(predictions))
+    write_csv(
+        args.output / "model_generation_mape.csv",
+        summarize_static(predictions),
+    )
     write_csv(args.output / "routing_audit.csv", routes)
     write_csv(args.output / "failures.csv", failures)
     mismatches = [
