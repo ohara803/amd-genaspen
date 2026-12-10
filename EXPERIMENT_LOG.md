@@ -1874,3 +1874,70 @@ Type2の共有5係数は次の通り。
 - archive: `results/julia_type2_triangular_54096.tar.gz`
 - archive SHA-256:
   `5b587e69684bb3b38cb60cb20cdfa692765acc702872de3167a6468f3813fb22`
+
+## 2026-12-11 Julia Type2共有4係数の再評価
+
+5係数版の過適合懸念を避けるため、独立した`mm_xtri`を削除し、既存の
+`mem_xstream`を`extra_stream_access + triangular_access`へ共有した。三角領域の検出は
+Aspen execute blockの並列度に基づき、カーネル名による分岐はない。
+
+- ジョブID: `54102.pbs`（mcrp、`SUCCESS`）
+- 実行commit: `aa86412af6ed4c61640307c279bb38676e0cdbab`
+- 再利用入力: `54051.pbs`のJulia直接モデルと学習・予測検証実測
+- 共有Type2係数: `mm_xl1=1.3500311979441904e-13`、
+  `mm_xln=0.5899970108053907`、`mm_xs=165.1511579400467`、
+  `mem_xstream=0.870999416361542`
+- 再校正・全予測・静的監査: 51秒、LLM token消費0
+
+| kernel | 点数 | runtime MAPE | power MAPE | energy MAPE |
+|---|---:|---:|---:|---:|
+| all | 117 | 13.671% | 4.061% | 13.777% |
+| axpy | 4 | 11.108% | 1.796% | 10.086% |
+| copy | 7 | 12.789% | 0.110% | 12.770% |
+| dot | 7 | 12.606% | 0.491% | 13.037% |
+| gelu | 7 | 12.866% | 0.212% | 12.948% |
+| gemm | 3 | 4.603% | 4.866% | 9.735% |
+| gemv | 3 | 2.737% | 5.118% | 7.716% |
+| laplace | 3 | 5.859% | 0.088% | 5.826% |
+| lulesh_acc_final_force | 3 | 39.843% | 1.002% | 40.004% |
+| lulesh_accelerationForNode | 3 | 5.929% | 5.116% | 8.683% |
+| lulesh_applyAccelerationBoundaryConditionsForNodes | 3 | 31.426% | 11.532% | 24.736% |
+| lulesh_calcKinematicsForElems | 3 | 45.954% | 26.706% | 32.340% |
+| lulesh_calcMonotonicQGradientsForElems | 3 | 42.402% | 2.100% | 45.001% |
+| lulesh_calcPositionForNodes | 3 | 19.691% | 6.511% | 24.371% |
+| lulesh_calcStrainRates | 3 | 9.689% | 7.855% | 2.397% |
+| lulesh_calcVelocityForNodes | 3 | 6.331% | 6.736% | 7.412% |
+| lulesh_collect_final_force | 3 | 46.060% | 3.079% | 44.254% |
+| lulesh_fb | 3 | 1.476% | 8.611% | 9.835% |
+| lulesh_fill_sig | 3 | 12.366% | 15.312% | 0.921% |
+| lulesh_hgc | 3 | 20.207% | 10.255% | 28.433% |
+| lulesh_integrateStress | 3 | 30.567% | 8.121% | 36.394% |
+| relu | 7 | 12.706% | 0.072% | 12.696% |
+| softmax | 7 | 12.203% | 0.104% | 12.303% |
+| spmm | 3 | 0.135% | 0.999% | 1.034% |
+| spmv | 3 | 1.637% | 0.583% | 1.574% |
+| stencil_1d | 5 | 0.160% | 0.063% | 0.208% |
+| stencil_2d | 3 | 3.531% | 0.186% | 3.383% |
+| stencil_3d | 4 | 2.861% | 0.038% | 2.855% |
+| symm | 3 | 7.355% | 2.977% | 7.630% |
+| syr | 3 | 4.125% | 8.355% | 6.254% |
+| trmm | 3 | 15.438% | 8.552% | 8.289% |
+| trmv | 3 | 9.537% | 8.860% | 14.737% |
+
+5係数版`54096`より全体runtime MAPEは`13.224%`から`13.671%`へ0.447 point
+上がるが、係数を1個減らした上で、旧4項版`54051`の`14.779%`より1.107 point低い。
+Type2 runtime MAPEはGEMM `4.603%`、SYMM `7.355%`、TRMM `15.438%`。
+
+静的監査は31モデル中`EXACT=1`、表示丸めのみ`24`、mismatch `6`、error `0`。
+FLOP MAPE `0.395537%`、MOP MAPE `1.290403%`で、611ファイルのSHA-256は全件一致。
+
+### 成果物
+
+- 結果: `results/julia_type2_four_coefficient_54102/`
+- MAPE: `results/julia_type2_four_coefficient_54102/evaluation/mape_summary.csv`
+- 問題サイズ別結果: `results/julia_type2_four_coefficient_54102/evaluation/per_size.csv`
+- machine model: `results/julia_type2_four_coefficient_54102/machine_model/amd_mi300a.aspen`
+- 実行ログ: `results/julia_type2_four_coefficient_54102/logs/job.log`
+- archive: `results/julia_type2_four_coefficient_54102.tar.gz`
+- archive SHA-256:
+  `a8168df43c82c223c03679d4dda4630701f244a8f8422df4a0abd61fde7ece13`
