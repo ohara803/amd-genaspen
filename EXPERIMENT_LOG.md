@@ -1,5 +1,60 @@
 # Sirius AXPY 実験ログ
 
+## 2026-12-10 Julia LULESH routing / Type2 / Type5再calibration
+
+- 対象: Julia直接変換の通常18カーネルとLULESH 13コンポーネント
+- 実行commit: `6324410ddf415b08bff0d6f3793baf975e72a464`
+- 主修正commit: `8c5f22745866c624fef51f84fead664ac12c23aa`
+- 最終Siriusジョブ: `54051.pbs`（mcrp、walltime 30分上限、SUCCESS）
+- 結果: `results/julia_remaining_final_54051/`
+- 実行ログ: `results/julia_remaining_final_54051.run.log`
+
+### 修正内容
+
+- LULESHのruntime routeをカーネル名ではなく、生成Aspenの
+  `stride(sparse)`の有無から決定するよう変更した。
+- Julia LULESH instructionには、直接的なaffine indexをregular、
+  index/connectivity配列の値で別配列を参照する場合をsparseとする一般則だけを追加した。
+  カーネル固有名、期待FLOP/MOP総数、固定問題サイズは追加していない。
+- regular 5コンポーネントをType0、irregular 8コンポーネントをType7に分類し、
+  Type7 runtimeは8件だけで符号付きshared minimax回帰を行った。
+- Type2 runtimeはGH1と同じ4係数
+  `mm_xl1`, `mm_xln`, `mm_xs`, `mem_xstream`だけを使用した。
+- Type4/Type5 calibrationからnative C++予測式に存在しない境界offsetを除去した。
+
+### モデル生成と採用監査
+
+- 再生成ジョブ: `54039`--`54042`。`54039`--`54041`は一部モデルを保存して
+  件数検証でFAILED、`54042`はSUCCESS。
+- 単独再試行: `54046`（fb）、`54047`（境界条件）、`54048`（fill_sig）はSUCCESS。
+- 13再生成モデルは一般的アクセス規則だけでType0 5件、Type7 8件に分類できた。
+- ただし再生成された`fill_sig`はFLOPを50%過小、`fb`はMOPを163%過大に数えたため、
+  固有の正解値をinstructionへ追加せず、静的ソース監査に合格していた既存モデルを採用した。
+  残る11件は新instructionによる生成モデルを採用した。
+- `54049`は予測完了後、partial LLMログのtoken/time集計でFAILED。
+  欠損呼び出しを明示記録する一般的な後処理修正後、`54050`と最終`54051`はSUCCESS。
+
+### 最終MAPE（保存済みtarget 117点）
+
+| scope | Runtime before | Runtime after | Power before | Power after | Energy before | Energy after |
+|---|---:|---:|---:|---:|---:|---:|
+| 全31モデル | 23.289% | 14.779% | 3.657% | 4.253% | 23.443% | 14.638% |
+| LULESH 13 | 42.676% | 23.995% | 6.732% | 8.687% | 43.043% | 23.445% |
+| LULESH Type0 5 | 14.183% | 10.801% | 7.434% | 8.306% | 13.921% | 8.757% |
+| LULESH Type7 8 | 60.484% | 32.242% | 6.293% | 8.926% | 61.245% | 32.625% |
+
+主要runtime MAPEは`stencil_3d`が72.806%から2.861%、LULESH
+`acc_final_force`が83.986%から39.843%、`collect_final_force`が82.709%から46.060%、
+`hgc`が81.646%から20.207%、`integrateStress`が79.541%から30.567%へ改善した。
+Type2はGH1と同じ4係数で再学習したが、`gemm` 21.301%、`trmm` 41.755%は不変だった。
+
+静的監査は31モデル中exact 1、rounding-only 24、mismatch 6、FLOP MAPE 0.396%、
+MOP MAPE 1.290%。最終成果物956ファイルのSHA-256と117点のAPE/MAPEを
+ローカルで独立再計算して一致した。GH1側のファイルは読み取りのみで変更していない。
+
+LLM生成ログ集計は33試行、172 call、prompt 574,042 tokens、output 121,787 tokens、
+合計695,829 tokens、LLM時間1,106.703秒、生成コマンド時間3,973.834秒。
+
 ## 2026-11-20 最小フィードバックループ
 
 - 実施日時: 2026-11-20 19:41:05 JST (+0900)
