@@ -153,6 +153,31 @@ def main() -> int:
         "            \"source_file\": source_file,\n",
         "driver launch state",
     )
+    source = replace_once(
+        source,
+        "        raise ValueError(\n"
+        "            \"Julia direct-vector access mismatch: all source subscripts \"\n"
+        "            f\"for {array_name!r} are direct unit-coefficient scalar \"\n"
+        "            \"indices, so Section 2.7 requires stride(0), not stride(1).\"\n"
+        "        )\n",
+        "        loop_indices = set(\n"
+        "            re.findall(\n"
+        "                r\"\\bfor\\s+([A-Za-z_]\\w*)\\s+(?:in|=)\",\n"
+        "                source_kernel,\n"
+        "            )\n"
+        "        )\n"
+        "        if bases and bases.issubset(loop_indices):\n"
+        "            # A direct subscript by a sequential loop induction variable\n"
+        "            # is contiguous across loop iterations, unlike one scalar\n"
+        "            # direct access performed by each independent GPU work item.\n"
+        "            continue\n\n"
+        "        raise ValueError(\n"
+        "            \"Julia direct-vector access mismatch: all source subscripts \"\n"
+        "            f\"for {array_name!r} are direct unit-coefficient scalar \"\n"
+        "            \"indices, so Section 2.7 requires stride(0), not stride(1).\"\n"
+        "        )\n",
+        "sequential loop vector access",
+    )
     path.write_text(source, encoding="utf-8")
     print(f"patched general source-symbol normalization: {path}")
     return 0
