@@ -36,9 +36,7 @@ ACCESS_TYPE = {
     "stencil_2d": 4, "laplace": 4,
     "stencil_3d": 5,
 }
-TYPE2_COEFFICIENT_NAMES = (
-    "mm_xl1", "mm_xln", "mm_xs", "mem_xstream", "mm_xtri",
-)
+TYPE2_COEFFICIENT_NAMES = ("mm_xl1", "mm_xln", "mm_xs", "mem_xstream")
 TRAIN_SIZES = {
     "gemv": (5120, 8192, 14336),
     "syr": (5120, 8192, 14336),
@@ -337,8 +335,7 @@ def runtime_values(rows: list[dict], model: dict) -> np.ndarray:
                 p["mm_xl1"]*stride1
                 + p["mm_xln"]*striden
                 + p["mm_xs"]*n*n
-                + p["mem_xstream"]*extra_stream
-                + p["mm_xtri"]*triangular_access
+                + p["mem_xstream"]*(extra_stream + triangular_access)
             )
             seconds = elements*8/bw
         elif access == 3:
@@ -397,7 +394,7 @@ def fit_runtime(train: list[dict], bandwidth_bps: float) -> dict:
 
     fit2 = differential_evolution(
         type2_objective,
-        bounds=((0, 100), (0, 100), (0, 100_000), (0, 100), (0, 100)),
+        bounds=((0, 100), (0, 100), (0, 100_000), (0, 100)),
         seed=804, tol=1e-11, polish=True, workers=1, updating="immediate",
     )
     if not fit2.success:
@@ -406,8 +403,9 @@ def fit_runtime(train: list[dict], bandwidth_bps: float) -> dict:
         **dict(zip(TYPE2_COEFFICIENT_NAMES, map(float, fit2.x))),
         "coefficient_names": list(TYPE2_COEFFICIENT_NAMES),
         "selection": (
-            "shared five-coefficient Type2 equation with one general "
-            "triangular-access term; balanced kernel MAPE"
+            "shared four-coefficient Type2 equation; mem_xstream covers "
+            "extra streams and structure-derived triangular access; "
+            "balanced kernel MAPE"
         ),
         "objective": float(fit2.fun),
     }
@@ -595,7 +593,7 @@ def build_machine_model(base: str, runtime: dict, power: dict) -> tuple[str, str
     updated = base.replace("socket amd_mi300a {", power_block+"\n\nsocket amd_mi300a {", 1)
     p1, p2, ps = runtime["type1"], runtime["type2"], runtime["stencil_constants"]
     if p2.get("coefficient_names") != list(TYPE2_COEFFICIENT_NAMES):
-        raise ValueError("Type2 coefficients do not match the five-term equation")
+        raise ValueError("Type2 coefficients do not match the four-term equation")
     property_block = f"""  // Sirius MI300A Type1--5 runtime calibration
   property mv_xl1 [{p1['mv_xl1']:.17g}]
   property mv_xs [0]
@@ -608,7 +606,6 @@ def build_machine_model(base: str, runtime: dict, power: dict) -> tuple[str, str
   property mm_xln [{p2['mm_xln']:.17g}]
   property mm_xs [{p2['mm_xs']:.17g}]
   property mem_xstream [{p2['mem_xstream']:.17g}]
-  property mm_xtri [{p2['mm_xtri']:.17g}]
 
   property stencil_1d_multiplier [{runtime['type3']['stencil_1d_multiplier']:.17g}]
   property stencil_constant_1 [{ps['c1']:.17g}]

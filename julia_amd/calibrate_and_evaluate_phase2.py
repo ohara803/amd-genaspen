@@ -231,20 +231,6 @@ def install_type0_flop_property(text: str, seconds_per_flop: float) -> str:
     return text[:marker.end()] + "\n" + line + text[marker.end():]
 
 
-def install_type2_triangular_property(text: str, value: float) -> str:
-    """Install the general Type2 triangular-access coefficient."""
-    line = f"  property mm_xtri [{value:.17g}]"
-    pattern = r"(?m)^\s*property\s+mm_xtri\s+\[[^\]]+\]\s*$"
-    if re.search(pattern, text):
-        return re.sub(pattern, line, text, count=1)
-    marker = re.search(
-        r"(?m)^\s*property\s+mem_xstream\s+\[[^\]]+\]\s*$", text
-    )
-    if not marker:
-        raise ValueError("Type2 mem_xstream property not found")
-    return text[:marker.end()] + "\n" + line + text[marker.end():]
-
-
 def machine_wrapper() -> str:
     return ("include ../../aspen/models/machine/sockets/amd_mi300a.aspen\n"
             "machine Machine { node [1] Node }\n"
@@ -514,11 +500,8 @@ def main() -> int:
         machine_passes.append(
             (
                 "baseline",
-                install_type2_triangular_property(
-                    install_type0_flop_property(
-                        args.baseline_machine.read_text(encoding="utf-8"), 0.0
-                    ),
-                    0.0,
+                install_type0_flop_property(
+                    args.baseline_machine.read_text(encoding="utf-8"), 0.0
                 ),
             )
         )

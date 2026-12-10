@@ -27,31 +27,21 @@ def patch_runtime(path: Path) -> None:
     )
     text = replace_once(
         text,
-        "        double mem_xstream =\n"
-        "            get_any_machine_property(mach, socket, \"memory\", \"mem_xstream\");",
-        "        double mem_xstream =\n"
-        "            get_any_machine_property(mach, socket, \"memory\", \"mem_xstream\");\n"
-        "        double mm_xtri =\n"
-        "            get_any_machine_property(mach, socket, \"memory\", \"mm_xtri\");",
-        "Type2 triangular coefficient",
-    )
-    text = replace_once(
-        text,
         "             + (store_regular * mm_xs)\n"
         "             + (extra_stream_access * mem_xstream))",
         "             + (store_regular * mm_xs)\n"
-        "             + (extra_stream_access * mem_xstream)\n"
-        "             + (triangular_access * mm_xtri))",
-        "Type2 triangular expression",
+        "             + ((extra_stream_access + triangular_access)\n"
+        "                * mem_xstream))",
+        "Type2 shared stream-pressure expression",
     )
     text = replace_once(
         text,
         "                  << \" + \" << extra_stream_access << \" * \" << mem_xstream\n"
         "                  << \" ) / \" << bandwidth << endl;",
-        "                  << \" + \" << extra_stream_access << \" * \" << mem_xstream\n"
-        "                  << \" + \" << triangular_access << \" * \" << mm_xtri\n"
+        "                  << \" + (\" << extra_stream_access << \" + \"\n"
+        "                  << triangular_access << \") * \" << mem_xstream\n"
         "                  << \" ) / \" << bandwidth << endl;",
-        "Type2 triangular diagnostic",
+        "Type2 shared stream-pressure diagnostic",
     )
     text = replace_once(
         text,
