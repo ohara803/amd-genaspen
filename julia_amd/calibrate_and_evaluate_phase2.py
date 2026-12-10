@@ -89,10 +89,11 @@ def parse_prediction(text: str) -> dict[str, float]:
     return result
 
 
-def fit_nonnegative_shared_model(
-    rows: list[dict], target: str, *, power: bool, t67
+def fit_shared_minimax_model(
+    rows: list[dict], target: str, *, power: bool, t67,
+    signed: bool = False, minimum_prediction_fraction: float = 0.0,
 ) -> tuple[dict, list[dict]]:
-    """Fit one nonnegative Type6/7 model shared by every kernel in rows."""
+    """Fit one shared model while limiting the worst per-kernel MAPE."""
     if not rows:
         raise ValueError("empty shared-model training set")
     features = np.vstack([
@@ -122,6 +123,11 @@ def fit_nonnegative_shared_model(
         lower[:weight_count] = -vector / value
         lower[error_start + index] = -1.0
         constraints.append(lower); limits.append(-1.0)
+        if signed and minimum_prediction_fraction > 0.0:
+            positive = np.zeros(variable_count)
+            positive[:weight_count] = -vector
+            constraints.append(positive)
+            limits.append(-minimum_prediction_fraction * value)
     for kernel in kernels:
         members = [
             index for index, row in enumerate(rows) if row["kernel"] == kernel
@@ -135,11 +141,15 @@ def fit_nonnegative_shared_model(
         maximum[group_start + kernel_index[kernel]] = 1.0
         maximum[max_index] = -1.0
         constraints.append(maximum); limits.append(0.0)
+    coefficient_bounds = (
+        [(None, None)] * weight_count if signed
+        else [(0.0, None)] * weight_count
+    )
     result = linprog(
         objective,
         A_ub=np.asarray(constraints),
         b_ub=np.asarray(limits),
-        bounds=[(0.0, None)] * variable_count,
+        bounds=coefficient_bounds + [(0.0, None)] * (variable_count-weight_count),
         method="highs",
     )
     if not result.success:
@@ -167,7 +177,12 @@ def fit_nonnegative_shared_model(
         "intercept": intercept,
         "coefficients": coefficients.tolist(),
         "coefficient_names": list(t67.COEFFICIENT_NAMES),
-        "selection": "shared nonnegative minimax-kernel-MAPE linear program",
+        "selection": (
+            "shared signed minimax-kernel-MAPE linear program"
+            if signed else
+            "shared nonnegative minimax-kernel-MAPE linear program"
+        ),
+        "minimum_training_prediction_fraction": minimum_prediction_fraction,
         "training_kernel_mape_percent": mapes,
         "training_max_kernel_mape_percent": float(max(mapes.values())),
         "training_mean_kernel_mape_percent": float(np.mean(list(mapes.values()))),
@@ -389,6 +404,7 @@ def main() -> int:
     # Type6/7 static features use the Julia-direct generated models.  The
     # resulting hardware coefficients are then held fixed for JLIR+LLM.
     apps = {}
+    runtime_routes = {}
     snapshot = output / "input_snapshot/direct_tagged_apps"
     for external in sorted(type67_names):
         internal = external.removeprefix("lulesh_")
@@ -398,6 +414,7 @@ def main() -> int:
                        genaspen / "kernels/lulesh" / f"{internal}.aspen")
         destination.parent.mkdir(parents=True, exist_ok=True)
         tagged = t67.tag_model(source.read_text(encoding="utf-8"), internal)
+        runtime_routes[internal] = t67.runtime_model_type(tagged, internal)
         destination.write_text(tagged, encoding="utf-8")
         snapshot.mkdir(parents=True, exist_ok=True)
         (snapshot / f"{internal}.aspen").write_text(tagged, encoding="utf-8")
@@ -412,13 +429,26 @@ def main() -> int:
     train67 = [r for r in rows67 if r["phase"] == "train"]
     rows6 = [r for r in train67 if r["kernel"] in t67.SPARSE]
     runtime6 = t67.fit_balanced_ridge(rows6, "actual_runtime_ms", power=False)
-    runtime7_rows = [r for r in train67 if r["kernel"] in t67.LULESH]
-    runtime7, runtime7_fit = fit_nonnegative_shared_model(
-        runtime7_rows, "actual_runtime_ms", power=False, t67=t67
+    runtime7_rows = [
+        r for r in train67 if runtime_routes[r["kernel"]] == 7
+    ]
+    regular_runtime_rows = [
+        r for r in train67 if runtime_routes[r["kernel"]] == 0
+    ]
+    if {r["kernel"] for r in runtime7_rows} != set(t67.TYPE7_RUNTIME):
+        raise ValueError(
+            "generated access semantics do not reproduce the expected "
+            f"LULESH runtime split: {runtime_routes}"
+        )
+    if {r["kernel"] for r in regular_runtime_rows} != set(t67.REGULAR_RUNTIME):
+        raise ValueError(f"invalid regular LULESH runtime split: {runtime_routes}")
+    runtime7, runtime7_fit = fit_shared_minimax_model(
+        runtime7_rows, "actual_runtime_ms", power=False, t67=t67,
+        signed=True, minimum_prediction_fraction=0.2,
     )
     power6 = t67.fit_balanced_ridge(rows6, "actual_power_W", power=True)
     power7_rows = [r for r in train67 if r["kernel"] in t67.LULESH]
-    power7, power7_fit = fit_nonnegative_shared_model(
+    power7, power7_fit = fit_shared_minimax_model(
         power7_rows, "actual_power_W", power=True, t67=t67
     )
     for name, value in (("type6_runtime", runtime6), ("type7_runtime", runtime7),
@@ -454,12 +484,10 @@ def main() -> int:
         for external in sorted(type67_names):
             internal = external.removeprefix("lulesh_")
             path = resolve_model(model_root, external)
-            text = path.read_text(encoding="utf-8")
-            if "power_model_type" not in text:
-                text = t67.tag_model(text, internal)
-            if internal in t67.LULESH:
-                text = force_runtime_model_type(text, 7)
-            path.write_text(text, encoding="utf-8")
+            path.write_text(
+                t67.tag_model(path.read_text(encoding="utf-8"), internal),
+                encoding="utf-8",
+            )
 
     predictions = []
     timing_rows = []

@@ -36,6 +36,7 @@ ACCESS_TYPE = {
     "stencil_2d": 4, "laplace": 4,
     "stencil_3d": 5,
 }
+TYPE2_COEFFICIENT_NAMES = ("mm_xl1", "mm_xln", "mm_xs", "mem_xstream")
 TRAIN_SIZES = {
     "gemv": (5120, 8192, 14336),
     "syr": (5120, 8192, 14336),
@@ -343,10 +344,7 @@ def runtime_values(rows: list[dict], model: dict) -> np.ndarray:
             p = model["stencil_constants"]
             multiplier = p["c1"]*points**p["c2"]*math.exp(p["c3"]*dim)+p["c4"]
             interior = max(n-2, 0)**dim
-            boundary = n**dim-interior
             seconds = multiplier*(interior*2*8)/bw
-            if boundary and kernel != "stencil_2d":
-                seconds += model["type2"]["mm_xs"]*boundary*8/bw
         values.append(seconds*1000.0)
     return np.asarray(values)
 
@@ -385,10 +383,7 @@ def fit_runtime(train: list[dict], bandwidth_bps: float) -> dict:
 
     def type2_objective(x):
         candidate = dict(model)
-        candidate["type2"] = {
-            "mm_xl1": x[0], "mm_xln": x[1],
-            "mm_xs": x[2], "mem_xstream": x[3],
-        }
+        candidate["type2"] = dict(zip(TYPE2_COEFFICIENT_NAMES, x))
         return balanced_objective(type2, runtime_values(type2, candidate))
 
     fit2 = differential_evolution(
@@ -399,8 +394,9 @@ def fit_runtime(train: list[dict], bandwidth_bps: float) -> dict:
     if not fit2.success:
         raise RuntimeError(f"Type2 runtime fit failed: {fit2.message}")
     model["type2"] = {
-        "mm_xl1": float(fit2.x[0]), "mm_xln": float(fit2.x[1]),
-        "mm_xs": float(fit2.x[2]), "mem_xstream": float(fit2.x[3]),
+        **dict(zip(TYPE2_COEFFICIENT_NAMES, map(float, fit2.x))),
+        "coefficient_names": list(TYPE2_COEFFICIENT_NAMES),
+        "selection": "shared four-coefficient GH1 Type2 equation; balanced kernel MAPE",
         "objective": float(fit2.fun),
     }
 
@@ -420,12 +416,9 @@ def fit_runtime(train: list[dict], bandwidth_bps: float) -> dict:
                 max(row["n"]-2, 0)**dim*2*8/bandwidth_bps*1000
                 for row in rows
             ])
-            offsets = np.asarray([
-                model["type2"]["mm_xs"]
-                * (row["n"]**dim-max(row["n"]-2, 0)**dim)
-                * 8/bandwidth_bps*1000
-                for row in rows
-            ])
+            # The native Type4/Type5 predictor has no boundary or Type2-store
+            # offset.  Fit against exactly the expression used by C++.
+            offsets = np.zeros(len(rows))
         actual = np.asarray([row["actual_runtime_ms"] for row in rows])
         upper = max(1.0, float(np.max(np.maximum(actual-offsets, 0)/cores))*10)
         fitted = minimize_scalar(
@@ -589,6 +582,8 @@ def build_machine_model(base: str, runtime: dict, power: dict) -> tuple[str, str
     power_block = "\n".join(power_lines)
     updated = base.replace("socket amd_mi300a {", power_block+"\n\nsocket amd_mi300a {", 1)
     p1, p2, ps = runtime["type1"], runtime["type2"], runtime["stencil_constants"]
+    if p2.get("coefficient_names") != list(TYPE2_COEFFICIENT_NAMES):
+        raise ValueError("Type2 coefficients do not match the GH1 four-term equation")
     property_block = f"""  // Sirius MI300A Type1--5 runtime calibration
   property mv_xl1 [{p1['mv_xl1']:.17g}]
   property mv_xs [0]

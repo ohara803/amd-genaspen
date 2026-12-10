@@ -202,17 +202,28 @@ def replace_param_n(path: Path, n: int) -> None:
     path.write_text(updated, encoding="utf-8")
 
 
+def runtime_model_type(text: str, kernel: str) -> int:
+    """Classify a generated model from access semantics, not kernel identity."""
+    if kernel in SPARSE:
+        return 6
+    if kernel not in LULESH:
+        raise ValueError(f"runtime route is undefined for {kernel}")
+    return 7 if re.search(r"\bstride\s*\(\s*sparse\s*\)", text) else 0
+
+
 def tag_model(text: str, kernel: str) -> str:
+    for name in ("runtime_model_type", "power_model_type", "lulesh_regular_model"):
+        text = re.sub(
+            rf"(?m)^[ \t]*param[ \t]+{name}[ \t]*=.*(?:\n|$)", "", text
+        )
+    route = runtime_model_type(text, kernel)
     tags = []
     if kernel in SPARSE:
-        tags.extend(("   param runtime_model_type = 6",
+        tags.extend((f"   param runtime_model_type = {route}",
                      "   param power_model_type = 6"))
     else:
         tags.append("   param power_model_type = 7")
-        if kernel in TYPE7_RUNTIME:
-            tags.append("   param runtime_model_type = 7")
-        else:
-            tags.append("   param lulesh_regular_model = 1")
+        tags.append(f"   param runtime_model_type = {route}")
     marker = re.search(r"(?m)^\s*param\s+cuda_logical_threads\s*=.*$", text)
     if not marker:
         raise ValueError(f"cuda_logical_threads missing for {kernel}")

@@ -1048,3 +1048,14 @@ end
 For this source, check these fields together before emitting JSON: threads `n`, update executions `n*(n+1)/2`, and matrix `a` load/store `stride(1)`. A draft with threads `n*n` or `n*(n+1)/2`, or with `a` as `stride(0)`, contradicts the selected mapping; correct the draft before output.
 
 Equivalent ordinary-loop syntax or ordinary sequential rectangular loops guarded by `j <= i`, with no other work, use the same mapping only when `j` is not an explicit GPU coordinate. Preserve variable renaming and scalar index aliases. If both `i` and `j` are independently derived from GPU axes, keep the rectangular logical launch (`n*n` for two size-`n` axes) and use the triangular count only for the guarded execute block. This example does not authorize changing an explicit GPU mapping, native multidimensional layout, additional output dimensions, arithmetic, or source load scopes. In particular, only count two inner-loop loads from `b` when both array reads occur there; an actual scalar load before the loop remains in its own outer-frequency block.
+
+## Final access-regularity audit
+
+Classify memory accesses from the source index expression, independently of
+application or function names.  An address that is an affine function of the
+logical work-item indices and constants is a regular stride access.  When a
+value loaded from an index or connectivity array determines another array's
+address, that second access is `stride(sparse)`.  Do not infer irregularity
+merely from helper calls, the number of arrays, or multidimensional indexing.
+Before emitting JSON, apply this distinction consistently to every load and
+store; downstream runtime routing uses the resulting access semantics.
