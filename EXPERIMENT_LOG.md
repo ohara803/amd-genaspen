@@ -1574,3 +1574,72 @@ GH1 CUDA direct（N=67）は99.128%/94.155%、GH1 JLIR+LLM（3点平均）は約
 - 展開結果: `results/julia_general6_calibration_53990/`
 - archive SHA-256:
   `a162f35335a1b9e45d2ff2133062941feb227db7ff4e23d07e603ae7f4ffd922`
+
+## 2026-12-10 MI300A Julia-direct 残り25モデル生成・31モデルbalanced calibration
+
+- 対象は既存6モデルに、regular 12モデルとLULESH 13成分を加えた31モデル。
+  Julia直接経路のみで、CG/XSBench/FMOおよびJLIR+LLMは対象外とした。
+- 追加25モデルは、6カーネルで採用した同じ一般instructionを使用した。5生成archiveの
+  6 promptはファイル別SHA-256が一致し、対象カーネル名、固定`1024`、期待FLOP/MOPを
+  追加していない。LULESHでは既存の一般application contextにある配列型・domainを使い、
+  driver launch extentを生成器へ伝播した。
+- 最終採用生成job: `54003`（6/6）、`54004`（6/6）、`54018`（5/7）、
+  `54019`（6/6）、`54023`（54018の不足2件、2/2）。追加25モデルは25/25、既存6を
+  合わせて31/31を構文解析できた。生成試行はretry込み27件である。
+- `54026.pbs`はJulia関数名の末尾`!`が1モデル名に残り、ASPEN parserが拒否したため
+  不採用。FLOP/MOP等の意味を変えない既存の一般サニタイザを最終統合へ適用し、
+  `integrateStress!`から`integrateStress`への1変更をJSONL監査へ記録した。
+- 最終job: `54027.pbs`、状態`SUCCESS`、commit
+  `dd15ac2ce45cc2fff000d0e6f84a7811b40c7458`。137 train点でType別共有係数を学習し、
+  117 target点は学習に使わず予測評価だけに使用した。
+- calibration前から後への全117点MAPEは、Runtime `71.086987% -> 23.289274%`、
+  Power `52,506,534.793617% -> 3.657384%`、Energy `57.625133% -> 23.443407%`。
+  Power baselineの異常値は、未calibration Type5でstencil_3d runtimeがほぼ0となり、
+  rate特徴量が発散したためである。
+- 追加25モデルの90 target点では、Runtime `90.993870% -> 27.260574%`、
+  Power `68,258,494.331075% -> 3.883610%`、Energy `73.685785% -> 27.063984%`。
+- calibration後の最大per-kernel MAPEはRuntime `83.986199%`
+  (`lulesh_acc_final_force`)、Power `14.723588%` (`trmm`)、Energy `83.872296%`
+  (`lulesh_acc_final_force`)。Type7 runtimeは13成分共通の非負minimax fitだが、
+  gather/scatter系とdense系を1式で両立できず、LULESHの一部は大きな残差が残った。
+
+| kernel | points | runtime | power | energy |
+|---|---:|---:|---:|---:|
+| gelu | 7 | 12.866% | 0.212% | 12.948% |
+| gemm | 3 | 21.301% | 3.963% | 15.969% |
+| laplace | 3 | 1.495% | 0.246% | 1.253% |
+| lulesh_acc_final_force | 3 | 83.986% | 1.574% | 83.872% |
+| lulesh_accelerationForNode | 3 | 15.378% | 8.605% | 12.573% |
+| lulesh_applyAccelerationBoundaryConditionsForNodes | 3 | 10.729% | 11.189% | 23.176% |
+| lulesh_calcKinematicsForElems | 3 | 38.273% | 8.010% | 48.742% |
+| lulesh_calcMonotonicQGradientsForElems | 3 | 55.738% | 7.148% | 43.991% |
+| lulesh_calcPositionForNodes | 3 | 16.729% | 9.862% | 18.856% |
+| lulesh_calcStrainRates | 3 | 13.522% | 10.981% | 7.116% |
+| lulesh_calcVelocityForNodes | 3 | 11.958% | 3.868% | 13.300% |
+| lulesh_collect_final_force | 3 | 82.709% | 2.260% | 82.375% |
+| lulesh_fb | 3 | 51.247% | 12.652% | 45.087% |
+| lulesh_fill_sig | 3 | 13.326% | 3.853% | 17.760% |
+| lulesh_hgc | 3 | 81.646% | 0.479% | 81.734% |
+| lulesh_integrateStress | 3 | 79.541% | 7.032% | 80.980% |
+| relu | 7 | 12.706% | 0.072% | 12.696% |
+| softmax | 7 | 12.203% | 0.104% | 12.303% |
+| spmm | 3 | 0.135% | 0.999% | 1.034% |
+| spmv | 3 | 1.637% | 0.583% | 1.574% |
+| stencil_1d | 5 | 0.160% | 0.063% | 0.208% |
+| stencil_2d | 3 | 3.699% | 0.194% | 3.859% |
+| stencil_3d | 4 | 72.806% | 1.545% | 72.386% |
+| symm | 3 | 7.529% | 5.216% | 9.318% |
+| trmm | 3 | 41.755% | 14.724% | 33.946% |
+
+- 静的監査は31モデル中`EXACT=1`、表示丸めのみ`24`、実質mismatch `6`、error `0`。
+  全体FLOP MAPE `0.467936%`、MOP MAPE `2.170163%`。実質不一致は次の通り。
+  `calcKinematicsForElems`はFLOP `2.952006%`、`fb`はFLOP `0.125255%`、
+  `hgc`はFLOP `2.698178%`、`integrateStress`はFLOP `8.728074%` / MOP
+  `27.272586%`、`spmv`と`spmm`はFLOP一致 / MOP各`20%`。
+- 生成accounting: unique kernel 25、LLM call 154、prompt/output token
+  `509,284 / 105,913`、合計615,197 token、LLM記録時間809.984秒、生成command合計
+  1,914.206秒。最終cached-model予測・calibration・評価は49秒、token消費0。
+- archive: `results/julia_remaining_final_54027.tar.gz`
+- 展開結果: `results/julia_remaining_final_54027/`
+- archive SHA-256:
+  `cc7e5f87b2ec3fd4f9fe11068f9d451634b5b709a91c407888aa0e851b7fd43a`
