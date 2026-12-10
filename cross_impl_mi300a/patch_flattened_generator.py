@@ -81,11 +81,33 @@ def main() -> int:
         '                "All generate-only JSON attempts failed: "',
         "general JSON retry failure message",
     )
+    hip_validation_anchor = (
+        "                validate_json_ir_structure(parsed)\n"
+        "                json_ir_object = parsed\n"
+    )
+    julia_validation_anchor = (
+        "                validate_json_ir_structure(parsed)\n"
+        "                if source_type == \"julia\":\n"
+        "                    validate_julia_json_ir_semantics(source_kernel, parsed)\n"
+        "                validate_driver_launch_extent(\n"
+        "                    parsed, info.get(\"launch_execution_count\")\n"
+        "                )\n"
+        "                json_ir_object = parsed\n"
+    )
+    if source.count(hip_validation_anchor) == 1:
+        validation_anchor = hip_validation_anchor
+        validation_prefix = "                validate_json_ir_structure(parsed)\n"
+    elif source.count(julia_validation_anchor) == 1:
+        validation_anchor = julia_validation_anchor
+        validation_prefix = julia_validation_anchor.removesuffix(
+            "                json_ir_object = parsed\n"
+        )
+    else:
+        raise RuntimeError("flattened JSON validation: expected one supported form")
     source = replace_once(
         source,
-        "                validate_json_ir_structure(parsed)\n"
-        "                json_ir_object = parsed\n",
-        "                validate_json_ir_structure(parsed)\n"
+        validation_anchor,
+        validation_prefix +
         "                if parsed.get(\"helpers\"):\n"
         "                    raise ValueError(\n"
         "                        \"General flattened contract requires helpers to be \"\n"
@@ -205,12 +227,10 @@ def main() -> int:
     )
     source = replace_once(
         source,
-        '        application_context = info.get("application_context")\n\n'
-        "        source_with_context = source_kernel\n",
+        '        application_context = info.get("application_context")\n',
         '        application_context = info.get("application_context")\n'
         "        if application_context:\n"
-        '            print("Loaded application context: active")\n\n'
-        "        source_with_context = source_kernel\n",
+        '            print("Loaded application context: active")\n',
         "application-context audit message",
     )
 
