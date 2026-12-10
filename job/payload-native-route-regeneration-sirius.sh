@@ -160,6 +160,7 @@ julia_generator="$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_julia.py
 "$python_bin" "$repo_root/type0/instrument_genaspen.py" --response-durations-only "$julia_generator"
 "$python_bin" "$repo_root/cross_impl_mi300a/patch_flattened_generator.py" "$hip_generator"
 "$python_bin" "$repo_root/julia_amd/patch_general_symbol_normalization.py" "$julia_generator"
+"$python_bin" "$repo_root/cross_impl_mi300a/patch_julia_aspen_retry.py" "$julia_generator"
 sed -i "s#/home/k43012/20260630_genaspen/0_julia/julia_aspen#$genaspen_work/julia_aspen#g" "$julia_generator"
 sed -i "s#http://127.0.0.1:11435#http://127.0.0.1:$ollama_port#g; s#http://localhost:11434#http://127.0.0.1:$ollama_port#g" \
     "$hip_generator" "$julia_generator"
