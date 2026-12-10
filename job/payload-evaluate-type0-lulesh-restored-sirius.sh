@@ -91,11 +91,16 @@ lulesh=(
 bin_dir="$scratch/bin"; mkdir -p "$bin_dir"
 for index in "${!lulesh[@]}"; do
     kernel="${lulesh[$index]}"
-    hipcc -std=c++17 -O3 -x hip -DREPLAY_ID="$index" \
+    if ! hipcc -std=c++17 -O3 -x hip -DREPLAY_ID="$index" \
       "$repo_root/hip_kernels/lulesh_replay.hip" -pthread -lamd_smi \
-      -o "$bin_dir/lulesh_$kernel" > "$result/compile/${kernel}.log" 2>&1
-    "$bin_dir/lulesh_$kernel" 16 2 > "$result/smoke/${kernel}.txt" 2>&1
-    grep -q LULESH_REPLAY_SUCCESS "$result/smoke/${kernel}.txt"
+      -o "$bin_dir/lulesh_$kernel" > "$result/compile/${kernel}.log" 2>&1; then
+        echo "compile failed: $kernel" >&2; exit 1
+    fi
+    [[ -x "$bin_dir/lulesh_$kernel" ]] || {
+        echo "compile produced no executable: $kernel" >&2; exit 1;
+    }
+    "$bin_dir/lulesh_$kernel" 16 2 > "$result/smoke/${kernel}.txt" 2>&1 || exit 1
+    grep -q LULESH_REPLAY_SUCCESS "$result/smoke/${kernel}.txt" || exit 1
 done
 
 pilot_ms() {
@@ -125,6 +130,9 @@ lulesh_log="$result/measurement/lulesh_measurements.log"
 for kernel in "${lulesh[@]}"; do
     raw="$result/measurement/raw/lulesh_$kernel"; mkdir -p "$raw"
     pilot="$(pilot_ms "$bin_dir/lulesh_$kernel" "$result/measurement/pilots/${kernel}.txt")"
+    [[ "$pilot" =~ ^[0-9]+([.][0-9]+)?([eE][-+]?[0-9]+)?$ ]] || {
+        echo "invalid pilot runtime for $kernel: $pilot" >&2; exit 1;
+    }
     dimension=3
     [[ "$kernel" == applyAccelerationBoundaryConditionsForNodes ]] && dimension=2
     plan="$result/measurement/${kernel}_plan.txt"
@@ -132,6 +140,12 @@ for kernel in "${lulesh[@]}"; do
     BASELINE_SETTLE_SEC=5 python3 -B -u "$measure_source/mi300a_measure.py" \
       "$bin_dir/lulesh_$kernel" "$raw" < "$plan" 2>&1 | tee -a "$lulesh_log"
 done
+[[ "$(grep -c '\[DONE\] 7 measurements' "$lulesh_log")" == 13 ]] || {
+    echo "incomplete LULESH measurement log" >&2; exit 1;
+}
+if grep -q '\[ABORT\]' "$lulesh_log"; then
+    echo "aborted LULESH measurement found" >&2; exit 1
+fi
 
 echo "=== Create isolated GenASPEN predictor copy and install regenerated apps ==="
 mkdir -p "$genaspen_work/kernels"
@@ -190,20 +204,24 @@ legacy_csv="$type0_old/input_snapshot/measurement_summary.csv"
 reference_csv="$result/input_snapshot/type0_reference_measurements.csv"
 "$python_bin" "$repo_root/type0/prepare_softmax_reference_measurements.py" \
   "$legacy_csv" "$reference_csv" "$result/input_snapshot/softmax_reference_audit.json"
-"$python_bin" "$repo_root/type0/calibrate_type0_balanced.py" \
+if ! "$python_bin" "$repo_root/type0/calibrate_type0_balanced.py" \
   --measurement-csv "$reference_csv" \
   --baseline-summary "$type0_old/evaluation/mape_summary.csv" \
   --output-dir "$result/type0" --genaspen-root "$genaspen_work" \
   --base-machine "$repo_root/type6_7/base_machine/amd_mi300a_sirius_type1_5_balanced.aspen" \
-  --uv "$uv_bin" --repo-commit "$repo_commit"
+  --uv "$uv_bin" --repo-commit "$repo_commit"; then
+    echo "Type0 calibration failed" >&2; exit 1
+fi
 
 echo "=== Apply fixed Type0 coefficients, recalibrate LULESH, and predict ==="
 type0_machine="$result/type0/machine_model/amd_mi300a_sirius_type0_balanced.aspen"
-"$python_bin" "$repo_root/type6_7/calibrate_type6_7.py" \
+if ! "$python_bin" "$repo_root/type6_7/calibrate_type6_7.py" \
   --sparse-log "$lulesh_old/measurement/sparse_measurements.log" \
   --lulesh-log "$lulesh_log" --base-machine "$type0_machine" \
   --app-source "$app_source" --genaspen-root "$genaspen_work" \
-  --output-dir "$result/lulesh" --repo-commit "$repo_commit"
+  --output-dir "$result/lulesh" --repo-commit "$repo_commit"; then
+    echo "LULESH calibration failed" >&2; exit 1
+fi
 
 cat > "$result/EXECUTION_LOG.md" <<EOF
 # Type0 and LULESH restored-semantics execution log

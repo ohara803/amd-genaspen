@@ -445,8 +445,16 @@ def run_native_predictions(
         kernel_dir = genaspen_root / "kernels" / kernel
         app_path = kernel_dir / "app.aspen"
         mach_path = kernel_dir / "mach.aspen"
-        original = app_path.read_text(encoding="utf-8")
+        source_original = app_path.read_text(encoding="utf-8")
         original_hash = sha256(app_path)
+        original, count = re.subn(
+            r"(?m)^(\s*param\s+cuda_logical_threads\s*=.*)$",
+            r"\1\n    param runtime_model_type = 0\n"
+            r"    param power_model_type = 0",
+            source_original, count=1,
+        )
+        if count != 1:
+            raise RuntimeError(f"cuda_logical_threads tag anchor missing: {kernel}")
         for point_index, n in enumerate(TARGET_SIZES):
             app_path.write_text(original, encoding="utf-8")
             command = [
@@ -548,7 +556,7 @@ def run_native_predictions(
                     "power_access_type": 0,
                     "n": n,
                 })
-        app_path.write_text(original, encoding="utf-8")
+        app_path.write_text(source_original, encoding="utf-8")
         if sha256(app_path) != original_hash:
             raise RuntimeError(f"application model was not restored: {kernel}")
 

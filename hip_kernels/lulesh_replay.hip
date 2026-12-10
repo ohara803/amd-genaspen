@@ -394,13 +394,16 @@ int main(int argc, char** argv) {
   hipLaunchKernelGGL(init_symmetry, plane_grid, block, 0, 0, sz, plane_count, num_node);
   Real_t* xdd = real_array(num_node); Real_t* ydd = real_array(num_node);
   Real_t* zdd = real_array(num_node);
+  auto restore_boundary = [&]() {
+    hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
+                       xdd, num_node, Real_t(1.0));
+    hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
+                       ydd, num_node, Real_t(1.0));
+    hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
+                       zdd, num_node, Real_t(1.0));
+  };
   TIME_LAUNCH_WITH_RESTORE(
-      (hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
-                         xdd, num_node, Real_t(1.0)),
-       hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
-                         ydd, num_node, Real_t(1.0)),
-       hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
-                         zdd, num_node, Real_t(1.0))),
+      restore_boundary(),
       hipLaunchKernelGGL(applyAccelerationBoundaryConditionsForNodes,
           plane_grid, block, 0, 0, sx, sy, sz, xdd, ydd, zdd,
           0, 0, 0, (Index_t)plane_count));
@@ -412,13 +415,16 @@ int main(int argc, char** argv) {
   Real_t* xdd = real_array(num_node, Real_t(0.01));
   Real_t* ydd = real_array(num_node, Real_t(0.01));
   Real_t* zdd = real_array(num_node, Real_t(0.01));
+  auto restore_velocity = [&]() {
+    hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
+                       xd, num_node, Real_t(0.1));
+    hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
+                       yd, num_node, Real_t(0.1));
+    hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
+                       zd, num_node, Real_t(0.1));
+  };
   TIME_LAUNCH_WITH_RESTORE(
-      (hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
-                         xd, num_node, Real_t(0.1)),
-       hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
-                         yd, num_node, Real_t(0.1)),
-       hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
-                         zd, num_node, Real_t(0.1))),
+      restore_velocity(),
       hipLaunchKernelGGL(calcVelocityForNodes, node_grid, block, 0, 0,
           xd, yd, zd, xdd, ydd, zdd, Real_t(1.0e-4), Real_t(1.0e-20),
           (Index_t)num_node));
@@ -428,13 +434,16 @@ int main(int argc, char** argv) {
   Real_t* z = real_array(num_node); Real_t* xd = real_array(num_node, Real_t(0.1));
   Real_t* yd = real_array(num_node, Real_t(0.1));
   Real_t* zd = real_array(num_node, Real_t(0.1));
+  auto restore_position = [&]() {
+    hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
+                       x, num_node, Real_t(1.0));
+    hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
+                       y, num_node, Real_t(1.0));
+    hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
+                       z, num_node, Real_t(1.0));
+  };
   TIME_LAUNCH_WITH_RESTORE(
-      (hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
-                         x, num_node, Real_t(1.0)),
-       hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
-                         y, num_node, Real_t(1.0)),
-       hipLaunchKernelGGL(fill_real, node_grid, block, 0, 0,
-                         z, num_node, Real_t(1.0))),
+      restore_position(),
       hipLaunchKernelGGL(calcPositionForNodes, node_grid, block, 0, 0,
           x, y, z, xd, yd, zd, Real_t(1.0e-7), (Index_t)num_node));
   verified_output = x;
@@ -454,16 +463,19 @@ int main(int argc, char** argv) {
   Real_t* dzz = real_array(num_elem, Real_t(0.1));
   Real_t* vnew = real_array(num_elem); Real_t* vdov = real_array(num_elem, 0);
   int* error = device_alloc<int>(1); CHECK_HIP(hipMemset(error, 0xff, sizeof(int)));
+  auto restore_strain = [&]() {
+    hipLaunchKernelGGL(fill_real, elem_grid, block, 0, 0,
+                       dxx, num_elem, Real_t(0.3));
+    hipLaunchKernelGGL(fill_real, elem_grid, block, 0, 0,
+                       dyy, num_elem, Real_t(0.2));
+    hipLaunchKernelGGL(fill_real, elem_grid, block, 0, 0,
+                       dzz, num_elem, Real_t(0.1));
+    hipLaunchKernelGGL(fill_real, elem_grid, block, 0, 0,
+                       vdov, num_elem, Real_t(0.0));
+    CHECK_HIP(hipMemsetAsync(error, 0xff, sizeof(int)));
+  };
   TIME_LAUNCH_WITH_RESTORE(
-      (hipLaunchKernelGGL(fill_real, elem_grid, block, 0, 0,
-                         dxx, num_elem, Real_t(0.3)),
-       hipLaunchKernelGGL(fill_real, elem_grid, block, 0, 0,
-                         dyy, num_elem, Real_t(0.2)),
-       hipLaunchKernelGGL(fill_real, elem_grid, block, 0, 0,
-                         dzz, num_elem, Real_t(0.1)),
-       hipLaunchKernelGGL(fill_real, elem_grid, block, 0, 0,
-                         vdov, num_elem, Real_t(0.0)),
-       hipMemsetAsync(error, 0xff, sizeof(int))),
+      restore_strain(),
       hipLaunchKernelGGL(calcStrainRates, elem_grid, block, 0, 0,
           dxx, dyy, dzz, vnew, vdov, error, (Index_t)num_elem));
   verified_output = vdov;
