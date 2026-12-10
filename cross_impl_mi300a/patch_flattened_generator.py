@@ -154,7 +154,7 @@ def main() -> int:
         "                        \"Recompute the reachable call graph bottom-up.\"\n"
         "                    )\n"
         "                unexpected_context_arrays = sorted(modeled_arrays - context_aliases)\n"
-        "                if application_context and unexpected_context_arrays:\n"
+        "                if context_aliases and unexpected_context_arrays:\n"
         "                    raise ValueError(\n"
         "                        \"Only global-memory roles listed by active application \"\n"
         "                        \"context may have modeled memory operations; registers, \"\n"
