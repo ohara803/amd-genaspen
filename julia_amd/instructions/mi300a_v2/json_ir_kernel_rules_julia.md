@@ -180,6 +180,13 @@ Determine Julia `access_type` in the following priority order. Stop at the first
    * if a sequential or reduction-loop variable has coefficient `n`, use `stride(n)`;
    * otherwise, if the access follows the direct contiguous logical output coordinate, use `stride(0)`.
 
+For a native multidimensional Julia access such as `A[i,j]`, if every varying
+index is an independent GPU coordinate and no sequential/reduction variable is
+present, classify the direct logical output access as `stride(0)`. Column-major
+linearization does not by itself turn a parallel coordinate into a sequential
+`stride(n)` traversal; the coefficient tests above apply to sequential or
+reduction variables.
+
 This matrix classification is final. Do not override it because the same index expression also contains a parallel or outer-loop variable.
 
 Examples with outer work-owner variables `i`, `j` and sequential variable `k`:
@@ -677,6 +684,7 @@ Before finalizing your JSON, verify:
 - [ ] Output ONLY valid JSON
 - [ ] No markdown, no explanations
 - [ ] For an explicit flattened Julia matrix access containing an inner sequential/reduction variable with coefficient 1 or n, access_type is fixed to stride(1) or stride(n) respectively and has not been overridden by the generic stride rules.
+- [ ] A native multidimensional Julia access whose varying indices are all independent GPU coordinates is not classified as a sequential stride solely because of column-major linearization.
 
 --- 
 

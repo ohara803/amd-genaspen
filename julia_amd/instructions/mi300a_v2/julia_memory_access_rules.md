@@ -49,6 +49,9 @@ Apply these classification rules in order:
    the sequential-loop rule. For parallel i,j and sequential k:
    A[i,k] -> stride(n), B[k,j] -> stride(1), C[i,j] -> stride(0);
    A[i*n+k] -> stride(1), B[k*n+j] -> stride(n), C[i*n+j] -> stride(0).
+   A native A[i,j] whose i and j are both independent GPU coordinates is a
+   direct stride(0) output access; column-major linearization alone does not
+   make either parallel coordinate a sequential stride.
    For other regular strided/ambiguous regular accesses use stride(1), following
    the original rules. Ordinary Julia inner loops are sequential unless explicit
    parallelization says otherwise; use the outer independent work-owner mapping.

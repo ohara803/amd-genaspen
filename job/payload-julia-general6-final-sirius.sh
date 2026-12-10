@@ -195,10 +195,14 @@ summary = {
 }
 output.write_text(json.dumps(summary, indent=2) + "\n")
 PY
+"$genaspen_work/.venv/bin/python" \
+    "$repo_root/julia_amd/summarize_ollama_generation.py" \
+    --generation-root "$result/generation" --output-root "$result"
 
 for required in "$result/evaluation/mape_summary.csv" \
                 "$result/static_audit/per_model.csv" \
-                "$result/generation_token_time_summary.json"; do
+                "$result/generation_token_time_summary.json" \
+                "$result/generation_token_time_by_kernel.csv"; do
     [[ -s "$required" ]] || { echo "missing output: $required" >&2; exit 1; }
 done
 find "$result" -type f ! -name SHA256SUMS.txt -exec sha256sum {} + \

@@ -44,6 +44,9 @@ Apply these rules in order:
    n gives stride(n). Otherwise direct logical output access gives stride(0).
    With parallel i,j and sequential k: A[i,k] -> stride(n), B[k,j] -> stride(1),
    C[i,j] -> stride(0). Explicit A[i*n+k] -> stride(1), B[k*n+j] -> stride(n).
+   A native A[i,j] whose i and j are both independent GPU coordinates is a
+   direct stride(0) output access; column-major linearization alone does not
+   make either parallel coordinate a sequential stride.
    For other regular strided accesses use stride(1), as in the original rules.
    Ordinary inner loops are sequential unless explicitly parallelized.
 
