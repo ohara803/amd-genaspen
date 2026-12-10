@@ -89,6 +89,16 @@ def parse_calls(path: Path) -> list[dict]:
     return calls
 
 
+def stage_method_kernel(stage: str) -> tuple[str, str]:
+    for prefix, method in (
+        ("generate_jlir_llm_", "jlir_llm"),
+        ("generate_julia_", "julia"),
+    ):
+        if stage.startswith(prefix):
+            return method, stage.removeprefix(prefix)
+    return "unknown", stage
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--generation-root", type=Path, required=True)
@@ -112,13 +122,14 @@ def main() -> int:
 
         for command in commands:
             stage = command["stage"]
-            kernel = stage.removeprefix("generate_julia_")
+            method, kernel = stage_method_kernel(stage)
             records = by_stage[stage]
             for index, record in enumerate(records, start=1):
                 call_rows.append(
                     {
                         "job_id": job_root.name,
                         "stage": stage,
+                        "method": method,
                         "kernel": kernel,
                         "call_index": index,
                         "endpoint": record["endpoint"],
@@ -133,6 +144,7 @@ def main() -> int:
                 {
                     "job_id": job_root.name,
                     "stage": stage,
+                    "method": method,
                     "kernel": kernel,
                     "llm_record_status": (
                         "complete" if records else "missing_or_incomplete"
@@ -152,8 +164,9 @@ def main() -> int:
     output = args.output_root
     write_csv(output / "generation_llm_calls.csv", call_rows)
     write_csv(output / "generation_token_time_by_kernel.csv", stage_rows)
+    methods = sorted({row["method"] for row in stage_rows})
     summary = {
-        "method": "julia",
+        "method": methods[0] if len(methods) == 1 else "+".join(methods),
         "kernels": len({row["kernel"] for row in stage_rows}),
         "generation_attempts": len(stage_rows),
         "llm_calls": len(call_rows),
