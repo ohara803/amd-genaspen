@@ -1493,3 +1493,43 @@ GH1 CUDA direct（N=67）は99.128%/94.155%、GH1 JLIR+LLM（3点平均）は約
 - 展開結果: `results/xsbench_cuda_type6_regenerated_53759/`
 - archive SHA-256:
   `facf9af50fd5870456dbb2d8163a2548fa0ed93d98f5db9e4b573309f00b4e4d`
+
+## 2026-12-10 MI300A Julia-direct 6カーネル・一般instruction再検証
+
+- 対象: `axpy`, `copy`, `dot`, `gemv`, `syr`, `trmv`。Julia直接経路のみを実行し、
+  JLIR+LLMの生成・予測は実行していない。
+- まず6 promptをSirius stageのGenASPEN標準版へSHA-256一致で復元した
+  （commit `eec320e`）。その後、標準版の構成を維持して次だけを一般化した。
+  対象名付き例、`NUM_VECS=1024`、対象別正解FLOP/load/store、LULESH helperの
+  期待集計値を削除し、ソース由来のGPU軸/逐次loop、scope別実行回数、RMW、型幅、
+  Julia列優先layoutの規則を追加した。LULESH JSON promptは標準LULESH版を基礎とした。
+- 初回生成`53958/53959`は成功したが、`syr`のnative `A[i,j]`を`stride(n)`としたため
+  不採用。全添字が独立GPU座標で逐次/reduction変数がないnative Julia matrix accessは
+  direct `stride(0)`とする一般則を1点追加した。対象名や正解集計値は追加していない。
+- 最終生成ジョブ: `53979.pbs`, `53980.pbs`、最終評価: `53982.pbs`。すべて
+  `SUCCESS`、生成commit `5630ff1599c8cf26a6da437d95fda49810ddde73`。
+- machine model係数は成功済み`53682`のMI300A calibrationを固定再利用し、今回の
+  予測対象点では再学習していない。
+
+| kernel | points | runtime MAPE | power MAPE | energy MAPE | FLOP MAPE | MOP MAPE |
+|---|---:|---:|---:|---:|---:|---:|
+| axpy | 4 | 10.036037% | 1.796003% | 9.001252% | 0.000016% | 0.000016% |
+| copy | 7 | 1.304588% | 0.109841% | 1.238726% | 0.000000% | 0.000179% |
+| dot | 7 | 5.750909% | 0.481497% | 6.206992% | 0.000170% | 0.000015% |
+| gemv | 3 | 80.420550% | 8.421682% | 80.505633% | 0.000051% | 0.000132% |
+| syr | 3 | 8.260506% | 13.808671% | 7.533440% | 0.000113% | 0.000082% |
+| trmv | 3 | 86.209580% | 23.270867% | 83.388831% | 0.000113% | 0.000113% |
+| 全27点/6モデル | 27 | 22.748316% | 5.475076% | 22.311435% | 0.000077% | 0.000090% |
+
+- 6生成モデルは`53682`で採用したJuliaモデルと各ファイルのSHA-256が一致した。
+  native predictorの表示桁丸めにより静的監査CSV上は`MISMATCH`だが、最大APEは
+  0.000179%で、モデル式は6/6 byte-identicalである。
+- targetサイズ: axpyは23,726,566/94,906,266/379,625,062/759,250,125、
+  copy/dotは23,726,566から1,518,500,250までの7点、gemv/syr/trmvは
+  6,144/10,240/12,288。
+- LLM accounting: 36 calls、input 92,808 token、output 13,744 token、
+  合計106,552 token、LLM記録時間151.802850秒、生成command合計286.828069秒。
+- archive: `results/julia_general6_final_53982.tar.gz`
+- 展開結果: `results/julia_general6_final_53982/`
+- archive SHA-256:
+  `5cf3a1098a5622a81d98eedb44f737a8c23f7c839eeff8587eb4c5afb00de9b1`

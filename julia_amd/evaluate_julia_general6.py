@@ -193,12 +193,18 @@ def main() -> int:
         expected_mop = expected_loads + expected_stores
         flop_ape = percentage_error(metrics["flops"], expected_flops)
         mop_ape = percentage_error(predicted_mop, expected_mop)
+        if flop_ape == 0 and mop_ape == 0:
+            status = "EXACT"
+        elif max(flop_ape, mop_ape) <= 0.001:
+            status = "ROUNDING_ONLY"
+        else:
+            status = "MISMATCH"
         static_rows.append(
             {
                 "method": "julia",
                 "kernel": kernel,
                 "n": n,
-                "status": "EXACT" if flop_ape == 0 and mop_ape == 0 else "MISMATCH",
+                "status": status,
                 "predicted_flops": metrics["flops"],
                 "expected_flops": expected_flops,
                 "flop_ape_percent": flop_ape,
@@ -233,6 +239,8 @@ def main() -> int:
         "method": "julia",
         "kernels": len(static_rows),
         "exact": sum(row["status"] == "EXACT" for row in static_rows),
+        "rounding_only": sum(row["status"] == "ROUNDING_ONLY" for row in static_rows),
+        "mismatch": sum(row["status"] == "MISMATCH" for row in static_rows),
         "flop_mape_percent": sum(row["flop_ape_percent"] for row in static_rows) / len(static_rows),
         "mop_mape_percent": sum(row["mop_ape_percent"] for row in static_rows) / len(static_rows),
     }]
