@@ -4,7 +4,8 @@ This workflow calibrates and validates the remaining ten dense/stencil HIP
 kernels on Sirius:
 
 - Type1: `gemv`, `syr`, `trmv`
-- Type2: `gemm`, `symm`, `trmm`
+- Type2: `gemm`, `symm`, `trmm` (shared stride/store/stream coefficients plus
+  one structure-derived triangular-access coefficient)
 - Type3: `stencil_1d`
 - Type4: `stencil_2d`, `laplace`
 - Type5: `stencil_3d`

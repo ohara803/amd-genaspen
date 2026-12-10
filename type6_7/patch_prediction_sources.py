@@ -18,6 +18,76 @@ def patch_runtime(path: Path) -> None:
     text = path.read_text(encoding="utf-8")
     text = replace_once(
         text,
+        "    double extra_stream_access,\n"
+        "    double logical_threads,",
+        "    double extra_stream_access,\n"
+        "    double triangular_access,\n"
+        "    double logical_threads,",
+        "Type2 triangular argument declaration",
+    )
+    text = replace_once(
+        text,
+        "        double mem_xstream =\n"
+        "            get_any_machine_property(mach, socket, \"memory\", \"mem_xstream\");",
+        "        double mem_xstream =\n"
+        "            get_any_machine_property(mach, socket, \"memory\", \"mem_xstream\");\n"
+        "        double mm_xtri =\n"
+        "            get_any_machine_property(mach, socket, \"memory\", \"mm_xtri\");",
+        "Type2 triangular coefficient",
+    )
+    text = replace_once(
+        text,
+        "             + (store_regular * mm_xs)\n"
+        "             + (extra_stream_access * mem_xstream))",
+        "             + (store_regular * mm_xs)\n"
+        "             + (extra_stream_access * mem_xstream)\n"
+        "             + (triangular_access * mm_xtri))",
+        "Type2 triangular expression",
+    )
+    text = replace_once(
+        text,
+        "                  << \" + \" << extra_stream_access << \" * \" << mem_xstream\n"
+        "                  << \" ) / \" << bandwidth << endl;",
+        "                  << \" + \" << extra_stream_access << \" * \" << mem_xstream\n"
+        "                  << \" + \" << triangular_access << \" * \" << mm_xtri\n"
+        "                  << \" ) / \" << bandwidth << endl;",
+        "Type2 triangular diagnostic",
+    )
+    text = replace_once(
+        text,
+        "    total_execution_time =\n"
+        "        execution_time_for_memory_access(\n",
+        "    // A Type2 execute block is triangular when its parallelism is\n"
+        "    // n^2(n+1)/2 or n^2(n-1)/2.  The rule is structural and shared;\n"
+        "    // it does not inspect application or kernel names.\n"
+        "    double triangular_access = 0.0;\n"
+        "    if (access_type == 2 && problem_size > 0.0)\n"
+        "    {\n"
+        "        const double upper =\n"
+        "            problem_size * problem_size * (problem_size + 1.0) / 2.0;\n"
+        "        const double lower =\n"
+        "            problem_size * problem_size * (problem_size - 1.0) / 2.0;\n"
+        "        const double larger = upper > lower ? upper : lower;\n"
+        "        const double tolerance = 1.0 + 1.0e-12 * larger;\n"
+        "        if (fabs(block_parallelism - upper) <= tolerance ||\n"
+        "            fabs(block_parallelism - lower) <= tolerance)\n"
+        "            triangular_access = block_parallelism;\n"
+        "    }\n\n"
+        "    total_execution_time =\n"
+        "        execution_time_for_memory_access(\n",
+        "Type2 triangular structural detection",
+    )
+    text = replace_once(
+        text,
+        "            extra_stream_access,\n"
+        "            logical_threads,",
+        "            extra_stream_access,\n"
+        "            triangular_access,\n"
+        "            logical_threads,",
+        "Type2 triangular argument call",
+    )
+    text = replace_once(
+        text,
         "double predict_sparse_ridge_runtime(ASTAppModel *app,\n"
         "                                    ASTMachModel *mach,\n"
         "                                    std::string socket);",
