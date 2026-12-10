@@ -375,7 +375,8 @@ set +e
     --cases "$prepared/cases.json" --models "$result/generation/models" \
     --expected-routes "$repo_root/cross_impl_mi300a/expected_native_routes.json" \
     --measurements "$measurements" --calibration "$calibration" \
-    --base-machine "$base_machine" --genaspen "$genaspen_work" \
+    --base-machine "$base_machine" --sparse-runtime-machine "$hip_base" \
+    --genaspen "$genaspen_work" \
     --output "$result/evaluation" 2>&1 | tee "$result/logs/evaluate_native_routes.log"
 evaluation_rc=${PIPESTATUS[0]}
 set -e

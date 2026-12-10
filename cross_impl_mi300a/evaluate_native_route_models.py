@@ -80,6 +80,27 @@ def add_memory_properties(text: str, parameters: dict[str, float]) -> str:
     return text[:offset] + "\n".join(lines) + "\n" + text[offset:]
 
 
+def copy_runtime_properties(text: str, donor: str, prefix: str) -> str:
+    """Copy one calibrated runtime family without disturbing other types."""
+    for suffix in ("intercept_ms", *RUNTIME_FEATURES):
+        name = f"{prefix}_{suffix}"
+        donor_match = re.search(
+            rf"(?m)^\s*property\s+{re.escape(name)}\s+\[([^\]]+)\]\s*$",
+            donor,
+        )
+        if donor_match is None:
+            raise ValueError(f"donor machine property missing: {name}")
+        text, count = re.subn(
+            rf"(?m)^(\s*property\s+{re.escape(name)}\s+)\[[^\]]+\]\s*$",
+            lambda match, value=donor_match.group(1):
+                match.group(1) + f"[{value}]",
+            text,
+        )
+        if count != 1:
+            raise ValueError(f"base machine property count for {name}: {count}")
+    return text
+
+
 def cg_power_model(measurements: list[dict[str, str]], implementation: str) -> dict:
     train = []
     for row in measurements:
@@ -101,8 +122,15 @@ def cg_power_model(measurements: list[dict[str, str]], implementation: str) -> d
 
 
 def build_machine(base: Path, calibration: Path, measurements: Path,
-                  implementation: str, output: Path) -> dict:
+                  implementation: str, output: Path,
+                  sparse_runtime_machine: Path | None = None) -> dict:
     text = base.read_text(encoding="utf-8")
+    if sparse_runtime_machine is not None:
+        text = copy_runtime_properties(
+            text,
+            sparse_runtime_machine.read_text(encoding="utf-8"),
+            "sparse_ridge",
+        )
     data = json.loads(calibration.read_text(encoding="utf-8"))
     top: dict[str, float] = {}
     for group, access_type in (("xsbench", 8), ("fmo", 10)):
@@ -300,6 +328,7 @@ def main() -> int:
     parser.add_argument("--measurements", type=Path, required=True)
     parser.add_argument("--calibration", type=Path, required=True)
     parser.add_argument("--base-machine", type=Path, required=True)
+    parser.add_argument("--sparse-runtime-machine", type=Path)
     parser.add_argument("--genaspen", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -307,7 +336,7 @@ def main() -> int:
     machine = args.output / "machine_model/amd_mi300a_native_routes.aspen"
     calibration = build_machine(
         args.base_machine, args.calibration, args.measurements,
-        args.implementation, machine,
+        args.implementation, machine, args.sparse_runtime_machine,
     )
     (args.output / "machine_model/calibration_used.json").write_text(
         json.dumps(calibration, indent=2) + "\n", encoding="utf-8",
