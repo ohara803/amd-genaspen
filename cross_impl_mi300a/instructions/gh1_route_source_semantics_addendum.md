@@ -6,11 +6,13 @@ provide operation totals for any application.
 
 1. Classify each global-memory access from its dynamic address expression,
    independently of the application name, function name, or target GPU.
-2. Use `stride(0)` only when active work items read or write the same broadcast
-   address.  A work-item-dependent affine address is not `stride(0)`.
-3. Use a regular numeric stride for an affine address derived only from logical
-   work-item coordinates, loop indices, compile-time constants, and scalar
-   parameters.  Unit-stride affine accesses use `stride(1)`.
+2. Preserve the canonical GenASPEN stride convention from the base rules:
+   direct coalesced access such as `x[i]` or `x[i+c]`, where `i` is the logical
+   work-item coordinate and `c` is fixed, uses `stride(0)`.  Do not reinterpret
+   that notation as a literal broadcast distance.
+3. Use the base rules' regular numeric stride convention for other affine
+   addresses derived only from logical work-item coordinates, loop indices,
+   compile-time constants, and scalar parameters.
 4. Use `stencil(d)` when a regular access visits fixed neighbor offsets in `d`
    logical dimensions.  Do not relabel an indirect gather as a stencil.
 5. Use `stride(sparse)` when an array-loaded index, search result, random
