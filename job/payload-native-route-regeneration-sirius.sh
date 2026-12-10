@@ -165,7 +165,8 @@ sed -i "s#http://127.0.0.1:11435#http://127.0.0.1:$ollama_port#g; s#http://local
 cp "$hip_generator" "$julia_generator" "$result/input_snapshot/"
 
 "$python_bin" "$repo_root/type6_7/patch_prediction_sources.py" "$genaspen_work"
-"$python_bin" "$repo_root/cross_impl_mi300a/patch_native_dedicated_routes.py" "$genaspen_work"
+"$python_bin" "$repo_root/cross_impl_mi300a/patch_native_dedicated_routes.py" \
+    "$genaspen_work" --family "$GEN_FAMILY"
 cp "$genaspen_work/aspen/tools/prediction/gpu_runtime_prediction.cpp" \
    "$genaspen_work/aspen/tools/prediction/gpu_power_prediction.cpp" \
    "$result/input_snapshot/"
@@ -246,6 +247,13 @@ for _ in $(seq 1 90); do
     sleep 2
 done
 [[ "$ready" == 1 ]] || { echo "Ollama startup timeout" >&2; exit 1; }
+
+warmup_started="$(date +%s)"
+curl --noproxy '*' --max-time 900 -fsS "http://$OLLAMA_HOST/api/generate" \
+    -d '{"model":"gpt-oss:120b","prompt":"Reply only OK.","stream":false,"keep_alive":-1,"options":{"num_predict":1}}' \
+    > "$result/input_snapshot/ollama_warmup.json"
+printf '%s\n' "$(( $(date +%s) - warmup_started ))" \
+    > "$result/input_snapshot/ollama_warmup_seconds.txt"
 
 "$python_bin" - "$prepared/cases.json" <<'PY' > "$PBSWRAP_WORK/case_keys.txt"
 import json, pathlib, sys

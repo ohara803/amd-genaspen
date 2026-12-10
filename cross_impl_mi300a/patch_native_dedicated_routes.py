@@ -117,13 +117,18 @@ double get_optional_application_param(ASTAppModel *app,
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("genaspen_root", type=Path)
+    parser.add_argument("--family", choices=("xscg", "fmo"), required=True)
     args = parser.parse_args()
     prediction = args.genaspen_root / "aspen/tools/prediction"
     runtime = prediction / "gpu_runtime_prediction.cpp"
     power = prediction / "gpu_power_prediction.cpp"
-    patch_runtime(runtime)
+    if args.family == "fmo":
+        patch_runtime(runtime)
     patch_power(power)
-    print(f"patched native OpenFMO runtime route: {runtime}")
+    if args.family == "fmo":
+        print(f"patched native OpenFMO runtime route: {runtime}")
+    else:
+        print(f"preserved existing XSCG runtime routes: {runtime}")
     print(f"patched native XSBench/CG/OpenFMO power routes: {power}")
     return 0
 

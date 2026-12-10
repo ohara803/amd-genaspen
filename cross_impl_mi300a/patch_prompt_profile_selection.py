@@ -22,6 +22,18 @@ def patch_hip(path: Path) -> None:
     text = path.read_text(encoding="utf-8")
     text = replace_once(
         text,
+        '        app_name = input_path.stem.removeprefix("inputs_")\n'
+        '        context_path = (',
+        '        app_name = input_path.stem.removeprefix("inputs_")\n'
+        '        for suffix in ("_hip", "_cuda", "_julia", "_jlir"):\n'
+        '            if app_name.endswith(suffix):\n'
+        '                app_name = app_name.removesuffix(suffix)\n'
+        '                break\n'
+        '        context_path = (',
+        "HIP context filename suffix",
+    )
+    text = replace_once(
+        text,
         '        json_ir_rules = load_prompt_file('
         '"json_ir_kernel_rules_lulesh_gh1_route_amd.md")',
         '        prompt_profile = (info.get("application_context") or {}).get(\n'
