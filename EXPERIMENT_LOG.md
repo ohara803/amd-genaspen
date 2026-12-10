@@ -2009,3 +2009,41 @@ JLIR+LLMモデル生成は3試行・LLM 18 callで、prompt `18,147` token、out
 - 実行ログ: `results/jlir_pilot_three_54104/logs/job.log`
 - archive: `results/jlir_pilot_three_54104.tar.gz`
 - archive SHA-256: `2a34cd9fdb8d017ed57ed415cd1f3514533c477c8fc9b8f7366678e63620825b`
+
+## 2026-12-11 SiriusでのJLIR再生成・GH1正本一致確認
+
+GH1へは`ssh gh1`（`ProxyJump Mercury01`）で読み取り接続した。GH1上の
+`/home/k43012/jlir_20261211.tar.gz`とSiriusへ配置したアーカイブのSHA-256は
+ともに`151c95a654d9ad2b5d226c38a1fb700266b517015d833373af8493f5032b5270`。
+GH1のJuliaは1.12.7、JLIR git HEADは
+`4251d49d7b323a997a76cf592d388ab87d30aea1`で、アーカイブにはGH1作業木の
+未コミット修正も含まれる。
+
+GH1の`kernel_to_jlir.sh`と同じ`--project`、`jlir_opt.jl`、`--format jlir`、
+`-o OUTPUT INPUT`の順序で、axpy・gemv・gemmをSirius上で再変換した。
+
+- `54107.pbs`: `FAILED`。アーカイブにはGH1のJulia depotが含まれず、通常の
+  precompileが`KernelAbstractions`のソース不足で停止した。
+- `54108.pbs`: `SUCCESS`。depotを持ち込まず、`--compiled-modules=no`と
+  `JULIA_PKG_PRECOMPILE_AUTO=0`だけを追加した。変換ロジックと出力引数は変更なし。
+- 実行コミット: `88e6b60242acaeb2309625f2cc812a25155cd95e`
+
+| kernel | GH1 bytes | Sirius bytes | GH1 SHA-256 | Sirius SHA-256 | byte一致 | diff行 |
+|---|---:|---:|---|---|---|---:|
+| axpy | 667 | 667 | `f2a47a1b…be3f1` | `f2a47a1b…be3f1` | true | 0 |
+| gemv | 946 | 946 | `5a8a2287…cb82` | `5a8a2287…cb82` | true | 0 |
+| gemm | 1,446 | 1,446 | `d8bb1767…7d5` | `d8bb1767…7d5` | true | 0 |
+
+3件ともバイト単位で完全一致した。変換時間はaxpy `33.190 s`、gemv
+`33.269 s`、gemm `32.866 s`、合計`99.324 s`。結果manifest 32件は全件
+SHA-256一致。
+
+### 成果物
+
+- 結果: `results/jlir_reproduce_three_54108/`
+- 比較CSV: `results/jlir_reproduce_three_54108/comparison/comparison.csv`
+- 再生成JLIR: `results/jlir_reproduce_three_54108/generated/`
+- 実行ログ: `results/jlir_reproduce_three_54108/logs/job.log`
+- 初回失敗ログ: `results/jlir_reproduce_three_54107/logs/job.log`
+- archive: `results/jlir_reproduce_three_54108.tar.gz`
+- archive SHA-256: `e0a51f3a7e755a52e958585a75cdc58c0d05daa4a9fc13480129670c1c3019b1`
