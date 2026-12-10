@@ -127,6 +127,12 @@ def build_machine(base: Path, calibration: Path, measurements: Path,
         memory[f"openfmo_ridge_{name}"] = float(value)
     text = add_top_params(text, top)
     text = add_memory_properties(text, memory)
+    if not re.search(r"(?m)^\s*machine\s+Machine\s*\{", text):
+        text = (
+            text.rstrip()
+            + "\n\nmachine Machine { node [1] Node }\n"
+            + "node Node { socket [1] amd_mi300a }\n"
+        )
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(text, encoding="utf-8")
     return {"cg_type9": cg_model, "openfmo_type8": runtime}
