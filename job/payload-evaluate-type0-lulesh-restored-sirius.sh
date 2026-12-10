@@ -7,6 +7,7 @@ REPO_URL="https://github.com/ohara803/amd-genaspen.git"
 STAGE_NAME="pbswrap_stage_type0_20261125"
 TYPE0_MEASUREMENT_JOB=51391
 OLD_LULESH_JOB=53512
+REPAIRED_LULESH_JOB=53658
 : "${MODEL_JOB:?submit with qsub -v MODEL_JOB=<successful regeneration job>}"
 
 cd "$PBSWRAP_WORK"
@@ -51,8 +52,10 @@ find_archive() {
 model_archive="$(find_archive "$MODEL_JOB" type0_lulesh_regeneration)"
 type0_archive="$(find_archive "$TYPE0_MEASUREMENT_JOB" type0_softmax_corrected)"
 old_lulesh_archive="$(find_archive "$OLD_LULESH_JOB" type6_7_calibration)"
+repaired_lulesh_archive="$(find_archive "$REPAIRED_LULESH_JOB" spmm_lulesh_repaired)"
 for required in "$genaspen_source" "$uv_bin" "$python_dist/bin/python3.13" \
-                "$measure_source/mi300a_measure.py" "$model_archive" "$type0_archive" "$old_lulesh_archive"; do
+                "$measure_source/mi300a_measure.py" "$model_archive" "$type0_archive" \
+                "$old_lulesh_archive" "$repaired_lulesh_archive"; do
     [[ -e "$required" ]] || { echo "missing input: $required" >&2; exit 1; }
 done
 
@@ -61,18 +64,22 @@ repo_root="$PBSWRAP_WORK/repo"
 repo_commit="$(git -C "$repo_root" rev-parse HEAD)"
 printf '%s\n' "$repo_commit" | tee "$result/input_snapshot/repo_commit.txt"
 printf '%s\n' "$MODEL_JOB" > "$result/input_snapshot/model_job.txt"
-printf '%s\n' "$model_archive" "$type0_archive" "$old_lulesh_archive" > "$result/input_snapshot/input_archives.txt"
+printf '%s\n' "$model_archive" "$type0_archive" "$old_lulesh_archive" \
+  "$repaired_lulesh_archive" > "$result/input_snapshot/input_archives.txt"
 
-mkdir -p "$scratch/models" "$scratch/type0_old" "$scratch/lulesh_old"
+mkdir -p "$scratch/models" "$scratch/type0_old" "$scratch/lulesh_old" "$scratch/lulesh_repaired"
 tar -xzf "$model_archive" -C "$scratch/models"
 tar -xzf "$type0_archive" -C "$scratch/type0_old"
 tar -xzf "$old_lulesh_archive" -C "$scratch/lulesh_old"
+tar -xzf "$repaired_lulesh_archive" -C "$scratch/lulesh_repaired"
 model_root="$scratch/models/type0_lulesh_regeneration_${MODEL_JOB}"
 type0_old="$scratch/type0_old/type0_softmax_corrected_${TYPE0_MEASUREMENT_JOB}"
 lulesh_old="$scratch/lulesh_old/type6_7_calibration_${OLD_LULESH_JOB}"
+repaired_lulesh="$scratch/lulesh_repaired/spmm_lulesh_repaired_${REPAIRED_LULESH_JOB}"
 test -d "$model_root/models/generated"
 test -s "$type0_old/input_snapshot/measurement_summary.csv"
 test -s "$lulesh_old/measurement/sparse_measurements.log"
+test -d "$repaired_lulesh/calibrated/input_snapshot/app_models"
 
 echo "=== Compile and smoke-test thirteen LULESH replay binaries ==="
 lulesh=(
@@ -139,17 +146,39 @@ ln -s "$genaspen_source/.venv/lib" "$genaspen_work/.venv/lib"
 cp "$genaspen_source/.venv/pyvenv.cfg" "$genaspen_work/.venv/pyvenv.cfg"
 sed -i "s#^home =.*#home = $python_dist/bin#" "$genaspen_work/.venv/pyvenv.cfg"
 python_bin="$genaspen_work/.venv/bin/python"
-for kernel in axpy copy dot softmax gelu relu; do
-    mkdir -p "$genaspen_work/kernels/$kernel"
-    cp "$model_root/models/generated/${kernel}.aspen" "$genaspen_work/kernels/$kernel/app.aspen"
-done
 app_source="$scratch/app_source"
 mkdir -p "$app_source"/{spmv,spmm,lulesh}
 cp "$lulesh_old/input_snapshot/app_models/spmv.original.aspen" "$app_source/spmv/app.aspen"
 cp "$lulesh_old/input_snapshot/app_models/spmm.original.aspen" "$app_source/spmm/app.aspen"
-for kernel in "${lulesh[@]}"; do
-    cp "$model_root/models/generated/lulesh_${kernel}.aspen" "$app_source/lulesh/${kernel}.aspen"
-done
+"$python_dist/bin/python3.13" - \
+  "$model_root/model_validation.csv" "$model_root/models/generated" \
+  "$repo_root/type0/cached_apps" \
+  "$repaired_lulesh/calibrated/input_snapshot/app_models" \
+  "$genaspen_work/kernels" "$app_source/lulesh" \
+  "$result/input_snapshot/model_selection.csv" <<'PY'
+import csv, pathlib, shutil, sys
+validation, generated, type0_fallback, lulesh_fallback, type0_out, lulesh_out, audit = map(pathlib.Path, sys.argv[1:])
+rows=list(csv.DictReader(validation.open()))
+selected=[]
+for row in rows:
+    kernel=row['kernel']
+    apes=[float(row[f'{metric}_ape_percent']) for metric in ('flops','loads','stores')]
+    accepted=max(apes) <= 10.0
+    if kernel.startswith('lulesh_'):
+        short=kernel.removeprefix('lulesh_')
+        source=(generated/f'{kernel}.aspen') if accepted else (lulesh_fallback/f'{short}.original.aspen')
+        target=lulesh_out/f'{short}.aspen'
+    else:
+        source=(generated/f'{kernel}.aspen') if accepted else (type0_fallback/f'{kernel}.aspen')
+        target=type0_out/kernel/'app.aspen'
+    target.parent.mkdir(parents=True,exist_ok=True)
+    shutil.copy2(source,target)
+    selected.append({'kernel':kernel,'max_static_ape_percent':max(apes),
+                     'selection':'regenerated' if accepted else 'validated_fallback',
+                     'source':str(source),'target':str(target)})
+with audit.open('w',newline='') as f:
+    w=csv.DictWriter(f,fieldnames=list(selected[0]));w.writeheader();w.writerows(selected)
+PY
 
 export PATH="$stage_root/bin:$PATH" PYTHONPATH="$genaspen_work:$genaspen_work/src"
 export PYTHONDONTWRITEBYTECODE=1 UV_PYTHON_DOWNLOADS=never
@@ -182,9 +211,10 @@ cat > "$result/EXECUTION_LOG.md" <<EOF
 - Status: COMPLETE
 - Repository commit: $repo_commit
 - Model-generation job: $MODEL_JOB
-- Type0: six regenerated HIP models; runtime = bytes/bw + one FLOP-time coefficient
+- Model selection: regenerated only when FLOP/load/store maximum APE <= 10%; otherwise validated fallback
+- Type0: six target HIP models selected by static audit; runtime = bytes/bw + one FLOP-time coefficient
 - Softmax: a[0] removed; no post-change measurement; MAPE uses legacy measurements as reference only
-- LULESH: thirteen regenerated HIP models and fresh MI300A measurements
+- LULESH: thirteen target HIP models selected by static audit and fresh MI300A measurements
 - restore_before_each_iteration: collect_final_force, applyAccelerationBoundaryConditionsForNodes, calcVelocityForNodes, calcPositionForNodes, calcStrainRates
 - Restore-kernel runtime: kernel-only HIP events
 - Restore-kernel power: ENVELOPE_INCLUDES_RESTORE
