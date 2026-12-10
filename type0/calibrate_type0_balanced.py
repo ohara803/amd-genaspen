@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Balanced Type0 calibration for six MI300A kernels.
 
-The primary objective is the maximum per-kernel training MAPE.  This prevents
-the numerous rows from one behavior class from hiding a poor kernel.  Runtime
-uses the exact native Type0 equation (bytes / bw).  Power uses the exact native
-Type0 rate features evaluated with the calibrated predicted runtime.
+The primary objective is the maximum per-kernel training MAPE. This prevents
+the numerous rows from one behavior class from hiding a poor kernel. Runtime
+uses bytes / bw plus one nonnegative FLOP-time coefficient. This is the minimum
+general extension needed to distinguish equal-byte kernels with materially
+different arithmetic work. Power uses rate features evaluated with that runtime.
 """
 
 from __future__ import annotations
@@ -227,21 +228,29 @@ def solve_lexicographic_group_mape(
 
 
 def fit_balanced_runtime(train: list[dict]) -> tuple[dict, list[dict]]:
-    # inv_ms_per_GB gives predicted/actual = bytes_GB/actual_ms * inv.
+    # Coefficients are ms/GB and ms/GFLOP. Dividing each design row by its
+    # measured runtime makes the LP residual exactly the relative error.
     coefficient = np.asarray([
-        (row["bytes"] / 1e9) / row["actual_runtime_ms"] for row in train
-    ]).reshape(-1, 1)
+        [
+            (row["bytes"] / 1e9) / row["actual_runtime_ms"],
+            (row["flops"] / 1e9) / row["actual_runtime_ms"],
+        ]
+        for row in train
+    ])
     actual_ratio = np.ones(len(train))
     parameters, objective = solve_lexicographic_group_mape(
         coefficient,
         actual_ratio,
         [row["kernel"] for row in train],
-        [(0.01, 10.0)],
+        [(0.01, 10.0), (0.0, 10.0)],
     )
     inverse_ms_per_gb = float(parameters[0])
+    flop_time_ms_per_gflop = float(parameters[1])
     bandwidth_gb_per_s = 1000.0 / inverse_ms_per_gb
     predictions = np.asarray([
-        row["bytes"] / (bandwidth_gb_per_s * 1e9) * 1000.0 for row in train
+        row["bytes"] / (bandwidth_gb_per_s * 1e9) * 1000.0
+        + row["flops"] / 1e9 * flop_time_ms_per_gflop
+        for row in train
     ])
     mapes = group_mapes(train, predictions, "actual_runtime_ms")
     fitted = []
@@ -254,13 +263,18 @@ def fit_balanced_runtime(train: list[dict]) -> tuple[dict, list[dict]]:
             "ape_percent": 100.0 * abs(predicted / row["actual_runtime_ms"] - 1.0),
         })
     model = {
-        "structure": "runtime_ms=(loads_bytes+stores_bytes)/bw_B_per_s*1000",
+        "structure": (
+            "runtime_ms=bytes/bw*1000+flops/1e9*"
+            "type0_flop_time_ms_per_GFLOP"
+        ),
         "method": "lexicographic minimax per-kernel MAPE linear program",
         "training_kernels": list(KERNELS),
         "training_rows": len(train),
         "bandwidth_GB_per_s": bandwidth_gb_per_s,
         "bandwidth_B_per_s": bandwidth_gb_per_s * 1e9,
         "inverse_bandwidth_ms_per_GB": inverse_ms_per_gb,
+        "flop_time_ms_per_GFLOP": flop_time_ms_per_gflop,
+        "flop_time_seconds_per_flop": flop_time_ms_per_gflop * 1e-12,
         "train_kernel_mape_percent": mapes,
         "train_mean_mape_percent": float(np.mean(list(mapes.values()))),
         "train_max_kernel_mape_percent": float(max(mapes.values())),
@@ -269,10 +283,17 @@ def fit_balanced_runtime(train: list[dict]) -> tuple[dict, list[dict]]:
     return model, fitted
 
 
-def power_features(rows: list[dict], bandwidth_bps: float) -> np.ndarray:
+def runtime_seconds(row: dict, runtime_model: dict) -> float:
+    return (
+        row["bytes"] / runtime_model["bandwidth_B_per_s"]
+        + row["flops"] * runtime_model["flop_time_seconds_per_flop"]
+    )
+
+
+def power_features(rows: list[dict], runtime_model: dict) -> np.ndarray:
     features = []
     for row in rows:
-        runtime_s = row["bytes"] / bandwidth_bps
+        runtime_s = runtime_seconds(row, runtime_model)
         features.append([
             row["warps"] / runtime_s,
             row["flops"] / runtime_s,
@@ -285,7 +306,7 @@ def power_features(rows: list[dict], bandwidth_bps: float) -> np.ndarray:
 def fit_balanced_power(
     train: list[dict], runtime_model: dict
 ) -> tuple[dict, list[dict]]:
-    features = power_features(train, runtime_model["bandwidth_B_per_s"])
+    features = power_features(train, runtime_model)
     scale = np.max(np.abs(features), axis=0)
     if np.any(scale <= 0):
         raise RuntimeError(f"invalid power feature scale: {scale}")
@@ -338,12 +359,12 @@ def fit_balanced_power(
 
 
 def predict_direct(rows: list[dict], runtime: dict, power: dict) -> list[dict]:
-    features = power_features(rows, runtime["bandwidth_B_per_s"])
+    features = power_features(rows, runtime)
     coefficients = np.asarray(power["coefficients"])
     power_values = power["intercept"] + features @ coefficients
     result = []
     for row, feature, power_value in zip(rows, features, power_values):
-        runtime_ms = row["bytes"] / runtime["bandwidth_B_per_s"] * 1000.0
+        runtime_ms = runtime_seconds(row, runtime) * 1000.0
         result.append({
             "kernel": row["kernel"],
             "n": row["n"],

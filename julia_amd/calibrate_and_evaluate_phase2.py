@@ -196,6 +196,26 @@ def force_runtime_model_type(text: str, model_type: int) -> str:
     )
 
 
+def install_type0_flop_property(text: str, seconds_per_flop: float) -> str:
+    """Install the one general Type0 arithmetic-time machine property."""
+    line = (
+        "  property type0_flop_seconds_per_flop "
+        f"[{seconds_per_flop:.17g}]"
+    )
+    pattern = (
+        r"(?m)^\s*property\s+type0_flop_seconds_per_flop"
+        r"\s+\[[^\]]+\]\s*$"
+    )
+    if re.search(pattern, text):
+        return re.sub(pattern, line, text, count=1)
+    marker = re.search(
+        r"(?m)^\s*property\s+bandwidth\s+\[bw\]\s*$", text
+    )
+    if not marker:
+        raise ValueError("memory bandwidth property not found")
+    return text[:marker.end()] + "\n" + line + text[marker.end():]
+
+
 def machine_wrapper() -> str:
     return ("include ../../aspen/models/machine/sockets/amd_mi300a.aspen\n"
             "machine Machine { node [1] Node }\n"
@@ -357,6 +377,13 @@ def main() -> int:
 
     base_text = args.base_machine.read_text(encoding="utf-8")
     model0, block0 = t0base.build_machine_model(base_text, runtime0, power0, 64)
+    model0 = install_type0_flop_property(
+        model0, runtime0["flop_time_seconds_per_flop"]
+    )
+    block0 += (
+        "\nproperty type0_flop_seconds_per_flop "
+        f"[{runtime0['flop_time_seconds_per_flop']:.17g}]"
+    )
     model15, block15 = t15.build_machine_model(model0, runtime15, power15)
 
     # Type6/7 static features use the Julia-direct generated models.  The
@@ -416,6 +443,14 @@ def main() -> int:
     if not args.julia_only:
         model_roots.append(args.jlir_models)
     for model_root in model_roots:
+        for external in sorted(type0_names):
+            path = resolve_model(model_root, external)
+            path.write_text(
+                force_runtime_model_type(
+                    path.read_text(encoding="utf-8"), 0
+                ),
+                encoding="utf-8",
+            )
         for external in sorted(type67_names):
             internal = external.removeprefix("lulesh_")
             path = resolve_model(model_root, external)
@@ -435,7 +470,12 @@ def main() -> int:
     machine_passes = []
     if args.baseline_machine:
         machine_passes.append(
-            ("baseline", args.baseline_machine.read_text(encoding="utf-8"))
+            (
+                "baseline",
+                install_type0_flop_property(
+                    args.baseline_machine.read_text(encoding="utf-8"), 0.0
+                ),
+            )
         )
     machine_passes.append(("calibrated", final_machine))
     for calibration, machine_text in machine_passes:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Patch a disposable Julia generator with source-driven symbol normalization.
+"""Patch a disposable Julia generator with general source/driver validation.
 
 The ASPEN interface accepts only ``n`` as its symbolic problem size.  LLM output
 occasionally preserves the source parameter name instead.  This patch rewrites
@@ -74,6 +74,26 @@ def main() -> int:
                 block["execution_count"] = normalize(block.get("execution_count"))
         return parsed
 
+    def validate_driver_launch_extent(
+        parsed: dict, launch_execution_count
+    ) -> None:
+        """Require generated logical threads to match supplied driver metadata."""
+
+        if not isinstance(launch_execution_count, str):
+            return
+        launch_execution_count = launch_execution_count.strip()
+        if not launch_execution_count:
+            return
+        logical_threads = parsed.get("cuda_logical_threads", "")
+        if not _n_expressions_are_equivalent(
+            logical_threads, launch_execution_count
+        ):
+            raise ValueError(
+                "cuda_logical_threads must match the authoritative driver "
+                f"launch extent {launch_execution_count!r}; got "
+                f"{logical_threads!r}"
+            )
+
 '''
     source = replace_once(
         source,
@@ -91,6 +111,47 @@ def main() -> int:
         "                )\n"
         "                validate_json_ir_structure(parsed)\n",
         "normalization call",
+    )
+    source = replace_once(
+        source,
+        "                if source_type == \"julia\":\n"
+        "                    validate_julia_json_ir_semantics(source_kernel, parsed)\n"
+        "                json_ir_object = parsed\n",
+        "                if source_type == \"julia\":\n"
+        "                    validate_julia_json_ir_semantics(source_kernel, parsed)\n"
+        "                validate_driver_launch_extent(\n"
+        "                    parsed, info.get(\"launch_execution_count\")\n"
+        "                )\n"
+        "                json_ir_object = parsed\n",
+        "driver launch validation call",
+    )
+    source = replace_once(
+        source,
+        "        for attempt in (1, 2):\n",
+        "        launch_execution_count = info.get(\"launch_execution_count\")\n"
+        "        if launch_execution_count:\n"
+        "            source_with_context = (\n"
+        "                \"DRIVER LAUNCH METADATA (authoritative):\\n\"\n"
+        "                f\"logical work-item extent = {launch_execution_count}\\n\\n\"\n"
+        "                \"Use this extent for cuda_logical_threads. For each \"\n"
+        "                \"operation performed once by every launched work item, \"\n"
+        "                \"use the same extent as execution_count. If a source \"\n"
+        "                \"guard narrows the active domain, derive that guarded \"\n"
+        "                \"execution_count from the source. This metadata describes \"\n"
+        "                \"the launch configuration, not reference operation totals.\"\n"
+        "                \"\\n\\n\" + source_with_context\n"
+        "            )\n\n"
+        "        for attempt in (1, 2):\n",
+        "driver launch prompt",
+    )
+    source = replace_once(
+        source,
+        "            \"application_context\": kernel_info.get(\"application_context\"),\n"
+        "            \"source_file\": source_file,\n",
+        "            \"application_context\": kernel_info.get(\"application_context\"),\n"
+        "            \"launch_execution_count\": kernel_info.get(\"execution_count\"),\n"
+        "            \"source_file\": source_file,\n",
+        "driver launch state",
     )
     path.write_text(source, encoding="utf-8")
     print(f"patched general source-symbol normalization: {path}")

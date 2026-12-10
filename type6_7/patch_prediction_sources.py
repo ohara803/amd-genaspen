@@ -94,6 +94,29 @@ def patch_runtime(path: Path) -> None:
         "            predict_sparse_ridge_runtime(app, mach, socket, model_type);",
         "runtime routing",
     )
+    text = replace_once(
+        text,
+        "    // std::cout << \" Total memory access: \" << total_memory_access << \"\\n\";\n"
+        "    return total_memory_access;\n",
+        "    if (explicit_model_type == 0)\n"
+        "    {\n"
+        "        const double flop_seconds_per_flop =\n"
+        "            get_any_machine_property(\n"
+        "                mach, socket, \"memory\",\n"
+        "                \"type0_flop_seconds_per_flop\");\n"
+        "        if (flop_seconds_per_flop < 0.0)\n"
+        "        {\n"
+        "            std::cerr << \"Invalid Type0 FLOP-time coefficient\"\n"
+        "                      << std::endl;\n"
+        "            return -1.0;\n"
+        "        }\n"
+        "        total_memory_access +=\n"
+        "            app->Count(\"flops\") * flop_seconds_per_flop * 1000.0;\n"
+        "    }\n\n"
+        "    // std::cout << \" Total memory access: \" << total_memory_access << \"\\n\";\n"
+        "    return total_memory_access;\n",
+        "Type0 FLOP-time correction",
+    )
     path.write_text(text, encoding="utf-8")
 
 

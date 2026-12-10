@@ -66,7 +66,12 @@ def parse_calls(path: Path) -> list[dict]:
         if not match:
             continue
         if prompt_tokens is None or output_tokens is None or llm_elapsed_ms is None:
-            raise ValueError(f"incomplete Ollama request record before: {line}")
+            print(
+                "warning: skipped incomplete Ollama request record: " + line
+            )
+            prompt_tokens = output_tokens = None
+            llm_elapsed_ms = None
+            continue
         ended = datetime.strptime(
             f"{match.group(1)} {match.group(2)}", "%Y/%m/%d %H:%M:%S"
         ).replace(tzinfo=JST)
