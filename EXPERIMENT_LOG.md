@@ -1533,3 +1533,44 @@ GH1 CUDA direct（N=67）は99.128%/94.155%、GH1 JLIR+LLM（3点平均）は約
 - 展開結果: `results/julia_general6_final_53982/`
 - archive SHA-256:
   `5cf3a1098a5622a81d98eedb44f737a8c23f7c839eeff8587eb4c5afb00de9b1`
+
+## 2026-12-10 MI300A Julia-direct 6カーネル・balanced係数calibration
+
+- 対象は`axpy`, `copy`, `dot`, `gemv`, `syr`, `trmv`。job `53982.pbs`の
+  Julia ASPENモデルをそのまま再利用し、モデル生成・LLM呼出・GPU再測定は行っていない。
+  予測は`run_kernel_size_energy_julia.py --aspen --reuse -f -l -s -r -p`で再実行した。
+- calibrationは`phase=train`の29点だけを使用し、`phase=target`の27点はheld outした。
+  Runtimeは最大per-kernel MAPEを主目的、Power係数はPower/Energy双方の最大
+  per-kernel MAPEを主目的とするlexicographic balanced fitとした。係数はType0/Type1
+  共有であり、カーネル固有係数は使用していない。
+- 従来calibrationはJulia `syr`の`cuda_logical_threads=n*n`をHIP版と同じ`n`として
+  扱っていた。生成済みASPENモデルからlogical-threads式を読み、native predictorと
+  同じ`mv_xthread/logical_threads`を使うよう修正した。これによりgemv/trmvとsyrを
+  物理的に異なる並列度としてcalibrationできた。
+- 成功job: `53990.pbs`、commit
+  `0e5aa22d74d8cbdd0a1540f63a9f4caf2725f305`、状態`SUCCESS`。
+
+| kernel | runtime MAPE before→after | power MAPE before→after | energy MAPE before→after |
+|---|---:|---:|---:|
+| axpy | 10.036037% → 5.573183% | 1.796003% → 1.796003% | 9.001252% → 4.359339% |
+| copy | 1.304588% → 5.788690% | 0.109841% → 4.525290% | 1.238726% → 1.473030% |
+| dot | 5.750909% → 2.245417% | 0.481497% → 0.466123% | 6.206992% → 2.131327% |
+| gemv | 80.420550% → 2.737471% | 8.421682% → 0.699036% | 80.505633% → 3.420183% |
+| syr | 8.260506% → 4.124593% | 13.808671% → 7.496426% | 7.533440% → 5.323717% |
+| trmv | 86.209580% → 9.537169% | 23.270867% → 4.782034% | 83.388831% → 13.840112% |
+| 全27点 | 22.748316% → 4.730710% | 5.475076% → 3.002089% | 22.311435% → 4.089625% |
+
+- afterの最大per-kernel MAPEはRuntime 9.537169% (`trmv`)、Power 7.496426%
+  (`syr`)、Energy 13.840112% (`trmv`)。平均だけを下げるfitではなく、この最大値を
+  明示的に抑えたため、copyのRuntime/Powerは悪化したが全カーネルの偏りは大幅に縮小した。
+- 主な係数変化: `bw` 3987.135078→3793.608582 GB/s、`mv_xthread`
+  148.413198→151157.757789、`mv_xl1` 3.586436→1.190408、`mv_xs1`
+  0.0000454→1.829441、`mv_xtri` 0.0001775→0.064024、`mv_xtri_exp`
+  -1.000000→-0.392578。全係数は`calibration/coefficient_comparison.csv`に保存した。
+- native静的監査は6/6モデルが表示丸めのみで、FLOP MAPE 0.000077%、MOP MAPE
+  0.000090%、実質的なmismatch 0件。calibration 6秒、cached-model再予測6秒、
+  prompt/completion tokenはいずれも0。
+- archive: `results/julia_general6_calibration_53990.tar.gz`
+- 展開結果: `results/julia_general6_calibration_53990/`
+- archive SHA-256:
+  `a162f35335a1b9e45d2ff2133062941feb227db7ff4e23d07e603ae7f4ffd922`
