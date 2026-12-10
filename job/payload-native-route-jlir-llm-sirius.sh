@@ -200,7 +200,7 @@ done
 
 warmup_started="$(date +%s)"
 set +e
-curl --noproxy '*' --max-time 300 -fsS "http://$OLLAMA_HOST/api/generate" \
+curl --noproxy '*' --max-time 600 -fsS "http://$OLLAMA_HOST/api/generate" \
     -d '{"model":"gpt-oss:120b","prompt":"Reply only OK.","stream":false,"keep_alive":-1,"options":{"num_predict":1}}' \
     > "$result/input_snapshot/ollama_warmup.json" \
     2> "$result/input_snapshot/ollama_warmup.stderr.txt"

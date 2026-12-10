@@ -235,6 +235,7 @@ cp "$genaspen_work/examples/"inputs_*_"$GEN_LANGUAGE".json "$result/input_snapsh
 export PATH="$stage_root/bin:$ollama_source/bin:$PATH"
 export OLLAMA_MODELS="$ollama_models" OLLAMA_HOST="127.0.0.1:$ollama_port"
 export OLLAMA_IGPU_ENABLE=1 OLLAMA_CONTEXT_LENGTH=32768 OLLAMA_KEEP_ALIVE=-1
+export OLLAMA_LOAD_TIMEOUT=15m
 export NO_PROXY=localhost,127.0.0.1,::1 no_proxy=localhost,127.0.0.1,::1
 
 echo '=== Start local LLM and regenerate models on AMD ==='
@@ -250,7 +251,7 @@ done
 
 warmup_started="$(date +%s)"
 set +e
-curl --noproxy '*' --max-time 300 -fsS "http://$OLLAMA_HOST/api/generate" \
+curl --noproxy '*' --max-time 600 -fsS "http://$OLLAMA_HOST/api/generate" \
     -d '{"model":"gpt-oss:120b","prompt":"Reply only OK.","stream":false,"keep_alive":-1,"options":{"num_predict":1}}' \
     > "$result/input_snapshot/ollama_warmup.json" \
     2> "$result/input_snapshot/ollama_warmup.stderr.txt"
