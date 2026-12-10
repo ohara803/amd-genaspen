@@ -1819,3 +1819,58 @@ Type0-route 5カーネルは概ね改善したが、Type7の`acc_final_force`と
 - `results/type0_lulesh_regeneration_54083/`
 - `results/type0_lulesh_restored_54087/type0/`
 - `results/lulesh_continuation_54089/lulesh/`
+
+## 2026-12-11 Julia Type2三角アクセス項の再校正
+
+### 実行条件
+
+- ジョブID: `54096.pbs`（mcrp、walltime上限30分、`SUCCESS`）
+- GitHub / 実行commit: `513ac9fac3df911886dc27306359283824e31b2d`
+- `54051.pbs`のJulia直接モデル、学習・予測検証実測を再利用し、モデル生成と実測は
+  やり直していない。
+- Type2の旧4項へ、Aspen execute blockの並列度が`n^2(n+1)/2`または
+  `n^2(n-1)/2`に一致するときだけ有効な一般係数`mm_xtri`を追加した。カーネル名による
+  分岐はない。GEMMでは0、TRMMでは上三角領域、SYMMでは上下三角領域に作用する。
+- ネイティブ`gpu_runtime_prediction`をSirius上で再コンパイルし、直接計算ではなく
+  cached Aspen modelのネイティブ予測経路で検証した。
+
+### 校正係数と結果
+
+Type2の共有5係数は次の通り。
+
+| 係数 | 値 |
+|---|---:|
+| `mm_xl1` | 0.16008022933501564 |
+| `mm_xln` | 0.4255407481505813 |
+| `mm_xs` | 134.35710865705914 |
+| `mem_xstream` | 0.0013631237728759515 |
+| `mm_xtri` | 1.0594194633853888 |
+
+学習点のruntime MAPEはGEMM `2.284%`、SYMM `1.344%`、TRMM `2.284%`。
+未学習の予測検証点では次の結果となった。
+
+| kernel | 旧runtime MAPE | 新runtime MAPE | 新power MAPE | 新energy MAPE |
+|---|---:|---:|---:|---:|
+| gemm | 21.301% | 0.653% | 4.297% | 4.801% |
+| symm | 7.529% | 0.796% | 3.109% | 3.672% |
+| trmm | 41.755% | 8.506% | 5.462% | 3.701% |
+
+全117予測検証点のruntime / power / energy MAPEは
+`13.224% / 3.971% / 13.432%`。`54051`の
+`14.779% / 4.253% / 14.638%`から全指標が改善した。静的監査は係数変更前と同じで、
+31モデル中`EXACT=1`、表示丸めのみ`24`、mismatch `6`、error `0`、FLOP MAPE
+`0.395537%`、MOP MAPE `1.290403%`。
+
+予測・再校正・静的監査は52秒、LLM token消費は0。611ファイルのSHA-256を回収後に
+全件照合し、すべて一致した。
+
+### 成果物
+
+- 結果: `results/julia_type2_triangular_54096/`
+- 実行ログ: `results/julia_type2_triangular_54096/logs/job.log`
+- MAPE: `results/julia_type2_triangular_54096/evaluation/mape_summary.csv`
+- 問題サイズ別結果: `results/julia_type2_triangular_54096/evaluation/per_size.csv`
+- machine model: `results/julia_type2_triangular_54096/machine_model/amd_mi300a.aspen`
+- archive: `results/julia_type2_triangular_54096.tar.gz`
+- archive SHA-256:
+  `5b587e69684bb3b38cb60cb20cdfa692765acc702872de3167a6468f3813fb22`

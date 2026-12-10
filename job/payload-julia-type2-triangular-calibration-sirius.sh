@@ -25,6 +25,7 @@ status=FAILED
 cleanup() {
     set +e
     printf '%s\n' "$status" > "$summary/JOB_STATUS.txt"
+    printf '%s\n' "$status" > "$result/JOB_STATUS.txt"
     cp "$summary/run.log" "$result/logs/job.log" 2>/dev/null
     tar -C "$PBSWRAP_WORK" -czf \
         "$summary/julia_type2_triangular_${job_number}.tar.gz" \
@@ -134,8 +135,11 @@ done
 grep -q '"mm_xtri"' "$result/calibration/type1_5_runtime.json"
 grep -q 'property mm_xtri' "$result/machine_model/amd_mi300a.aspen"
 grep -q 'triangular_access' "$result/input_snapshot/gpu_runtime_prediction.cpp"
-find "$result" -type f ! -name SHA256SUMS.txt -exec sha256sum {} + \
-    > "$result/SHA256SUMS.txt"
+(
+    cd "$result"
+    find . -type f ! -name SHA256SUMS.txt -exec sha256sum {} + \
+        > SHA256SUMS.txt
+)
 
 status=SUCCESS
 echo JULIA_TYPE2_TRIANGULAR_CALIBRATION_SUCCESS
