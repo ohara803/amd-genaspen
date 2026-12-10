@@ -199,11 +199,16 @@ done
 [[ "$ready" == 1 ]] || { echo "Ollama startup timeout" >&2; exit 1; }
 
 warmup_started="$(date +%s)"
-curl --noproxy '*' --max-time 900 -fsS "http://$OLLAMA_HOST/api/generate" \
+set +e
+curl --noproxy '*' --max-time 300 -fsS "http://$OLLAMA_HOST/api/generate" \
     -d '{"model":"gpt-oss:120b","prompt":"Reply only OK.","stream":false,"keep_alive":-1,"options":{"num_predict":1}}' \
-    > "$result/input_snapshot/ollama_warmup.json"
+    > "$result/input_snapshot/ollama_warmup.json" \
+    2> "$result/input_snapshot/ollama_warmup.stderr.txt"
+warmup_rc=$?
+set -e
 printf '%s\n' "$(( $(date +%s) - warmup_started ))" \
     > "$result/input_snapshot/ollama_warmup_seconds.txt"
+printf '%s\n' "$warmup_rc" > "$result/input_snapshot/ollama_warmup_returncode.txt"
 cp "$session/logs/ollama.log" "$result/input_snapshot/ollama_warmup.log"
 : > "$session/logs/ollama.log"
 
