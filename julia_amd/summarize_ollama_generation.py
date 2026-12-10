@@ -114,8 +114,6 @@ def main() -> int:
             stage = command["stage"]
             kernel = stage.removeprefix("generate_julia_")
             records = by_stage[stage]
-            if not records:
-                raise ValueError(f"no Ollama calls mapped to {stage}")
             for index, record in enumerate(records, start=1):
                 call_rows.append(
                     {
@@ -136,6 +134,9 @@ def main() -> int:
                     "job_id": job_root.name,
                     "stage": stage,
                     "kernel": kernel,
+                    "llm_record_status": (
+                        "complete" if records else "missing_or_incomplete"
+                    ),
                     "llm_calls": len(records),
                     "prompt_tokens": sum(row["prompt_tokens"] for row in records),
                     "output_tokens": sum(row["output_tokens"] for row in records),
