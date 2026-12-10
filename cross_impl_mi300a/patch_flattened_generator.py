@@ -29,12 +29,25 @@ def main() -> int:
         raise RuntimeError("refusing to modify the canonical GenASPEN tree")
 
     source = path.read_text(encoding="utf-8")
+    legacy_anchor = (
+        '        json_ir_rules = load_prompt_file('
+        '"json_ir_kernel_rules_lulesh_general_record_access_amd_v3.md")\n'
+        "        json_ir_rules += (\n"
+    )
+    profiled_anchor = (
+        "        json_ir_rules = load_prompt_file(json_ir_prompt)\n"
+        "        json_ir_rules += (\n"
+    )
+    if source.count(legacy_anchor) == 1:
+        anchor = legacy_anchor
+    elif source.count(profiled_anchor) == 1:
+        anchor = profiled_anchor
+    else:
+        raise RuntimeError("general flattened prompt anchor: expected one supported form")
     source = replace_once(
         source,
-        '        json_ir_rules = load_prompt_file("json_ir_kernel_rules_lulesh_general_record_access_amd_v3.md")\n'
-        "        json_ir_rules += (\n",
-        '        json_ir_rules = load_prompt_file("json_ir_kernel_rules_lulesh_general_record_access_amd_v3.md")\n'
-        "        json_ir_rules += (\n"
+        anchor,
+        anchor +
         '            "\\n\\nHIGHEST-PRECEDENCE GENERAL OVERRIDE:\\n"\n'
         '            "Recursively inline every reachable helper whose definition is "\n'
         '            "present by summarizing the call graph bottom-up. Multiply each "\n'

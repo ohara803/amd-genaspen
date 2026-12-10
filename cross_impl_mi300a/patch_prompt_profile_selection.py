@@ -47,6 +47,21 @@ def patch_hip(path: Path) -> None:
         '        aspen_rules = load_prompt_file(aspen_prompt_name)',
         "HIP Aspen prompt profile",
     )
+    text = replace_once(
+        text,
+        '        aspen_rules = load_prompt_file(aspen_prompt_name)\n',
+        '        aspen_rules = load_prompt_file(aspen_prompt_name)\n'
+        '        aspen_rules = (\n'
+        '            "HIGHEST-PRECEDENCE GENERAL METADATA CONTRACT:\\n"\n'
+        '            "When application context contains model_parameters, "\n'
+        '            "the Aspen model is invalid unless every supplied name "\n'
+        '            "and numeric value appears exactly once as a top-level "\n'
+        '            "param. Metadata never changes execution counts or "\n'
+        '            "memory traits.\\n\\n"\n'
+        '            + aspen_rules\n'
+        '        )\n',
+        "HIP mandatory metadata contract",
+    )
     path.write_text(text, encoding="utf-8")
 
 
@@ -73,6 +88,20 @@ def patch_julia(path: Path) -> None:
     )
     text = replace_once(
         text,
+        '        json_ir_rules = load_prompt_file(json_ir_prompt)\n',
+        '        json_ir_rules = load_prompt_file(json_ir_prompt)\n'
+        '        json_ir_rules += (\n'
+        '            "\\n\\nHIGHEST-PRECEDENCE GENERAL HELPER CONTRACT:\\n"\n'
+        '            "Recursively summarize every reachable device helper "\n'
+        '            "whose definition is supplied. Preserve source call-site "\n'
+        '            "and loop repetition, and never omit helper FLOPs or "\n'
+        '            "global-memory operations. Derive all counts from source "\n'
+        '            "and ordinary context; do not copy expected totals.\\n"\n'
+        '        )\n',
+        "Julia reachable-helper contract",
+    )
+    text = replace_once(
+        text,
         '        if application_context:\n'
         '            aspen_rules = load_prompt_file('
         '"aspen_rules_lulesh_gh1_route_amd.md")\n'
@@ -86,6 +115,21 @@ def patch_julia(path: Path) -> None:
         '        )\n'
         '        aspen_rules = load_prompt_file(aspen_prompt_name)',
         "Julia Aspen prompt profile",
+    )
+    text = replace_once(
+        text,
+        '        aspen_rules = load_prompt_file(aspen_prompt_name)\n',
+        '        aspen_rules = load_prompt_file(aspen_prompt_name)\n'
+        '        aspen_rules = (\n'
+        '            "HIGHEST-PRECEDENCE GENERAL METADATA CONTRACT:\\n"\n'
+        '            "When application context contains model_parameters, "\n'
+        '            "the Aspen model is invalid unless every supplied name "\n'
+        '            "and numeric value appears exactly once as a top-level "\n'
+        '            "param. Metadata never changes execution counts or "\n'
+        '            "memory traits.\\n\\n"\n'
+        '            + aspen_rules\n'
+        '        )\n',
+        "Julia mandatory metadata contract",
     )
     path.write_text(text, encoding="utf-8")
 

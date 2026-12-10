@@ -156,6 +156,7 @@ julia_generator="$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_julia.py
     "$genaspen_work"
 "$python_bin" "$repo_root/type0/instrument_genaspen.py" "$hip_generator"
 "$python_bin" "$repo_root/type0/instrument_genaspen.py" --response-durations-only "$julia_generator"
+"$python_bin" "$repo_root/cross_impl_mi300a/patch_flattened_generator.py" "$hip_generator"
 "$python_bin" "$repo_root/julia_amd/patch_general_symbol_normalization.py" "$julia_generator"
 sed -i "s#/home/k43012/20260630_genaspen/0_julia/julia_aspen#$genaspen_work/julia_aspen#g" "$julia_generator"
 sed -i "s#http://127.0.0.1:11435#http://127.0.0.1:$ollama_port#g; s#http://localhost:11434#http://127.0.0.1:$ollama_port#g" \
@@ -256,6 +257,7 @@ while IFS= read -r key; do
     rm -rf "$genaspen_work/result_agentic_workflow/generation_debug"/* \
            "$genaspen_work/julia_aspen/generation_debug"/*
     rm -f "$genaspen_work/julia_aspen"/*.aspen
+    rm -f /work/CSPP/ohara_803/20261120_amd_genaspen/aspen_models/*.aspen
     stdout="$result/logs/generate_${key}.stdout.txt"
     stderr="$result/logs/generate_${key}.stderr.txt"
     if [[ "$GEN_LANGUAGE" == hip ]]; then
@@ -283,7 +285,11 @@ while IFS= read -r key; do
 import pathlib, shutil, sys
 root, language, destination = pathlib.Path(sys.argv[1]), sys.argv[2], pathlib.Path(sys.argv[3])
 if language == "hip":
-    candidates = list((root / "result_agentic_workflow/generation_debug").glob("**/application_model.aspen"))
+    candidates = list(pathlib.Path(
+        "/work/CSPP/ohara_803/20261120_amd_genaspen/aspen_models"
+    ).glob("*.aspen"))
+    if not candidates:
+        candidates = list((root / "result_agentic_workflow/generation_debug").glob("**/application_model.aspen"))
 else:
     candidates = [p for p in (root / "julia_aspen").glob("*.aspen") if "generation_debug" not in str(p)]
     if not candidates:
