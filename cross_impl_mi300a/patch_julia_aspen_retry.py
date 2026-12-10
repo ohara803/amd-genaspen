@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add parser-gated ASPEN serialization retries to a disposable Julia driver."""
+"""Add parser-gated ASPEN serialization retries to a disposable generator."""
 
 from __future__ import annotations
 
@@ -112,7 +112,11 @@ def patch_driver(path: Path) -> None:
                 continue
             candidate = str(
                 get_response_field(aspen_response, "response", "") or ""
-            ).strip().replace("sizeofDouble", "sizeof_double")
+            ).strip()
+            candidate = re.sub(
+                r"\\bsizeof_?double\\b", "sizeof_double", candidate,
+                flags=re.IGNORECASE,
+            )
             match = re.fullmatch(
                 r"```(?:aspen)?\\s*(.*?)\\s*```",
                 candidate,
@@ -158,7 +162,43 @@ def patch_driver(path: Path) -> None:
         )
         info["application_model_debug_path"] = str(application_model_debug_path)
 '''
-    text = replace_once(text, old, new, "ASPEN parser-gated retry")
+    if old in text:
+        text = replace_once(text, old, new, "ASPEN parser-gated retry")
+    else:
+        hip_new = new.replace(
+            '''            aspen_response = client.generate(
+                model=model_name,
+                prompt=attempt_prompt,
+                system=aspen_rules,
+                stream=False,
+                options=generation_options,
+            )
+            save_generate_response("aspen", aspen_attempt, aspen_response)
+''',
+            '''            stage_started = time.perf_counter()
+            aspen_response = client.generate(
+                model="gpt-oss:120b",
+                prompt=attempt_prompt,
+                system=aspen_rules,
+                stream=False,
+                options=generation_options,
+            )
+            stage_elapsed = time.perf_counter() - stage_started
+            save_generate_response(
+                "aspen", aspen_attempt, aspen_response, stage_elapsed
+            )
+''',
+        )
+        hip_pattern = re.compile(
+            r"        stage_started = time\.perf_counter\(\)\n"
+            r"        aspen_response = client\.generate\(.*?"
+            r"        \(debug_dir / \"application_model\.aspen\"\)\.write_text\(.*?"
+            r"        \)\n",
+            flags=re.DOTALL,
+        )
+        text, count = hip_pattern.subn(lambda _match: hip_new, text, count=1)
+        if count != 1:
+            raise SystemExit(f"ASPEN parser-gated retry: expected one match, found {count}")
     text, count = re.subn(
         r"def invoke_expert\(state: State\):\n.*?\n(?=def save_model\(state: State\):)",
         'def invoke_expert(state: State):\n'
