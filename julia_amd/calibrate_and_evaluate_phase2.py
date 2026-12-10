@@ -272,7 +272,9 @@ def main() -> int:
     parser.add_argument("--genaspen", type=Path, required=True)
     parser.add_argument("--base-machine", type=Path, required=True)
     parser.add_argument("--julia-models", type=Path, required=True)
-    parser.add_argument("--jlir-models", type=Path, required=True)
+    parser.add_argument("--jlir-models", type=Path)
+    parser.add_argument("--julia-only", action="store_true")
+    parser.add_argument("--baseline-machine", type=Path)
     parser.add_argument("--measurement", type=Path, action="append", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--uv", required=True)
@@ -285,6 +287,12 @@ def main() -> int:
     t0base = load_module("julia_phase2_t0base", repo / "type0/run_type0_analysis.py")
     t15 = load_module("julia_phase2_t15", repo / "type1_5/calibrate_type1_5.py")
     t67 = load_module("julia_phase2_t67", repo / "type6_7/calibrate_type6_7.py")
+    g6 = load_module(
+        "julia_phase2_general6",
+        repo / "julia_amd/calibrate_julia_general6_balanced.py",
+    )
+    if not args.julia_only and args.jlir_models is None:
+        parser.error("--jlir-models is required unless --julia-only is selected")
 
     measurements = []
     for path in args.measurement:
@@ -304,6 +312,13 @@ def main() -> int:
     required = type0_names | type15_names | type67_names
     if observed != required:
         raise ValueError(f"kernel coverage mismatch missing={required-observed} extra={observed-required}")
+
+    # Julia source truth differs from the legacy HIP profile for dot and
+    # softmax.  Keep calibration on the unchanged Julia source semantics.
+    t0.PROFILES.update({
+        "dot": (1.0, 16.0, 8.0),
+        "softmax": (3.0, 8.0, 8.0),
+    })
 
     # Type0 uses source-known operation and byte profiles, so model-generation
     # errors cannot leak into hardware-coefficient fitting.
@@ -327,7 +342,13 @@ def main() -> int:
     write_csv(output / "calibration/type0_runtime_fitted.csv", runtime0_fit)
     write_csv(output / "calibration/type0_power_fitted.csv", power0_fit)
 
+    thread_functions, thread_audit = g6.load_thread_models(args.julia_models)
+    write_json(output / "input_snapshot/logical_threads_audit.json", thread_audit)
     rows15 = [dict(r) for r in measurements if r["kernel"] in type15_names]
+    for row in rows15:
+        function = thread_functions.get(row["kernel"])
+        if function is not None:
+            row["logical_threads"] = function(float(row["n"]))
     train15 = [r for r in rows15 if r["phase"] == "train"]
     runtime15 = t15.fit_runtime(train15, runtime0["bandwidth_B_per_s"])
     power15 = t15.fit_power(train15, runtime15)
@@ -389,9 +410,12 @@ def main() -> int:
     (output / "machine_model/parameter_blocks.aspen").write_text(
         block0 + "\n" + block15 + "\n" + block67, encoding="utf-8")
 
-    # Tag the Type6/7 models in both method directories, preserving originals
-    # in the generation archives.
-    for model_root in (args.julia_models, args.jlir_models):
+    # Tag the Type6/7 models in the selected method directories, preserving
+    # originals in the generation archives.
+    model_roots = [args.julia_models]
+    if not args.julia_only:
+        model_roots.append(args.jlir_models)
+    for model_root in model_roots:
         for external in sorted(type67_names):
             internal = external.removeprefix("lulesh_")
             path = resolve_model(model_root, external)
@@ -405,28 +429,44 @@ def main() -> int:
     predictions = []
     timing_rows = []
     target = [r for r in measurements if r["phase"] == "target"]
-    scripts = {"julia": "kernels/run_kernel_size_energy_julia.py",
-               "jlir_llm": "kernels/run_kernel_size_energy_jlir.py"}
-    for method, script in scripts.items():
-        for row in target:
-            started = time.perf_counter()
-            completed = run([
-                args.uv, "run", "--no-sync", script, "--aspen", "--reuse",
-                "-f", "-l", "-s", "-r", "-p", "--kernel", row["kernel"],
-                "-n", str(row["n"]), "-mach", "amd_mi300a",
-            ], genaspen)
-            elapsed = time.perf_counter() - started
-            stem = f"{method}_{row['kernel']}_n{row['n']}"
-            raw = output / "predictions/raw"
-            raw.mkdir(parents=True, exist_ok=True)
-            (raw / f"{stem}.stdout.txt").write_text(completed.stdout, encoding="utf-8")
-            (raw / f"{stem}.stderr.txt").write_text(completed.stderr, encoding="utf-8")
-            metrics = parse_prediction(completed.stdout)
-            predictions.append({"method": method, "kernel": row["kernel"],
-                                "n": row["n"], **metrics})
-            timing_rows.append({"stage": "predict", "method": method,
-                                "kernel": row["kernel"], "n": row["n"],
-                                "elapsed_seconds": elapsed})
+    scripts = {"julia": "kernels/run_kernel_size_energy_julia.py"}
+    if not args.julia_only:
+        scripts["jlir_llm"] = "kernels/run_kernel_size_energy_jlir.py"
+    machine_passes = []
+    if args.baseline_machine:
+        machine_passes.append(
+            ("baseline", args.baseline_machine.read_text(encoding="utf-8"))
+        )
+    machine_passes.append(("calibrated", final_machine))
+    for calibration, machine_text in machine_passes:
+        t67.prepare_machine(genaspen, "amd_mi300a", machine_text, apps)
+        for method, script in scripts.items():
+            for row in target:
+                started = time.perf_counter()
+                completed = run([
+                    args.uv, "run", "--no-sync", script, "--aspen", "--reuse",
+                    "-f", "-l", "-s", "-r", "-p", "--kernel", row["kernel"],
+                    "-n", str(row["n"]), "-mach", "amd_mi300a",
+                ], genaspen)
+                elapsed = time.perf_counter() - started
+                stem = f"{calibration}_{method}_{row['kernel']}_n{row['n']}"
+                raw = output / "predictions/raw"
+                raw.mkdir(parents=True, exist_ok=True)
+                (raw / f"{stem}.stdout.txt").write_text(completed.stdout, encoding="utf-8")
+                (raw / f"{stem}.stderr.txt").write_text(completed.stderr, encoding="utf-8")
+                metrics = parse_prediction(completed.stdout)
+                predictions.append({
+                    "calibration": calibration, "method": method,
+                    "kernel": row["kernel"], "n": row["n"], **metrics,
+                })
+                timing_rows.append({
+                    "stage": "predict", "calibration": calibration,
+                    "method": method, "kernel": row["kernel"], "n": row["n"],
+                    "elapsed_seconds": elapsed,
+                })
+    # Static audit is independent of coefficient choice; leave the calibrated
+    # machine installed for the audit and archive.
+    t67.prepare_machine(genaspen, "amd_mi300a", final_machine, apps)
     write_csv(output / "predictions/predictions.csv", predictions)
     write_csv(output / "timings/prediction_commands.csv", timing_rows)
 
@@ -450,9 +490,15 @@ def main() -> int:
             predicted_mop = metrics["loads"] + metrics["stores"]
             expected_mop = expected_loads + expected_stores
             mop_ape = static_ape(predicted_mop, expected_mop)
+            if flop_ape == 0 and mop_ape == 0:
+                static_status = "EXACT"
+            elif max(flop_ape, mop_ape) <= 0.001:
+                static_status = "ROUNDING_ONLY"
+            else:
+                static_status = "MISMATCH"
             static_rows.append({
                 "method": method, "kernel": kernel, "n": n,
-                "status": "EXACT" if flop_ape == 0 and mop_ape == 0 else "MISMATCH",
+                "status": static_status,
                 "predicted_flops": metrics["flops"], "expected_flops": expected_flops,
                 "flop_ape_percent": flop_ape,
                 "predicted_loads": metrics["loads"], "expected_loads": expected_loads,
@@ -475,8 +521,9 @@ def main() -> int:
         selected = [r for r in static_rows if r["method"] == method]
         static_summary.append({
             "system": "sirius_mi300a",
-            "variant": f"amd_gpt_oss_120b_plus_gh1_fallback_{method}",
+            "variant": f"amd_general_instruction_{method}",
             "exact": sum(r["status"] == "EXACT" for r in selected),
+            "rounding_only": sum(r["status"] == "ROUNDING_ONLY" for r in selected),
             "mismatch": sum(r["status"] == "MISMATCH" for r in selected),
             "error": 0,
             "flop_mape_percent_valid": np.mean([r["flop_ape_percent"] for r in selected]),
@@ -492,7 +539,10 @@ def main() -> int:
     comparisons = []
     for pred in predictions:
         actual = truth[(pred["kernel"], pred["n"])]
-        item = {"method": pred["method"], "kernel": pred["kernel"], "n": pred["n"]}
+        item = {
+            "calibration": pred["calibration"], "method": pred["method"],
+            "kernel": pred["kernel"], "n": pred["n"],
+        }
         for metric, actual_key, pred_key in (
             ("runtime", "actual_runtime_ms", "runtime"),
             ("power", "actual_power_W", "power_W"),
@@ -504,18 +554,83 @@ def main() -> int:
         comparisons.append(item)
     write_csv(output / "evaluation/per_size.csv", comparisons)
     summary = []
-    for method in scripts:
-        method_rows = [r for r in comparisons if r["method"] == method]
-        for kernel in ("all", *sorted(required)):
-            selected = method_rows if kernel == "all" else [r for r in method_rows if r["kernel"] == kernel]
-            summary.append({
-                "method": method, "kernel": kernel, "points": len(selected),
-                "runtime_mape_percent": np.mean([r["runtime_ape_percent"] for r in selected]),
-                "power_mape_percent": np.mean([r["power_ape_percent"] for r in selected]),
-                "energy_mape_percent": np.mean([r["energy_ape_percent"] for r in selected]),
-            })
+    remaining = required - set(g6.KERNELS)
+    group_sets = [("all", required), ("remaining_all", remaining)]
+    group_sets.extend((kernel, {kernel}) for kernel in sorted(required))
+    for calibration, _ in machine_passes:
+        for method in scripts:
+            method_rows = [
+                r for r in comparisons
+                if r["method"] == method and r["calibration"] == calibration
+            ]
+            for group, members in group_sets:
+                selected = [r for r in method_rows if r["kernel"] in members]
+                summary.append({
+                    "calibration": calibration, "method": method,
+                    "kernel": group, "points": len(selected),
+                    "runtime_mape_percent": np.mean([
+                        r["runtime_ape_percent"] for r in selected
+                    ]),
+                    "power_mape_percent": np.mean([
+                        r["power_ape_percent"] for r in selected
+                    ]),
+                    "energy_mape_percent": np.mean([
+                        r["energy_ape_percent"] for r in selected
+                    ]),
+                })
     write_csv(output / "evaluation/mape_summary.csv", summary)
+    balance = []
+    for calibration, _ in machine_passes:
+        for method in scripts:
+            kernel_rows = [
+                row for row in summary
+                if row["calibration"] == calibration
+                and row["method"] == method
+                and row["kernel"] in required
+            ]
+            for scope, members in (("all", required), ("remaining", remaining)):
+                scoped = [row for row in kernel_rows if row["kernel"] in members]
+                for metric in ("runtime", "power", "energy"):
+                    worst = max(
+                        scoped, key=lambda row: row[f"{metric}_mape_percent"]
+                    )
+                    aggregate = next(
+                        row for row in summary
+                        if row["calibration"] == calibration
+                        and row["method"] == method
+                        and row["kernel"] == (
+                            "all" if scope == "all" else "remaining_all"
+                        )
+                    )
+                    balance.append({
+                        "calibration": calibration, "method": method,
+                        "scope": scope, "metric": metric,
+                        "overall_mape_percent": aggregate[f"{metric}_mape_percent"],
+                        "max_kernel_mape_percent": worst[f"{metric}_mape_percent"],
+                        "worst_kernel": worst["kernel"],
+                    })
+    write_csv(output / "evaluation/balance_summary.csv", balance)
+    if args.baseline_machine:
+        indexed = {
+            (row["calibration"], row["method"], row["kernel"]): row
+            for row in summary
+        }
+        delta = []
+        for method in scripts:
+            for group, _ in group_sets:
+                before = indexed[("baseline", method, group)]
+                after = indexed[("calibrated", method, group)]
+                item = {"method": method, "kernel": group, "points": after["points"]}
+                for metric in ("runtime", "power", "energy"):
+                    old = before[f"{metric}_mape_percent"]
+                    new = after[f"{metric}_mape_percent"]
+                    item[f"baseline_{metric}_mape_percent"] = old
+                    item[f"calibrated_{metric}_mape_percent"] = new
+                    item[f"change_{metric}_mape_points"] = new - old
+                delta.append(item)
+        write_csv(output / "evaluation/baseline_vs_calibrated.csv", delta)
     print(json.dumps({"status": "SUCCESS", "mape": summary,
+                      "balance": balance,
                       "static_mape": static_summary}, indent=2))
     return 0
 

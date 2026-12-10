@@ -278,20 +278,25 @@ def runtime_values(rows: list[dict], model: dict) -> np.ndarray:
     values = []
     for row in rows:
         kernel, n = row["kernel"], float(row["n"])
+        logical_threads = float(row.get("logical_threads", n))
         access = ACCESS_TYPE[kernel]
         if access == 1:
             p = model["type1"]
-            matrix_factor = p["mv_xl1"] + p["mv_xthread"]/n
+            matrix_factor = p["mv_xl1"] + p["mv_xthread"]/logical_threads
             if kernel == "gemv":
                 elements = matrix_factor*n*n + n
                 seconds = elements*8/bw + n*8/bw
             else:
                 tri_count = n*(n+1)/2
-                triangle = max(1.0, p["mv_xtri"]/(n**p["mv_xtri_exp"]))
                 if kernel == "syr":
+                    # The native predictor applies the triangular serial-loop
+                    # factor only when logical_threads ~= n.  Julia syr uses
+                    # n*n independent work items, so its factor is one.
+                    triangle = 1.0
                     elements = matrix_factor*tri_count + p["mv_xs1"]*tri_count + 2*n
                     seconds = elements*triangle*8/bw
                 else:
+                    triangle = max(1.0, p["mv_xtri"]/(n**p["mv_xtri_exp"]))
                     elements = matrix_factor*tri_count + n
                     seconds = elements*triangle*8/bw + n*8/bw
         elif access == 2:
@@ -488,8 +493,9 @@ def power_features(rows: list[dict], runtime_model: dict) -> np.ndarray:
     values = []
     for row, seconds in zip(rows, runtimes):
         counts = static_counts(row["kernel"], row["n"])
+        logical_threads = float(row.get("logical_threads", counts["threads"]))
         values.append([
-            (counts["threads"]/64.0)/seconds,
+            (logical_threads/64.0)/seconds,
             counts["flops"]/seconds,
             counts["loads"]/seconds,
             counts["stores"]/seconds,
@@ -529,8 +535,9 @@ def direct_predictions(rows: list[dict], runtime_model: dict,
     for row, runtime_ms in zip(rows, runtimes):
         counts = static_counts(row["kernel"], row["n"])
         seconds = runtime_ms/1000.0
+        logical_threads = float(row.get("logical_threads", counts["threads"]))
         feature = np.asarray([
-            (counts["threads"]/64.0)/seconds,
+            (logical_threads/64.0)/seconds,
             counts["flops"]/seconds,
             counts["loads"]/seconds,
             counts["stores"]/seconds,
