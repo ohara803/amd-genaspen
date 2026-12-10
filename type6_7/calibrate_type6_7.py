@@ -224,6 +224,8 @@ def tag_model(text: str, kernel: str) -> str:
     else:
         tags.append("   param power_model_type = 7")
         tags.append(f"   param runtime_model_type = {route}")
+        if route == 0:
+            tags.append("   param lulesh_regular_model = 1")
     marker = re.search(r"(?m)^\s*param\s+cuda_logical_threads\s*=.*$", text)
     if not marker:
         raise ValueError(f"cuda_logical_threads missing for {kernel}")
