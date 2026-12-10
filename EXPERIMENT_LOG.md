@@ -1698,3 +1698,53 @@ GH1 CUDA direct（N=67）は99.128%/94.155%、GH1 JLIR+LLM（3点平均）は約
 - 展開結果: `results/julia_remaining_final_54027/`
 - archive SHA-256:
   `cc7e5f87b2ec3fd4f9fe11068f9d451634b5b709a91c407888aa0e851b7fd43a`
+
+## 2026-12-10 MI300A AMD SMI 50 ms測定オーバーヘッド
+
+### 目的と測定範囲
+
+- ジョブID: `54053.pbs`
+- GitHub / 実行commit: `47494d81fc479f1c696c4dc89f3f813acba2e885`
+- GPU/APU: AMD Instinct MI300A、ROCm 7.2.0
+- walltime上限: `00:10:00`
+- 現行`axpy.hip`は専用CPUスレッドから50 ms周期で
+  `amdsmi_get_power_info()`と温度APIを呼ぶ。
+- MI300AはCPUとGPUを同一物理ソケットに持ち、AMD SMIのsocket powerはCPUとGPUの
+  使用分を合算する。そのため測定スレッド自身のCPU側消費も測定値に含まれる。
+
+低頻度の観測用`amdsmi_get_power_info()`を全条件で500 ms周期に固定し、追加の50 ms
+ポーリングを無効、powerのみ、power+temperatureの3条件で比較した。各5秒区間の中央3秒を
+使い、各処置区間を前後のcontrol区間の平均で補間して熱ドリフトを補正した。各条件6反復。
+アイドル状態とAXPY連続負荷状態を別々に測定した。
+
+### 結果
+
+| 状態 | 追加50 ms測定 | socket power差 | 95% CI半幅 | 1 CPU coreに対する追加CPU duty | 1 call CPU時間 |
+|---|---|---:|---:|---:|---:|
+| idle | powerのみ | +45.190 W | 10.723 W | 1.661% | 830.280 us |
+| idle | power+temperature（現行相当） | +55.167 W | 2.762 W | 2.253% | 1126.418 us |
+| load | powerのみ | 0.000 W | 0.000 W | 1.475% | 737.718 us |
+| load | power+temperature（現行相当） | 0.000 W | 0.000 W | 1.990% | 994.761 us |
+
+load時は全control/処置区間で`current_socket_power=760 W`となり、ソケット電力上限に
+張り付いた。したがって0 W差は「測定が無消費」を意味せず、上限下で電力増分を観測できない
+ことを意味する。5秒あたりのGPU launch数に対する処置差は、powerのみが
+`-0.005426% +/- 0.007479%`、power+temperatureが
+`-0.008138% +/- 0.007640%`（いずれも95% CI半幅）だった。現行相当の低下は非常に小さいが、
+6反復の区間比較ではCI上限がわずかに0を下回った。
+
+アイドル時の約55 W増加はCPU duty約2.25%だけでは説明しにくく、API呼び出しによる
+APU/telemetry系の低電力状態解除も含む測定系全体の効果と解釈する。アイドル差を760 W上限下の
+GPU負荷へそのまま加算・減算することはできない。現行のsocket power/energyにはCPU処理と
+測定系自身の消費が含まれるため、GPU単体電力とは表記しない。
+
+### 成否と成果物
+
+- `qstat`: 実行中`R`を確認後、完了時は出力なし。
+- `ls 54053.pbs`: `overhead_power.csv`、`overhead_calls.csv`、
+  `overhead_analysis.txt`、`run_54053.log`、`commit.txt`を確認。
+- 制限付きSSHの`tail`は計算ログではなくsandbox補助スクリプトを返したため、成果物を
+  `scp`で回収して直接検証した。
+- 実行ログ末尾: `POWER_OVERHEAD_BENCHMARK_SUCCESS`、
+  `POWER_OVERHEAD_JOB_SUCCESS`。
+- ローカル成果物: `results/power_overhead_54053/`

@@ -62,3 +62,16 @@ for scenario in ("idle", "load"):
         vals = samples[(scenario, phase)]
         print(f"{scenario},{phase},{row['condition']},{phase_means[(scenario, phase)]:.6f},"
               f"{len(vals)},{row['gpu_launches']}")
+
+print()
+print("Load-scenario GPU launch-rate effect, paired interpolation")
+print("condition,repeats,delta_percent,sd_percent,ci95_half_percent")
+for condition, remainder in (("power_50ms", 1), ("power_temp_50ms", 3)):
+    deltas = []
+    for phase in range(remainder, 25, 4):
+        treatment = int(calls[("load", phase)]["gpu_launches"])
+        baseline = (int(calls[("load", phase - 1)]["gpu_launches"]) +
+                    int(calls[("load", phase + 1)]["gpu_launches"])) / 2.0
+        deltas.append(100.0 * (treatment - baseline) / baseline)
+    mean, sd, ci = summarize(deltas)
+    print(f"{condition},{len(deltas)},{mean:.9f},{sd:.9f},{ci:.9f}")
