@@ -113,6 +113,15 @@ actual_models="$(find "$result/models/julia" -maxdepth 1 -type f -name '*.aspen'
     exit 1
 }
 
+# Normalize only ASPEN surface syntax after all model archives have been
+# overlaid.  Julia permits punctuation such as a trailing `!` in function
+# names, while ASPEN identifiers do not.  The sanitizer records every change
+# and does not alter execution counts, FLOPs, or memory operations.
+find "$result/models/julia" -maxdepth 1 -type f -name '*.aspen' -exec \
+    "$python_dist/bin/python3.13" \
+    "$repo_root/julia_amd/sanitize_aspen_model.py" \
+    --audit "$result/input_snapshot/model_sanitization.jsonl" {} +
+
 for item in aspen src llm_assistants examples cache paper; do
     cp -a "$genaspen_source/$item" "$genaspen_work/"
 done
