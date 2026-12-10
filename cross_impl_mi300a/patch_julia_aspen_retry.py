@@ -128,7 +128,12 @@ def patch_driver(path: Path) -> None:
                 aspen_errors.append("generated an empty ASPEN model")
                 continue
             candidate_path = debug_dir / f"aspen_attempt{aspen_attempt}.aspen"
-            candidate_path.write_text(candidate + "\\n", encoding="utf-8")
+            validation_candidate = candidate.replace(
+                "$SIZE", str(int(info.get("n", 1)))
+            )
+            candidate_path.write_text(
+                validation_candidate + "\\n", encoding="utf-8"
+            )
             completed = subprocess.run(
                 [str(aspen_parser), str(candidate_path)],
                 capture_output=True,
