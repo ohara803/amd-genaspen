@@ -199,12 +199,16 @@ launch_extent = {
     "gelu": "n", "spmv": "n", "spmm": "n",
     "lulesh_fill_sig": "n*n*n",
     "lulesh_integrateStress": "n*n*n",
+    "lulesh_acc_final_force": "(n+1)*(n+1)*(n+1)",
     "lulesh_hgc": "n*n*n",
+    "lulesh_fb": "n*n*n",
+    "lulesh_collect_final_force": "(n+1)*(n+1)*(n+1)",
+    "lulesh_accelerationForNode": "(n+1)*(n+1)*(n+1)",
     "lulesh_applyAccelerationBoundaryConditionsForNodes": "(n+1)*(n+1)",
     "lulesh_calcVelocityForNodes": "(n+1)*(n+1)*(n+1)",
     "lulesh_calcPositionForNodes": "(n+1)*(n+1)*(n+1)",
     "lulesh_calcKinematicsForElems": "n*n*n",
-    "lulesh_fb": "n*n*n",
+    "lulesh_calcStrainRates": "n*n*n",
     "lulesh_calcMonotonicQGradientsForElems": "n*n*n",
 }
 generic_julia, generic_jlir = {}, {}
