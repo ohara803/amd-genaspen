@@ -1748,3 +1748,74 @@ GPU負荷へそのまま加算・減算することはできない。現行のso
 - 実行ログ末尾: `POWER_OVERHEAD_BENCHMARK_SUCCESS`、
   `POWER_OVERHEAD_JOB_SUCCESS`。
 - ローカル成果物: `results/power_overhead_54053/`
+
+## 2026-12-11 Type0 FLOP-time係数とLULESH restore条件の再評価
+
+### 実行と修正
+
+- モデル再生成: `54083.pbs`、commit `25b67264051fcf7cde02977e3e92bd6a23542b6d`。
+  Type0 6 + LULESH 13の19モデルを生成し、19/19がAspenでparse可能だった。
+  FLOP/load/storeの最大APE 10%以下を採用条件とし、再生成モデル6、検証済みfallback 13を採用した。
+- 初回評価`54085.pbs`はrestore用HIPマクロのcompile failureと不完全測定を誤ってSUCCESS扱いしたため無効。
+- 再評価`54087.pbs`、commit `7605492257dfdad90a4e72d2318085085e7e9ee9`。
+  LULESH 13 x 7点の測定とType0評価は完了したが、LULESH Type0倍率ルート監査で停止した。
+- LULESH継続評価`54089.pbs`、commit `794af6ba604a98f5b6581a1cf4bbd567b64f92da`。
+  `54087`の測定を再利用し、Type0 FLOP-time補正後にLULESH共通倍率を適用して成功した。
+- restore対象は`collect_final_force`、`applyAccelerationBoundaryConditionsForNodes`、
+  `calcVelocityForNodes`、`calcPositionForNodes`、`calcStrainRates`。runtimeはkernel-only HIP event、
+  powerは`ENVELOPE_INCLUDES_RESTORE`とした。
+
+### Type0 6カーネル
+
+- runtime式: `bytes / bw + flops * type0_flop_time`
+- `bw = 4380.039165811908 GB/s`
+- `type0_flop_time = 0.35822279790621336 ms/GFLOP`
+- softmaxは`a[0]`を削除して1 load/elementとした。変更後の再実測は行っていないため、
+  softmaxのMAPEは旧実測値に対する参考比較である。
+
+| kernel | runtime MAPE | power MAPE | energy MAPE |
+|---|---:|---:|---:|
+| axpy | 4.627% | 0.809% | 4.170% |
+| copy | 8.953% | 1.753% | 7.508% |
+| dot | 4.529% | 1.417% | 3.425% |
+| softmax（旧実測参照） | 9.558% | 0.047% | 9.610% |
+| gelu | 9.465% | 0.012% | 9.474% |
+| relu | 9.085% | 0.916% | 8.417% |
+| 全体 | 7.703% | 0.826% | 7.101% |
+
+旧単一bw結果は全体runtime/power/energy `18.073% / 0.824% / 17.754%`であり、
+runtimeは10.370 point、energyは10.653 point改善した。
+
+### LULESH 13カーネル
+
+- LULESH Type0共通倍率: `1.0308737888750144`
+- 全体runtime/power/energy MAPE: `24.422% / 5.674% / 22.719%`
+- 旧結果`26.380% / 6.082% / 23.426%`から、それぞれ
+  `-1.958 / -0.408 / -0.707` point。
+
+| kernel | runtime MAPE | power MAPE | energy MAPE |
+|---|---:|---:|---:|
+| fill_sig | 3.296% | 3.132% | 1.598% |
+| integrateStress | 18.423% | 4.594% | 14.514% |
+| acc_final_force | 79.377% | 6.981% | 77.928% |
+| hgc | 32.638% | 0.250% | 32.476% |
+| fb | 13.577% | 3.497% | 10.701% |
+| collect_final_force | 82.313% | 6.434% | 81.158% |
+| accelerationForNode | 4.788% | 6.020% | 5.400% |
+| applyAccelerationBoundaryConditionsForNodes | 5.758% | 11.248% | 5.885% |
+| calcVelocityForNodes | 16.268% | 5.958% | 17.360% |
+| calcPositionForNodes | 17.832% | 7.606% | 15.471% |
+| calcKinematicsForElems | 4.651% | 2.639% | 5.670% |
+| calcStrainRates | 19.017% | 6.577% | 18.208% |
+| calcMonotonicQGradientsForElems | 19.545% | 8.823% | 8.983% |
+
+Type0-route 5カーネルは概ね改善したが、Type7の`acc_final_force`と
+`collect_final_force`が約79--82%残り、LULESH全体誤差を支配する。
+`applyAccelerationBoundaryConditionsForNodes`のpowerはrestore envelopeにより旧測定の
+平均約2.00倍となり、power MAPEは11.248%へ悪化した。
+
+### 成果物
+
+- `results/type0_lulesh_regeneration_54083/`
+- `results/type0_lulesh_restored_54087/type0/`
+- `results/lulesh_continuation_54089/lulesh/`
