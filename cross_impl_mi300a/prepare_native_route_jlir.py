@@ -20,12 +20,12 @@ XSCG = {
 }
 
 FMO = {
-    "fmo_gmat_clr": ("gmat_clr", "gpu_Gmat_clr", 3_364),
-    "fmo_direct": ("direct", "gpu_twoint_direct_ssss_static_mixed", 1_464_616),
-    "fmo_gmat_add": ("gmat_add", "gpu_Gmat_add", 3_364),
-    "fmo_ifc_clear": ("ifc_clear", "gpu_ifc4c_ClearVfrg", 1_711),
-    "fmo_ifc": ("ifc", "gpu_ifc4c_os_ssss_static_mixed", 2_927_521),
-    "fmo_ifc_psum": ("ifc_psum", "gpu_ifc4c_PsumVfrg", 1_711),
+    "fmo_gmat_clr": ("gmat_clr", "gpu_Gmat_clr", 4_489),
+    "fmo_direct": ("direct", "gpu_twoint_direct_ssss_static_mixed", 2_595_781),
+    "fmo_gmat_add": ("gmat_add", "gpu_Gmat_add", 4_489),
+    "fmo_ifc_clear": ("ifc_clear", "gpu_ifc4c_ClearVfrg", 2_278),
+    "fmo_ifc": ("ifc", "gpu_ifc4c_os_ssss_static_mixed", 5_189_284),
+    "fmo_ifc_psum": ("ifc_psum", "gpu_ifc4c_PsumVfrg", 2_278),
 }
 
 
@@ -96,12 +96,15 @@ def prepare_xscg(reference: Path, routes: dict, output: Path) -> list[dict]:
     return cases
 
 
-def prepare_fmo(reference: Path, contexts: Path, routes: dict,
-                output: Path) -> list[dict]:
+def prepare_fmo(reference: Path, contexts: Path, prepared_jlir: Path,
+                routes: dict, output: Path) -> list[dict]:
     cases = []
     common = reference / "fmo/julia_snapshot/common_mixed.jl"
     for key, (reported, entry, model_n) in FMO.items():
-        jlir_source = reference / "fmo/jlir_raw" / f"{entry}.jlir"
+        # GH1 did not feed the raw Julia-to-JLIR output directly to GenASPEN.
+        # Use the captured N67 source.jlir after the documented deterministic
+        # caller/specialization/atomic preparation step.
+        jlir_source = prepared_jlir / f"{key}.jlir"
         julia_kernel = reference / "fmo/julia_snapshot" / f"{entry}.jl"
         jlir = output / "jlir" / f"{key}.jlir"
         julia = output / "julia" / f"{key}.jl"
@@ -115,7 +118,7 @@ def prepare_fmo(reference: Path, contexts: Path, routes: dict,
             encoding="utf-8",
         )
         context = json.loads(
-            (contexts / f"{reported}_N58.json").read_text(encoding="utf-8")
+            (contexts / f"{reported}_N67.json").read_text(encoding="utf-8")
         )
         context["prompt_profile"] = "lulesh"
         context["model_parameters"] = model_parameters(routes[key])
@@ -139,6 +142,7 @@ def main() -> int:
     parser.add_argument("--family", choices=("xscg", "fmo"), required=True)
     parser.add_argument("--reference", type=Path, required=True)
     parser.add_argument("--fmo-contexts", type=Path, required=True)
+    parser.add_argument("--fmo-prepared-jlir", type=Path, required=True)
     parser.add_argument("--expected-routes", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -149,7 +153,10 @@ def main() -> int:
     cases = (
         prepare_xscg(args.reference, routes, args.output)
         if args.family == "xscg"
-        else prepare_fmo(args.reference, args.fmo_contexts, routes, args.output)
+        else prepare_fmo(
+            args.reference, args.fmo_contexts, args.fmo_prepared_jlir,
+            routes, args.output,
+        )
     )
     if any(case["jlir_sha256"] != case["gh1_jlir_sha256"] for case in cases):
         raise SystemExit("a staged JLIR differs from its GH1 reference")

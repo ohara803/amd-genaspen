@@ -13,6 +13,7 @@ case "$JLIR_FAMILY" in xscg|fmo) ;; *) exit 2 ;; esac
 
 cd "$PBSWRAP_WORK"
 stage_root="$PBSWRAP_SRC/$STAGE_NAME"
+private_inputs="${GH1_PRIVATE_INPUTS:-$PBSWRAP_SRC/private_gh1_native_route}"
 genaspen_source="$stage_root/genaspen"
 ollama_source="$stage_root/ollama-v0321"
 ollama_models="$stage_root/ollama-models"
@@ -54,6 +55,14 @@ git clone --depth 1 --branch main --single-branch "$REPO_URL" repo
 repo_root="$PBSWRAP_WORK/repo"
 repo_commit="$(git -C "$repo_root" rev-parse HEAD)"
 printf '%s\n' "$repo_commit" | tee "$result/input_snapshot/repo_commit.txt"
+
+echo '=== Verify private captured GH1 inputs without publishing them ==='
+private_manifest="$repo_root/cross_impl_mi300a/gh1_private_inputs.sha256"
+(
+    cd "$private_inputs"
+    sha256sum -c "$private_manifest"
+) | tee "$result/input_snapshot/private_gh1_inputs_verification.txt"
+cp "$private_manifest" "$result/input_snapshot/"
 
 echo '=== Extract frozen Julia MI300A calibration ==='
 mkdir -p reused
@@ -135,8 +144,15 @@ cp "$metadata_addendum" "$result/input_snapshot/instructions/used/"
 
 echo '=== Patch only the disposable JLIR driver and native predictors ==='
 driver="$genaspen_work/src/agenticGenASPEN/agenticGenASPEN_cot_jlir+llm.py"
+case "$JLIR_FAMILY" in
+    xscg) captured_driver="$private_inputs/drivers/xscg_agenticGenASPEN_cot_jlir.py" ;;
+    fmo) captured_driver="$private_inputs/drivers/fmo_agenticGenASPEN_cot_jlir_llm.py" ;;
+esac
+[[ -s "$captured_driver" ]] || { echo "missing captured GH1 driver: $captured_driver" >&2; exit 1; }
+cp "$captured_driver" "$driver"
 cp "$driver" "$result/input_snapshot/drivers/original.py"
-"$python_bin" "$repo_root/cross_impl_mi300a/patch_jlir_native_driver.py" "$driver"
+sha256sum "$captured_driver" > "$result/input_snapshot/drivers/captured_sha256.txt"
+"$python_bin" "$repo_root/cross_impl_mi300a/patch_gh1_native_driver_runtime.py" "$driver"
 sed -i "s#/home/k43012/20260630_genaspen/0_julia/jlir_aspen#$genaspen_work/jlir_aspen#g" "$driver"
 sed -i "s#http://127.0.0.1:11435#http://127.0.0.1:$ollama_port#g; s#http://localhost:11434#http://127.0.0.1:$ollama_port#g" "$driver"
 "$python_bin" "$repo_root/type0/instrument_genaspen.py" --response-durations-only "$driver"
@@ -158,7 +174,8 @@ prepared="$PBSWRAP_WORK/prepared_jlir"
 "$python_bin" "$repo_root/cross_impl_mi300a/prepare_native_route_jlir.py" \
     --family "$JLIR_FAMILY" \
     --reference "$repo_root/cross_impl_mi300a/gh1_reference" \
-    --fmo-contexts "$repo_root/cross_impl_mi300a/application_context/gh1_c1_n58" \
+    --fmo-contexts "$private_inputs/application_context/gh1_c1_n67" \
+    --fmo-prepared-jlir "$private_inputs/fmo/jlir_prepared_n67" \
     --expected-routes "$repo_root/cross_impl_mi300a/expected_native_routes.json" \
     --output "$prepared"
 cp -a "$prepared" "$result/input_snapshot/prepared_jlir"
