@@ -84,7 +84,13 @@ def main() -> int:
             raise ValueError(f"{system} lower-sweep rows: expected {count}, got {actual}")
 
     colors = plt.get_cmap("tab10").colors
-    fig, axes = plt.subplots(3, 2, figsize=(14.5, 12.0), sharey="row")
+    fig = plt.figure(figsize=(14.5, 15.6))
+    grid = fig.add_gridspec(4, 2, height_ratios=(1, 1, 1, 0.58))
+    axes = []
+    for row_index in range(3):
+        left = fig.add_subplot(grid[row_index, 0])
+        right = fig.add_subplot(grid[row_index, 1], sharey=left)
+        axes.append((left, right))
     systems = ["HIP", "Julia"]
     for row_index, (group, kernels) in enumerate(GROUPS.items()):
         for col_index, system in enumerate(systems):
@@ -120,12 +126,48 @@ def main() -> int:
             ax.grid(True, which="major", alpha=0.28)
             ax.legend(frameon=False, fontsize=9, ncol=1, loc="best")
 
+    size_ax = fig.add_subplot(grid[3, :])
+    size_ax.axis("off")
+    new_sizes = (
+        "NEW LOWER SWEEP (filled squares; HIP = Julia)\n"
+        "Type 0 [axpy, copy, dot, softmax, gelu, relu]\n"
+        "  262,144; 524,288; 1,048,576; 2,097,152; 4,194,304; 8,388,608; 16,777,216\n"
+        "stencil_1d\n"
+        "  262,144; 524,288; 1,048,576; 2,097,152; 4,194,304; 8,388,608;\n"
+        "  16,777,216; 33,554,432; 67,108,864\n"
+        "stencil_2d / laplace\n"
+        "  256; 384; 512; 768; 1,024; 1,536; 2,048; 3,072; 4,096\n"
+        "stencil_3d\n"
+        "  32; 48; 64; 80; 96; 128; 160; 192; 256; 300\n"
+        "spmv / spmm\n"
+        "  16,384; 32,768; 65,536; 131,072; 262,144; 524,288; 1,048,576"
+    )
+    prior_sizes = (
+        "PRIOR MI300A (open circles; plotted data)\n"
+        "Type 0 HIP and Julia (except Julia axpy)\n"
+        "  16,777,216; 23,726,566; 33,554,432; 47,453,133; 67,108,864;\n"
+        "  94,906,266; 134,217,728; 189,812,531; 268,435,456; 379,625,062;\n"
+        "  536,870,912; 759,250,125; 1,073,741,824; 1,518,500,250; 2,147,483,648\n"
+        "Julia axpy: 16,777,216; 23,726,566; 67,108,864; 94,906,266;\n"
+        "  268,435,456; 379,625,062; 759,250,125; 1,073,741,824\n"
+        "stencil_1d: 67,108,864; 94,906,266; 189,812,531; 268,435,456;\n"
+        "  379,625,062; 759,250,125; 1,073,741,824; 1,518,500,250; 2,147,483,648\n"
+        "stencil_2d / laplace: 4,096; 6,144; 8,192; 12,288; 16,384; 24,576\n"
+        "stencil_3d: 300; 350; 400; 450; 500; 550; 600; 650; 700\n"
+        "spmv / spmm: 1,000,000; 2,000,000; 4,000,000; 6,000,000;\n"
+        "  8,000,000; 12,000,000; 16,000,000"
+    )
+    size_ax.text(0.01, 0.98, new_sizes, ha="left", va="top",
+                 fontsize=8.4, linespacing=1.28, family="monospace")
+    size_ax.text(0.51, 0.98, prior_sizes, ha="left", va="top",
+                 fontsize=8.4, linespacing=1.28, family="monospace")
+
     fig.suptitle("AMD MI300A measured power: lower-size transition and prior range",
                  fontsize=16, y=0.995)
-    fig.text(0.5, 0.012,
+    fig.text(0.5, 0.014,
              "Filled squares/solid lines: new lower-size sweep; open circles/dashed lines: prior measurements",
              ha="center", fontsize=10)
-    fig.tight_layout(rect=(0, 0.035, 1, 0.975), h_pad=2.5, w_pad=2.0)
+    fig.tight_layout(rect=(0, 0.033, 1, 0.975), h_pad=2.4, w_pad=2.0)
 
     stem = args.output_dir / "mi300a_actual_power_extended_lower_sizes"
     outputs = []
