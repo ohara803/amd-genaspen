@@ -13,7 +13,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
-from scipy.optimize import minimize_scalar
+from scipy.optimize import linprog, minimize_scalar
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -206,7 +206,7 @@ def fit_stencil_power(train: list[dict]) -> dict[str, dict]:
         x = np.asarray(features); scale = np.maximum(np.max(np.abs(x), axis=0), 1.0)
         design = np.column_stack([np.ones(len(rows)), x / scale])
         actual = np.asarray([row["actual_power_W"] for row in rows])
-        fitted, objective = t15.solve_power_lp(
+        fitted, objective = solve_power_lp_stable(
             design, actual, [row["kernel"] for row in rows])
         result[str(access)] = {
             "intercept": float(fitted[0]),
@@ -215,6 +215,56 @@ def fit_stencil_power(train: list[dict]) -> dict[str, dict]:
             "training_rows": len(rows), "objective": objective,
         }
     return result
+
+
+def solve_power_lp_stable(design: np.ndarray, actual: np.ndarray,
+                          kernels: list[str]) -> tuple[np.ndarray, dict]:
+    """Use the existing minimax/mean-APE objective with a numeric fallback."""
+    count, coefficient_count = design.shape
+    groups = sorted(set(kernels))
+    variable_count = coefficient_count + count + 1
+    residual_start = coefficient_count
+    max_index = variable_count - 1
+    constraints, limits = [], []
+    for i in range(count):
+        row = np.zeros(variable_count); row[:coefficient_count] = design[i] / actual[i]
+        row[residual_start + i] = -1.0
+        constraints.append(row); limits.append(1.0)
+        row = np.zeros(variable_count); row[:coefficient_count] = -design[i] / actual[i]
+        row[residual_start + i] = -1.0
+        constraints.append(row); limits.append(-1.0)
+    for group in groups:
+        indices = [i for i, kernel in enumerate(kernels) if kernel == group]
+        row = np.zeros(variable_count)
+        for i in indices:
+            row[residual_start + i] = 1.0 / len(indices)
+        row[max_index] = -1.0
+        constraints.append(row); limits.append(0.0)
+    bounds = [(0.0, 1000.0)] * coefficient_count + [(0.0, None)] * count + [(0.0, None)]
+    primary = np.zeros(variable_count); primary[max_index] = 1.0
+    first = linprog(primary, A_ub=np.asarray(constraints), b_ub=np.asarray(limits),
+                    bounds=bounds, method="highs")
+    if not first.success:
+        raise RuntimeError(f"power minimax LP failed: {first.message}")
+    max_row = np.zeros(variable_count); max_row[max_index] = 1.0
+    secondary = np.zeros(variable_count)
+    secondary[residual_start:residual_start + count] = 1.0 / count
+    second = None; used_tolerance = None
+    for tolerance in (1e-9, 1e-8, 1e-7, 1e-6):
+        constraints2 = np.vstack([constraints, max_row])
+        limits2 = np.append(limits, first.fun + tolerance)
+        candidate = linprog(secondary, A_ub=constraints2, b_ub=limits2,
+                            bounds=bounds, method="highs")
+        if candidate.success:
+            second = candidate; used_tolerance = tolerance; break
+    if second is None:
+        raise RuntimeError(f"power mean-APE LP failed: {candidate.message}")
+    return second.x[:coefficient_count], {
+        "max_kernel_mape_percent": float(first.fun * 100.0),
+        "mean_row_ape_percent": float(second.fun * 100.0),
+        "solver": "scipy.optimize.linprog(method=highs)",
+        "lexicographic_tolerance": used_tolerance,
+    }
 
 
 def sparse_static(row: dict) -> dict:
@@ -268,6 +318,10 @@ def predict_sparse(rows, runtime_model, power_model):
 
 
 def prediction_record(row, runtime_ms, power, model_type):
+    if not (math.isfinite(runtime_ms) and runtime_ms > 0):
+        raise ValueError(f"invalid predicted runtime: {row['system']} {row['kernel']} n={row['n']} {runtime_ms}")
+    if not (math.isfinite(power) and power > 0):
+        raise ValueError(f"invalid predicted power: {row['system']} {row['kernel']} n={row['n']} {power}")
     energy = runtime_ms / 1000.0 * power
     return {
         "system": row["system"], "kernel": row["kernel"], "model_type": model_type,
@@ -279,6 +333,20 @@ def prediction_record(row, runtime_ms, power, model_type):
         "actual_energy_J": row["actual_energy_J"], "predicted_energy_J": energy,
         "energy_ape_percent": abs(energy / row["actual_energy_J"] - 1) * 100,
     }
+
+
+def validate_selection(rows: list[dict], system: str) -> None:
+    expected_kernels = set(t0.KERNELS) | set(STENCIL_SIZES) | {"spmv", "spmm"}
+    for kernel in sorted(expected_kernels):
+        selected = [row for row in rows if row["kernel"] == kernel]
+        train = [row["n"] for row in selected if row["phase"] == "train"]
+        target = [row["n"] for row in selected if row["phase"] == "target"]
+        if len(train) != 8 or len(set(train)) != 8:
+            raise ValueError(f"{system} {kernel}: expected 8 unique train points, got {train}")
+        if len(target) != 3 or len(set(target)) != 3:
+            raise ValueError(f"{system} {kernel}: expected 3 unique targets, got {target}")
+        if set(train) & set(target):
+            raise ValueError(f"{system} {kernel}: train/target overlap")
 
 
 def summaries(predictions):
@@ -301,7 +369,7 @@ def summaries(predictions):
 
 
 def sparse_power_figure(rows, output: Path) -> None:
-    fig, axes = plt.subplots(1, 2, figsize=(16, 6.5), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(16, 6.5), sharey=False)
     colors = {"spmv": "#2878b5", "spmm": "#e17c05"}
     for ax, system in zip(axes, ("HIP", "Julia")):
         selected = [r for r in rows if r["system"] == system and r["kernel"] in {"spmv", "spmm"}]
@@ -322,10 +390,10 @@ def sparse_power_figure(rows, output: Path) -> None:
                         arrowprops=dict(arrowstyle="-|>", linestyle=":", linewidth=0.6,
                                         color="#444"))
         ax.set_xscale("log"); ax.set_title(system); ax.set_xlabel("Problem size n (log scale)")
+        ax.set_ylabel("Measured power (W)")
         ax.grid(True, which="major", alpha=0.22); ax.legend(frameon=False)
-    axes[0].set_ylabel("Measured power (W)")
     fig.suptitle("MI300A continuous same-node Sparse power measurements")
-    fig.text(0.5, 0.015, "Circle: coefficient-training point; X: held-out prediction point",
+    fig.text(0.5, 0.015, "Independent Y scales; circle: coefficient-training point; X: held-out prediction point",
              ha="center", fontsize=10)
     fig.tight_layout(rect=(0, 0.04, 1, 0.95))
     for suffix in ("pdf", "svg", "png"):
@@ -364,6 +432,7 @@ def main() -> int:
 
         sparse = [sparse_static(r) for r in continuous if r["kernel"] in {"spmv", "spmm"}]
         selected_rows.extend(sparse)
+        validate_selection(regular + sparse, system)
         train_sparse = [r for r in sparse if r["phase"] == "train"]
         target_sparse = [r for r in sparse if r["phase"] == "target"]
         runtime_sparse = t67.fit_balanced_ridge(train_sparse, "actual_runtime_ms", power=False)
