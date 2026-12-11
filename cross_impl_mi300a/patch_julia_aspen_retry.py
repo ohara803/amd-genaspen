@@ -155,7 +155,7 @@ def patch_driver(path: Path) -> None:
                 "All parser-gated ASPEN serialization attempts failed: "
                 + " | ".join(aspen_errors)
             )
-        if source_type == "julia":
+        if locals().get("source_type") == "julia":
             application_model_debug_path = (
                 JULIA_ASPEN_DIR / "generation_debug" / f"{kernel_name}.aspen"
             )
