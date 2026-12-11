@@ -46,20 +46,36 @@ function measure_row(row, sampler, raw_dir)
     arrays, launch = allocate_case(row.kernel, row.n)
     launch()
     AMDGPU.synchronize()
+    probe_iterations = 8
     probe_start = time_ns()
-    launch()
+    for _ in 1:probe_iterations
+        launch()
+    end
     AMDGPU.synchronize()
-    probe_seconds = max((time_ns() - probe_start) / 1e9, 1e-6)
-    iterations = clamp(ceil(Int, row.min_seconds / probe_seconds), 3, 1_000_000)
+    probe_seconds = max(
+        (time_ns() - probe_start) / 1e9 / probe_iterations, 1e-7)
+    batch_iterations = clamp(
+        ceil(Int, row.min_seconds / probe_seconds), 100, 1_000_000)
 
     sampler_process = Base.run(`$sampler $start_marker $stop_marker $power_csv`; wait=false)
     touch(start_marker)
     started = time_ns()
-    for _ in 1:iterations
-        launch()
+    iterations = 0
+    total_seconds = 0.0
+    while total_seconds < row.min_seconds
+        for _ in 1:batch_iterations
+            launch()
+        end
+        AMDGPU.synchronize()
+        iterations += batch_iterations
+        total_seconds = (time_ns() - started) / 1e9
+        remaining = row.min_seconds - total_seconds
+        if remaining > 0
+            observed = max(total_seconds / iterations, 1e-7)
+            batch_iterations = clamp(
+                ceil(Int, remaining / observed), 100, 1_000_000)
+        end
     end
-    AMDGPU.synchronize()
-    total_seconds = (time_ns() - started) / 1e9
     touch(stop_marker)
     wait(sampler_process)
     success(sampler_process) || error("power sampler failed for $stem")
