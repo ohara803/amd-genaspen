@@ -2125,3 +2125,59 @@ token、合計`311,662` token。LLM応答時間合計は`606.523 s`、各生成�
 - 実行ログ: `results/jlir_full_final_54150/logs/job.log`
 - archive: `results/jlir_full_final_54150.tar.gz`
 - archive SHA-256: `7afd3c722a7f950d95604297181e7300511cd7768a0d26eb9a6ab511cd6d2b5b`
+
+## 2026-12-11 GH1 native routeによるXSCG/FMO JLIR+LLM評価
+
+GH1で実際に使われたJLIRとドライバ経路をSirius上で再現した。GH1のAspen
+application modelは再利用せず、生成後モデルも直接編集していない。FMOではGH1と
+SHA-256一致する短いmemory-classification instructionを使用した。XSCGはGH1正本の
+決定論的ドライバ経路であり、この短いinstructionを消費しない。
+
+| group | job | 生成 | 点数 | runtime MAPE | power MAPE | energy MAPE | FLOP MAPE | MOP MAPE |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| XSBench | `54202.pbs` | 1/1 | 3 | 3.495% | 1.221% | 2.231% | 3.542% | 0.000122% |
+| CG | `54202.pbs` | 5/5 | 15 | 22.137% | 8.220% | 19.283% | 0.000103% | 0.000081% |
+| FMO | `54214.pbs` | 6/6 | 6 | 28.030% | 22.320% | 16.555% | 0.026892% | 0.000056% |
+
+type監査は全件一致した。XSBenchはruntime type 6/power type 8、CG stencilは
+type 3/9、CGの残り4カーネルはtype 0/9、FMO 6件はtype 8/10だった。負の予測は
+なく、全24点が有効。XSCG生成はLLM 24 call、合計38,782 token、LLM 70.914 s、
+コマンド492.887 s。FMO生成はLLM 30 call、合計86,021 token、LLM 123.831 s、
+コマンド327.078 s。
+
+FMOの先行job `54205.pbs`では設定JSONにある`logical_threads`がGH1ドライバの
+内部`info`辞書へ転送されず、3モデルが1 thread扱いになった。カーネル固有の値や
+規則は追加せず、既存caller metadataをJSON IR生成前に一般的に転送する修正
+`13da9f4`を入れ、`54214.pbs`で再生成した。最終モデルのlogical threadsは設定値と
+一致し、typeと静的計数も再確認した。
+
+### 成果物
+
+- XSCG: `results/native_route_jlir_llm_xscg_54202/`
+- FMO: `results/native_route_jlir_llm_fmo_54214/`
+- XSCG archive SHA-256: `405887e1870de505c21856afdfec8bf94ffa8c43bc3a83480bdb0eb56c480fb6`
+- FMO archive SHA-256: `6057bbd9ea3651676a7be5dd459cd38f3b76835ae7221f90b718fdc4732002bc`
+
+## 2026-12-11 Sirius Julia→JLIR GH1一致監査
+
+Julia 1.12.7、GH1で保存したJLIRツール（archive SHA-256
+`151c95a654d9ad2b5d226c38a1fb700266b517015d833373af8493f5032b5270`）を用い、
+Sirius計算ノード上で12件を再変換した。
+
+| group | job | byte一致 | 不一致 |
+|---|---|---:|---|
+| FMO | `54224.pbs` | 6/6 | なし |
+| XSCG | `54225.pbs` | 4/6 | `cg_dot_partial`, `cg_reduce_partial` |
+
+XSCGの2件は変換の非決定性ではなく、入力世代の不一致である。GH1の対応JLIRは
+2026-12-02生成、現在のJuliaファイルは2026-12-03更新。旧JLIRは連続8要素chunk、
+現在のJuliaは`output_index + k * output_count`のstrided reductionであり、Siriusの
+再生成結果は現在のJuliaソースを正しく反映した。残る4件とFMO 6件はbyte単位で
+一致し、diffは0行だった。
+
+### 成果物
+
+- FMO監査: `results/native_julia_to_jlir_audit_fmo_54224/`
+- XSCG監査: `results/native_julia_to_jlir_audit_xscg_54225/`
+- FMO archive SHA-256: `94b6046f1f9ef4328dec493feb636cb67654cb0bb70caf9eba0b3fa1aa61c8bf`
+- XSCG archive SHA-256: `a47c2317456fc9d8bec09094be67711babc891df339c5459e79e793120f40639`
