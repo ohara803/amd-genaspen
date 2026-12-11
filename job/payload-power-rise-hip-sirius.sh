@@ -76,8 +76,17 @@ for kernel in "${kernels[@]}"; do
     max_size="${sizes[$max_index]}"
     pilot_file="$result/measurement/pilots/${kernel}.txt"
     "$bin_dir/$kernel" "$max_size" 3 > "$pilot_file" 2>&1
-    pilot_ms="$(sed -n 's/.*avg_ms=\([0-9.eE+-]*\).*/\1/p' "$pilot_file" | tail -n 1)"
-    test -n "$pilot_ms"
+    # Most microbenchmarks report a CSV row, while SpMV/SpMM additionally
+    # print an avg_ms=... success line. Parse the common CSV row so all
+    # twelve kernels follow the same path.
+    pilot_ms="$(awk -F, -v kernel="$kernel" \
+        '$1 == kernel && $2 ~ /^[0-9]+$/ && $5 ~ /^[0-9.eE+-]+$/ {value=$5} \
+         END {if (value != "") print value}' "$pilot_file")"
+    if [[ -z "$pilot_ms" ]]; then
+        echo "ERROR: could not parse pilot runtime for $kernel" >&2
+        cat "$pilot_file" >&2
+        exit 1
+    fi
     plan="$result/measurement/${kernel}_plan.txt"
     : > "$plan"
     index=0
@@ -99,7 +108,10 @@ python3 repo/power_rise_sweep/parse_hip_measurement_log.py \
     "$measurement_log" "$result/measurement/measurements.csv"
 expected=93
 actual="$(($(wc -l < "$result/measurement/measurements.csv") - 1))"
-[[ "$actual" -eq "$expected" ]]
+if [[ "$actual" != "$expected" ]]; then
+    echo "ERROR: measurement row mismatch expected=$expected actual=$actual" >&2
+    exit 1
+fi
 sha256sum "$result/input_snapshot/"* "$result/measurement/measurements.csv" \
     > "$result/input_snapshot/SHA256SUMS"
 status=SUCCESS
