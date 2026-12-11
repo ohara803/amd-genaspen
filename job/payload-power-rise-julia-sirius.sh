@@ -74,14 +74,24 @@ done
 cp repo/julia_amd/microkernels_amdgpu.jl repo/julia_amd/measurement_campaign.jl \
     "$result/input_snapshot/"
 sha256sum "$result/input_snapshot/"* > "$result/input_snapshot/SHA256SUMS"
+set +e
 "$julia_bin" --project="$PBSWRAP_WORK/julia_project" \
     repo/julia_amd/measurement_campaign.jl "$plan" \
     "$PBSWRAP_WORK/amdsmi_power_sampler" "$result/measurement/raw" \
     "$result/measurement/measurements.csv" \
     2>&1 | tee "$result/logs/measurement.log"
+measurement_rc="${PIPESTATUS[0]}"
+set -e
+if [[ "$measurement_rc" != 0 ]]; then
+    echo "ERROR: Julia measurement campaign failed rc=$measurement_rc" >&2
+    exit "$measurement_rc"
+fi
 
 expected=93
 actual="$(($(wc -l < "$result/measurement/measurements.csv") - 1))"
-[[ "$actual" -eq "$expected" ]]
+if [[ "$actual" != "$expected" ]]; then
+    echo "ERROR: measurement row mismatch expected=$expected actual=$actual" >&2
+    exit 1
+fi
 status=SUCCESS
 echo "POWER_RISE_JULIA_SUCCESS rows=$actual"

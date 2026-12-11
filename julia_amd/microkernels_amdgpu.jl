@@ -8,6 +8,12 @@ using Printf
 @inline linear_index() =
     (workgroupIdx().x - 1) * workgroupDim().x + workitemIdx().x
 
+function axpy_kernel!(x, y, alpha, n)
+    i = linear_index()
+    i <= n && (y[i] = alpha * x[i] + y[i])
+    return
+end
+
 function copy_kernel!(a, b, n)
     i = linear_index()
     i <= n && (a[i] = b[i])
@@ -205,9 +211,10 @@ function launch3(f, args...; n)
 end
 
 function allocate_case(name, n)
-    if name in ("copy", "dot", "softmax", "gelu", "relu", "stencil_1d")
+    if name in ("axpy", "copy", "dot", "softmax", "gelu", "relu", "stencil_1d")
         a = AMDGPU.ones(Float64, n); b = AMDGPU.fill(0.5, n)
-        launch = name == "copy" ? (() -> launch1(copy_kernel!, a, b, n; n=n)) :
+        launch = name == "axpy" ? (() -> launch1(axpy_kernel!, a, b, 2.5, n; n=n)) :
+                 name == "copy" ? (() -> launch1(copy_kernel!, a, b, n; n=n)) :
                  name == "dot" ? (() -> launch1(dot_kernel!, a, b, n; n=n)) :
                  name == "softmax" ? (() -> launch1(softmax_kernel!, a, b, 1.0, 1.0, n; n=n)) :
                  name == "gelu" ? (() -> launch1(gelu_kernel!, a, b, n; n=n)) :
