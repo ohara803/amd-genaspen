@@ -58,6 +58,15 @@ def main() -> int:
     )
     text = replace_once(
         text,
+        '''            "execution_count": inputs[kernel].get("execution_count"),
+''',
+        '''            "execution_count": inputs[kernel].get("execution_count"),
+            "logical_threads": inputs[kernel].get("logical_threads"),
+''',
+        "forward caller logical threads",
+    )
+    text = replace_once(
+        text,
         '''        _apply_global_linear_execution_domain(
             json_ir_object,
             application_context=application_context,
