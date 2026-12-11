@@ -54,8 +54,12 @@ function measure_row(row, sampler, raw_dir)
     AMDGPU.synchronize()
     probe_seconds = max(
         (time_ns() - probe_start) / 1e9 / probe_iterations, 1e-7)
+    # SpMM has a much longer per-launch runtime at large n.  Requiring 100
+    # launches can turn a two-second measurement into many minutes; the
+    # adaptive duration loop already guarantees the requested elapsed time.
+    minimum_iterations = row.kernel == "spmm" ? 3 : 100
     batch_iterations = clamp(
-        ceil(Int, row.min_seconds / probe_seconds), 100, 1_000_000)
+        ceil(Int, row.min_seconds / probe_seconds), minimum_iterations, 1_000_000)
 
     sampler_process = Base.run(`$sampler $start_marker $stop_marker $power_csv`; wait=false)
     touch(start_marker)
@@ -73,7 +77,7 @@ function measure_row(row, sampler, raw_dir)
         if remaining > 0
             observed = max(total_seconds / iterations, 1e-7)
             batch_iterations = clamp(
-                ceil(Int, remaining / observed), 100, 1_000_000)
+                ceil(Int, remaining / observed), minimum_iterations, 1_000_000)
         end
     end
     touch(stop_marker)
