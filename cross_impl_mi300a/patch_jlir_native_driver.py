@@ -30,6 +30,18 @@ def patch_driver(path: Path) -> None:
     )
     text = replace_once(
         text,
+        'rf"^({_IDENT})\\s*=\\s*call\\s+@([^\\s(]+)\\s*\\((.*)\\)(?:\\s*:\\s*([^\\s]+))?\\s*$"',
+        'rf"^({_IDENT})\\s*=\\s*call\\s+[@%]([^\\s(]+)\\s*\\((.*)\\)(?:\\s*:\\s*([^\\s]+))?\\s*$"',
+        "direct or function-value assigned call parser",
+    )
+    text = replace_once(
+        text,
+        're.compile(r"^call\\s+@([^\\s(]+)\\s*\\((.*)\\)\\s*$")',
+        're.compile(r"^call\\s+[@%]([^\\s(]+)\\s*\\((.*)\\)\\s*$")',
+        "direct or function-value call parser",
+    )
+    text = replace_once(
+        text,
         '''    if op.kind in {"add", "sub", "mul", "div"}:
         assert op.result is not None
         args = [resolve_token(t, env) for t in op.args]
@@ -60,6 +72,63 @@ def patch_driver(path: Path) -> None:
         return
 ''',
         "integer shift analysis",
+    )
+    text = replace_once(
+        text,
+        '''        callee = op.callee
+        if callee in GPU_OBJECTS:
+''',
+        '''        callee = op.callee
+        if re.fullmatch(r"CUDA_(?:sync_threads|threadfence)(?:_\\d+)?", callee):
+            if op.result:
+                env[op.result] = ValueInfo(
+                    Expr.symbol(f"intrinsic:{callee}"), op.dtype or "any"
+                )
+            return
+        if callee == "pointer":
+            if not op.result or len(args) != 2:
+                raise JLIRAnalysisError(
+                    f"line {op.line_no}: pointer expects one result and two operands"
+                )
+            array_name = strip_percent(op.args[0])
+            env[op.result] = ValueInfo(
+                Expr.op("global_pointer", Expr.symbol(array_name), args[1].expr),
+                "pointer",
+            )
+            return
+        if re.fullmatch(r"CUDA_atomic_add!(?:_\\d+)?", callee):
+            if len(args) != 2:
+                raise JLIRAnalysisError(
+                    f"line {op.line_no}: atomic_add expects pointer and value"
+                )
+            pointer = args[0].expr
+            if pointer.kind != "op" or pointer.value != "global_pointer":
+                raise JLIRAnalysisError(
+                    f"line {op.line_no}: atomic_add target is not a global pointer"
+                )
+            array_name = str(pointer.args[0].value)
+            if array_name not in st.formal_args:
+                raise JLIRAnalysisError(
+                    f"line {op.line_no}: atomic_add target is not a global array"
+                )
+            index = pointer.args[1]
+            st.see_array(array_name)
+            st.block(ctx).accesses.append(
+                Access(array_name, "load", (index,), op.line_no)
+            )
+            st.block(ctx).accesses.append(
+                Access(array_name, "store", (index,), op.line_no)
+            )
+            if is_float_dtype(args[1].dtype):
+                st.block(ctx).flops += 1
+            if op.result:
+                env[op.result] = ValueInfo(
+                    Expr.symbol(f"intrinsic:{callee}"), op.dtype or args[1].dtype
+                )
+            return
+        if callee in GPU_OBJECTS:
+''',
+        "function-value CUDA intrinsic analysis",
     )
     text = replace_once(
         text,
