@@ -343,11 +343,14 @@ def main() -> int:
     )
     cases = json.loads(args.cases.read_text(encoding="utf-8"))
     expected = json.loads(args.expected_routes.read_text(encoding="utf-8"))
+    fmo_target_ns = {
+        int(case.get("problem_n", 58)) for case in cases
+    }
     measurements = [
         row for row in read_csv(args.measurements)
         if row["implementation"] == args.implementation
         and row["family"] == args.family and row["phase"] == "target"
-        and (args.family != "fmo" or int(row["n"]) == 58)
+        and (args.family != "fmo" or int(row["n"]) in fmo_target_ns)
     ]
     tools = args.genaspen / "aspen/tools/prediction"
     predictions: list[dict] = []

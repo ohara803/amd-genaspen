@@ -194,6 +194,9 @@ for case in json.loads(manifest.read_text(encoding="utf-8")):
         "n": case["model_n"], "device": "amd_mi300a",
         "metrics": ["flops", "loads", "stores"],
     }}
+    for field in ("execution_count", "logical_threads"):
+        if case.get(field) is not None:
+            config[key][field] = case[field]
     (examples / f"inputs_{key}_jlir.json").write_text(
         json.dumps(config, indent=2) + "\n", encoding="utf-8")
 PY

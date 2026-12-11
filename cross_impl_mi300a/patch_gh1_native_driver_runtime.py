@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Apply environment-only batch fixes to captured GH1 JLIR drivers.
+"""Apply general batch fixes to captured GH1 JLIR drivers.
 
 This does not change JLIR parsing, operation counts, memory effects, loop
-semantics, or workload values.  It only selects the existing ASPEN prompt from
-the context profile and disables interactive expert editing in batch jobs.
+semantics, or workload values.  It selects the existing ASPEN prompt from the
+context profile, honors explicit caller launch metadata, and disables
+interactive expert editing in batch jobs.
 """
 
 from __future__ import annotations
@@ -45,6 +46,41 @@ def main() -> int:
             raise ValueError(f"unsupported prompt_profile: {prompt_profile!r}")
 ''',
         "prompt profile selection",
+    )
+    text = replace_once(
+        text,
+        '''    explicit_execution_count = info.get("execution_count")
+''',
+        '''    explicit_execution_count = info.get("execution_count")
+    explicit_logical_threads = info.get("logical_threads")
+''',
+        "explicit caller logical threads",
+    )
+    text = replace_once(
+        text,
+        '''        _apply_global_linear_execution_domain(
+            json_ir_object,
+            application_context=application_context,
+            configured_kernel_name=kernel_name,
+            configured_source_stem=configured_source_stem,
+            explicit_execution_count=explicit_execution_count,
+        )
+        _strip_internal_json_ir_fields(json_ir_object)
+''',
+        '''        _apply_global_linear_execution_domain(
+            json_ir_object,
+            application_context=application_context,
+            configured_kernel_name=kernel_name,
+            configured_source_stem=configured_source_stem,
+            explicit_execution_count=explicit_execution_count,
+        )
+        if explicit_logical_threads is not None:
+            json_ir_object["cuda_logical_threads"] = str(
+                explicit_logical_threads
+            )
+        _strip_internal_json_ir_fields(json_ir_object)
+''',
+        "apply explicit caller logical threads",
     )
     replacement = '''def invoke_expert(state: State):
     raise RuntimeError(

@@ -20,12 +20,26 @@ XSCG = {
 }
 
 FMO = {
-    "fmo_gmat_clr": ("gmat_clr", "gpu_Gmat_clr", 4_489),
-    "fmo_direct": ("direct", "gpu_twoint_direct_ssss_static_mixed", 2_595_781),
-    "fmo_gmat_add": ("gmat_add", "gpu_Gmat_add", 4_489),
-    "fmo_ifc_clear": ("ifc_clear", "gpu_ifc4c_ClearVfrg", 2_278),
-    "fmo_ifc": ("ifc", "gpu_ifc4c_os_ssss_static_mixed", 5_189_284),
-    "fmo_ifc_psum": ("ifc_psum", "gpu_ifc4c_PsumVfrg", 2_278),
+    "fmo_gmat_clr": (
+        "gmat_clr", "gpu_Gmat_clr", 2_595_781, "block_groups"
+    ),
+    "fmo_direct": (
+        "direct", "gpu_twoint_direct_ssss_static_mixed", 2_595_781,
+        "work_items",
+    ),
+    "fmo_gmat_add": (
+        "gmat_add", "gpu_Gmat_add", 4_489, "work_items"
+    ),
+    "fmo_ifc_clear": (
+        "ifc_clear", "gpu_ifc4c_ClearVfrg", 2_278, "work_items"
+    ),
+    "fmo_ifc": (
+        "ifc", "gpu_ifc4c_os_ssss_static_mixed", 5_189_284,
+        "work_items",
+    ),
+    "fmo_ifc_psum": (
+        "ifc_psum", "gpu_ifc4c_PsumVfrg", 2_278, "work_items"
+    ),
 }
 
 
@@ -100,7 +114,7 @@ def prepare_fmo(reference: Path, contexts: Path, prepared_jlir: Path,
                 routes: dict, output: Path) -> list[dict]:
     cases = []
     common = reference / "fmo/julia_snapshot/common_mixed.jl"
-    for key, (reported, entry, model_n) in FMO.items():
+    for key, (reported, entry, model_n, launch_mode) in FMO.items():
         # GH1 did not feed the raw Julia-to-JLIR output directly to GenASPEN.
         # Use the captured N67 source.jlir after the documented deterministic
         # caller/specialization/atomic preparation step.
@@ -122,6 +136,13 @@ def prepare_fmo(reference: Path, contexts: Path, prepared_jlir: Path,
         )
         context["prompt_profile"] = "lulesh"
         context["model_parameters"] = model_parameters(routes[key])
+        runtime = context["runtime_configuration"]
+        if launch_mode == "block_groups":
+            execution_count = int(runtime["blocks"])
+            logical_threads = execution_count * int(runtime["threads"])
+        else:
+            execution_count = None
+            logical_threads = model_n
         context_path = output / "application_context" / f"{key}.json"
         write_json(context_path, context)
         cases.append({
@@ -130,6 +151,9 @@ def prepare_fmo(reference: Path, contexts: Path, prepared_jlir: Path,
             "entry_function": entry + "!", "context": str(context_path),
             "prompt_profile": "lulesh", "jlir_sha256": sha256(jlir),
             "gh1_jlir_sha256": sha256(jlir_source), "julia_sha256": sha256(julia),
+            "problem_n": int(runtime["nao"]),
+            "execution_count": execution_count,
+            "logical_threads": logical_threads,
             "julia_component_sha256": {
                 "common_mixed.jl": sha256(common), f"{entry}.jl": sha256(julia_kernel),
             },
