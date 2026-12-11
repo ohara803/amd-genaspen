@@ -12,10 +12,18 @@ JULIA_BASE_JOB="54102.pbs"
 : "${GEN_FAMILY:?set GEN_FAMILY=xscg or fmo}"
 : "${GEN_KEYS:=}"
 : "${GEN_REUSE_JOB:=}"
+: "${GEN_EVALUATE_ONLY:=0}"
 case "$GEN_LANGUAGE:$GEN_FAMILY" in
     hip:xscg|hip:fmo|julia:xscg|julia:fmo) ;;
     *) echo "invalid generation panel: $GEN_LANGUAGE:$GEN_FAMILY" >&2; exit 2 ;;
 esac
+[[ "$GEN_EVALUATE_ONLY" == 0 || "$GEN_EVALUATE_ONLY" == 1 ]] || {
+    echo "GEN_EVALUATE_ONLY must be 0 or 1" >&2; exit 2;
+}
+if [[ "$GEN_EVALUATE_ONLY" == 1 && -z "$GEN_REUSE_JOB" ]]; then
+    echo "GEN_EVALUATE_ONLY=1 requires GEN_REUSE_JOB" >&2
+    exit 2
+fi
 
 cd "$PBSWRAP_WORK"
 stage_root="$PBSWRAP_SRC/$STAGE_NAME"
@@ -278,7 +286,10 @@ printf '%s\n' "$(( $(date +%s) - warmup_started ))" \
     > "$result/input_snapshot/ollama_warmup_seconds.txt"
 printf '%s\n' "$warmup_rc" > "$result/input_snapshot/ollama_warmup_returncode.txt"
 
-"$python_bin" - "$prepared/cases.json" "$GEN_KEYS" <<'PY' > "$PBSWRAP_WORK/case_keys.txt"
+if [[ "$GEN_EVALUATE_ONLY" == 1 ]]; then
+    : > "$PBSWRAP_WORK/case_keys.txt"
+else
+    "$python_bin" - "$prepared/cases.json" "$GEN_KEYS" <<'PY' > "$PBSWRAP_WORK/case_keys.txt"
 import json, pathlib, re, sys
 cases = json.loads(pathlib.Path(sys.argv[1]).read_text())
 available = [item["key"] for item in cases]
@@ -289,6 +300,7 @@ if unknown:
 for key in requested or available:
     print(key)
 PY
+fi
 cp "$PBSWRAP_WORK/case_keys.txt" "$result/input_snapshot/regenerated_keys.txt"
 generation_failures=0
 while IFS= read -r key; do
