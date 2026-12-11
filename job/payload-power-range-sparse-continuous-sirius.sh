@@ -61,9 +61,9 @@ printf '%s\n' \
     'train 524288 110' 'train 1048576 55' 'train 2000000 30' \
     'train 4000000 15' 'target 6000000 10' 'train 8000000 8' \
     'target 12000000 5' 'train 16000000 4' > "$spmm_plan"
-stencil2d_plan="$result/input_snapshot/hip_stencil_2d_plan.txt"
+stencil_2d_plan="$result/input_snapshot/hip_stencil_2d_plan.txt"
 laplace_plan="$result/input_snapshot/hip_laplace_plan.txt"
-printf '%s\n' 'target 20480 300' > "$stencil2d_plan"
+printf '%s\n' 'target 20480 300' > "$stencil_2d_plan"
 printf '%s\n' 'target 20480 350' > "$laplace_plan"
 
 hip_log="$result/hip/measurement.log"
@@ -107,6 +107,9 @@ for kernel in spmv spmm; do
 done
 printf '%s\n' 'stencil_2d,target,20480,2.0' 'laplace,target,20480,2.0' \
     >> "$julia_plan"
+# Existing Julia axpy data have only ten usable sizes in the requested range.
+# This additional point makes an independent 8-train/3-target split possible.
+printf '%s\n' 'axpy,train,536870912,2.0' >> "$julia_plan"
 
 set +e
 "$julia_bin" --project="$PBSWRAP_WORK/julia_project" \
@@ -121,8 +124,8 @@ if [[ "$julia_rc" != 0 ]]; then
     exit "$julia_rc"
 fi
 julia_rows="$(($(wc -l < "$result/julia/measurements.csv") - 1))"
-if [[ "$julia_rows" != 24 ]]; then
-    echo "ERROR: Julia row mismatch expected=24 actual=$julia_rows" >&2
+if [[ "$julia_rows" != 25 ]]; then
+    echo "ERROR: Julia row mismatch expected=25 actual=$julia_rows" >&2
     exit 1
 fi
 
