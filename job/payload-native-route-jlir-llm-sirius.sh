@@ -7,6 +7,7 @@ REPO_URL="https://github.com/ohara803/amd-genaspen.git"
 STAGE_NAME="pbswrap_stage_type0_20261125"
 DEDICATED_JOB="53700.pbs"
 JULIA_BASE_JOB="54102.pbs"
+HIP_BASE_JOB="53759.pbs"
 : "${JLIR_FAMILY:?set JLIR_FAMILY=xscg or fmo}"
 case "$JLIR_FAMILY" in xscg|fmo) ;; *) exit 2 ;; esac
 
@@ -41,9 +42,10 @@ trap cleanup EXIT
 
 dedicated_archive="$PBSWRAP_DATA/runs/$DEDICATED_JOB/work/summary/dedicated4_retry_53700.tar.gz"
 julia_base_archive="$PBSWRAP_DATA/runs/$JULIA_BASE_JOB/work/summary/julia_type2_four_coefficient_54102.tar.gz"
+hip_base_archive="$PBSWRAP_DATA/runs/$HIP_BASE_JOB/work/summary/xsbench_cuda_type6_regenerated_53759.tar.gz"
 for required in "$genaspen_source" "$ollama_source/bin/ollama" \
     "$ollama_models" "$uv_bin" "$python_dist/bin/python3.13" \
-    "$dedicated_archive" "$julia_base_archive"; do
+    "$dedicated_archive" "$julia_base_archive" "$hip_base_archive"; do
     [[ -e "$required" ]] || { echo "missing staged input: $required" >&2; exit 1; }
 done
 
@@ -57,14 +59,17 @@ echo '=== Extract frozen Julia MI300A calibration ==='
 mkdir -p reused
 tar -C reused -xzf "$dedicated_archive"
 tar -C reused -xzf "$julia_base_archive"
+tar -C reused -xzf "$hip_base_archive"
 dedicated="$PBSWRAP_WORK/reused/dedicated4_retry_53700"
 julia_base="$PBSWRAP_WORK/reused/julia_type2_four_coefficient_54102/machine_model/amd_mi300a.aspen"
+hip_base="$PBSWRAP_WORK/reused/xsbench_cuda_type6_regenerated_53759/evaluation/machine_model/amd_mi300a_sirius_type6_xsbench_balanced.aspen"
 calibration="$dedicated/evaluation/calibration.json"
 measurements="$repo_root/cross_impl_mi300a/reuse/measurements_53615.csv"
-for required in "$calibration" "$measurements" "$julia_base"; do
+for required in "$calibration" "$measurements" "$julia_base" "$hip_base"; do
     [[ -s "$required" ]] || { echo "missing calibration input: $required" >&2; exit 1; }
 done
-cp "$calibration" "$measurements" "$julia_base" "$result/input_snapshot/"
+cp "$calibration" "$measurements" "$julia_base" "$hip_base" \
+   "$result/input_snapshot/"
 
 echo '=== Create isolated GenASPEN workspace ==='
 genaspen_work="$PBSWRAP_WORK/genaspen_work"
@@ -274,7 +279,8 @@ set +e
     --cases "$prepared/cases.json" --models "$result/generation/models" \
     --expected-routes "$repo_root/cross_impl_mi300a/expected_native_routes.json" \
     --measurements "$measurements" --calibration "$calibration" \
-    --base-machine "$julia_base" --genaspen "$genaspen_work" \
+    --base-machine "$julia_base" --sparse-runtime-machine "$hip_base" \
+    --genaspen "$genaspen_work" \
     --output "$result/evaluation" 2>&1 | tee "$result/logs/evaluate_native_routes.log"
 evaluation_rc=${PIPESTATUS[0]}
 set -e
