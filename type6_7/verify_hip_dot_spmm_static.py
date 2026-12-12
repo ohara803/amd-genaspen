@@ -35,6 +35,11 @@ def ape(predicted: float, expected: float) -> float:
     return abs(predicted / expected - 1.0) * 100.0
 
 
+def predictor_precision(value: int) -> float:
+    """Match the six-significant-digit text emitted by Aspen prediction tools."""
+    return float(f"{value:.6g}")
+
+
 def materialize_size(source: Path, destination: Path, n: int) -> None:
     text = source.read_text(encoding="utf-8")
     updated, count = re.subn(
@@ -95,9 +100,11 @@ def main() -> int:
         row = {"kernel": kernel, "n": expected[kernel]["n"]}
         for metric, executable in executables.items():
             predicted = predict(executable, model, args.genaspen_root)
-            reference = expected[kernel][metric]
+            exact_reference = expected[kernel][metric]
+            reference = predictor_precision(exact_reference)
             error = ape(predicted, reference)
             row[f"predicted_{metric}"] = predicted
+            row[f"source_exact_{metric}"] = exact_reference
             row[f"reference_{metric}"] = reference
             row[f"{metric[:-1] if metric.endswith('s') else metric}_ape_percent"] = error
             if error != 0.0:
@@ -106,8 +113,12 @@ def main() -> int:
                     f"reference={reference}, APE={error}"
                 )
         predicted_mop = row["predicted_loads"] + row["predicted_stores"]
+        exact_reference_mop = (
+            row["source_exact_loads"] + row["source_exact_stores"]
+        )
         reference_mop = row["reference_loads"] + row["reference_stores"]
         row["predicted_mop"] = predicted_mop
+        row["source_exact_mop"] = exact_reference_mop
         row["reference_mop"] = reference_mop
         row["mop_ape_percent"] = ape(predicted_mop, reference_mop)
         if row["mop_ape_percent"] != 0.0:
