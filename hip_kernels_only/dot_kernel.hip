@@ -3,5 +3,9 @@
 
 __global__ void dot(double* a, double* b, size_t n) {
     const size_t i = static_cast<size_t>(blockIdx.x) * blockDim.x + threadIdx.x;
-    if (i < n) b[i] = a[i] * b[i];
+    double sum = 0.0;
+    if (i < n) {
+        sum += a[i] * b[i];
+        b[i] = sum;
+    }
 }
