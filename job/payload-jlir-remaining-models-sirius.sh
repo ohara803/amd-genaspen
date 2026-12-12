@@ -64,7 +64,7 @@ repo_root="$PBSWRAP_WORK/repo"
 git -C "$repo_root" rev-parse HEAD | tee "$result/input_snapshot/repo_commit.txt"
 
 mkdir -p "$genaspen_work"
-for item in aspen src llm_assistants examples cache paper; do
+for item in aspen src llm_assistants examples cache paper kernels; do
     cp -a "$genaspen_source/$item" "$genaspen_work/"
 done
 cp "$genaspen_source/config.py" "$genaspen_source/pyproject.toml" \
@@ -129,11 +129,20 @@ sed -i "s#http://localhost:11434#http://127.0.0.1:$ollama_port#g" \
 cp "$ordinary_driver" "$result/input_snapshot/drivers/prepared/"
 cp "$lulesh_driver" "$result/input_snapshot/drivers/prepared/"
 
+config_name="inputs_jlir_remaining.json"
+if [[ "$MODEL_GROUP" == sparse ]]; then
+    config_name="inputs_sparse_jlir.json"
+    cp "$repo_root/type6_7/sparse_application_context.json" \
+       "$genaspen_work/examples/application_context/sparse.json"
+    cp "$repo_root/type6_7/sparse_application_context.json" \
+       "$result/input_snapshot/sparse_application_context.json"
+fi
+
 "$python_bin" - "$original_root" "$genaspen_work/examples" "$lulesh" \
-    "${kernels[@]}" <<'PY'
+    "$config_name" "${kernels[@]}" <<'PY'
 import json, pathlib, sys
 root, output = map(pathlib.Path, sys.argv[1:3])
-lulesh = bool(int(sys.argv[3])); kernels = sys.argv[4:]
+lulesh = bool(int(sys.argv[3])); config_name = sys.argv[4]; kernels = sys.argv[5:]
 sizes = {
     "copy": 2147483648, "dot": 2147483648, "softmax": 2147483648,
     "gelu": 2147483648, "relu": 2147483648,
@@ -173,10 +182,10 @@ for kernel in kernels:
     if lulesh:
         item["execution_count"] = launch[kernel]
     config[kernel] = item
-(output / "inputs_jlir_remaining.json").write_text(
+(output / config_name).write_text(
     json.dumps(config, indent=2) + "\n", encoding="utf-8")
 PY
-cp "$genaspen_work/examples/inputs_jlir_remaining.json" "$result/input_snapshot/"
+cp "$genaspen_work/examples/$config_name" "$result/input_snapshot/"
 cp "$genaspen_work/examples/application_context/lulesh.json" \
    "$result/input_snapshot/lulesh_application_context.json"
 
@@ -226,7 +235,7 @@ for kernel in "${kernels[@]}"; do
         --stderr "$session/logs/generate_${external}.stderr.txt" \
         --cwd "$genaspen_work" -- \
         "$uv_bin" run --no-sync "$driver" --ollama --kernel "$kernel" \
-        --config examples/inputs_jlir_remaining.json "${extra[@]}"
+        --config "examples/$config_name" "${extra[@]}"
 done
 
 kill "$ollama_pid" 2>/dev/null || true
@@ -240,6 +249,26 @@ actual="$(find "$result/models/jlir_llm" -maxdepth 1 -type f -name '*.aspen' | w
     echo "model count mismatch: $actual/$expected" >&2
     exit 1
 }
+if [[ "$MODEL_GROUP" == sparse ]]; then
+    raw="$result/evaluation/raw"
+    mkdir -p "$raw"
+    sed -i \
+        "s#/home/k43012/20260630_genaspen/0_julia/jlir_aspen#$genaspen_work/jlir_aspen#g" \
+        "$genaspen_work/kernels/run_kernel_size_energy_jlir.py"
+    for kernel in spmv spmm; do
+        for n in 2000000 6000000 12000000; do
+            "$uv_bin" run --no-sync kernels/run_kernel_size_energy_jlir.py \
+                --aspen --reuse -f -l -s --kernel "$kernel" -n "$n" \
+                -mach amd_mi300a \
+                > "$raw/${kernel}_n${n}.stdout.txt" \
+                2> "$raw/${kernel}_n${n}.stderr.txt"
+        done
+    done
+    "$python_bin" "$repo_root/julia_amd/verify_sparse_model_generation.py" \
+        --raw-dir "$raw" \
+        --output "$result/evaluation/model_generation_per_size.csv"
+    cat "$result/evaluation/model_generation_per_size.csv"
+fi
 for debug in jlir_result_agentic_workflow jlir_llm_lulesh_result_agentic_workflow; do
     [[ -d "$genaspen_work/$debug" ]] && cp -a "$genaspen_work/$debug" \
         "$result/generation_debug/"

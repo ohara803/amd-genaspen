@@ -1,0 +1,38 @@
+{
+  "application": "MI300A COO SpMV and SpMM kernels",
+  "prompt_profile": "generic",
+  "problem_size": {
+    "symbol": "n",
+    "meaning": "number of COO nonzeros (nnz)"
+  },
+  "array_layouts": [
+    {
+      "role": "COO row and column indices",
+      "names": ["row", "col"],
+      "length": "n",
+      "element_type": "Index_t"
+    },
+    {
+      "role": "COO nonzero values",
+      "names": ["vals"],
+      "length": "n",
+      "element_type": "Real_t"
+    },
+    {
+      "role": "dense input and atomic output address spaces",
+      "names": ["vec", "res"],
+      "length": "n*1024",
+      "element_type": "Real_t"
+    }
+  ],
+  "data_types": {
+    "Real_t": "8-byte floating-point value",
+    "Index_t": "4-byte signed integer index"
+  },
+  "modeling_requirements": [
+    "Preserve the execution counts, FLOPs, loads, stores, and access patterns supplied by JSON IR.",
+    "Use sizeof_int=4 for row and col declarations and memory operations.",
+    "Use sizeof_double=8 for vals, vec, and res declarations and memory operations.",
+    "Treat the atomic update of res as one load and one store."
+  ]
+}
