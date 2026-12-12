@@ -216,6 +216,7 @@ launch_extent = {
     "lulesh_calcMonotonicQGradientsForElems": "n*n*n",
 }
 generic_julia, generic_jlir = {}, {}
+sparse_julia, sparse_jlir = {}, {}
 context_julia, context_jlir = {}, {}
 for key in kernels:
     if key.startswith("lulesh_"):
@@ -240,7 +241,11 @@ for key in kernels:
         common["execution_count"] = launch_extent[key]
     direct = {"kernel_file": str(julia_file), **common}
     lowered = {"kernel_file": str(jlir_file), "julia_file": str(julia_file), **common}
-    if not key.startswith("lulesh_"):
+    if key in {"spmv", "spmm"}:
+        sparse_julia[key] = direct
+        if run_jlir:
+            sparse_jlir[key] = lowered
+    elif not key.startswith("lulesh_"):
         generic_julia[key] = direct
         if run_jlir:
             generic_jlir[key] = lowered
@@ -253,6 +258,10 @@ for key in kernels:
     json.dumps(generic_julia, indent=2) + "\n")
 (out / "mi300a_v2_generic_jlir.json").write_text(
     json.dumps(generic_jlir, indent=2) + "\n")
+(out / "inputs_sparse_julia.json").write_text(
+    json.dumps(sparse_julia, indent=2) + "\n")
+(out / "inputs_sparse_jlir.json").write_text(
+    json.dumps(sparse_jlir, indent=2) + "\n")
 (out / "inputs_lulesh_julia.json").write_text(
     json.dumps(context_julia, indent=2) + "\n")
 (out / "inputs_lulesh_jlir.json").write_text(
@@ -263,6 +272,11 @@ shutil.copy2(context_source, context_dir / "mi300a_v2_context.json")
 PY
 cp "$genaspen_work/examples/"*mi300a_v2*.json "$result/input_snapshot/"
 cp "$genaspen_work/examples/"inputs_lulesh*.json "$result/input_snapshot/"
+cp "$genaspen_work/examples/"inputs_sparse*.json "$result/input_snapshot/"
+cp "$repo_root/type6_7/sparse_application_context.json" \
+    "$genaspen_work/examples/application_context/sparse.json"
+cp "$repo_root/type6_7/sparse_application_context.json" \
+    "$result/input_snapshot/sparse_application_context.json"
 cp -a "$genaspen_work/examples/application_context" "$result/input_snapshot/"
 
 export PATH="$stage_root/bin:$ollama_source/bin:$PATH"
@@ -284,7 +298,10 @@ done
 [[ "$ready" == 1 ]] || { echo "Ollama startup timeout" >&2; exit 1; }
 
 for kernel in "${kernels[@]}"; do
-    if [[ "$kernel" != lulesh_* ]]; then
+    if [[ "$kernel" == spmv || "$kernel" == spmm ]]; then
+        julia_config=examples/inputs_sparse_julia.json
+        jlir_config=examples/inputs_sparse_jlir.json
+    elif [[ "$kernel" != lulesh_* ]]; then
         julia_config=examples/mi300a_v2_generic_julia.json
         jlir_config=examples/mi300a_v2_generic_jlir.json
     else
