@@ -257,16 +257,25 @@ if [[ "$MODEL_GROUP" == sparse ]]; then
         "$genaspen_work/kernels/run_kernel_size_energy_jlir.py"
     for kernel in spmv spmm; do
         for n in 2000000 6000000 12000000; do
-            "$uv_bin" run --no-sync kernels/run_kernel_size_energy_jlir.py \
-                --aspen --reuse -f -l -s --kernel "$kernel" -n "$n" \
-                -mach amd_mi300a \
-                > "$raw/${kernel}_n${n}.stdout.txt" \
-                2> "$raw/${kernel}_n${n}.stderr.txt"
+            (
+                cd "$genaspen_work"
+                "$uv_bin" run --no-sync kernels/run_kernel_size_energy_jlir.py \
+                    --aspen --reuse -f -l -s --kernel "$kernel" -n "$n" \
+                    -mach amd_mi300a
+            ) > "$raw/${kernel}_n${n}.stdout.txt" \
+              2> "$raw/${kernel}_n${n}.stderr.txt"
         done
     done
-    "$python_bin" "$repo_root/julia_amd/verify_sparse_model_generation.py" \
+    if ! "$python_bin" "$repo_root/julia_amd/verify_sparse_model_generation.py" \
         --raw-dir "$raw" \
-        --output "$result/evaluation/model_generation_per_size.csv"
+        --output "$result/evaluation/model_generation_per_size.csv"; then
+        echo "sparse model-generation verification failed" >&2
+        exit 1
+    fi
+    [[ -s "$result/evaluation/model_generation_per_size.csv" ]] || {
+        echo "missing sparse model-generation verification CSV" >&2
+        exit 1
+    }
     cat "$result/evaluation/model_generation_per_size.csv"
 fi
 for debug in jlir_result_agentic_workflow jlir_llm_lulesh_result_agentic_workflow; do
