@@ -166,9 +166,16 @@ for kernel in dot spmm; do
     cp "$generated" "$result/models/$kernel.aspen"
 done
 
-"$python_bin" "$repo_root/type6_7/verify_hip_dot_spmm_static.py" \
+if ! "$python_bin" "$repo_root/type6_7/verify_hip_dot_spmm_static.py" \
     --genaspen-root "$genaspen_work" --model-dir "$result/models" \
-    --output "$result/evaluation/static_per_model.csv"
+    --output "$result/evaluation/static_per_model.csv"; then
+    echo "HIP dot/SpMM static verification failed" >&2
+    exit 1
+fi
+[[ -s "$result/evaluation/static_per_model.csv" ]] || {
+    echo "missing HIP dot/SpMM static verification CSV" >&2
+    exit 1
+}
 cat "$result/evaluation/static_per_model.csv"
 
 find "$result" -type f -exec sha256sum {} + > "$result/SHA256SUMS.txt"

@@ -35,6 +35,20 @@ def ape(predicted: float, expected: float) -> float:
     return abs(predicted / expected - 1.0) * 100.0
 
 
+def materialize_size(source: Path, destination: Path, n: int) -> None:
+    text = source.read_text(encoding="utf-8")
+    updated, count = re.subn(
+        r"(?m)^(\s*param\s+n\s*=\s*)[^\n}]+",
+        lambda match: match.group(1) + str(n),
+        text,
+        count=1,
+    )
+    if count != 1:
+        raise ValueError(f"{source}: missing unique param n declaration")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(updated, encoding="utf-8")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--genaspen-root", type=Path, required=True)
@@ -71,10 +85,13 @@ def main() -> int:
         "stores": tools / "store_prediction",
     }
     rows = []
+    evaluated_dir = args.output.parent / "evaluated_models"
     for kernel in ("dot", "spmm"):
-        model = args.model_dir / f"{kernel}.aspen"
-        if not model.is_file():
-            raise FileNotFoundError(model)
+        source_model = args.model_dir / f"{kernel}.aspen"
+        if not source_model.is_file():
+            raise FileNotFoundError(source_model)
+        model = evaluated_dir / f"{kernel}.aspen"
+        materialize_size(source_model, model, expected[kernel]["n"])
         row = {"kernel": kernel, "n": expected[kernel]["n"]}
         for metric, executable in executables.items():
             predicted = predict(executable, model, args.genaspen_root)
