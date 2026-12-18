@@ -23,7 +23,7 @@ function measure(input, kernel, n, seconds, marker, ::Val{width}) where {width}
     x, y = AMDGPU.ones(Float64, ROWS*width), AMDGPU.zeros(Float64, ROWS*width)
     stream = AMDGPU.stream()
     f = width == 1 ? spmv_kernel! : spmm_kernel!
-    launch() = @roc stream=stream groupsize=256 gridsize=cld(n, 256) f(drow, dcol, dvals, x, y, n)
+    launch() = @roc unsafe_fp_atomics=false atomic_memory_assumptions=false stream=stream groupsize=256 gridsize=cld(n, 256) f(drow, dcol, dvals, x, y, n)
     AMDGPU.synchronize()
     fill!(y, 0.0)
     AMDGPU.synchronize()
@@ -36,15 +36,20 @@ function measure(input, kernel, n, seconds, marker, ::Val{width}) where {width}
         end
         return delta
     end
-    if width == 1
-        check = Array(y)
-        println("validated SpMV n=$n max_normalized_error=", maximum(r -> validate(check[r],r), 1:ROWS))
+    function validate_output(stage)
+        if width == 1
+            check = Array(y)
+            println(stage," validated SpMV n=$n max_normalized_error=", maximum(r -> validate(check[r],r), 1:ROWS))
+        else
+            for r in 1:11790:ROWS
+                offset = (r-1)*width
+                observation = Array(view(y, (offset+1):(offset+width)))
+                foreach(t -> validate(t,r), observation)
+            end
+            println(stage," validated SpMM sampled rows n=$n")
+        end
     end
-    for r in 1:11790:ROWS
-        offset = (r-1)*width
-        observation = Array(view(y, (offset+1):(offset+width)))
-        foreach(t -> validate(t,r), observation)
-    end
+    validate_output("pre")
 
     start = Ref{HIP.hipEvent_t}()
     stop = Ref{HIP.hipEvent_t}()
@@ -75,6 +80,8 @@ function measure(input, kernel, n, seconds, marker, ::Val{width}) where {width}
             total_ms += elapsed[]
             iterations += 1
         end
+        touch(marker * ".stop")
+        validate_output("post")
         @assert total_ms > 0
         return iterations, total_ms/iterations
     finally
@@ -90,6 +97,7 @@ end
 function campaign(input, hip, sampler, out)
     @assert AMDGPU.functional()
     println(AMDGPU.devices())
+    println("Julia strict launch unsafe_fp_atomics=false atomic_memory_assumptions=false")
     shared = (1000000, 2000000, 4000000, 7500000, 8000000, 16000000, 20000000, 32000000, 37138461)
     extra = (65536, 131072, 262144, 524288, 1048576, 6000000, 12000000)
     open(joinpath(out, "measurements.csv"), "w") do io
