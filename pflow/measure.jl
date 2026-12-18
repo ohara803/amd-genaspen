@@ -1,7 +1,20 @@
-# Adapted from the GH1 PFlow driver. Keep the measured Julia kernels unchanged.
+# Adapted from the GH1 PFlow driver. Match HIP device-scope atomicAdd.
 include(joinpath(@__DIR__, "..", "julia_amd", "measurement_campaign.jl"))
 const ROWS = 742793
 const HIP = AMDGPU.HIP
+const UA = AMDGPU.UnsafeAtomics
+
+function pflow_atomic!(row, col, vals, vec, res, nnz, ::Val{width}) where {width}
+    i = linear_index()
+    if i <= nnz
+        @inbounds for j in 1:width
+            tmp = vals[i] * vec[(Int(col[i])-1)*width+j]
+            target = (Int(row[i])-1)*width+j
+            UA.modify!(pointer(res,target), +, tmp, UA.monotonic, UA.device)
+        end
+    end
+    return
+end
 
 function read_prefix(::Type{T}, path, n) where {T}
     open(path) do file
@@ -22,8 +35,7 @@ function measure(input, kernel, n, seconds, marker, ::Val{width}) where {width}
     drow, dcol, dvals = ROCArray(row), ROCArray(col), ROCArray(vals)
     x, y = AMDGPU.ones(Float64, ROWS*width), AMDGPU.zeros(Float64, ROWS*width)
     stream = AMDGPU.stream()
-    f = width == 1 ? spmv_kernel! : spmm_kernel!
-    launch() = @roc unsafe_fp_atomics=false atomic_memory_assumptions=false stream=stream groupsize=256 gridsize=cld(n, 256) f(drow, dcol, dvals, x, y, n)
+    launch() = @roc stream=stream groupsize=256 gridsize=cld(n, 256) pflow_atomic!(drow, dcol, dvals, x, y, n, Val(width))
     AMDGPU.synchronize()
     fill!(y, 0.0)
     AMDGPU.synchronize()
@@ -97,7 +109,7 @@ end
 function campaign(input, hip, sampler, out)
     @assert AMDGPU.functional()
     println(AMDGPU.devices())
-    println("Julia strict launch unsafe_fp_atomics=false atomic_memory_assumptions=false")
+    println("Julia device scope monotonic Float64 addition")
     shared = (1000000, 2000000, 4000000, 7500000, 8000000, 16000000, 20000000, 32000000, 37138461)
     extra = (65536, 131072, 262144, 524288, 1048576, 6000000, 12000000)
     open(joinpath(out, "measurements.csv"), "w") do io
