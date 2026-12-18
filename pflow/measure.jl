@@ -24,16 +24,26 @@ function measure(input, kernel, n, seconds, marker, ::Val{width}) where {width}
     stream = AMDGPU.stream()
     f = width == 1 ? spmv_kernel! : spmm_kernel!
     launch() = @roc stream=stream groupsize=256 gridsize=cld(n, 256) f(drow, dcol, dvals, x, y, n)
+    AMDGPU.synchronize()
+    fill!(y, 0.0)
+    AMDGPU.synchronize()
     launch()
     AMDGPU.synchronize()
+    function validate(t, r)
+        delta = abs(t-expected[r])/max(1, magnitude[r])
+        if !isfinite(t) || delta > 1e-11
+            error("kernel=$kernel n=$n row=$r got=$t expected=$(expected[r]) magnitude=$(magnitude[r]) normalized_error=$delta")
+        end
+        return delta
+    end
     if width == 1
         check = Array(y)
-        @assert all(r -> isfinite(check[r]) && abs(check[r]-expected[r]) <= 1e-11*max(1, magnitude[r]), 1:ROWS)
+        println("validated SpMV n=$n max_normalized_error=", maximum(r -> validate(check[r],r), 1:ROWS))
     end
     for r in 1:11790:ROWS
         offset = (r-1)*width
         observation = Array(view(y, (offset+1):(offset+width)))
-        @assert all(t -> isfinite(t) && abs(t-expected[r]) <= 1e-11*max(1, magnitude[r]), observation)
+        foreach(t -> validate(t,r), observation)
     end
 
     start = Ref{HIP.hipEvent_t}()
